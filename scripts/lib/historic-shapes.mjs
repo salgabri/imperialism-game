@@ -4,7 +4,8 @@
 // a GeometryCollection of their own, `historic`, whose new arcs are appended after every arc of today's map, and the
 // app swaps them in for those seasons (src/engine/historicMap.js). An arc of today's map that a cut ends on is split
 // into two new arcs there, and today's other shape on that arc gets a historic copy reading the two pieces, so the
-// shapes still share their border (and so their adjacency) in the historic map.
+// shapes still share their border (and so their adjacency) in the historic map. A transfer (HISTORIC_TRANSFERS) moves
+// land between two of today's shapes instead, on arcs the atlas already has: Crimea, Ukraine's to 2014.
 //
 // East Germany (the German Democratic Republic, 7 October 1949 to 3 October 1990): the inner German border, read off
 // Natural Earth's admin-1 states as the line the six eastern states (Mecklenburg-Vorpommern, Brandenburg, Berlin,
@@ -36,6 +37,21 @@ export const HISTORIC_CUTS = Object.freeze([
       'VN-55', 'VN-57', 'VN-58', 'VN-59', 'VN-72', 'VN-73', 'VN-SG', 'VN-CT']),
     sea: Object.freeze([107.007498, 17.162218]),
     land: Object.freeze({ at: Object.freeze([106.53355, 16.950638]), neighbour: '418' }),
+  }),
+]);
+
+// Land that changed hands between two of today's shapes, for the seasons up to `through` (a season-end year): in those
+// seasons it is `to`'s. Crimea was the Ukrainian SSR's from 1954 (before the game's first season, 1960) and Ukraine's
+// from independence until Russia annexed it in March 2014, while the 50m atlas, Natural Earth's de facto view, draws it as
+// Russia's. Every season ending in 2014 or before began while it was Ukraine's: football's to 2013/14, whose Crimean clubs
+// (Tavriya Simferopol, Sevastopol) finished that season in the Ukrainian Premier League, and the calendar years to 2014,
+// begun in January. The 110m rules map already draws Crimea as Ukraine's: its two shapes are carried over unchanged, so
+// both atlases change maps in the same years (the app keys a year's map on the rules atlas's era).
+export const HISTORIC_TRANSFERS = Object.freeze([
+  Object.freeze({
+    name: 'Crimea', from: '643', to: '804', through: 2014,
+    // Places on the land: Simferopol, Sevastopol and Kerch.
+    at: Object.freeze([Object.freeze([34.10, 44.95]), Object.freeze([33.52, 44.60]), Object.freeze([36.47, 45.36])]),
   }),
 ]);
 
@@ -325,4 +341,68 @@ export function addHistoricCut(topo, cut, ne, label, named) {
       properties: { ...(named ? { name: neighbour.properties?.name } : {}), ...years } },
   );
   return { [cut.name]: out.cut.length, [`${cut.of} without it`]: out.rest.length, [`${cut.name} border points`]: chord.length };
+}
+
+/**
+ * One ring of `a` and `b` (arc references) joined where they meet: each from the end of the border they share round to
+ * its start. The border must be one run of arcs in each, read one way round in `a` and the other in `b`.
+ */
+function joinRings(a, b, label) {
+  const arcOf = ref => (ref < 0 ? ~ref : ref);
+  const inB = new Map(b.map(ref => [arcOf(ref), ref]));
+  const shared = new Set(a.filter(ref => inB.has(arcOf(ref))).map(arcOf));
+  if (a.some(ref => shared.has(arcOf(ref)) && inB.get(arcOf(ref)) !== ~ref)) throw new Error(`${label}: the rings run the same way along their border`);
+  const rest = ring => {
+    const on = ring.map(ref => shared.has(arcOf(ref)));
+    const n = ring.length;
+    if (on.filter((flag, i) => flag && !on[(i + n - 1) % n]).length !== 1) throw new Error(`${label}: the border is not one run of arcs`);
+    const end = on.findIndex((flag, i) => flag && !on[(i + 1) % n]);
+    const out = [];
+    for (let k = 1; k < n && !on[(end + k) % n]; k++) out.push(ring[(end + k) % n]);
+    return out;
+  };
+  return [...rest(a), ...rest(b)];
+}
+
+/**
+ * Give `transfer`'s land to the shape that held it then (`to`) in `topo` (changed in place: `objects.historic` added or
+ * extended): the polygons of `from` holding its places (`at`) join `to`, merged along the border they share, and `from`
+ * keeps the rest. No arc is new. Where the atlas already draws the land as `to`'s, both shapes are carried over as they
+ * are. Returns a summary: the polygons that moved.
+ */
+export function addHistoricTransfer(topo, transfer, label, named) {
+  const { scale: [sx, sy], translate: [tx, ty] } = topo.transform;
+  const shapeOf = id => {
+    const found = topo.objects.countries.geometries.filter(geometry => String(geometry.id) === id);
+    if (found.length !== 1) throw new Error(`${label} has ${found.length} shapes ${id}`);
+    return found[0];
+  };
+  const holder = shapeOf(transfer.from), receiver = shapeOf(transfer.to);
+  const ringOf = refs => refs.flatMap((ref, k) => arcPoints(topo, ref).slice(k ? 1 : 0)).map(([x, y]) => [x * sx + tx, y * sy + ty]);
+  const holds = (polygon, point) => insideRing(point, ringOf(polygon[0])) && !polygon.slice(1).some(hole => insideRing(point, ringOf(hole)));
+  const given = polygonsOf(holder).filter(polygon => transfer.at.some(point => holds(polygon, point)));
+  const years = { through: transfer.through };
+  const properties = shape => (named ? { name: shape.properties?.name, ...years } : years);
+  const historic = topo.objects.historic ||= { type: 'GeometryCollection', geometries: [] };
+  if (!given.length) {
+    if (!transfer.at.every(point => polygonsOf(receiver).some(polygon => holds(polygon, point)))) {
+      throw new Error(`${label}: neither ${transfer.from} nor ${transfer.to} holds ${transfer.name}`);
+    }
+    historic.geometries.push(geometryOf(polygonsOf(holder), holder.id, properties(holder)), geometryOf(polygonsOf(receiver), receiver.id, properties(receiver)));
+    return { [transfer.name]: 0 };
+  }
+  if (!transfer.at.every(point => given.some(polygon => holds(polygon, point)))) throw new Error(`${label}: ${transfer.from} holds only part of ${transfer.name}`);
+  const joined = polygonsOf(receiver).map(polygon => polygon.map(ring => [...ring]));
+  for (const polygon of given) {
+    if (polygon.length !== 1) throw new Error(`${label}: ${transfer.name} has holes`);
+    const arcs = new Set(polygon[0].map(ref => (ref < 0 ? ~ref : ref)));
+    const touching = joined.filter(other => other[0].some(ref => arcs.has(ref < 0 ? ~ref : ref)));
+    if (touching.length > 1) throw new Error(`${label}: ${transfer.name} joins ${touching.length} of ${transfer.to}'s polygons`);
+    // Land across the sea from the receiver is a polygon of its own; land beside it joins its ring.
+    if (!touching.length) joined.push([[...polygon[0]]]);
+    else touching[0][0] = joinRings(touching[0][0], polygon[0], `${label}: ${transfer.name}`);
+  }
+  historic.geometries.push(geometryOf(polygonsOf(holder).filter(polygon => !given.includes(polygon)), holder.id, properties(holder)),
+    geometryOf(joined, receiver.id, properties(receiver)));
+  return { [transfer.name]: given.length };
 }

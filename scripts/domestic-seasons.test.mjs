@@ -21,6 +21,10 @@ import { parseCampaign } from '../src/engine/storage.js';
 import { buildSetupModel } from '../src/screens/setup/setupModel.js';
 import { bundleComponents, syncAppFixture } from './lib/app-harness.mjs';
 import { challengeQuery, readChallenge } from '../src/screens/setup/challenge.js';
+import { feature } from 'topojson-client';
+import { EUROPE_MAPS } from '../src/data/europeMaps.js';
+import { domesticMapYear } from '../src/app/shared.js';
+import { pointInPolys, polysOf } from './lib/domestic-partition.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const shippedDir = path.join(root, 'public/domestic');
@@ -146,6 +150,41 @@ test('clubs once placed as another club, in a namesake town or at a ground of an
     ['792', 'Başakşehir Futbol Kulübü', [28.8087, 41.1228]], ['643', 'Rodina Moscow', [37.4542, 55.8853]]]) {
     assert.deepEqual(club(id, name)?.home, home, `today's ${name}`);
   }
+});
+
+test('no map of a season to 2013/14 gives Crimea to a Russian club, and an earlier Ukraine holds it (docs/design/historic-maps.md)', () => {
+  // The user, 2026-12-04: "you are giving crimea to russia pre war acquisition". Simferopol and Dzhankoi inland;
+  // Sevastopol, Yevpatoria and Kerch on the coast.
+  const CRIMEA = { Simferopol: [34.10, 44.95], Dzhankoi: [34.39, 45.71], Sevastopol: [33.52, 44.60], Yevpatoria: [33.37, 45.19], Kerch: [36.47, 45.36] };
+  const frozen = new Set(EUROPE_MAPS.filter(entry => entry.replacedBy).map(entry => entry.id));
+  const seen = { ukraine: [], europe: [] };
+  for (const file of readdirSync(shippedDir).filter(name => name.endsWith('.json'))) {
+    const { topology, clubs, ...meta } = JSON.parse(readFileSync(path.join(shippedDir, file), 'utf8'));
+    const year = domesticMapYear(meta);
+    if (!topology || frozen.has(meta.id) || year == null || year > 2014) continue;
+    const countries = meta.hosts ?? [meta.country];
+    if (!countries.includes('643') && !countries.includes('804')) continue;
+    const polys = new Map(topology.objects.sections.geometries.map(g => [g.id, polysOf(feature(topology, g).geometry)]));
+    const holderOf = point => clubs.find(club => (club.sections || [club.section]).some(id => pointInPolys(point, polys.get(id))));
+    for (const [place, point] of Object.entries(CRIMEA)) {
+      const holder = holderOf(point), country = holder && (holder.shape ?? meta.country);
+      assert.notEqual(country, '643', `${meta.id}: ${place} is ${holder?.name}'s`);
+      if (countries.includes('804')) assert.equal(country, '804', `${meta.id}: ${place} is ${holder ? `${holder.name}'s` : 'nobody\'s'}, not a Ukrainian club's`);
+    }
+    if (meta.country === '804') seen.ukraine.push(meta.id);
+    else if (meta.hosts?.includes('804')) seen.europe.push(meta.id);
+  }
+  assert.deepEqual(seen.ukraine.sort(), shipped.filter(id => id.startsWith('804y') && Number(id.slice(4)) <= 2014));
+  // Torpedo Moscow's Europe maps, one of which the user saw, and the EuroLeague's of 2013/14 (Budivelnyk Kyiv).
+  for (const id of ['eu124r1994', 'eu124r1996', 'eu124r2003', 'eu124r2004', 'eu32r2013', 'el2014']) assert.ok(seen.europe.includes(id), id);
+  // Crimea's clubs start at their grounds again, not on the mainland.
+  const holds = (id, name, point) => {
+    const { topology, clubs } = JSON.parse(readFileSync(path.join(shippedDir, `${id}.json`), 'utf8'));
+    const club = clubs.find(entry => entry.name.startsWith(name));
+    return club.sections.some(section => pointInPolys(point, polysOf(feature(topology, topology.objects.sections.geometries.find(g => g.id === section)).geometry)));
+  };
+  for (const id of ['804y1995', '804y2004', '804y2013']) assert.ok(holds(id, 'Tavria', CRIMEA.Simferopol), `${id}: Tavria`);
+  assert.ok(holds('804y2013', 'FC Sevastopol', CRIMEA.Sevastopol));
 });
 
 test('the index lists every shipped season map once, by season and country', () => {

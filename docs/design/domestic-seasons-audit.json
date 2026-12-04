@@ -16298,23 +16298,22 @@
   },
   {
    "id": "804y2014",
-   "version": "804y2014-8b659485",
+   "version": "804y2014-5def924f",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 18,
-   "located": 16,
+   "located": 17,
    "unlocated": [],
    "placed": [
-    "Metalurh Zaporizhya",
-    "Tavriya Simferopol"
+    "Metalurh Zaporizhya"
    ],
-   "homeInSection": 13,
+   "homeInSection": 15,
    "displacementKm": {
     "median": 0,
-    "p90": 3.1,
-    "max": 15.3
+    "p90": 0,
+    "max": 3.1
    },
-   "bytes": 85287
+   "bytes": 88584
   },
   {
    "id": "818y2014",
@@ -17274,23 +17273,22 @@
   },
   {
    "id": "804y2013",
-   "version": "804y2013-68ae0516",
+   "version": "804y2013-9b86114e",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 18,
-   "located": 16,
+   "located": 17,
    "unlocated": [],
    "placed": [
-    "Tavria Simferopol",
     "PFC Olexandria"
    ],
-   "homeInSection": 13,
+   "homeInSection": 15,
    "displacementKm": {
     "median": 0,
-    "p90": 3.1,
-    "max": 15.3
+    "p90": 0,
+    "max": 3.1
    },
-   "bytes": 85880
+   "bytes": 87971
   },
   {
    "id": "818y2013",
@@ -18295,22 +18293,20 @@
   },
   {
    "id": "804y2012",
-   "version": "804y2012-e2c7aae1",
+   "version": "804y2012-2523bbe2",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 15,
-   "located": 14,
+   "located": 15,
    "unlocated": [],
-   "placed": [
-    "Tavria Simferopol"
-   ],
-   "homeInSection": 13,
+   "placed": [],
+   "homeInSection": 14,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 82218
+   "bytes": 85846
   },
   {
    "id": "826y2012",
@@ -19400,7 +19396,7 @@
   },
   {
    "id": "804y2011",
-   "version": "804y2011-3e0417d4",
+   "version": "804y2011-8a78715b",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 15,
@@ -19413,7 +19409,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 82210
+   "bytes": 84822
   },
   {
    "id": "826y2011",
@@ -20519,22 +20515,20 @@
   },
   {
    "id": "804y2010",
-   "version": "804y2010-3b92adb0",
+   "version": "804y2010-15f1cf82",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 15,
-   "located": 14,
+   "located": 15,
    "unlocated": [],
-   "placed": [
-    "Tavria Simferopol"
-   ],
-   "homeInSection": 13,
+   "placed": [],
+   "homeInSection": 14,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 82619
+   "bytes": 84648
   },
   {
    "id": "826y2010",
@@ -21683,24 +21677,23 @@
   },
   {
    "id": "804y2009",
-   "version": "804y2009-4d3d5823",
+   "version": "804y2009-3a2843eb",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 27,
-   "located": 24,
+   "located": 25,
    "unlocated": [],
    "placed": [
-    "Tavria Simferopol",
     "FC Vinnitsa",
     "Polissya Zhitomyr"
    ],
-   "homeInSection": 22,
+   "homeInSection": 23,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 3.1
    },
-   "bytes": 97331
+   "bytes": 98981
   },
   {
    "id": "826y2009",
@@ -22918,24 +22911,23 @@
   },
   {
    "id": "804y2008",
-   "version": "804y2008-4e7079ac",
+   "version": "804y2008-b61c3a9a",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 28,
-   "located": 25,
+   "located": 26,
    "unlocated": [],
    "placed": [
-    "Tavria Simferopol",
     "FC Vinnitsa",
     "Polissya Zhitomyr"
    ],
-   "homeInSection": 23,
+   "homeInSection": 24,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 3.1
    },
-   "bytes": 98867
+   "bytes": 100163
   },
   {
    "id": "807y2008",
@@ -24248,23 +24240,22 @@
   },
   {
    "id": "804y2004",
-   "version": "804y2004-de9acc1d",
+   "version": "804y2004-14a3aa0a",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 18,
-   "located": 16,
+   "located": 17,
    "unlocated": [],
    "placed": [
-    "Tavria Simferopol",
     "FC Vinnitsa"
    ],
-   "homeInSection": 16,
+   "homeInSection": 17,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 88331
+   "bytes": 90578
   },
   {
    "id": "807y2004",
@@ -25238,23 +25229,22 @@
   },
   {
    "id": "804y2003",
-   "version": "804y2003-7abdd088",
+   "version": "804y2003-e6099069",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 19,
-   "located": 17,
+   "located": 18,
    "unlocated": [],
    "placed": [
-    "Tavria Simferopol",
     "FC Vinnitsa"
    ],
-   "homeInSection": 16,
+   "homeInSection": 17,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 87775
+   "bytes": 88826
   },
   {
    "id": "807y2003",
@@ -26117,7 +26107,7 @@
   },
   {
    "id": "804y2002",
-   "version": "804y2002-f052b1ab",
+   "version": "804y2002-c9a19165",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 11,
@@ -26130,7 +26120,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 78136
+   "bytes": 79806
   },
   {
    "id": "826y2002",
@@ -28490,22 +28480,20 @@
   },
   {
    "id": "804y1997",
-   "version": "804y1997-d2deb780",
+   "version": "804y1997-c4441bc8",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 18,
-   "located": 17,
+   "located": 18,
    "unlocated": [],
-   "placed": [
-    "Tavria"
-   ],
-   "homeInSection": 16,
+   "placed": [],
+   "homeInSection": 17,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 82055
+   "bytes": 83482
   },
   {
    "id": "826y1997",
@@ -29592,22 +29580,20 @@
   },
   {
    "id": "804y1996",
-   "version": "804y1996-4a4829db",
+   "version": "804y1996-01068113",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 18,
-   "located": 17,
+   "located": 18,
    "unlocated": [],
-   "placed": [
-    "Tavria"
-   ],
-   "homeInSection": 16,
+   "placed": [],
+   "homeInSection": 17,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 81344
+   "bytes": 82771
   },
   {
    "id": "826y1996",
@@ -30674,22 +30660,20 @@
   },
   {
    "id": "804y1995",
-   "version": "804y1995-2614b40d",
+   "version": "804y1995-8d8f0238",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 18,
-   "located": 17,
+   "located": 18,
    "unlocated": [],
-   "placed": [
-    "Tavria"
-   ],
-   "homeInSection": 16,
+   "placed": [],
+   "homeInSection": 17,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 80752
+   "bytes": 82929
   },
   {
    "id": "826y1995",

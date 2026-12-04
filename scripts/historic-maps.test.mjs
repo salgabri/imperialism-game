@@ -11,25 +11,27 @@ import { NATION_COLOURS } from '../src/data/nationColours.js';
 import { HISTORIC_NATIONS, HISTORIC_THROUGH, NATIONS, nationIdentity } from '../src/data/teams.js';
 import { NAMES_OF_THE_DAY, namesOfTheDay } from '../src/data/namesOfTheDay.js';
 import { BUILT_IN_SETS, decodeFootballSet, fieldedNations, seasonSport, setSportOf } from '../src/engine/footballSets.js';
-import { mapYearOf } from '../src/app/shared.js';
-import { HISTORIC_CUTS } from './lib/historic-shapes.mjs';
+import { domesticMapYear, mapYearOf } from '../src/app/shared.js';
+import { HISTORIC_CUTS, HISTORIC_TRANSFERS } from './lib/historic-shapes.mjs';
 
 const load = file => JSON.parse(readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8'));
 const RULES = load('world-110m.v1.json'), ATLAS = load('countries-50m.json');
 const season = id => seasonSport(decodeFootballSet(load(`${setSportOf(id)}/${id}.json`), id));
 
-test('today\'s map is the atlas itself: the historic shapes sit apart, and no year after 1990 reads them', () => {
+test('today\'s map is the atlas itself: the historic shapes sit apart, and no year after 2014 reads them', () => {
   for (const atlas of [RULES, ATLAS]) {
     assert.equal(atlas.objects.historic.type, 'GeometryCollection');
     assert.deepEqual(atlas.objects.historic.geometries.map(geometry => [String(geometry.id), geometry.properties.through]),
-      [['276', 1990], ['278', 1990], ['203', 1990], ['704', 1975], ['RVN', 1975], ['418', 1975]]);
+      [['276', 1990], ['278', 1990], ['203', 1990], ['704', 1975], ['RVN', 1975], ['418', 1975], ['643', 2014], ['804', 2014]]);
     assert.ok(!atlas.objects.countries.geometries.some(geometry => ['278', 'RVN'].includes(String(geometry.id))), 'no East Germany or South Vietnam today');
-    for (const year of [null, 1991, 1994, 2026]) assert.equal(atlasOfYear(atlas, year), atlas, `${year}: today's map`);
-    for (const year of [1962, 1974, 1975]) assert.equal(mapEraOf(atlas, year), 'historic:0,1,2,3,4,5');
-    for (const year of [1976, 1985, 1990]) assert.equal(mapEraOf(atlas, year), 'historic:0,1,2');
+    for (const year of [null, 2015, 2026]) assert.equal(atlasOfYear(atlas, year), atlas, `${year}: today's map`);
+    for (const year of [1962, 1974, 1975]) assert.equal(mapEraOf(atlas, year), 'historic:0,1,2,3,4,5,6,7');
+    for (const year of [1976, 1985, 1990]) assert.equal(mapEraOf(atlas, year), 'historic:0,1,2,6,7');
+    for (const year of [1991, 2003, 2014]) assert.equal(mapEraOf(atlas, year), 'historic:6,7');
     // One copy per era: the same object for every year of it.
     assert.equal(atlasOfYear(atlas, 1976), atlasOfYear(atlas, 1990));
     assert.equal(atlasOfYear(atlas, 1962), atlasOfYear(atlas, 1975));
+    assert.equal(atlasOfYear(atlas, 1991), atlasOfYear(atlas, 2014));
   }
   // The historic arcs come after every arc of today's map, so today's decode reads exactly the arcs it always did.
   const used = new Set(RULES.objects.countries.geometries.flatMap(g => (g.type === 'Polygon' ? [g.arcs] : g.type === 'MultiPolygon' ? g.arcs : [])
@@ -93,6 +95,52 @@ test('the map of 1965: South Vietnam south of the 17th parallel, its Davis Cup t
   for (const id of ['tennis-1976', 'tennis-1985', 'wc-1974']) assert.ok(!fieldedNations(season(id)).includes('RVN'), id);
   // 1976 on, one Vietnam again, and in 1976-1990 the map of East Germany alone.
   assert.ok(!new WorldGeometry(atlasOfYear(RULES, 1976), capitalsOfYear(RULES, 1976)).countries.some(country => country.id === 'RVN'));
+});
+
+test('Crimea is Ukraine\'s on the map of every season ending in 2014 or before, and Russia\'s after, on both atlases', () => {
+  assert.deepEqual(HISTORIC_TRANSFERS.map(transfer => [transfer.name, transfer.from, transfer.to, transfer.through]), [['Crimea', '643', '804', 2014]]);
+  const planar = (polys, [x, y]) => polys.some(poly => poly.filter((ring, k) => {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+      if (yi > y !== yj > y && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+    }
+    return inside && k >= 0;
+  }).length % 2 === 1);
+  const holder = (geo, point) => geo.countries.filter(country => planar(country.polys, point)).map(country => country.id).join();
+  const crimea = [[34.10, 44.95], [33.52, 44.60], [36.47, 45.36], [33.37, 45.19]];
+  // The drawn (50m) map: Natural Earth's de facto Russia today, Ukraine's in 1975, 1990, 1994 and 2013/14.
+  for (const [year, owner] of [[null, '643'], [2015, '643'], [2026, '643'], [2014, '804'], [1994, '804'], [1990, '804'], [1975, '804']]) {
+    const display = new WorldGeometry(mergeSharedIds(atlasOfYear(ATLAS, year)), capitalsOfYear(ATLAS, year), { borderLengths: false });
+    for (const point of crimea) assert.equal(holder(display, point), owner, `${year}: ${point}`);
+    assert.equal(holder(display, [30.52, 50.45]), '804', `${year}: Kyiv`);
+    assert.equal(holder(display, [39.70, 47.23]), '643', `${year}: Rostov-on-Don`);
+  }
+  // Nothing else moves: every other shape of 2014 decodes as today's, point for point, and the two still border each other.
+  const today = new WorldGeometry(mergeSharedIds(ATLAS), CAPITALS, { borderLengths: false });
+  const then = new WorldGeometry(mergeSharedIds(atlasOfYear(ATLAS, 2014)), capitalsOfYear(ATLAS, 2014), { borderLengths: false });
+  const rings = (geo, id) => JSON.stringify(geo.countries.find(country => country.id === id).polys);
+  for (const country of today.countries) if (!['643', '804'].includes(country.id)) assert.equal(rings(then, country.id), rings(today, country.id), country.id);
+  assert.ok(then.adj['804'].has('643') && then.adj['643'].has('804'));
+  assert.deepEqual([...then.adj['804']].sort(), [...today.adj['804']].sort());
+  // The rules (110m) map already gives Crimea to Ukraine: its shapes of 2014 are today's, but its era changes with the
+  // drawn map's, so the app draws the map of 2014 for a season of that year.
+  for (const year of [null, 2014, 1990]) {
+    const rules = new WorldGeometry(atlasOfYear(RULES, year), capitalsOfYear(RULES, year));
+    for (const point of crimea.slice(0, 3)) assert.equal(holder(rules, point), '804', `rules ${year}: ${point}`);
+  }
+  const rulesToday = new WorldGeometry(RULES, CAPITALS), rulesThen = new WorldGeometry(atlasOfYear(RULES, 2014), capitalsOfYear(RULES, 2014));
+  for (const country of rulesToday.countries) assert.equal(rings(rulesThen, country.id), rings(rulesToday, country.id), country.id);
+  assert.notEqual(mapEraOf(RULES, 2014), mapEraOf(RULES, 2015));
+  // A season's map year: football's 2013/14 (FIFA 14) the last of Ukraine's Crimea, its 2014/15 Russia's.
+  assert.equal(mapYearOf({ sport: 'football', layer: 'nations', dataSet: 'ea-fifa-14' }), 2014);
+  assert.equal(mapYearOf({ sport: 'football', layer: 'nations', dataSet: 'ea-fifa-15' }), 2015);
+  // A country or Europe map draws the land around it from the map of its year: a season country map's own, a Europe
+  // map's seasons' (the EuroLeague's of 2013/14 among them), today's for today's maps.
+  assert.equal(domesticMapYear({ id: '804y2013', year: 2013 }), 2013);
+  assert.equal(domesticMapYear({ id: 'eu124r2013', seasons: ['ea-fifa-13'] }), 2013);
+  assert.equal(domesticMapYear({ id: 'el2014', seasons: ['nba-2k14'] }), 2014);
+  for (const meta of [{ id: '804' }, { id: 'eu124b2027' }, null]) assert.equal(domesticMapYear(meta), null);
 });
 
 test('a setup or campaign plays the map of its season\'s year: today\'s for the built-in season or a country map', () => {

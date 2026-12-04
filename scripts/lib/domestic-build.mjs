@@ -221,7 +221,8 @@ export async function buildCountry(id, snapshot, source, season = null) {
   const n = clubs.length;
   const S = DOMESTIC_SECTIONS;
   if (n < 2 || n > S) throw new Error(`${id}: ${n} clubs; a map needs 2 to ${S}`);
-  const picked = await source.unitsFor(snapshot.nation.id ?? id, S);
+  // On the world map of the season's year: an earlier season's Ukraine holds Crimea (src/engine/historicMap.js).
+  const picked = await source.unitsFor(snapshot.nation.id ?? id, S, season?.year ?? null);
   log(`${id} ${snapshot.nation.name}: ${n} clubs, ${picked.provider} ${picked.iso3} ${picked.level} (${picked.units.length} units)`);
 
   // GeoNames places: names for broken unit names, and homes for clubs without one.

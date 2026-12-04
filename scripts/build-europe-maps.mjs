@@ -154,10 +154,11 @@ const layerOf = row => {
 /**
  * A country's world shape without its far overseas land (French Guiana, the Dutch Caribbean): `{ polys, near }`, `near` the
  * land the camera frames. A country whose clubs hold only part of it (`within`) keeps every polygon here: its land and
- * camera are its clubs' fitted land (`partShape`).
+ * camera are its clubs' fitted land (`partShape`). The shape as the world map of `year` (the map's season's; null for
+ * today's) draws it: Ukraine's holds Crimea in the seasons to 2013/14, Russia's from 2014/15 (src/engine/historicMap.js).
  */
-async function worldShape(source, shapeId) {
-  const shape = (await source.world()).find(s => s.key === shapeId);
+async function worldShape(source, shapeId, year = null) {
+  const shape = (await source.world(year)).find(s => s.key === shapeId);
   if (!shape) throw new Error(`No world shape ${shapeId}`);
   if (COUNTRIES[shapeId]?.within) return { name: shape.name, polys: shape.polys, near: [] };
   const areas = shape.polys.map(polyAreaKm2);
@@ -669,7 +670,11 @@ function landNames(clubs) {
 }
 
 async function buildMap({ source, spec, countries, splits, log }) {
-  const { id: mapId, sport, league, theatre = null, seasons, clubs, ranked = true } = spec;
+  const { id: mapId, sport, league, theatre = null, seasons, clubs, ranked = true, years = [] } = spec;
+  // The world map of its seasons' year (Crimea is Ukraine's to 2013/14): one map, so every season it serves must share it.
+  const year = years.length ? Math.max(...years) : null;
+  const eras = new Set(await Promise.all(years.map(y => source.worldEra(y))));
+  if (eras.size > 1) throw new Error(`${mapId}: its seasons (${seasons.join(', ')}) stand on ${eras.size} world maps; give them maps of their own`);
   const n = clubs.length;
   const byCountry = new Map();
   clubs.forEach((club, i) => {
@@ -678,8 +683,10 @@ async function buildMap({ source, spec, countries, splits, log }) {
   });
   const hosts = [...byCountry.keys()];
   const land = new Array(n), unitCount = new Array(n), shapes = new Map(), layers = [];
+  // A country's units and splits are kept per era of the world map, whose outlines they are fitted to.
+  const era = await source.worldEra(year);
   for (const [shapeId, members] of byCountry) {
-    const shape = await worldShape(source, shapeId);
+    const shape = await worldShape(source, shapeId, year);
     const within = !!COUNTRIES[shapeId]?.within;
     shapes.set(shapeId, shape);
     // A country's only club holds all of it, unless its clubs may hold only part of it (European Russia).
@@ -689,10 +696,11 @@ async function buildMap({ source, spec, countries, splits, log }) {
       continue;
     }
     const here = members.map(i => clubs[i]);
-    const key = JSON.stringify([shapeId, here.map(club => [club.home])]);
+    const key = JSON.stringify([shapeId, era, here.map(club => [club.home])]);
+    const country = `${shapeId}|${era}`;
     if (!splits.has(key)) {
-      if (!countries.has(shapeId)) countries.set(shapeId, await loadCountry(source, shapeId, shape.polys, log));
-      splits.set(key, splitCountry(countries.get(shapeId), shape, here, log));
+      if (!countries.has(country)) countries.set(country, await loadCountry(source, shapeId, shape.polys, log));
+      splits.set(key, splitCountry(countries.get(country), shape, here, log));
       // Only the latest splits are kept, each at its units' full detail (France's communes): the same clubs recur in
       // seasons next to each other, and every one of the run's 98 maps would not fit in memory.
       while (splits.size > SPLITS_KEPT) splits.delete(splits.keys().next().value);
@@ -701,7 +709,7 @@ async function buildMap({ source, spec, countries, splits, log }) {
     splits.delete(key);
     splits.set(key, split);
     members.forEach((i, k) => { land[i] = split.land[k]; unitCount[i] = split.unitCounts[k]; });
-    layers.push(...countries.get(shapeId).layers);
+    layers.push(...countries.get(country).layers);
     if (within) shapes.set(shapeId, partShape(shape, split.land));
   }
   // The world shapes of the countries the map holds only part of: the game draws them beneath it, grey where no club holds them.
@@ -897,6 +905,12 @@ async function mapSpecs() {
     if (clubs.length) women.push({ tag: `s${season.year}`, set: season.id, clubs });
   }
   const rugbyUnion = await rugbyUnionField();
+  // A map is drawn on the world map of its seasons' year (`years`: their end years; none for the built-in season's).
+  const yearOf = id => [...BUILT_IN_SEASONS, ...BUILT_IN_WOMENS_SEASONS, ...BUILT_IN_BASKETBALL_SEASONS].find(season => season.id === id)?.year;
+  const withYears = spec => ({ ...spec, years: (spec.seasons ?? []).map(id => {
+    if (!Number.isInteger(yearOf(id))) throw new Error(`${spec.id}: no year for season ${id}`);
+    return yearOf(id);
+  }) });
   return [
     ...seasons.flatMap(({ tag, set, clubs }) => [
       { id: `eu${TOP_CLUBS}${tag}`, sport: 'football', league: `Top ${TOP_CLUBS}`, theatre: 'all', seasons: set ? [set] : null, clubs: field(clubs, TOP_CLUBS) },
@@ -914,7 +928,7 @@ async function mapSpecs() {
       clubs: field(map.clubs, map.clubs.length) })),
     // Rugby union's European clubs of 2025/26, the built-in season's only.
     { id: 'rugbyeurope', sport: 'rugby-union', league: 'European clubs', seasons: null, ranked: rugbyUnion.ranked, clubs: rugbyUnion.clubs },
-  ];
+  ].map(withYears);
 }
 
 /**

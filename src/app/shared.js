@@ -71,6 +71,17 @@ export function mapYearOf(settings) {
 }
 
 /**
+ * The year whose world map a country or club map was drawn on (scripts/build-season-countries.mjs, build-europe-maps.mjs):
+ * an earlier season's map its season's end year (`year`, else the latest of the `seasons` it serves), today's null. Its
+ * neighbouring land is drawn from the same map, so an earlier Ukraine holds Crimea beneath the map too. Pure.
+ */
+export function domesticMapYear(meta) {
+  if (Number.isInteger(meta?.year)) return meta.year;
+  const years = (meta?.seasons || []).map(id => BUILT_IN_SETS.find(set => set.id === id)?.year).filter(Number.isInteger);
+  return years.length ? Math.max(...years) : null;
+}
+
+/**
  * The season a setup plays once its teams become `layer`'s ('nations' or 'clubs'): its own when it fields them, else
  * the nearest season of its sport that does, a set listed in `sets` or the built-in season (null), the later of two as
  * near. Another source's set of the same season is the nearest of all: 1993/94's World Cup, nations only, gives way to

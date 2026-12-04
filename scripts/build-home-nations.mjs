@@ -25,7 +25,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createDownloader, NE_URL } from './lib/domestic-boundaries.mjs';
-import { addHistoricCut, cutLine, HISTORIC_CUTS } from './lib/historic-shapes.mjs';
+import { addHistoricCut, addHistoricTransfer, cutLine, HISTORIC_CUTS, HISTORIC_TRANSFERS } from './lib/historic-shapes.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const check = process.argv.includes('--check');
@@ -490,8 +490,10 @@ for (const [i, atlas] of ATLASES.entries()) {
   const named = atlas.file.includes('50m');
   const { topo, counts } = splitAtlas(upstream[i], nations, atlas.file, named);
   const islands = named ? null : addIslands(topo, fiftyM, atlas.file);
-  // The shapes of earlier years, in a collection of their own after today's (scripts/lib/historic-shapes.mjs).
-  const historic = Object.assign({}, ...cuts.map(({ cut, ne }) => addHistoricCut(topo, cut, ne, atlas.file, named)));
+  // The shapes of earlier years, in a collection of their own after today's (scripts/lib/historic-shapes.mjs): the cuts,
+  // then the land that changed hands (Crimea).
+  const historic = Object.assign({}, ...cuts.map(({ cut, ne }) => addHistoricCut(topo, cut, ne, atlas.file, named)),
+    ...HISTORIC_TRANSFERS.map(transfer => addHistoricTransfer(topo, transfer, atlas.file, named)));
   const output = `${JSON.stringify(topo)}\n`;
   const file = path.join(root, atlas.file);
   const current = await readFile(file, 'utf8').catch(() => null);

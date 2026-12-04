@@ -20,6 +20,7 @@ import {
   bboxOf, centroidOf, kmBetween, kmToPolys, nodeRings, pointInPolys, polyAreaKm2, polysAreaKm2, polysOf,
 } from './domestic-partition.mjs';
 import { fetchFile, rawGithubUrl } from './polite-fetch.mjs';
+import { atlasOfYear, mapEraOf } from '../../src/engine/historicMap.js';
 
 export const GB_META_URL = 'https://www.geoboundaries.org/api/current/gbOpen/ALL/ALL/';
 // England's districts, the tier below its counties that geoBoundaries' GBR layers stop at (both list the counties and
@@ -621,8 +622,17 @@ export function createNamer(units, { iso3, a2, places = [], regionAt = () => nul
 /** Boundary loader bound to one cache directory; `download` as from createDownloader. */
 export function createBoundarySource({ cacheDir, worldFile, offline = false, log = () => {}, download = createDownloader({ offline, log }) }) {
   let metaRows = null;
-  let worldShapes = null;
-  const world = async () => (worldShapes ??= loadWorldMap(JSON.parse(await readFile(worldFile, 'utf8'))));
+  // The world map as it stood in a season's year (src/engine/historicMap.js: Crimea Ukraine's in the seasons to 2014),
+  // its shapes loaded once per era; `year` null is today's map. `worldEra` names a year's era ('' for today's).
+  let worldAtlas = null;
+  const worldShapes = new Map();
+  const atlas = async () => (worldAtlas ??= JSON.parse(await readFile(worldFile, 'utf8')));
+  const worldEra = async (year = null) => mapEraOf(await atlas(), year);
+  const world = async (year = null) => {
+    const era = await worldEra(year);
+    if (!worldShapes.has(era)) worldShapes.set(era, loadWorldMap(atlasOfYear(await atlas(), year)));
+    return worldShapes.get(era);
+  };
 
   // GeoNames populated places: cities1000 (seeded from the club sync's copy when there
   // is one), or a country's full file where a layer's names need villages too. Only the
@@ -778,13 +788,14 @@ export function createBoundarySource({ cacheDir, worldFile, offline = false, log
    * replaces the listed one once loaded and the rule runs again. A layer must cover
    * the country: within 10% of the median area of its layers (Uruguay's municipios
    * cover a third of it, Malaysia's ADM3 lacks Sabah, Venezuela's ADM2 adds the
-   * Essequibo claim). EXCLUDES territories are cut from the picked units.
+   * Essequibo claim). EXCLUDES territories are cut from the picked units, and the land the world map of `year` (a
+   * season's, null for today's) gives to another country.
    */
-  async function unitsFor(nationId, n) {
+  async function unitsFor(nationId, n, year = null) {
     const picked = await pickUnits(nationId, n);
     const excluded = await excludeTerritories(nationId, picked.units);
     if (excluded.dropped.length) log(`  excluded ${EXCLUDES[nationId].join(', ')}: parts of ${excluded.dropped.length} units (${excluded.dropped.join(', ')})`);
-    const { units, cut } = cutForeignLand(nationId, excluded.units, await world(), log);
+    const { units, cut } = cutForeignLand(nationId, excluded.units, await world(year), log);
     if (cut.length) log(`  cut land the world map gives to others: ${cut.map(c => `${c.shape} ${c.km2} km² (${c.units.length} units)`).join(', ')}`);
     if (!excluded.dropped.length && !cut.length) return picked;
     const { filled, ...boundaries } = picked.boundaries;
@@ -917,5 +928,5 @@ export function createBoundarySource({ cacheDir, worldFile, offline = false, log
     };
   }
 
-  return { meta, layers, features: gbFeatures, fillParents, naturalEarth, onsDistricts, unitsFor, places, regions, world };
+  return { meta, layers, features: gbFeatures, fillParents, naturalEarth, onsDistricts, unitsFor, places, regions, world, worldEra };
 }

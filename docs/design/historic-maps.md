@@ -102,6 +102,56 @@ The tennis builder plays a 'VIE' cup player of 1975 or before for South Vietnam 
 | Up to 1975 | every season ending in 1975 or before | Vietnam (704: the north, Hanoi) and South Vietnam (RVN: Saigon) |
 | From 1976 | every later season | Vietnam (704) |
 
+## Crimea
+
+Added 2026-12-04, when the user found Torpedo Moscow's land reaching over Crimea on an earlier season's Europe map:
+"you are giving crimea to russia pre war acquisition". The drawn map (`public/countries-50m.json`, world-atlas 2.0.2)
+follows Natural Earth's line of control, which puts Crimea in Russia's shape (643) in every year, so every club map
+built from it gave Crimea to Russia's clubs, and Ukraine's season maps cut it out as Russia's (Tavria Simferopol
+started in Mykolaiv). The rules map (`public/world-110m.v1.json`) already drew Crimea as Ukraine's.
+
+Crimea was the Ukrainian SSR's from 1954, before the game's first season, and Ukraine's until Russia annexed it in
+March 2014. Now every season ending in 2014 or before plays it as Ukraine's: football to 2013/14, which Crimea's clubs
+(Tavria Simferopol, FC Sevastopol) finished in the Ukrainian Premier League, basketball to 2013/14, and every
+calendar season to 2014, begun before the annexation. Today's map and every season from 2014/15 keep Natural Earth's
+line.
+
+**The shapes.** No border is drawn: `HISTORIC_TRANSFERS` in `scripts/lib/historic-shapes.mjs` names the land, its
+holder (Russia, 643), its receiver (Ukraine, 804), the last year (2014) and three places on it (Simferopol, Sevastopol,
+Kerch). `addHistoricTransfer` moves every polygon of the holder holding one of the places into the receiver, joined
+along the arcs the two shapes share (the Isthmus of Perekop): the 50m map moves one polygon. Both copies go into
+`historic` with `properties.through` 2014 and read only arcs the atlas already has (the 50m map grew by 1.1 KB). The
+110m map already holds Crimea in Ukraine, so it gets unchanged copies of both (0.4 KB): its era still changes in
+2014, with the drawn map's, as the app decodes a new world geometry when the rules map's era changes. No nation, capital,
+name or colour changes. The eras: up to 1975 every historic shape, 1976 to 1990 the Germanys, Czechoslovakia and the
+2014 pair, 1991 to 2014 the pair only, and from 2015 today's map.
+
+| Map | Seasons | Crimea |
+| --- | --- | --- |
+| Up to 2014 | every season ending in 2014 or before: football and basketball to 2013/14, the calendar years to 2014 | Ukraine's (804) |
+| Today's | every later season and the built-in ones | Russia's (643), as Natural Earth draws it |
+
+**Club maps.** A map built on the world map takes the shapes of its season's year:
+
+- The Europe maps (`scripts/build-europe-maps.mjs`): football's Top 124 and Elite 32 of the seasons to 2013/14 and
+  the EuroLeague's to 2013/14, 52 maps, were rebuilt on the map of their year (50 changed; 2006/07's two have no
+  Russian or Ukrainian club). Russia's clubs hold European Russia without Crimea; a Ukrainian club holds it (Dynamo
+  Kyiv in 1993/94, where Torpedo Moscow held it, Dnipro in 2003/04), or, where no Ukrainian club plays, it lies
+  beneath the map as Ukraine's. A map serves seasons of one era only (the build refuses one whose seasons straddle
+  2014).
+- The season country maps (`scripts/build-season-countries.mjs`): land the world map gives to another country is cut
+  by the world map of the season's year (`createBoundarySource().unitsFor(nation, n, year)`), so Ukraine's 13 maps of
+  1994/95 to 2013/14 hold Crimea again. Tavria Simferopol starts at its ground in Simferopol and FC Sevastopol (2012/13
+  and 2013/14) in Sevastopol; 2001/02 and 2010/11 field no Crimean club, so the nearest club (Kryvbas) holds it.
+  Russia's maps were already without Crimea (no Russian boundary layer holds it) and rebuild byte for byte, as do
+  their neighbours'.
+- In the app a country or Europe map draws the land around it from the map of its year (`domesticMapYear` in
+  `src/app/shared.js`), so Crimea beneath an earlier map is Ukraine's land, not Russia's.
+
+The frozen Europe maps (`replacedBy`: the seven leagues' and the ratings' fields of before the earlier seasons came
+from all of Europe) are never rebuilt, for the campaigns saved on them, and keep Crimea in Russia's land. A campaign
+saved on a rebuilt map resumes on its new build, moved club by club as after any rebuild (`fitDomesticCampaign`).
+
 ## Names of the day
 
 A season plays a nation under the name, code and flag of its day (`src/data/namesOfTheDay.js`), as football's seasons of
@@ -142,12 +192,19 @@ new (Commons, public domain: PD-ineligible and PD-Egypt), redrawn as the others.
 - **Macedonia's flag** of 1992 to 1995 (the Vergina sun): its Commons page offers it under a mix of licences, so
   1993/94 and 1994/95 fly today's.
 - Colonies stay neutral, as before: the map has no colonial empires.
+- **Crimea from 2014/15** keeps Natural Earth's line of control on the drawn map (Russia's), while the 110m rules map
+  holds it in Ukraine, as both atlases always did. Ukraine's map of 2014/15 (`804y2015`, its lower division from the
+  CM 01/02 update's database) lists SKChF Sevastopol and TSK Simferopol, Crimea's clubs of after the annexation, on a
+  Ukraine without Crimea: SKChF's ground lies outside its land and TSK starts at Kryvyi Rih.
 
 ## Checks
 
 `scripts/historic-maps.test.mjs`: today's map is the atlas itself, the historic arcs come after today's, the map of 1990
 (adjacency, every other shape point for point, Czechoslovakia's outline, the capitals), East Germany's nation, flag,
-colour and seasons, the loader's refusal after 1990, `mapYearOf`, and the names of the day by sport and year.
+colour and seasons, the loader's refusal after 1990, `mapYearOf`, Crimea's holder by year on both atlases (every other
+shape of 2014 point for point), and the names of the day by sport and year. `scripts/domestic-seasons.test.mjs` checks
+that no Europe or season country map of a season to 2013/14 gives Crimea to a Russian club and that Ukraine's hold it,
+with Tavria Simferopol and FC Sevastopol starting at their grounds.
 `scripts/campaign-reachability.test.mjs` plays the map of 1974 with every nation and probes East and West Germany alone
 against the world; `scripts/geography.test.mjs` checks every capital, Bonn and East Berlin included, lies in its own land
 on both maps. `npm run build:home-nations -- --check`, `build:historic-flags -- --check`, `build:flag-symbols -- --check`,

@@ -39,7 +39,7 @@ import { politicalFill } from './data/empireColours.js';
 import { flagUrl } from './data/flags.js';
 import { crestUrl } from './data/crests.js';
 import { SeasonYear } from './components/seasonYear.js';
-import { DEFAULT_SETUP, LOG_CAP, dataSetOf, domesticIdOf, mapYearOf, offeredSetup, seasonForLayer, setClubScope } from './app/shared.js';
+import { DEFAULT_SETUP, LOG_CAP, dataSetOf, domesticIdOf, domesticMapYear, mapYearOf, offeredSetup, seasonForLayer, setClubScope } from './app/shared.js';
 import * as mapM from './app/mapMethods.jsx';
 import * as colM from './app/columnMethods.jsx';
 import * as matchM from './app/matchMethods.jsx';
@@ -590,9 +590,12 @@ export default class App extends React.Component {
     return domestic ? { ...board, obstacles: this.surroundings(domestic).obstacles, borderRoutes: true, ...(domestic.empty ? { openLand: true } : {}) } : board;
   }
 
-  /** Neighbouring land of a country map, built once per map and fit (and freed with the map). */
+  /**
+   * Neighbouring land of a country map, built once per map and fit (and freed with the map), on the world map of the
+   * year the map was drawn on (an earlier season's Ukraine holds Crimea: src/engine/historicMap.js).
+   */
   surroundings(domestic) {
-    return domesticSurroundings(this.worldAtlas(), domestic, BACKDROP_MARGIN);
+    return domesticSurroundings(atlasOfYear(this.worldAtlas(), domesticMapYear(domestic?.meta)), domestic, BACKDROP_MARGIN);
   }
 
   // Claimed land (app/claimMethods.js): empty land a team colours without holding it.

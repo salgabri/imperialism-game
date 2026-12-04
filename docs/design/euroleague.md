@@ -382,7 +382,9 @@ Perm and St Petersburg), Croatia (Cibona and Zadar), Slovenia (Olimpija and Krka
   goes to the nearest of those clubs (`fitToOutline`'s `homes`, in European Russia only), so Moscow
   is CSKA's even where Khimki's land lies nearer (seven maps, 2009/10 to 2020/21), and football's
   maps are unchanged by it. In 2006/07 Dynamo Moscow's arena lies in that gap too, so it starts in
-  CSKA's Moscow, 4 km from its own land, as football's other Moscow clubs do. (This branch first cut Russia its own way, west of 60°E; on merging
+  CSKA's Moscow, 4 km from its own land, as football's other Moscow clubs do. The maps of seasons to 2013/14 take
+  the world map of their year, on which Crimea is Ukraine's, not Russia's ([historic-maps.md](historic-maps.md#crimea)):
+  a Ukrainian club holds it, or it lies beneath as Ukraine's. (This branch first cut Russia its own way, west of 60°E; on merging
   main, whose football maps shipped European Russia first, its maps moved onto main's, so both
   sports draw the same Russia.)
 - **Crowded cities.** Since 2026-11-21 every club holds its own arena (domestic-campaigns.md,

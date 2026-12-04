@@ -336,7 +336,9 @@ format-1 build except for `format` and the one-entry `sections` lists.
    exclaves below that stay (Ceuta, Melilla, Llívia), islands missing from the
    world map are never foreign, and Åland counts as Finland's. 78 maps have cuts,
    recorded in `boundaries.foreign` and ATTRIBUTION (India −Pakistan 77,765 km²,
-   Morocco −W. Sahara east of the berm, Ukraine −Crimea, Cyprus −N. Cyprus).
+   Morocco −W. Sahara east of the berm, Ukraine −Crimea, Cyprus −N. Cyprus). An
+   earlier season's map is cut by the world map of its year
+   ([historic-maps.md](historic-maps.md#crimea)), so Ukraine's to 2013/14 keep Crimea.
 
 ### Partition (`partitionCountry`)
 
@@ -1863,7 +1865,11 @@ seasons with clubs (the built-in one and 31 earlier) and each of the two fields:
   layer leaves out Moscow and St Petersburg, federal cities; until 2026-11-15 each was a
   missed piece, given to the nearest club, and since then both are filled in from ADM1
   (below), so Moscow is a unit its clubs share. A missed piece holding clubs' grounds still
-  goes to the nearest of those clubs (`homes`, here only).
+  goes to the nearest of those clubs (`homes`, here only). Every country takes its world shape
+  of the map's year (`worldShape(source, id, year)`): on the maps of seasons to 2013/14 Russia's
+  is without Crimea, which is Ukraine's ([historic-maps.md](historic-maps.md#crimea)). On later
+  maps, as on every map until 2026-12-04, Crimea is a missed piece of Russia's outline, given to
+  the nearest Russian club.
 - **Several clubs** (since 2026-11-15 down to the communes): `COUNTRIES`
   (`scripts/lib/admin-levels.mjs`) lists every European country's administrative levels,
   coarsest first, down to the finest its sources have: regions, then provinces,
@@ -2369,9 +2375,11 @@ node scripts/build-season-countries.mjs --check ...                             
 - CM 97/98's England has 68 clubs.
 - Homes from GeoNames are towns, sometimes namesakes a few towns off (Erzeni Shijak
   at Tirana); 525 club-seasons are placed (EA FC 26's unlicensed "United Tigers SC"
-  among them). Tavria Simferopol's home lies in Crimea, which Ukraine's maps leave
-  out as today's does, so it starts elsewhere in Ukraine; so do FR Yugoslavia's
-  Montenegrin clubs, Borac Banja Luka and Priština on Serbia's maps.
+  among them). Ukraine's maps to 2013/14 hold Crimea, as the world map of their
+  year does ([historic-maps.md](historic-maps.md#crimea)), so Tavria Simferopol and
+  FC Sevastopol start at their grounds (until 2026-12-04 Tavria started in
+  Mykolaiv). FR Yugoslavia's Montenegrin clubs, Borac Banja Luka and Priština start
+  elsewhere on Serbia's maps.
 - SWOS's smaller leagues are thinly sourced: 171 of SWOS's 4,006 club-seasons are
   placed, most of them El Salvador's lower divisions (34), Taiwan's clubs (30, whose
   SWOS names say little), South Africa's (21) and Suriname's (14). SWOS's Japanese
@@ -2451,7 +2459,7 @@ node scripts/build-season-countries.mjs --check ...                             
   strips of land it gives to neighbours (East Jerusalem's core on Israel's map,
   along Cyprus's Green Line). Where a 1:50m outline overlaps sections (N. Cyprus,
   Crimea) sections win in routing. Russia's map has no Crimea (no RUS layer has
-  it) and shows blank there. On England, Wales and Scotland are world shapes of
+  it) and shows blank there; on its maps to 2013/14 the land beneath is Ukraine's. On England, Wales and Scotland are world shapes of
   their own and block routes like any neighbour. On coarse layers a fan zone spills outside its
   circle, since whole units touching it are cut into sectors (Israel ADM2).
 - 46 located homes lie outside every shipped section: 36 lie just outside the

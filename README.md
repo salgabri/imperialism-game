@@ -1465,7 +1465,8 @@ from these services at runtime.
   differ by country: 34 maps derive from ODbL layers and 13 from CC BY-SA ones,
   and those terms also cover the section shapes. Land the game's own world map
   gives to another country is cut out (Pakistan's side of Kashmir from India,
-  Crimea from Ukraine).
+  Crimea from today's Ukraine). An earlier season's map is cut by the world map of
+  its year, so Ukraine's maps to 2013/14 keep Crimea.
 
 `public/domestic/ATTRIBUTION.txt` is generated with every build and lists each
 country's boundary source and licence, its cuts and fills, plus the GeoNames,
@@ -3394,7 +3395,10 @@ political map. It fields a team only where a season rates its players: the 1974
 World Cup's sixteen finalists include it, and in the 1989/90 database the players of
 the East German clubs play for it. Elsewhere its land is neutral, as in tennis, whose
 Davis Cup and Fed Cup it never played. Up to 1975 Vietnam is cut the same way at the 17th
-parallel: **South Vietnam** fields its Davis Cup team of 1964 and 1965. Each sport's seasons also play their nations
+parallel: **South Vietnam** fields its Davis Cup team of 1964 and 1965. Up to 2014 **Crimea** is
+Ukraine's, as it was until Russia annexed it in March 2014; the drawn map follows Natural Earth's line of control
+(Russia's) only from 2014/15. The club maps of seasons to 2013/14 (Ukraine's own, Europe's and the EuroLeague's)
+give it to Ukraine's clubs, never Russia's. Each sport's seasons also play their nations
 under their names of the day (`src/data/namesOfTheDay.js`): Czechoslovakia, the
 Soviet Union, the CIS, Yugoslavia, FR Yugoslavia, Serbia and Montenegro and West
 Germany in tennis, Swaziland and Macedonia everywhere before their renaming. See
