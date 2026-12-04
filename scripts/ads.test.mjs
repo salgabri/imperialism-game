@@ -178,10 +178,14 @@ test('a slot with sizes picks one as it mounts and keeps it, as a filled unit mu
 test('below 1200px the Ledger banner shows in the Map share panel only, and phones drop it where it has no room', async () => {
   const { readFileSync } = await import('node:fs');
   const css = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
-  const panels = css('src/screens/ledger/ledger.css').match(/@media \(max-width:1199\.98px\) \{([\s\S]*?)\n\}/)?.[1] || '';
+  const ledgerCss = css('src/screens/ledger/ledger.css');
+  const panels = ledgerCss.match(/@media \(max-width:1199\.98px\) \{([\s\S]*?)\n\}/)?.[1] || '';
   assert.match(panels, /\.screen--ledger\[data-panel=fallen\] \.ledger-side > \.ad-slot \{ display:none; \}/,
     'never above the fallen wall');
   assert.doesNotMatch(panels, /data-panel=share\][^{]*\.ad-slot/, 'the Map share panel keeps it');
+  const phone = ledgerCss.match(/@media \(max-width:699\.98px\) \{([\s\S]*?)\n\}/)?.[1] || '';
+  assert.match(phone, /\.chronicle-side > \.ad-slot \{ display:none; \}/, "a phone's Story panel is its activity feed");
+  assert.doesNotMatch(phone, /\.ledger-side[^{]*\.ad-slot/, "a phone's one banner is the Ledger's");
   const slot = css('src/components/ad-slot.css');
   assert.match(slot, /@media \(max-width:347\.98px\) \{ \.ad-slot \{ display:none; \} \}/,
     '14px gutters leave a 320×100 room from 348px');

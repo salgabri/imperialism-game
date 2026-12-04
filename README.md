@@ -3462,7 +3462,9 @@ Banners sit only in space the game leaves empty, each under a muted
   wide, where the column's sections take turns as panels, it shows in the Map
   share panel only.
 - **Chronicle:** a unit in the side column, after Turning points and above the
-  activity feed (the Story panel below 1200px wide).
+  activity feed (the Story panel below 1200px wide). None on phones (under
+  700px wide), where the feed is the Story panel and the 320×100 left it 2 of
+  its 7 rows at 412×800.
 
 The two side-column units are 300×250 on windows at least 700px wide and 900px
 tall, as a maximised browser on a 1080p screen is, and 320×100 everywhere else.
@@ -3474,8 +3476,9 @@ a resize the other size waits for the next visit to the screen.
 Neither size fits on a phone with its browser bars showing (up to 760px tall,
 such as 390×664) or on any window under 640px tall, such as a phone on its side.
 There the 320×100 ran under the bottom bar or made the column scroll, so those
-windows show no banner (`ad-slot.css`). A phone shows one only when its window
-is taller, such as 412×800 in Chrome or the game added to the home screen.
+windows show no banner (`ad-slot.css`). A phone shows the Ledger's only, and
+only when its window is taller, such as 412×800 in Chrome or the game added to
+the home screen.
 
 The game shows at most one banner at a time. Each unit holds its size from the
 first paint, so nothing moves when the ad arrives, and asks for an ad only once

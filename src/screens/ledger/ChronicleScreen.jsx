@@ -79,7 +79,8 @@ export default function ChronicleScreen({
             onFilter={changeFilter} onSelect={select} onViewConquest={onViewConquest} onSelectTeam={onSelectTeam} measureKey={panel} />
           <aside className="chronicle-side" aria-label="Turning points and activity">
             <TurningPoints items={turning} />
-            {/* Above the activity feed, which runs to its cap: below it the ad would sit far out of view. */}
+            {/* Above the activity feed, which runs to its cap: below it the ad would sit far out of view. None on a phone,
+                where the feed is the Story panel (ledger.css). */}
             <AdSlot sizes={SIDE_AD_SIZES} />
             <ActivityFeed entries={feed} measureKey={panel} />
           </aside>

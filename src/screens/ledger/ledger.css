@@ -252,6 +252,9 @@
 /* ---------- phone <700 ---------- */
 @media (max-width:699.98px) {
   .ledger, .chronicle { --ledger-pad-x:14px; }
+  /* No banner (AdSlot) in the Story panel: the activity feed under it is the panel, and a 320×100 left it 2 of its 7
+     rows at 412×800. A phone's one banner is the Ledger's, under Map share. */
+  .chronicle-side > .ad-slot { display:none; }
   .ledger-head { flex-wrap:wrap; gap:4px 12px; padding:8px 14px; }
   .ledger-head__kicker { flex:1 0 100%; font-size:11px; }
   .ledger-head__stats { flex:1 1 auto; gap:14px; justify-content:space-between; margin:0; }
