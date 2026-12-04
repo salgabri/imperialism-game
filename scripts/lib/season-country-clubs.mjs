@@ -282,16 +282,32 @@ export function rememberStronger(stronger, club) {
 }
 
 /**
- * A season's country fields: every country with at least MIN_CLUBS clubs that field eleven players and a natural
- * goalkeeper, reserve and youth sides left out as the built-in maps leave them out (secondTeamReason), each its
- * strongest min(tier, clubs) of them (src/data/domesticTiers.js, as the built-in maps), strongest first by
- * `strengthOf(club)` (ties by name). `clubs` are eaSeasonClubs' (or the CM and SWOS readers'). Returns
- * `{ fields: Map(country → clubs), short: [{ country, clubs }] }`: `short` the countries below MIN_CLUBS.
+ * Clubs a season's source files under a country whose leagues they did not play in, by country: each name leaves that
+ * country's fields from the season `from` (its year: 2015 is 2014/15) on. Russia annexed Crimea in March 2014, and the
+ * Crimean clubs founded that year played in Russia's third tier and then in Crimea's own league, never in Ukraine's;
+ * the CM 01/02 Update Team's database of 2014/15 still files two of them under Ukraine, whose map of 2014/15 they left
+ * at the user's word of 4 December 2026 (docs/design/historic-maps.md, "Crimea").
  */
-export function countryFields(clubs, strengthOf) {
+export const NOT_IN_LEAGUE = Object.freeze({
+  '804': Object.freeze([Object.freeze({ from: 2015, names: Object.freeze(['SKChF Sevastopol', 'TSK Simferopol']) })]),
+});
+
+/** Whether a season's club stays off its country's fields in the season of `year` (NOT_IN_LEAGUE). */
+export const notInLeague = (club, year) => year != null
+  && (NOT_IN_LEAGUE[club.country] ?? []).some(rule => year >= rule.from && rule.names.includes(club.name));
+
+/**
+ * A season's country fields: every country with at least MIN_CLUBS clubs that field eleven players and a natural
+ * goalkeeper, reserve and youth sides left out as the built-in maps leave them out (secondTeamReason) and the clubs
+ * NOT_IN_LEAGUE names for the season of `year`, each its strongest min(tier, clubs) of them (src/data/domesticTiers.js,
+ * as the built-in maps), strongest first by `strengthOf(club)` (ties by name). `clubs` are eaSeasonClubs' (or the CM and
+ * SWOS readers'). Returns `{ fields: Map(country → clubs), short: [{ country, clubs }] }`: `short` the countries below
+ * MIN_CLUBS.
+ */
+export function countryFields(clubs, strengthOf, year = null) {
   const byCountry = new Map();
   for (const club of clubs) {
-    if (club.squad.length < CLUB_SIZE || !club.squad.some(player => player.positions.includes('GK'))) continue;
+    if (club.squad.length < CLUB_SIZE || !club.squad.some(player => player.positions.includes('GK')) || notInLeague(club, year)) continue;
     (byCountry.get(club.country) || byCountry.set(club.country, []).get(club.country)).push({ ...club, str: strengthOf(club) });
   }
   const fields = new Map(), short = [];

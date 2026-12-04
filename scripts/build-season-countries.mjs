@@ -125,7 +125,7 @@ const strengthOf = season => club => selectLineup(buildClub({ ...club,
  * (`primary`, this function's answer for it) lack, and numbers its ids after theirs. → { fields, short, ids }
  */
 async function seasonFields(season, primary = null) {
-  const { fields, short } = countryFields(season.clubs, strengthOf(season));
+  const { fields, short } = countryFields(season.clubs, strengthOf(season), season.year);
   if (primary) for (const country of primary.fields.keys()) fields.delete(country);
   const file = JSON.parse(await readFile(path.join(seasonDir, `${season.id}.json`), 'utf8'));
   const ids = giveClubIds(fields, { file: file.clubs, committed: await seasonMapIdLists(root, season.year), primary: primary?.ids ?? null });

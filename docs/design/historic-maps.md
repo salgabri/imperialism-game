@@ -152,6 +152,15 @@ The frozen Europe maps (`replacedBy`: the seven leagues' and the ratings' fields
 from all of Europe) are never rebuilt, for the campaigns saved on them, and keep Crimea in Russia's land. A campaign
 saved on a rebuilt map resumes on its new build, moved club by club as after any rebuild (`fitDomesticCampaign`).
 
+**Crimea's clubs after the annexation.** Ukraine's map of 2014/15 (`804y2015`) takes its clubs from the CM 01/02
+update's database of that season, which still files two clubs founded in Crimea in 2014 under Ukraine: SKChF
+Sevastopol and TSK Simferopol. They played in Russia's third tier and then in Crimea's own league, never in Ukraine's,
+and stood on a Ukraine without Crimea (SKChF's ground outside its land, TSK starting at Kryvyi Rih). At the user's
+word ("drop the Crimean clubs from Ukraine's 2014/15 map", the same day) they leave it: `NOT_IN_LEAGUE` in
+`scripts/lib/season-country-clubs.mjs` keeps the clubs it names off their country's maps from the season it names, and
+the map holds Ukraine's other 13 clubs, each with the id it had. A campaign saved on that map with the two no longer
+resumes (`fitDomesticCampaign`: two of its clubs are not on the updated map); the save is kept.
+
 ## Names of the day
 
 A season plays a nation under the name, code and flag of its day (`src/data/namesOfTheDay.js`), as football's seasons of
@@ -193,9 +202,7 @@ new (Commons, public domain: PD-ineligible and PD-Egypt), redrawn as the others.
   1993/94 and 1994/95 fly today's.
 - Colonies stay neutral, as before: the map has no colonial empires.
 - **Crimea from 2014/15** keeps Natural Earth's line of control on the drawn map (Russia's), while the 110m rules map
-  holds it in Ukraine, as both atlases always did. Ukraine's map of 2014/15 (`804y2015`, its lower division from the
-  CM 01/02 update's database) lists SKChF Sevastopol and TSK Simferopol, Crimea's clubs of after the annexation, on a
-  Ukraine without Crimea: SKChF's ground lies outside its land and TSK starts at Kryvyi Rih.
+  holds it in Ukraine, as both atlases always did.
 
 ## Checks
 
@@ -204,7 +211,8 @@ new (Commons, public domain: PD-ineligible and PD-Egypt), redrawn as the others.
 colour and seasons, the loader's refusal after 1990, `mapYearOf`, Crimea's holder by year on both atlases (every other
 shape of 2014 point for point), and the names of the day by sport and year. `scripts/domestic-seasons.test.mjs` checks
 that no Europe or season country map of a season to 2013/14 gives Crimea to a Russian club and that Ukraine's hold it,
-with Tavria Simferopol and FC Sevastopol starting at their grounds.
+with Tavria Simferopol and FC Sevastopol starting at their grounds, and that no map from the season `NOT_IN_LEAGUE`
+names holds the clubs it names.
 `scripts/campaign-reachability.test.mjs` plays the map of 1974 with every nation and probes East and West Germany alone
 against the world; `scripts/geography.test.mjs` checks every capital, Bonn and East Berlin included, lies in its own land
 on both maps. `npm run build:home-nations -- --check`, `build:historic-flags -- --check`, `build:flag-symbols -- --check`,

@@ -3367,7 +3367,6 @@ export const CREST_ERAS = Object.freeze({
   "f-tsf-ditzingen": [[2000,2002,"f-tsf-ditzingen.2000"]],
   "f-tsg-1899-hoffenheim": [[2009,2014,"f-tsg-1899-hoffenheim.2009"]],
   "f-tsg-hoffenheim": [[2009,2014,"f-tsg-1899-hoffenheim.2009"],[2015,2024,"d276-879226"]],
-  "f-tsk-simferopol": [[2015,2015,"f-tsk-simferopol.2015"]],
   "f-tsv-1860-munchen": [[1995,2004,"f-tsv-1860-munchen.1995"]],
   "f-tsv-munchen-1860": [[1999,2000,"f-tsv-1860-munchen.1995"]],
   "f-tsv-munich-1860": [[1995,1998,"f-tsv-1860-munchen.1995"]],

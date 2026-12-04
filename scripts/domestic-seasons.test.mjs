@@ -15,7 +15,7 @@ import { expandSetPlayer, isEraMap, isSeasonCountryMap, setKindOf } from '../src
 import { countryMapOf, countryMapsOf, domesticEntry, domesticLabel, isCountryScope, SEASON_COUNTRY_MAPS } from '../src/data/domesticScope.js';
 import { MIN_CLUBS } from './lib/domestic-sync.mjs';
 import { homeInSeason, locateSeasonClubs } from './lib/season-club-homes.mjs';
-import { rememberStronger, secondTeamReason } from './lib/season-country-clubs.mjs';
+import { countryFields, NOT_IN_LEAGUE, rememberStronger, secondTeamReason } from './lib/season-country-clubs.mjs';
 import { CM0102_RELEASES } from '../src/data/cm0102Releases.js';
 import { parseCampaign } from '../src/engine/storage.js';
 import { buildSetupModel } from '../src/screens/setup/setupModel.js';
@@ -70,6 +70,29 @@ test("a season's reserve sides stay off its country maps; a first team named II 
   const names = id => JSON.parse(readFileSync(path.join(root, `public/domestic/${id}.json`), 'utf8')).clubs.map(club => club.name);
   for (const id of ['528y2016', '528y2004', '528y1996']) assert.ok(names(id).includes('Willem II'), id);
   for (const id of ['276y2000', '276y2001', '276y2002', '276y2003', '276y2004']) assert.ok(!names(id).some(name => /Amateure$/.test(name)), id);
+});
+
+test("a club filed under a country whose leagues it did not play in stays off its maps: Crimea's of after the annexation", () => {
+  // Ukraine's field as the Update Team's database of 2014/15 files it: SKChF and TSK leave it from 2014/15, not before.
+  const squad = Array.from({ length: 11 }, (_, i) => ({ positions: [i ? 'CM' : 'GK'] }));
+  const names = ['Shakhtar Donetsk', 'Dynamo Kiev', 'Metalist Kharkiv', 'Dnipro Dnipropetrovsk', 'Metalurh Donetsk', 'Vorskla Poltava',
+    'Zorya Luhansk', 'Hoverla Uzhhorod', 'TSK Simferopol', 'Chornomorets Odessa', 'Volyn Lutsk', 'SKChF Sevastopol'];
+  const clubs = names.map((name, i) => ({ key: `test:${name}`, name, short: null, country: '804', league: 'A league', squad, str: 70 - i }));
+  const field = year => countryFields(clubs, club => club.str, year).fields.get('804')?.map(club => club.name);
+  assert.deepEqual(field(2015), names.filter(name => !['SKChF Sevastopol', 'TSK Simferopol'].includes(name)));
+  assert.deepEqual(field(2014), names);
+  assert.deepEqual(field(null), names);
+  // No shipped map of a country and season NOT_IN_LEAGUE names holds a club it names; Ukraine's of 2014/15 is checked.
+  const checked = [];
+  for (const file of readdirSync(shippedDir)) {
+    const [, country, year] = /^(\d{3}|[A-Z]{3})y(\d{4})\.json$/.exec(file) ?? [];
+    const gone = (NOT_IN_LEAGUE[country] ?? []).filter(rule => Number(year) >= rule.from).flatMap(rule => rule.names);
+    if (!gone.length) continue;
+    const listed = JSON.parse(readFileSync(path.join(shippedDir, file), 'utf8')).clubs.map(club => club.name);
+    assert.deepEqual(listed.filter(name => gone.includes(name)), [], file);
+    checked.push(file.slice(0, -5));
+  }
+  assert.ok(checked.includes('804y2015'), checked.join(', '));
 });
 
 test("a hand override gives a club today's club's home, its crest at another ground, or a point; a club that moved, each season's ground", async () => {

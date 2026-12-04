@@ -2219,6 +2219,12 @@ builders, so the players are the season file's own tuples):
   25 maps), and CM's German "Amateure" sides (Bayern München's to St. Pauli's), in before,
   gave way to the senior clubs below them (FC Augsburg, SV Sandhausen, Tennis Borussia
   Berlin, SV Borussia Wuppertal).
+- A club a source files under a country whose leagues it did not play in leaves that
+  country's maps from the season named (`NOT_IN_LEAGUE` in
+  `scripts/lib/season-country-clubs.mjs`): the Update Team's database of 2014/15 files
+  SKChF Sevastopol and TSK Simferopol, founded in Crimea after Russia's annexation of 2014,
+  under Ukraine, whose map of 2014/15 holds neither since 4 December 2026
+  (`docs/design/historic-maps.md`, "Crimea").
 - A club is viable with eleven players and a natural goalkeeper in its squad, which
   is the season file's pick (pickFootballSquad's natural 4-4-2 XI), so a club on a
   Europe map and a country map fields the same eleven. Clubs rank by `str`, their

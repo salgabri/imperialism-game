@@ -3425,7 +3425,8 @@ Davis Cup and Fed Cup it never played. Up to 1975 Vietnam is cut the same way at
 parallel: **South Vietnam** fields its Davis Cup team of 1964 and 1965. Up to 2014 **Crimea** is
 Ukraine's, as it was until Russia annexed it in March 2014; the drawn map follows Natural Earth's line of control
 (Russia's) only from 2014/15. The club maps of seasons to 2013/14 (Ukraine's own, Europe's and the EuroLeague's)
-give it to Ukraine's clubs, never Russia's. Each sport's seasons also play their nations
+give it to Ukraine's clubs, never Russia's, and the Crimean clubs founded after the annexation stay off Ukraine's
+map of 2014/15, whose leagues they never played in. Each sport's seasons also play their nations
 under their names of the day (`src/data/namesOfTheDay.js`): Czechoslovakia, the
 Soviet Union, the CIS, Yugoslavia, FR Yugoslavia, Serbia and Montenegro and West
 Germany in tennis, Swaziland and Macedonia everywhere before their renaming. See

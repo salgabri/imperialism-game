@@ -38140,22 +38140,6 @@
    "verified": "viewed on contact sheet: TSG 1899 Hoffenheim club crest/badge (correct club, a crest not a kit or wordmark; file TSG_1899_Hoffenheim_2007_-_2014.gif)",
    "league": "football-c"
   },
-  "f-tsk-simferopol.2015": {
-   "club": "TSK Simferopol",
-   "years": "2015–2015",
-   "kind": "wikipedia",
-   "title": "File:FC_TSK_Simferopol.png",
-   "page": "https://en.wikipedia.org/wiki/File:FC_TSK_Simferopol.png",
-   "download": "https://upload.wikimedia.org/wikipedia/en/d/d0/FC_TSK_Simferopol.png",
-   "licence": "Fair use (non-free, as the file page states)",
-   "sha256": "dc58f92a432b1b70a75226f20c31ec4fa62b27a0c8b0b039e295197df1ca3e53",
-   "cache": "data-src/crest-eras/files/missing/f-tsk-simferopol/2015-FC_TSK_Simferopol.png",
-   "evidence": "crest of today: the infobox of en.wikipedia's article \"FC TSK Simferopol\" (November 2026); no source dates the crest of its seasons, so today's stands for them (the undated rule)",
-   "verified": "contact sheet (missing logos, November 2026)",
-   "league": "missing",
-   "background": "#ffffff",
-   "tolerance": 110
-  },
   "f-tsv-1860-munchen.1995": {
    "club": "TSV 1860 München",
    "years": "1995–2004",
@@ -75656,13 +75640,6 @@
     2015,
     2024,
     "d276-879226"
-   ]
-  ],
-  "f-tsk-simferopol": [
-   [
-    2015,
-    2015,
-    "f-tsk-simferopol.2015"
    ]
   ],
   "f-tsv-1860-munchen": [

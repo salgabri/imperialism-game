@@ -15237,23 +15237,22 @@
   },
   {
    "id": "804y2015",
-   "version": "804y2015-b3983c44",
+   "version": "804y2015-ad3459a6",
    "name": "Ukraine",
    "level": "ADM2",
-   "clubs": 15,
-   "located": 13,
+   "clubs": 13,
+   "located": 12,
    "unlocated": [],
    "placed": [
-    "Metalurh Zaporizhya",
-    "TSK Simferopol"
+    "Metalurh Zaporizhya"
    ],
    "homeInSection": 11,
    "displacementKm": {
     "median": 0,
-    "p90": 3.1,
-    "max": 15.3
+    "p90": 0,
+    "max": 3.1
    },
-   "bytes": 82274
+   "bytes": 81116
   },
   {
    "id": "818y2015",
