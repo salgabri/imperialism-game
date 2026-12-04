@@ -15,7 +15,7 @@ import { counterStrikeProfile } from '../sports/counterStrike.js';
 import { valorantProfile } from '../sports/valorant.js';
 import { leagueOfLegendsProfile } from '../sports/leagueOfLegends.js';
 import { getSport, SPORTS } from '../sports/index.js';
-import { historyRound, memo, ratingTier, roman, shortName, signedDelta, teamChip } from './format.js';
+import { historyRound, memo, plainSourceOf, ratingTier, roman, shortName, signedDelta, teamChip } from './format.js';
 
 /** Position order for the table, groups and formation fill (C§5.7; basketball C§17). Unknown codes sort last. */
 const POSITION_ORDER = { GK: 0, DF: 1, MF: 2, FW: 3, PG: 0, SG: 1, SF: 2, PF: 3, C: 4,
@@ -166,12 +166,15 @@ function sortByPosition(players, position, sportId) {
   return players.slice().sort((a, b) => order(a) - order(b) || (Number(b.rating) || 0) - (Number(a.rating) || 0));
 }
 
-/** `EA FC 26` / `FM 26` / `CM 01/02`: the edition verbatim (DEC misc, C§15 #1); `—` without source data. */
+/**
+ * `EA FC 26` / `FM 26` / `CM 01/02`: the edition (DEC misc, C§15 #1), without the words on how its ratings were made
+ * ("1971/72 national team", not "…, computed": plainSourceOf); `—` without source data.
+ */
 export function sourceLabel(player) {
   const info = player?.sourceInfo;
   if (!info) return '—';
   const short = info.source === 'ea-fc' ? 'EA FC' : info.source === 'football-manager' ? 'FM' : info.source === 'cm0102' ? 'CM 01/02' : info.source === 'swos' ? 'SWOS' : '';
-  const edition = String(info.edition || '');
+  const edition = plainSourceOf(info.edition);
   if (edition) return /^\d+$/.test(edition) && short ? `${short} ${edition}` : edition;
   return short || '—';
 }
@@ -192,7 +195,7 @@ export function sourceTitle(player) {
   // national-team-seasons.mjs, womens-tournament-seasons.mjs).
   const worldCup = ['world-cup', 'wikidata', 'olympics'].includes(info.source);
   const name = info.source === 'ea-fc' ? 'EA FC' : cm ? 'CM 01/02' : swos ? 'SWOS' : 'Football Manager';
-  const edition = String(info.edition || '');
+  const edition = plainSourceOf(info.edition);
   const label = edition ? (/^\d+$/.test(edition) ? `${name} ${edition}` : edition) : name;
   if (info.source === 'estimate') return estimateTitle(player);
   const raw = Number.isFinite(info.rawRating)

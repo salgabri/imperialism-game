@@ -22,7 +22,9 @@ between the World Cups, 1962/63 to 1992/93, computed from Wikidata's national-te
 computed alike, with the federations of its day (the United Arab Republic among them), and 1996/97's clubs, read from
 SWOS 96/97's own team files, 2026-11-14 ([Sensible World of Soccer 96/97](#sensible-world-of-soccer-9697-199697)); the EA
 seasons' national XIs that EA leaves short, filled with players capped for their nation that season and rated from its
-Elo, 2026-11-18 ([Computed fills](#computed-fills)). The CM 01/02
+Elo, 2026-11-18 ([Computed fills](#computed-fills)); every season on one scale, each fielding every nation of its day that
+played, generated players in the places no source names, and the Season choice by years alone, 2026-12-04
+([Every nation, one scale](#every-nation-one-scale)). The CM 01/02
 path now runs on real databases (SI's own and the CM3 port); the community's
 still need a forum login. Sources and terms are in
 [football-year-sources.md](football-year-sources.md); the permission requests in
@@ -1664,6 +1666,11 @@ CC BY-SA asks for and licenses the season files under it.
 - **Theatres** follow the existing rule: the world, and a continent with four
   finalists of its own (South America in all but 1969/70 and 1977/78, which have
   three). Never the Elite 32.
+- Since 2026-12-04 the game plays these seasons with every nation of the day that
+  played, the places no squad names held by generated players, and redraws the
+  territory with them fielding ([Every nation, one scale](#every-nation-one-scale)),
+  so as played every continent and the Elite 32 are theatres; the season files and
+  the two points above are unchanged.
 
 All constants are the manifest's, not read from the built-in data, so a later
 rollover of the built-in season changes nothing.
@@ -1727,7 +1734,8 @@ npm run build:world-cup-seasons           # facts → public/football/wc-<year>.
   `identities` as above. A player's source is `{ id: 'wc:P-38906', source:
   'world-cup', edition: '1970 World Cup, computed', snapshotDate, url, team,
   shirt, teamElo, xiRank, minutes, starts, goals, awards?, ballonDor?,
-  dateOfBirth? }`: the Source column reads "1970 World Cup, computed" and links
+  dateOfBirth? }`: the Source column reads "1970 World Cup" (the edition without the
+  words on how its ratings were made, `plainSourceOf`, since 2026-12-04) and links
   to his Wikipedia article, and its tooltip names the Elo the rating comes from
   ("Team Elo 1995.3 on 1970-06-22"), not a database snapshot. The season's
   source block says `method: 'computed'`, `computed: true`, `rawScale: 'Elo'`,
@@ -1818,7 +1826,10 @@ England, Masopust for Czechoslovakia.
 
 They field far more nations than the World Cups (37 to 81 against 15 to 24), so
 they offer the Elite 32 and, from 1966/67, more continents. East Germany fields its
-side in every one up to 1988/89, on its own land of the day.
+side in every one up to 1988/89, on its own land of the day. The table gives the seasons
+as stored: as the game plays them since 2026-12-04, every nation of the day that played
+fields a side (81 in 1960/61, 146 in 1992/93) and every continent is a theatre ([Every
+nation, one scale](#every-nation-one-scale)).
 
 ### Sources
 
@@ -1914,7 +1925,8 @@ the credits and licenses the season files under CC BY-SA 4.0.
   covers the season (`from`, `to`, `caps`, `goals` where Wikidata gives them),
   with his Ballon d'Or points and date of birth where known; its link is his
   English Wikipedia article, else his Wikidata item. The Source column reads
-  "1971/72 national team, computed", and its tooltip names the team's Elo and its
+  "1971/72 national team" (the edition, "1971/72 national team, computed", without
+  its last word since 2026-12-04: `plainSourceOf`), and its tooltip names the team's Elo and its
   day, never a database snapshot. Two players of one XI who share a name carry
   their birth year.
 - **Nations and federations.** Territory and identities are `territoryFor` and
@@ -2090,6 +2102,115 @@ Files: `scripts/lib/confederation-levels.mjs` (the fit, the resolver, the levell
 men's ones), `scripts/football-confederation-levels.test.mjs` (the table's rules, the fit on invented matches whose truth
 is known, the committed facts). The syncs write the levels (`npm run sync:world-cup-seasons`,
 `sync:national-team-seasons`, `sync:football-fills`, each with `--check`); the builders read them.
+
+## Every nation, one scale
+
+Added 2026-12-04, when the user, looking at the Season choice's "1979/80 · computed" down to "1960/61 · computed",
+asked: "focus on football, I want the coutnries listed equally, and the ratings normalized through the years. Consider
+the baseline for rating the consistency of distribution in modern fifa or fm. Also I need years to be valid and stop
+showing "computed" or anything like". Asked how a nation no source names should play, the user chose generated players:
+every nation of the day fields a team; real players stay wherever any source names them; the empty places get
+generated players, marked as such, rated so the XI meets the nation's strength from its Elo that season.
+
+Three things changed, for men's football's built-in earlier seasons only (the built-in 2026/27 season is the baseline
+and plays as before; women's football is untouched):
+
+- **Every nation of its day.** A season fields every nation on its map that year (`territoryFor`, the federations of
+  the day: [Federations by year](#federations-by-year)) that played a match in the four years before its Elo's date,
+  as 2026/27 fields its 173: 81 in 1960/61, 126 in 1979/80, 146 in 1992/93, 172–176 from 2004/05. A nation of the
+  day with no match in those years (`idle` in the audit: Bhutan before 2000, say) fields no team, its land neutral,
+  as before. The territory and identities are drawn again with these nations fielding (`territoryFor`,
+  `identitiesFor`), so Yugoslavia in 1969/70, no finalist, holds its republics again.
+- **One scale.** The nations are put in order by their World Football Elo of the season, levelled across
+  confederations ([Confederation levels](#confederation-levels)), and each is given a strength: the XI of the built-in
+  season's nation at the same place in its field (`targetAt`: the middle of its share of the field, read off the
+  baseline by straight lines between neighbours, so a field of 81 spans the same spread as one of 176). The baseline,
+  pinned in `scripts/data/football-norms.json` (`reference`), is the built-in season's 173 XIs as the game picks them
+  (EA FC 27's ratings, FM 26's where EA rates no one): 87.2 at the top, 79.7 at the tenth of the way down, 76.1 at the
+  quarter, 68.8 in the middle, 64.1 at three quarters, 55.5 at nine tenths and 38 at the bottom. Then one rising line
+  per season takes every rating of its source, the nations' players and the clubs' alike (a club's strength too), to
+  where the XIs its source rates in full (eleven players or more) land on the strengths of their places: the weakest
+  of those XIs on the lowest of their strengths, and so on up, so the source keeps its own order of nations and the
+  season takes the baseline's spread. The line runs through up to six knots (one more for each ten full XIs, two at
+  least) at evenly spaced shares of the XIs' spread, three source points apart at least, each stretch's slope held
+  between half a point and two (`MAP_SLOPES`), and a point for a point past either end; it is fitted by least squares,
+  the XIs read through it as the game reads them (whole numbers, the lineup picked anew three times), with a weight on
+  each change of slope from one stretch to the next. A first fit that nudged each knot by its share's miss made flat
+  stretches and cliffs (1985/86 sent every rating from 80 to 83.4 to 79.6 and 84.4 to 91.1) and is gone.
+- **Generated players.** A nation whose source names fewer than eleven players keeps every one of them, mapped, and
+  gets generated players in the places its lineup leaves empty or fills out of position, two beyond an XI at most
+  (`generatedSquad`): each named in the nation's naming style by a draw of its own (`<season id> <nation>`), never a
+  real team-mate's name, and rated so the XI meets the nation's strength: what the real starters leave of the XI's
+  total, shared by the generated starters by the computed seasons' profile, each held from 20 below the strength to 8
+  above it, the bench a little below them. Picked anew with those ratings, a real player can take a place back (an
+  outfielder in goal ahead of a generated keeper rated low): the total is shared again among those still starting until
+  the lineup holds. A generated player is `{ generated: true }` in the season (`gen: true` in a squad) and starred on
+  the squad screen and the setup card. A nation whose source names eleven or more is its source's own: no generated
+  player. 40 of the 5,210 filled squads across the seasons miss their strength by more than 1.5, each because its real
+  players alone sit beyond what the generated ones' range can make up.
+
+The squad screen and the match's player rows name a player's source the same way, without the words on how its
+ratings were made (`plainSourceOf` in `src/viewModels/format.js`: "1971/72 national team", "1970 World Cup", "2012
+Women's Olympic tournament", in every sport); the season files keep their editions as they are.
+
+And the Season choice lists one entry per season, named by its years alone ("1979/80"), never by how its ratings were
+made: where two built-in sets share a season the database's goes before the computed one (`onePerSeason`: 1993/94 is CM
+93/94's, 1989/90 Simon Treanor's, so `wc-1994` and `wc-1990` are no longer offered; a save or challenge on them still
+loads). Other sports keep a source beside the season only where two leagues share it ("1960 · AFL").
+
+### How it plays
+
+| Season | Source | Nations | Full XIs | Generated starters | Top XI | Middle | Line (source → rating) |
+|---|---|---|---|---|---|---|---|
+| 2025/26 | EA FC 26 | 175 | 96 | 671 | 86.7 | 68.7 | 62.5→61.6, 69.4→69.2, 72.5→72.4, 76.7→76.7, 86.7→86.9 |
+| 2009/10 | FIFA 10 | 173 | 84 | 881 | 87.5 | 69.5 | 62.6→64.5, 68.4→70.5, 71.9→74, 75.2→77.3, 86.4→87.7 |
+| 2003/04 | Sawczuk's CM 01/02 | 172 | 119 | 414 | 87.8 | 69.5 | 16.2→49.8, 50.6→67, 61→72.2, 69.1→76.2, 74.9→79.1, 90.4→86.9 |
+| 1996/97 | SWOS 96/97 | 161 | 133 | 308 | 87.2 | 69 | 42.2→50.5, 49→62.5, 55.8→69.1, 62.6→73.3, 71.2→77.6, 88.1→86 |
+| 1992/93 | Wikidata's caps | 146 | 81 | 715 | 86.8 | 68.8 | 59.9→57.3, 69.6→68.8, 73.8→73.4, 81.5→80.9, 87→86.6 |
+| 1979/80 | Wikidata's caps | 126 | 61 | 715 | 87.4 | 69.1 | 58.2→55.7, 68.5→69.8, 73→75, 80.5→81.6, 87→87.3 |
+| 1969/70 | the World Cup's squads | 116 | 16 | 1,100 | 89.2 | 69.1 | 66.4→70.3, 87→89.3 |
+| 1960/61 | Wikidata's caps | 81 | 39 | 462 | 86.5 | 68.8 | 60.9→58.2, 73.6→73.1, 79.1→78.5, 87→86.5 |
+
+EA's seasons come out close to a point for a point, as they should: EA's scale is the baseline's. CM's and SWOS's
+weakest ratings are pulled up hard (CM rates a minor nation's players from 12 to 30), held there by the slope's floor,
+so the weakest of their full XIs stand above their places (SWOS's weakest XI is 46.7, the baseline's 38). A nation's
+place in the source's order is the source's: Fiji, 75th of 170 by levelled Elo in 2000/01, fields CM 00/01's XI rated
+47.5. The middle of every season's XIs lies within 1.5 of 68.8, the top within 2.5 of 87.2
+(`docs/design/football-norms-audit.json` lists every season's counts, line, fit and order).
+
+### Runtime and saves
+
+`loadFootballSet` loads `src/engine/footballNorms.js` and `src/data/footballNorms.js` (a chunk of their own, with the
+federations table) beside the first football season, and puts the season on its scale as it decodes it, only when
+the season's version is the one its line was fitted on (a season rebuilt and not refitted plays as its source rates
+it, every nation with a real side, as before). The season's `fielded` list then decides who fields a team
+(`fieldedNations`); a season country map's clubs go through the same line (`src/engine/domestic.js`). A saved player
+whose rating is not its source's rides with its tuple as a `rating` extra, and a computed season's players ('wc',
+'nt') are packed too now, `[name, positions, rating, the rest of the source, extras?]` under `playerPack: { kind,
+source }`: a full 1992/93 campaign of 146 nations peaks at 554k code units, under the 700k budget (720k unpacked).
+Generated players are saved whole (`{ name, pos, rating, gen: true }`).
+
+### Files and commands
+
+- `scripts/data/football-norms.json`: the decision, the results' pin (the fills' copy), the Elo method and levels (equal
+  by test to the fills' and the national-team seasons'), the 21 seasons whose Elo no other manifest holds, and the
+  pinned baseline.
+- `npm run sync:football-norms` (`--check`): those 21 seasons' Elo from the pinned results
+  (`data-src/martj42-results/results.csv`, the fills' cache) into `scripts/data/football-norms/elo.json`.
+- `npm run build:football-norms` (`--check`; `--reference` pins the baseline again first): every season's order and
+  line into `src/data/footballNorms.js`, and the audit. A season rebuilt, or a new one, needs it run again; a test
+  fails until it is.
+- `scripts/lib/football-norms.mjs` (the order, the fit), `src/engine/footballNorms.js` (targets, the line, generated
+  players, a season on its scale), `scripts/football-norms.test.mjs`.
+
+### Limits
+
+- The fit sees only full XIs: in a season of World Cup squads (16 or 24) the line rests on a few, and every other
+  nation is generated at its strength.
+- Generated players have no history: the same name can turn up in another season. Clubs are never generated.
+- A nation's strength comes from its Elo, levelled by confederation; the source's order of the XIs it rates in full
+  is kept, so where the two disagree (Spearman's rho 0.79–0.91 in the game seasons) a nation plays as its source rates
+  it, not as its Elo says.
 
 ## Earlier basketball seasons
 
@@ -2572,12 +2693,14 @@ loader requires of an `mlb-war-` id), they are listed "Computed from WAR, end of
 - **Setup**:
   - Step 1 always has a **Season** dropdown for football (`#setup-season`, a
     native select): the built-in season, then each data set newest first,
-    listed before any fetch. Options name the season alone ("2017/18"), with
-    "· computed", "· converted" or "· fan-made" where the set's label calls its
-    ratings so (`seasonTagOf`: "1969/70 · computed"); a set that shares its
-    season with another keeps its source ("2001/02 · CM 01/02 · Test 2002"). A
-    note says the earlier seasons use EA ratings and that nations without
-    eleven rated players start short-handed.
+    listed before any fetch. Options name the season alone ("2017/18"), never
+    how its ratings were made, and each season once (`onePerSeason`: of two
+    built-in sets of a season, the one chosen, then a database's before a
+    computed one's); a set that still shares its season with another (a CM 01/02
+    database built on this computer) adds its source without such words
+    (`plainSourceOf`). A note says how the earlier seasons are rated and that
+    every nation of the day fields a team ([Every nation, one
+    scale](#every-nation-one-scale)).
   - Picking a set loads it, with the same loading, error and Retry block as a
     country map, and Launch waits for it.
   - The dropdown lists only the seasons that field the teams chosen
@@ -2799,8 +2922,9 @@ loader requires of an `mlb-war-` id), they are listed "Computed from WAR, end of
   strong for a T of 87, and Pelé (180 minutes) sits out. A tie goes to the lower
   shirt number, so Mexico's 1966 midfield takes Antonio Carbajal, a goalkeeper
   who played one match, before four outfielders who also played one.
-- They field only the World Cup's 15–24 finalists, so no Elite 32, and Africa,
-  Asia and North America never reach four sides. The Elo is computed from results
+- As stored they field only the World Cup's 15–24 finalists, so no Elite 32, and
+  Africa, Asia and North America never reach four sides (as played, every nation of
+  the day fields a side: [Every nation, one scale](#every-nation-one-scale)). The Elo is computed from results
   alone: Asian and North American sides rate higher than SWOS's ratings of autumn
   1994 put them (2 points less so since the confederation levels of 2026-11-21),
   and the scale is narrower than eloratings.net's.

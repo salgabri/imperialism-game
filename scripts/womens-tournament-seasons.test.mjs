@@ -390,9 +390,9 @@ test('a 2012/13 campaign plays Great Britain\'s computed eleven, saves its playe
     assert.ok(['SCO', 'WAL', 'NIR'].every(shape => st.own[shape] === '826'), 'Great Britain holds the home nations');
     assert.ok(!st.teams.SCO && !st.teams['724'], 'only the finalists field a side');
     const player = st.teams['826'].squad[0];
-    assert.equal(sourceLabel(player), '2012 Women\'s Olympic tournament, computed');
+    assert.equal(sourceLabel(player), '2012 Women\'s Olympic tournament', 'never how its ratings were made');
     assert.equal(sourceUrl(player), player.sourceInfo.url);
-    assert.equal(sourceTitle(player), `2012 Women's Olympic tournament, computed · Team Elo ${player.sourceInfo.teamElo} on 2012-08-10`);
+    assert.equal(sourceTitle(player), `2012 Women's Olympic tournament · Team Elo ${player.sourceInfo.teamElo} on 2012-08-10`);
 
     // The checkpoint keeps the players whole (a computed player is a plain record) and resumes with no file.
     const text = items.get(SAVE_KEY);

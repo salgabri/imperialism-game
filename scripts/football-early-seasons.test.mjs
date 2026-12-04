@@ -15,6 +15,8 @@ import { SAVE_KEY } from '../src/config.js';
 import { NATIONS } from '../src/data/teams.js';
 import { BUILT_IN_SEASONS } from '../src/data/footballSeasons.js';
 import { EUROPE_MAPS } from '../src/data/europeMaps.js';
+import { FOOTBALL_NORMS } from '../src/data/footballNorms.js';
+import { mapRating } from '../src/engine/footballNorms.js';
 import { ELITE_CLUBS, TOP_CLUBS, strongestClubs } from '../src/data/scopes.js';
 import { europeMapsOf } from '../src/data/domesticScope.js';
 import { CM_CONVERSION, CM_SCALE, cmGameRating } from '../src/data/cmPlayers.js';
@@ -547,10 +549,11 @@ test('the running App plays 1996/97\'s clubs on its own maps, and launches and r
     assert.equal(st.campaignName, 'Football 1996/97 · Europe');
     assert.deepEqual(st.teams['826'].squad.map(player => player.name), doc.nations['826'][2].map(tuple => tuple[1]), 'England\'s SWOS XI');
     assert.ok(st.teams['826'].squad.every(player => player.sourceInfo.source === 'swos' && player.sourceInfo.edition === 'SWOS 96/97'
-      && player.rating === swosGameRating(player.sourceInfo.rawRating)));
+      && player.rating === mapRating(FOOTBALL_NORMS['swos-9697'].map, swosGameRating(player.sourceInfo.rawRating))), 'SWOS\'s ratings on the one scale');
     // FR Yugoslavia holds Montenegro and Kosovo; Bosnia had joined FIFA.
     assert.ok(!st.teams['499'] && !st.teams.KOS && st.own['499'] === '688' && st.own.KOS === '688');
-    assert.ok(!st.teams['070'] && !('070' in st.own), 'Bosnia, a member with no SWOS player, fields no team: its land is neutral');
+    assert.ok(st.teams['070']?.squad.length >= 11 && st.teams['070'].squad.every(player => player.gen) && st.own['070'] === '070',
+      'Bosnia, a member with no SWOS player, fields a team of generated players on its own land');
     resumes(fixture, '/football/swos-9697.json', { kind: 'swos', source: { provider: 'Sensible Software', edition: 'SWOS 96/97',
       version: doc.source.version, snapshotDate: '1996', url: doc.source.url } });
   });

@@ -172,7 +172,7 @@ An id names the tournament's year, the file its season's: a tournament whose fin
 that year (the 1995 World Cup, 1994/95), one from August the season it opens (the 1991 World Cup, 1991/92; the Olympic
 tournaments, whose finals fell on 1 to 26 August). So no two tournaments share a season. Each is a data set of kind
 `wwc` or `wol`, nations only, labelled "Computed · 1991 World Cup" or "Computed · 2012 Olympics", which the Season list
-shows as "1991/92 · computed".
+shows by its years alone, "1991/92" (since 2026-12-04; "1991/92 · computed" before).
 
 ### Feasibility, and what is not covered
 

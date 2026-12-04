@@ -1,6 +1,7 @@
 import React from 'react';
 import { C, ratingColor } from '../theme.js';
 import { estimateTitle, isEstimated } from '../data/estimates.js';
+import { plainSourceOf } from '../viewModels/format.js';
 import './player-row.css';
 
 /** Claimed players retain their former team, keeping the campaign's story readable. */
@@ -18,7 +19,8 @@ export default function PlayerRow({ player, positionColors = {}, roomy = false, 
   // (scripts/lib/world-cup-seasons.mjs, scripts/lib/national-team-seasons.mjs, scripts/lib/womens-tournament-seasons.mjs).
   const worldCup = ['world-cup', 'wikidata', 'olympics'].includes(source?.source);
   const sourceName = source?.source === 'ea-fc' ? 'EA FC' : cm ? 'CM 01/02' : swos ? 'SWOS' : 'Football Manager';
-  const edition = String(source?.edition || '');
+  // The edition without the words on how its ratings were made ("1971/72 national team", not "…, computed").
+  const edition = plainSourceOf(source?.edition);
   const sourceLabel = edition ? /^\d+$/.test(edition) ? `${sourceName} ${edition}` : edition : sourceName;
   const estimated = isEstimated(player);
   const sourceTitle = estimated ? estimateTitle(player) : source ? [sourceLabel, cm && (source.provider || 'CM 01/02 Update Team'),

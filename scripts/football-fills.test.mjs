@@ -276,7 +276,7 @@ test('a computed player says why his rating is an estimate, and the setup\'s not
   const player = { sourceInfo: { source: FILL_SOURCE, league: FILL_LEAGUE } };
   assert.equal(estimateTitle(player), 'Estimated rating: EA rated too few of this nation\'s players for an XI, so this one comes from his caps for it that season and its World Football Elo, levelled across confederations');
   assert.equal(estimateReason(player), 'EA rated too few of this nation\'s players for an XI');
-  assert.match(SEASON_NOTES.football, /places EA leaves empty go to players capped for it that season on Wikidata/);
+  assert.match(SEASON_NOTES.football, /places EA leaves empty go first to players capped for the nation that season on Wikidata/);
 });
 
 const B = await bundleComponents({
@@ -321,9 +321,10 @@ test('a 2008/09 campaign plays Egypt\'s filled eleven, marks the computed player
     const computed = squad.filter(isEstimated);
     assert.deepEqual(computed.map(player => player.name), ['Ahmed Hassan', 'Hosny Abd Rabo', 'Wael Gomaa', 'Mohamed Aboutrika', 'Hany Saïd']);
     assert.ok(squad.filter(player => !isEstimated(player)).every(player => player.sourceInfo.source === 'ea-fc'));
-    // The squad screen's Source column says computed and links to his article; the tooltip says why it is an estimate.
+    // The squad screen's Source column names the season's national team and links to his article; the tooltip says why
+    // it is an estimate.
     const player = computed[0];
-    assert.equal(sourceLabel(player), '2008/09 national team, computed');
+    assert.equal(sourceLabel(player), '2008/09 national team');
     assert.equal(sourceUrl(player), 'https://en.wikipedia.org/wiki/Ahmed_Hassan_(footballer%2C_born_1975)');
     assert.equal(sourceTitle(player), estimateTitle(player));
     const row = renderToStaticMarkup(React.createElement(B.PlayerRow, { player }));

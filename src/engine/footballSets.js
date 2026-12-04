@@ -190,6 +190,29 @@ const EA_KINDS = new Set(['ea', 'eaw']);
 // Kinds of computed nations-only seasons, each nation its XI of `[name, position, rating, source]`: men's football's
 // World Cups and the seasons between them, women's football's World Cups and Olympic tournaments.
 const COMPUTED_NATION_KINDS = new Set(['wc', 'nt', 'wwc', 'wol']);
+
+let builtInIds = null;
+// Football's built-in sets, the ones onePerSeason chooses among.
+const builtInFootball = id => setSportOf(id) === 'football' && (builtInIds ||= new Set(BUILT_IN_SETS.map(set => set.id))).has(id);
+
+/**
+ * Football's Season choice names each season once (docs/design/football-years.md): of `sets` (one sport's, fielding one
+ * layer), a built-in football set gives way to another built-in one of its season that comes first: the set chosen
+ * (`keep`), then a game's or a fan's database over a season rated from results (1993/94's and 1989/90's World Cups give
+ * way to the fans' CM databases), then the first listed. The set left out stays loadable, so a campaign played on it
+ * plays on. A CM 01/02 database built on this computer always stays, and other sports' sets of one season are separate
+ * leagues (the AFL's and the NFL's 1960s, Super League's and the ARL's 1997) and all stay. Pure.
+ */
+export function onePerSeason(sets, keep = null) {
+  const rank = set => (set.id === keep ? 0 : COMPUTED_NATION_KINDS.has(setKindOf(set.id)) ? 2 : 1);
+  const first = new Map();
+  for (const set of sets) {
+    if (!builtInFootball(set.id)) continue;
+    const best = first.get(set.season);
+    if (!best || rank(set) < rank(best)) first.set(set.season, set);
+  }
+  return sets.filter(set => !builtInFootball(set.id) || first.get(set.season) === set);
+}
 // A computed player an EA season's nation lists beside EA's (scripts/lib/football-fills.mjs): `[name, 'DF/MF', rating,
 // source]`, a real player capped for the nation that season, rated from its Elo and marked as an estimate
 // (src/data/estimates.js) of international football's. EA's tuples have nine fields.
@@ -357,6 +380,35 @@ export function getLoadedFootballSet(id) {
   return entry.value;
 }
 
+let normsLoad = null;
+/**
+ * The one scale of men's football's built-in seasons (src/engine/footballNorms.js, its data src/data/footballNorms.js):
+ * chunks of their own, loaded with the first season that needs them. `normalized(set)` puts a decoded season on it
+ * when its data was fitted on that very version (any other set is returned as it is); `seasonClub(club, id)` puts a
+ * season country map's club (src/engine/domestic.js) on its season's scale.
+ */
+export function loadFootballNorms() {
+  normsLoad ||= Promise.all([import('./footballNorms.js'), import('../data/footballNorms.js')]).then(([scale, data]) => {
+    const normOf = (id, version = null) => {
+      const norm = Object.hasOwn(data.FOOTBALL_NORMS, id) ? data.FOOTBALL_NORMS[id] : null;
+      return norm && (version == null || norm.version === version) ? norm : null;
+    };
+    return Object.freeze({
+      normOf,
+      normalized: set => {
+        const norm = normOf(set.meta.id, set.meta.version);
+        return norm ? scale.normalizeFootballSet(set, norm, data.FOOTBALL_NORMS_REFERENCE) : set;
+      },
+      seasonClub: (club, id) => {
+        const norm = normOf(id);
+        return norm ? scale.normalizedClub(club, norm.map) : club;
+      },
+    });
+  });
+  normsLoad.catch(() => { normsLoad = null; });
+  return normsLoad;
+}
+
 /**
  * Fetch, validate and decode one data set. Resolves to `{ meta, rosters, clubs, territory }`; concurrent and repeated
  * calls share one request per id, and a failed load is not cached.
@@ -376,6 +428,9 @@ export function loadFootballSet(id, { baseUrl = '/', fetch: fetchImpl = globalTh
     // loaded sport's seasons are asked for (src/sports/sportData.js): in play this waits for nothing.
     const sport = setSportOf(key), players = sportDataLoaded(sport) ? null : loadSportData(sport);
     players?.catch(() => { /* reported once the set itself has arrived */ });
+    // Men's football's seasons are played on one scale, which loads beside the first of them.
+    const scale = sport === 'football' ? loadFootballNorms() : null;
+    scale?.catch(() => { /* reported once the set itself has arrived */ });
     let res;
     try {
       res = await fetchImpl(`${baseUrl}${sport}/${key}.json`);
@@ -394,7 +449,14 @@ export function loadFootballSet(id, { baseUrl = '/', fetch: fetchImpl = globalTh
     } catch (e) {
       throw new Error(`Football data set ${key} could not be checked: the ${getSport(sport).name} players failed to load (${(e && e.message) || e})`);
     }
-    entry.value = decodeFootballSet(data, key);
+    const decoded = decodeFootballSet(data, key);
+    let scaled;
+    try {
+      scaled = scale ? (await scale).normalized(decoded) : decoded;
+    } catch (e) {
+      throw new Error(`Football data set ${key} could not be put on one scale: ${(e && e.message) || e}`);
+    }
+    entry.value = scaled;
     if (cache.get(key) === entry) {
       touch(key, entry);
       trimCache();
@@ -1465,6 +1527,8 @@ export function seasonSport(set) {
       // Every other football season, a computed World Cup or national-team one ('wc', 'nt') too, whose unlisted nations field
       // no team.
       : { ...football, rosters, clubs, territory,
+        // A season on one scale (src/engine/footballNorms.js) names the nations that field a team.
+        ...(set.fielded ? { fielded: set.fielded } : {}),
         // Every nation has an entry (validated), so this only guards the rule that no other season borrows it.
         fallbackStrength: () => EMPTY_STRENGTH, ...identity };
     // A season of another era plays the federations of its day under their own names, codes and flags (the Soviet
@@ -1497,8 +1561,9 @@ const fieldedCache = new WeakMap();
 /**
  * Nations fielding a team in the sport's season (a sport object): a data set leaves out shapes merged into another
  * federation or with none, and only a nation with a real side plays (teams.js `fieldsRealSide`: its own rated players
- * hold at least half its lineup), so no team is made up or nearly empty. Every other nation's land stays neutral.
- * Frozen and cached per sport object.
+ * hold at least half its lineup), so no team is made up or nearly empty; a season on one scale (`fielded`,
+ * src/engine/footballNorms.js) fields every nation of its day that played, generated players in the places its source
+ * leaves empty. Every other nation's land stays neutral. Frozen and cached per sport object.
  */
 export function fieldedNations(sport) {
   const cacheable = !!sport && typeof sport === 'object';
@@ -1507,7 +1572,8 @@ export function fieldedNations(sport) {
   // A nation the map has only in earlier years (East Germany) plays only in a season of those years, whose map draws it.
   const onMap = id => !HISTORIC_NATIONS.includes(id) || (Number.isInteger(sport?.dataYear) && sport.dataYear <= HISTORIC_THROUGH[id]);
   const fielded = Object.freeze(Object.keys(NATIONS)
-    .filter(id => onMap(id) && !Object.hasOwn(merged, id) && !inactive.includes(id) && fieldsRealSide(id, sport)));
+    .filter(id => onMap(id) && !Object.hasOwn(merged, id) && !inactive.includes(id)
+      && (sport?.fielded ? sport.fielded.includes(id) : fieldsRealSide(id, sport))));
   if (cacheable) fieldedCache.set(sport, fielded);
   return fielded;
 }

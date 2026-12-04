@@ -660,15 +660,15 @@ test('American football\'s Season choice lists its seasons; one takes the clubs 
     const model = modelOf(app);
     assert.deepEqual(model.season.options.map(option => option.label),
       ['2026 · built in', ...BUILT_IN_AMERICAN_FOOTBALL_SEASONS.map(set => `${set.season} · ${set.label}`)]);
-    // A season the NFL and the AFL share (the 1960s) is named by its label, every other by its year, a computed one
-    // saying so.
+    // A season the NFL and the AFL share (the 1960s) is named by its year and league, every other by its year alone,
+    // a computed one too.
     const shared = season => BUILT_IN_AMERICAN_FOOTBALL_SEASONS.filter(set => set.season === season).length > 1;
     assert.deepEqual(model.season.options.map(option => option.name),
-      ['2026', ...BUILT_IN_AMERICAN_FOOTBALL_SEASONS.map(set => (shared(set.season) ? `${set.season} · ${set.label}`
-        : set.id.startsWith('pfa-') ? `${set.season} · computed` : set.season))]);
-    assert.deepEqual(model.season.options.slice(-2).map(option => option.name), ['1960 · AFL (computed)', '1960 · NFL (computed)']);
+      ['2026', ...BUILT_IN_AMERICAN_FOOTBALL_SEASONS.map(set => (shared(set.season) ? `${set.season} · ${set.id.startsWith('pfa-afl-') ? 'AFL' : 'NFL'}`
+        : set.season))]);
+    assert.deepEqual(model.season.options.slice(-2).map(option => option.name), ['1960 · AFL', '1960 · NFL']);
     assert.ok(model.season.options.some(option => option.label === '1990 · Tecmo Super Bowl (NES)'));
-    assert.ok(model.season.options.some(option => option.name === '1975 · computed'), 'a computed season of the NFL alone is named by its year and says so');
+    assert.ok(model.season.options.some(option => option.name === '1975'), 'a computed season of the NFL alone is named by its year alone');
     assert.ok(model.season.options.some(option => option.name === '2005'), 'a Madden season by its year alone');
 
     app.pickSetup('dataSet', 'madden-2001');

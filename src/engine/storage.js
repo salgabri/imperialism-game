@@ -8,7 +8,7 @@ import { EA_ROLES, EA_SOURCE, eaRosterOf, eaTupleOf } from '../data/eaPlayers.js
 import { SWOS_ROLES, SWOS_SOURCE, swosTupleOf } from '../data/swosPlayers.js';
 import { getSport, SPORT_LIST } from '../sports/index.js';
 import { sportDataLoaded } from '../sports/sportData.js';
-import { HOME_NATIONS } from '../data/teams.js';
+import { HOME_NATIONS, rosterPlayer } from '../data/teams.js';
 import { keepSaves } from './persistence.js';
 
 export const CAMPAIGN_INDEX_KEY = `${SAVE_KEY}:campaigns`;
@@ -91,6 +91,7 @@ function packCampaign(data) {
   // A basketball season's players are plain records, as the built-in clubs' are: nothing to pack.
   const kind = data.settings?.dataSet != null ? setKindOf(data.settings.dataSet) : null;
   if (kind != null && Object.hasOwn(SET_PACKS, kind)) return packSetCampaign(data, kind);
+  if (kind != null && COMPUTED_PACKS.has(kind)) return packComputedCampaign(data, kind);
   if (!isDomesticScope(data.settings?.clubScope)) return data;
   const first = Object.values(data.teams || {}).flatMap(team => team?.squad || []).find(player => fmPlayer(player));
   if (!first) return data;
@@ -111,6 +112,7 @@ function packCampaign(data) {
 function unpackCampaign(data, invalid) {
   const { playerPack: pack, ...rest } = data;
   if (record(pack) && Object.hasOwn(SET_PACKS, pack.kind ?? '')) return unpackSetCampaign(rest, pack, invalid);
+  if (record(pack) && COMPUTED_PACKS.has(pack.kind ?? '')) return unpackComputedCampaign(rest, pack, invalid);
   if (!record(pack) || pack.kind !== undefined || !record(pack.source) || !['version', 'snapshotDate'].every(key => typeof pack.source[key] === 'string')
       || (pack.source.edition != null && typeof pack.source.edition !== 'string')
       || !Array.isArray(pack.clubs) || pack.clubs.some(club => typeof club !== 'string')) invalid('Campaign squads are incomplete.');
@@ -185,7 +187,12 @@ function packSetCampaign(data, kind) {
     const { name, pos, rating, gen, sourceInfo, id, positions, ...extras } = player;
     const tuple = SET_PACKS[kind].tupleOf(name, sourceInfo);
     if (!tuple) return player;
-    if (Object.keys(extras).length) tuple.push(extras);
+    // A season on one scale (src/engine/footballNorms.js) rates its players apart from their source: the rating rides
+    // with the tuple.
+    let rated = null;
+    try { rated = unpackSetPlayer(tuple, pack).rating; } catch { /* packsExactly keeps the record whole */ }
+    const more = rated === rating ? extras : { ...extras, rating };
+    if (Object.keys(more).length) tuple.push(more);
     return packsExactly(player, tuple, pack, unpackSetPlayer) ? tuple : player;
   });
   return { ...packed, playerPack: pack };
@@ -202,6 +209,59 @@ function unpackSetCampaign(rest, pack, invalid) {
         || !positions.split(',').every(key => Object.hasOwn(roles, key))
         || (value.length === size + 1 && !record(value[size]))) invalid('Campaign squads are incomplete.');
     try { return unpackSetPlayer(value, pack); } catch { return invalid('Campaign squads are incomplete.'); }
+  });
+}
+
+// A computed season's players (a World Cup's, 'wc', or a national-team season's, 'nt': src/engine/footballSets.js) are
+// plain records, each source naming the season's source, edition and date. On one scale (src/engine/footballNorms.js)
+// such a season fields every nation of its day, so its checkpoints keep each player as [name, positions, rating, the rest
+// of its source, extras?] under `playerPack: { kind, source }`, `source` those three: a third of the record goes. A player
+// whose record would not rebuild exactly stays in full, as a generated one (`gen`, no source) always does.
+const COMPUTED_PACKS = new Set(['wc', 'nt']);
+const COMPUTED_SHARED = Object.freeze(['source', 'edition', 'snapshotDate']);
+const COMPUTED_ROLES = new Set(['GK', 'DF', 'MF', 'FW']);
+const computedSourceOf = info => (record(info) && COMPUTED_SHARED.every(key => text(info[key]) && info[key].trim())
+  ? Object.fromEntries(COMPUTED_SHARED.map(key => [key, info[key]])) : null);
+const validComputedSource = source => record(source) && Object.keys(source).length === COMPUTED_SHARED.length
+  && JSON.stringify(computedSourceOf(source)) === JSON.stringify(source);
+
+function computedPlayer(player, source) {
+  if (!record(player) || player.gen !== false || typeof player.name !== 'string' || !record(player.sourceInfo)) return false;
+  const own = computedSourceOf(player.sourceInfo);
+  return !!own && (!source || JSON.stringify(own) === JSON.stringify(source));
+}
+
+function unpackComputedPlayer(packed, pack) {
+  const [name, listed, rating, rest, extras] = packed;
+  const { id, ...others } = rest;
+  return { ...rosterPlayer([name, listed, rating, { ...(id !== undefined ? { id } : {}), ...pack.source, ...others }]), ...extras };
+}
+
+function packComputedCampaign(data, kind) {
+  const first = Object.values(data.teams || {}).flatMap(team => team?.squad || []).find(player => computedPlayer(player));
+  if (!first) return data;
+  const pack = { kind, source: computedSourceOf(first.sourceInfo) };
+  const packed = mapPlayers(data, player => {
+    if (!computedPlayer(player, pack.source)) return player;
+    const { name, pos, rating, gen, positions, sourceInfo, id, ...extras } = player;
+    const rest = Object.fromEntries(Object.entries(sourceInfo).filter(([key]) => !COMPUTED_SHARED.includes(key)));
+    const tuple = [name, positions && !sourceInfo.positions ? positions.join('/') : pos, rating, rest];
+    if (Object.keys(extras).length) tuple.push(extras);
+    return packsExactly(player, tuple, pack, unpackComputedPlayer) ? tuple : player;
+  });
+  return { ...packed, playerPack: pack };
+}
+
+function unpackComputedCampaign(rest, pack, invalid) {
+  if (!validComputedSource(pack.source)) invalid('Campaign squads are incomplete.');
+  return mapPlayers(rest, value => {
+    if (!Array.isArray(value)) return value;
+    const [name, listed, rating, source, extras] = value;
+    // Own keys only, as for the other packs.
+    if (value.length < 4 || value.length > 5 || typeof name !== 'string' || typeof listed !== 'string'
+        || !listed.split('/').every(key => COMPUTED_ROLES.has(key)) || !Number.isFinite(rating) || !record(source)
+        || (value.length === 5 && !record(extras))) invalid('Campaign squads are incomplete.');
+    try { return unpackComputedPlayer(value, pack); } catch { return invalid('Campaign squads are incomplete.'); }
   });
 }
 

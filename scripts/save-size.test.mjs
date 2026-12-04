@@ -12,6 +12,7 @@ import { CAPITALS } from '../src/data/capitals.js';
 import { NATIONS, buildTeam, makeRng } from '../src/data/teams.js';
 import { WorldGeometry } from '../src/engine/geo.js';
 import { getSport } from '../src/sports/index.js';
+import { FOOTBALL_NORMS } from '../src/data/footballNorms.js';
 import { CAMPAIGN_BACKUP_KEY, CAMPAIGN_INDEX_KEY, campaignSnapshot, campaignStorageKey, createCampaignId,
   deleteCampaign, detectSaveConflict, forkCampaign, loadCampaign, loadSave, writeSave } from '../src/engine/storage.js';
 import { bundleApp } from './lib/app-harness.mjs';
@@ -317,6 +318,9 @@ async function savedCampaign(App, storage, setup) {
       super({});
       this.geo = cloneGeo(worldAtlas().geo);
       this.displayGeo = cloneGeo(worldAtlas().displayGeo);
+      // The rules atlas, as boot keeps it: a season of another era plays on its own map (East Germany's land in 1989/90).
+      this.rulesAtlas = load('world-110m.v1.json');
+      this.worldGeos = new Map([['', this.geo]]);
       this.labelGeometry = [];
       this.state = { ...this.state, phase: 'setup', setup: { ...this.state.setup, ...setup } };
       this.ready = true;
@@ -368,9 +372,10 @@ const RUNS = {
   'basketball world': { sport: 'basketball', layer: 'nations', scope: 'world' },
   'England domestic': { sport: 'football', layer: 'clubs', clubScope: 'domestic:826' },
   'Top 124 of Europe': { sport: 'football', layer: 'clubs', clubScope: `domestic:${TODAY_TOP}` },
-  // A computed World Cup season's players are plain records, their sources inline (docs/design/football-years.md).
+  // A computed World Cup season fields every nation of its day on one scale (136 in 1989/90, docs/design/football-years.md),
+  // its players packed by the source they share (src/engine/storage.js), its generated players whole.
   'World Cup 1989/90': { sport: 'football', layer: 'nations', scope: 'world', dataSet: 'wc-1990' },
-  // So are a computed national-team season's: 1992/93 is the largest, 81 nations (scripts/lib/national-team-seasons.mjs).
+  // So does a computed national-team season: 1992/93 is the largest, 146 nations, 81 of them with Wikidata's elevens.
   'national teams 1992/93': { sport: 'football', layer: 'nations', scope: 'world', dataSet: 'nt-1993' },
 };
 const played = new Map();
@@ -406,7 +411,8 @@ for (const name of Object.keys(RUNS)) {
     const peak = Math.max(...saves.map(save => save.size));
     if (RUNS[name].dataSet) {
       assert.equal(st.settings.dataSet, RUNS[name].dataSet, 'the season it was set up with');
-      assert.equal(Object.keys(st.teams).length, Object.keys(load(`football/${RUNS[name].dataSet}.json`).nations).length, 'every nation the season fields');
+      assert.equal(Object.keys(st.teams).length, FOOTBALL_NORMS[RUNS[name].dataSet].order.length, 'every nation the season fields');
+      assert.equal(JSON.parse(storage.items.get(SAVE_KEY)).playerPack.kind, RUNS[name].dataSet.slice(0, 2), 'its players packed');
     }
     if (name === 'football world') {
       assert.ok(saves[0].size < 300_000, `kickoff checkpoint is ${saves[0].size} code units`);

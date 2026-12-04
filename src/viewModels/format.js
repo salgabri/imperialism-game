@@ -52,6 +52,19 @@ export function plainScopeName(name) {
   return String(name ?? '').replace(/\s*\*\s*$/, '');
 }
 
+// The words a label uses for how its ratings were made ("AFL (computed)", "NHL 09, converted", "Computed · 1994 World
+// Cup", "93/94 by Cam F, fan-made", a player's "1971/72 national team, computed"), whole words in any case, with the
+// brackets, comma or dot that join them. The game never names a season or a player's source by them
+// (docs/design/football-years.md, "Every nation, one scale").
+const MADE_WORDS = /\s*\((?:computed|converted|fan-made)\)|,\s*(?:computed|converted|fan-made)\b|\b(?:computed|converted|fan-made)\b\s*·?\s*/gi;
+
+/**
+ * A source's name as the game shows it: the label without the words on how its ratings were made ("AFL (computed)" →
+ * "AFL", "Computed · 1994 World Cup" → "1994 World Cup", "1971/72 national team, computed" → "1971/72 national team").
+ * '' when nothing else is left.
+ */
+export const plainSourceOf = label => String(label ?? '').replace(MADE_WORDS, ' ').replace(/\s{2,}/g, ' ').trim();
+
 /** DEC D5: tone of the displayed integer percentage — ≥60 gain, 45–59 even, <45 loss. */
 export function winTone(p) {
   const value = Number(p);

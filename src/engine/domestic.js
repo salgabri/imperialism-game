@@ -7,7 +7,7 @@ import { WorldGeometry, arcBorders, topologyArcs } from './geo.js';
 import { createLand, touchingLand } from './claims.js';
 import { mapLands } from './lands.js';
 import { mapFileId, parseSplitId, splitDomestic } from './clubSplit.js';
-import { expandSetPlayer } from './footballSets.js';
+import { expandSetPlayer, loadFootballNorms, setSportOf } from './footballSets.js';
 import { rememberTwins } from '../data/crests.js';
 import { expandFmTuple, FM_ROLES } from '../data/fmPlayers.js';
 import { NATIONS } from '../data/teams.js';
@@ -177,7 +177,17 @@ export function loadDomestic(id, { baseUrl = '/', fetch: fetchImpl = globalThis.
         throw new Error(`Domestic map ${key} could not be checked: the ${SPORTS[sport].name} players failed to load (${(e && e.message) || e})`);
       }
     }
-    entry.value = decodeDomestic(data, key);
+    const decoded = decodeDomestic(data, key);
+    // An earlier football season's country map plays its clubs on that season's one scale (src/engine/footballNorms.js).
+    if (seasonCountry(data) && setSportOf(data.season) === 'football') {
+      let scale;
+      try {
+        scale = await loadFootballNorms();
+      } catch (e) {
+        throw new Error(`Domestic map ${key} could not be put on its season's scale: ${(e && e.message) || e}`);
+      }
+      entry.value = { ...decoded, clubs: decoded.clubs.map(club => scale.seasonClub(club, data.season)) };
+    } else entry.value = decoded;
     if (cache.get(key) === entry) {
       touch(key, entry);
       trimCache();

@@ -1,0 +1,383 @@
+{
+  "about": "Every football season on one scale (docs/design/football-years.md, \"Every nation, one scale\"): each nation of the day fields a team, its strength the built-in season's at the same rank of World Football Elo, each season's ratings mapped onto that spread and the places no source names held by generated players. Every source pinned and every constant of the method, so a later change of the built-in data changes nothing. npm run sync:football-norms reads the results from data-src/ into the committed facts (scripts/data/football-norms/) for the seasons whose Elo no other facts hold (the World Cups', and the CM and SWOS databases'); npm run build:football-norms reads those, the fills' (the EA seasons' and the built-in season's) and the national-team seasons' into src/data/footballNorms.js. elo and levels are the fills' (scripts/data/football-fills.json), equal by test.",
+  "decided": "2026-12-04: the user asked to \"focus on football, I want the countries listed equally, and the ratings normalized through the years. Consider the baseline for rating the consistency of distribution in modern fifa or fm. Also I need years to be valid and stop showing \"computed\" or anything like\". Asked how a nation no source rates in full should field a team, the user chose \"Generated players\": every nation of the day fields one, real players kept wherever a source names them, the empty places held by generated players marked as such, rated so the XI meets the nation's strength from its Elo that season. Claude chose the rest: the built-in season's spread as the baseline, the rank of a nation's levelled Elo among the season's nations as its place on it, and one monotone map per season for every player's rating, fitted so the full XIs a source rates land on that spread.",
+  "retrieved": "2026-12-04",
+  "sources": {
+    "results": {
+      "name": "International football results from 1872 (martj42/international_results)",
+      "author": "martj42",
+      "url": "https://github.com/martj42/international_results",
+      "commit": "b0948cb558c927c357db4067eac5b37b96d0e4bb",
+      "committed": "2026-10-31",
+      "licence": "CC0-1.0",
+      "folder": "martj42-results",
+      "download": "https://raw.githubusercontent.com/martj42/international_results/b0948cb558c927c357db4067eac5b37b96d0e4bb/",
+      "files": [
+        {
+          "name": "results.csv",
+          "sha256": "09aac809e317f3004c69720a38addb656c49ebb19f1937deab96f96e3362257a",
+          "bytes": 3764347
+        }
+      ]
+    }
+  },
+  "elo": {
+    "formula": "R' = R + K × G × (W − We), We = 1 / (1 + 10^(−dr / 400)), dr = R_home − R_away + home (none at a neutral venue); W is 1, ½ or 0, a match level after extra time a draw",
+    "home": 100,
+    "start": {
+      "early": 1500,
+      "late": 1300,
+      "lateAfter": 1930,
+      "rule": "A team starts at 1500, or at 1300 when its first match in the results is in a year after 1930."
+    },
+    "k": {
+      "worldCup": [
+        "FIFA World Cup"
+      ],
+      "worldCupK": 60,
+      "continental": [
+        "UEFA Euro",
+        "Copa América",
+        "African Cup of Nations",
+        "AFC Asian Cup",
+        "Gold Cup",
+        "CONCACAF Championship",
+        "Oceania Nations Cup",
+        "Confederations Cup",
+        "CONMEBOL–UEFA Cup of Champions"
+      ],
+      "continentalK": 50,
+      "qualifierSuffix": " qualification",
+      "qualifier": [
+        "UEFA Nations League",
+        "CONCACAF Nations League"
+      ],
+      "qualifierK": 40,
+      "friendly": [
+        "Friendly"
+      ],
+      "friendlyK": 20,
+      "otherK": 30
+    },
+    "goals": "G is 1 for a margin of 0 or 1, 1.5 for 2, 1.75 for 3 and 1.75 + (N − 3) / 8 for N of 4 or more",
+    "date": "The ratings the day after the final: every match up to and including the final's day",
+    "activeYears": 4
+  },
+  "levels": {
+    "table": "scripts/data/football-confederations.json",
+    "reference": "UEFA",
+    "years": 8,
+    "prior": 100,
+    "rule": "E′ = E + the level of the nation's confederation on the Elo's day, and E_best the best E′ of the teams active in the four years before. A confederation's level is the Elo that, added to each of its sides, best predicts its sides' matches against the other confederations' sides in the eight years either side of the day (the results hold men's matches to 2026-10-06), each match scored with the Elo from before it: p = We(dr + level_home − level_away), fitted by maximum likelihood (a draw half a win) under a normal prior of mean 0 and standard deviation 100 Elo, UEFA's level held at 0. A level moves a whole confederation, so it changes no forecast inside one.",
+    "calibration": "Measured 2026-11-21 (docs/design/football-years.md, \"Confederation levels\"): of the 6,849 matches between two confederations' sides, each scored with the Elo from before it, CONCACAF's, the AFC's and the OFC's sides played below their Elo against UEFA's in every decade (49 to 280 Elo where beyond two standard errors) and CAF's 58 to 114 Elo before 1995; with the levels fitted each year without that year's matches, no decade's offset is beyond two standard errors and the log loss falls in every decade (1955–1995 0.6030 → 0.5914, 1996–2026 0.6010 → 0.5876). The eight years and the prior of 100 Elo were chosen on those held-out matches. On the 4,523 of them eloratings.net also rates, its own forecasts score 0.5901, ours 0.6016 before the levels and 0.5886 after; EA's full national XIs, which see no result, agree better with the levelled Elo in each of the 22 EA seasons (Spearman 0.726–0.879 → 0.793–0.909)."
+  },
+  "seasons": [
+    {
+      "id": "cm0102-2003-10",
+      "year": 2004,
+      "date": "2003-10-01",
+      "snapshot": "2003-10"
+    },
+    {
+      "id": "cm0102-2002-11",
+      "year": 2003,
+      "date": "2002-11-01",
+      "snapshot": "2002-11"
+    },
+    {
+      "id": "cm0102-2001-09",
+      "year": 2002,
+      "date": "2001-09-01",
+      "snapshot": "2001-09"
+    },
+    {
+      "id": "cm-0001",
+      "year": 2001,
+      "date": "2000-10-01",
+      "snapshot": "2000-10"
+    },
+    {
+      "id": "cm-9900",
+      "year": 2000,
+      "date": "1999-11-01",
+      "snapshot": "1999-11"
+    },
+    {
+      "id": "cm0102-2020-11-cm3",
+      "year": 1999,
+      "date": "1999-03-01",
+      "snapshot": "1999-03"
+    },
+    {
+      "id": "cm-9798",
+      "year": 1998,
+      "date": "1997-10-01",
+      "snapshot": "1997-10"
+    },
+    {
+      "id": "swos-9697",
+      "year": 1997,
+      "date": "1997-01-01",
+      "snapshot": "1996"
+    },
+    {
+      "id": "swos-9596",
+      "year": 1996,
+      "date": "1996-01-01",
+      "snapshot": "1995"
+    },
+    {
+      "id": "swos-9495",
+      "year": 1995,
+      "date": "1994-12-01",
+      "snapshot": "1994-12"
+    },
+    {
+      "id": "cm0102-2020-11-cm93",
+      "year": 1994,
+      "date": "1994-01-01",
+      "snapshot": "2020-11"
+    },
+    {
+      "id": "wc-1994",
+      "year": 1994,
+      "date": "1994-07-18",
+      "snapshot": "the day after the final"
+    },
+    {
+      "id": "cm0102-2017-04-cm89",
+      "year": 1990,
+      "date": "1990-01-01",
+      "snapshot": "2017-04"
+    },
+    {
+      "id": "wc-1990",
+      "year": 1990,
+      "date": "1990-07-09",
+      "snapshot": "the day after the final"
+    },
+    {
+      "id": "wc-1986",
+      "year": 1986,
+      "date": "1986-06-30",
+      "snapshot": "the day after the final"
+    },
+    {
+      "id": "wc-1982",
+      "year": 1982,
+      "date": "1982-07-12",
+      "snapshot": "the day after the final"
+    },
+    {
+      "id": "wc-1978",
+      "year": 1978,
+      "date": "1978-06-26",
+      "snapshot": "the day after the final"
+    },
+    {
+      "id": "wc-1974",
+      "year": 1974,
+      "date": "1974-07-08",
+      "snapshot": "the day after the final"
+    },
+    {
+      "id": "wc-1970",
+      "year": 1970,
+      "date": "1970-06-22",
+      "snapshot": "the day after the final"
+    },
+    {
+      "id": "wc-1966",
+      "year": 1966,
+      "date": "1966-07-31",
+      "snapshot": "the day after the final"
+    },
+    {
+      "id": "wc-1962",
+      "year": 1962,
+      "date": "1962-07-18",
+      "snapshot": "the day after the final"
+    }
+  ],
+  "reference": {
+    "season": "2026/27",
+    "pinned": "2026-12-04",
+    "nations": 173,
+    "rule": "Each nation the built-in season fields, its XI as the game picks it (the mean of the eleven places' ratings, a player out of position 12 below his own), to a tenth, strongest first.",
+    "xi": [
+      87.2,
+      86.8,
+      86.2,
+      86.1,
+      86,
+      85.4,
+      84.5,
+      84.3,
+      83.6,
+      82.3,
+      81.2,
+      81,
+      80.9,
+      80.7,
+      80.5,
+      80.4,
+      80.3,
+      79.7,
+      79.6,
+      79.5,
+      79.5,
+      79.4,
+      79.4,
+      79.2,
+      79,
+      78.8,
+      78.6,
+      78.5,
+      78.1,
+      78.1,
+      78,
+      77.9,
+      77.9,
+      77.8,
+      77.8,
+      77.5,
+      77.5,
+      77.2,
+      77.1,
+      76.9,
+      76.5,
+      76.3,
+      76.2,
+      76.1,
+      76,
+      76,
+      75.7,
+      75.4,
+      75.2,
+      74.7,
+      74.5,
+      74.3,
+      73.7,
+      73.5,
+      73.4,
+      73.3,
+      73.2,
+      73.1,
+      73.1,
+      73,
+      72.8,
+      72.8,
+      72.6,
+      72.5,
+      72.1,
+      72.1,
+      71.7,
+      71.7,
+      71.5,
+      71.3,
+      71.2,
+      70.9,
+      70.8,
+      70.7,
+      70.7,
+      70.4,
+      70.3,
+      70.1,
+      70,
+      70,
+      69.7,
+      69.7,
+      69.6,
+      69.5,
+      69.3,
+      69.1,
+      68.8,
+      68.7,
+      68.7,
+      68.7,
+      68.5,
+      68.5,
+      68.3,
+      67.7,
+      67.7,
+      67.5,
+      67.4,
+      67.3,
+      67,
+      67,
+      66.7,
+      66.7,
+      66.5,
+      66.3,
+      66.2,
+      66.2,
+      66.1,
+      66.1,
+      66.1,
+      66.1,
+      65.8,
+      65.8,
+      65.7,
+      65.7,
+      65.7,
+      65.6,
+      65.5,
+      65.5,
+      65.5,
+      65.5,
+      65.4,
+      65.2,
+      65.2,
+      64.9,
+      64.8,
+      64.8,
+      64.7,
+      64.2,
+      64.2,
+      64.1,
+      64,
+      63.6,
+      63.5,
+      63.2,
+      63.1,
+      63.1,
+      62.8,
+      62.7,
+      62.1,
+      61.4,
+      61.2,
+      60.1,
+      59.8,
+      59.8,
+      59.6,
+      58.5,
+      58.2,
+      58,
+      58,
+      57,
+      56.9,
+      56.7,
+      56.2,
+      56.2,
+      56.1,
+      55.4,
+      54.8,
+      53.1,
+      52.9,
+      51.9,
+      51.7,
+      51.6,
+      51.5,
+      51.3,
+      51.2,
+      49.9,
+      49.8,
+      49.7,
+      47.2,
+      46.7,
+      46.4,
+      45.5,
+      38
+    ]
+  }
+}

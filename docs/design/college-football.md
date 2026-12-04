@@ -238,8 +238,8 @@ Club colours follow from the crests (`npm run build:club-colours`).
 
 Status: built 2026-11-18, on the user's request that day ("add seasons as far back as you can go in the past of college
 football"), and taken back from 2009 to 2004 on 2026-11-20 ("continue this"). Twenty-two seasons ship beside the
-built-in 2026: the FBS seasons 2004 to 2025 (data sets `cfb-<season>`, kind `cfb`, labelled "FBS (computed)", so the
-Season list says "2013 · computed"). No game rates them for this game: EA's ratings site keeps only its current edition,
+built-in 2026: the FBS seasons 2004 to 2025 (data sets `cfb-<season>`, kind `cfb`, labelled "FBS (computed)"; the
+Season list says "2013", by its year alone since 2026-12-04). No game rates them for this game: EA's ratings site keeps only its current edition,
 and the one full copy of College Football 26 found (a fan site's) forbids automated copying. So each is computed from
 what its players did, by the method of [computed-ratings.md](computed-ratings.md), with College Football 27's ratings as
 the scale; 2004 to 2008, which no roster lists in full, on rosters rebuilt from their box scores and recruiting classes
@@ -495,7 +495,7 @@ srsOf's to the last bit, so the other 21 seasons rebuild byte for byte.
 - **Setup.** The fifth sport tile, "College football", a helmet, after American football: "138 FBS schools". Choosing it
   switches Teams to clubs and disables Nations ("College football is played by FBS schools only": a sport may name its
   division and its word for its clubs, `clubLeague` and `clubNoun`); the one theatre is **FBS · USA**, the Season list
-  holds the built-in 2026 and the [earlier seasons](#earlier-seasons) 2025 back to 2004 ("2013 · computed"), each on its
+  holds the built-in 2026 and the [earlier seasons](#earlier-seasons) 2025 back to 2004 ("2013"), each on its
   era's map. Twelve sports (Counter-Strike came in the same day) still sit in three rows of four; measured in Chromium, setup's steps fit without
   scrolling at 360×640, 390×664, 390×844, 768×1024, 1024×768 and 1440×900.
 - **Squad, match, ledger.** American football's field, units, profile (Offence, Defence, Kicking) and feed, through
@@ -750,6 +750,6 @@ champion among its season's five strongest; the snapshots rebuilt byte for byte 
 pinned sources where `data-src/` has them (2006, 2011 and 2025; `npm run sync:cfb-seasons -- --check` does all, and
 `-- --validate --check` the validation); every season, its listing and audit rebuilt; each season on its era's map with
 the conferences of its day, Idaho playing 2004–2008 and none after, Hawaii every season, New Mexico State's 2020 left
-out; the loader's refusals; the sport bound to a season; and the running App listing the seasons ("2013 · computed"),
+out; the loader's refusals; the sport bound to a season; and the running App listing the seasons ("2013"),
 launching 2010's and 2021's schools on their era's maps, saving and resuming. `scripts/parquet.test.mjs` holds the Parquet reader
 to files a minimal writer makes; `scripts/club-maps.test.mjs` holds the era maps.

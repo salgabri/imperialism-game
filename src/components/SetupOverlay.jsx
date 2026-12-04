@@ -121,7 +121,7 @@ function TeamRowMark({ team, width = 24 }) {
   );
 }
 
-/** A team card's "Best players": up to five, strongest first, each with its position and rating. */
+/** A team card's "Best players": up to five, strongest first, each with its position and rating; a generated one starred. */
 function BestPlayers({ id, className, players }) {
   return (
     <div className={className}>
@@ -130,7 +130,9 @@ function BestPlayers({ id, className, players }) {
         {players.map(player => (
           <li className="setup-player" key={`${player.name}-${player.pos}`}>
             <span className="setup-player__pos">{player.pos}</span>
-            <span className="setup-player__name">{player.name}</span>
+            <span className="setup-player__name" title={player.gen ? 'Generated player: no source names this place' : undefined}>
+              {player.name}{player.gen && <sup>*</sup>}
+            </span>
             <span className="rating-box setup-player__rating" data-tier={player.tier}>{player.ratingText}</span>
           </li>
         ))}

@@ -36,7 +36,9 @@ And pick who fights:
   only with a **real side**, its own rated players holding at least half the lineup, and
   every other nation's land stays neutral: 173 nations play football, 63 Valorant, 57 Rocket League, 52
   tennis, 45 women's tennis, 47 basketball, 40 Counter-Strike, 40 League of Legends, 36 women's football, 15 rugby, 12
-  baseball and 7 ice hockey. No team is made up of generated players or nearly empty.
+  baseball and 7 ice hockey. Football's earlier seasons go further: each fields every nation of its day that
+  played, a generated player in each place no source names ([one scale](#every-nation-one-scale)). Otherwise no team is
+  made up of generated players or nearly empty.
 - **Clubs** — Europe's 124 strongest football clubs on [their map of
   Europe](#the-europe-maps), each on land in its own country, 84 women's clubs (Europe's 68
   on [their maps of Europe](#womens-football-on-the-europe-maps), the NWSL's 16 on [theirs](#the-nwsl-map) of the USA), all 30 NBA
@@ -445,11 +447,12 @@ manager of the theatre's favourite, with decisions from the first match.
    [earlier seasons](#valorant-seasons) 2025 back to 2023 (the Elo of vlr.gg's results at each year's end) and League of
    Legends its 2026 (the Elo of gol.gg's results to November) then its [earlier seasons](#league-of-legends-seasons) 2025
    back to 2016 (the Elo of gol.gg's results at each year's end).
-   The Season list names a season by its years, adding "· computed", "· converted"
-   or "· fan-made" where its label calls its ratings so ("1969/70 · computed"); a
-   year with two seasons in the list (football's 1993/94 and 1989/90, the NFL's and AFL's of
-   the 1960s, rugby league's ARL and Super League of 1997) names each by its whole
-   label instead. The list holds only the seasons that field the Teams chosen (with
+   The Season list names a season by its years alone, never by how its ratings were
+   made ("1969/70", a computed season too). Football lists each season once (of two
+   built-in sets of a season, the database's: 1993/94 is CM 93/94's, 1989/90 Simon
+   Treanor's; the World Cup seasons of those years still load from a save or a link),
+   and a year with two leagues (the NFL's and AFL's of the 1960s, rugby league's ARL and
+   Super League of 1997) adds each one's ("1960 · AFL", "1997 · Super League"). The list holds only the seasons that field the Teams chosen (with
    Clubs, no season of nations only; with Nations, no NBA, NRL or early NHL season),
    so choosing a season never changes Teams. Choosing Nations or Clubs keeps the
    season if it fields them, else takes the nearest season that does, and choosing
@@ -1867,13 +1870,14 @@ the game: pick one under **Season** in setup. Each is a file in
   18–27 make the 124), each with its best XI, on [the season's own maps](#the-europe-maps);
   2005/06 and 2004/05 have nations only. A club EA filed under Rest of World for want of
   a licence (FIFA 20's Olympiacos, Spartak Moscow and Shakhtar Donetsk) plays in the league
-  the same club is in in the nearest other edition. Ratings are EA's overalls, unchanged.
+  the same club is in in the nearest other edition. Ratings are EA's overalls, put on [one scale](#every-nation-one-scale)
+  with every other season's (for EA's, close to a point for a point).
   EA rates only part of the world, so 49–82 nations have a full XI of EA's own each season (fewer in the older
   editions). A nation with at least six rated players, half an XI, fields a side; the places EA leaves empty in
   its natural XI go to players capped for it that season on Wikidata, rated from its World Football Elo (levelled
   across confederations, as the computed seasons' is) and marked as estimates ([computed fills](docs/design/football-years.md#computed-fills)), and it starts
-  short-handed only where Wikidata names nobody (FIFA 05–09: none). One with fewer fields no team, and its land
-  stays neutral. Scotland, Wales and Northern Ireland field their own
+  short-handed only where Wikidata names nobody (FIFA 05–09: none). Every other nation of its day that played fields
+  a side of generated players ([one scale](#every-nation-one-scale)). Scotland, Wales and Northern Ireland field their own
   teams; places with no shape on the map (Malta, the Faroe Islands, …) have
   none, and their players still play for their clubs.
 - **Rosters:** EA FC 26 is update 4 of 19 September 2025, the snapshot the
@@ -1917,6 +1921,21 @@ the game: pick one under **Season** in setup. Each is a file in
   It writes the season files, their listing `src/data/footballSeasons.js` and
   `docs/design/football-seasons-audit.json`, and every file rebuilds byte for
   byte.
+
+### Every nation, one scale
+
+Every earlier season fields every nation of its day (the federations of that year) that played a match in the four
+years before, as the built-in season fields its 173: 81 in 1960/61, 126 in 1979/80, 172–176 from 2004/05. And every
+season's ratings are put on one scale, today's: the nations are ranked by their World Football Elo of the season
+(levelled across confederations), each is given the XI the built-in season's nation at the same place in its field
+has (EA FC 27's and FM 26's ratings: 87.2 at the top, 68.8 in the middle, 38 at the bottom), and one rising line per
+season takes every rating of its source, nations' and clubs' players alike, to where the XIs its source rates in full
+land on that spread, a source point worth between half a point and two. A place no source names goes to a generated
+player, named in the nation's style and starred wherever squads are listed, rated so the XI meets the nation's
+strength; real players stay wherever any source names them. The Season choice lists each season once, by its years
+alone. `npm run build:football-norms` fits the lines into `src/data/footballNorms.js` (a chunk loaded with the first
+season) and `docs/design/football-norms-audit.json`; the game applies them as a season loads
+([details](docs/design/football-years.md#every-nation-one-scale)).
 
 ### Before 2004/05
 
@@ -2038,10 +2057,12 @@ considered, back to 1872, and their terms.
 ### The World Cups, 1962 to 1994 (computed)
 
 No game rates the players of most nations before 1994 in a form the game can
-read, so nine seasons, 1961/62 to 1993/94, are **computed** and say so in the
-Season list ("1969/70 · computed"; in 1993/94 and 1989/90, beside the fan
-databases, "1993/94 · Computed · 1994 World Cup"): each World Cup's finalists,
-nations only, 15 to 24 of them.
+read, so nine seasons, 1961/62 to 1993/94, are **computed**, named in the Season
+list by their years alone ("1969/70"; 1993/94 and 1989/90 give way there to the fan
+databases of those seasons, and still load from a save or a link): each World Cup's
+finalists, nations only, 15 to 24 of them, and as the game plays them every other
+nation of the day that played, its places held by generated players
+([one scale](#every-nation-one-scale)).
 
 - **Ratings:** a nation's strength comes from its Elo the day after the final,
   `T = 87 − 3.2 × (best Elo − its Elo) / 100`, with the Elo computed from every
@@ -2058,13 +2079,16 @@ nations only, 15 to 24 of them.
   goals and awards come from the Fjelstul World Cup Database, the 1962 and 1966
   line-ups and the Ballon d'Or votes from Wikipedia (all CC BY-SA 4.0, credited
   in `public/football/ATTRIBUTION-world-cup.txt`, which licenses the season
-  files the same way).
+  files the same way). The game puts them on [one scale](#every-nation-one-scale)
+  with every other season's as it loads them.
 - **Federations of the day:** the Soviet Union, Yugoslavia, Czechoslovakia, West
   Germany and Zaire play under their own names and flags, holding their members'
-  land where they are finalists. East Germany plays on its own land of the day:
+  land (in the season files where they are finalists; as the game plays them,
+  wherever they played). East Germany plays on its own land of the day:
   all sixteen finalists of 1974 take part.
-- **Theatres:** the world, Europe, and South America where it had four
-  finalists; never the Elite 32.
+- **Theatres:** as the game plays them, with every nation of the day, the world,
+  every continent and the Elite 32 (the finalists alone offer the world, Europe,
+  and South America where it had four).
 - **Rebuild:** `npm run sync:world-cup-seasons` reads the pinned sources in
   `data-src/` into the committed facts; `npm run build:world-cup-seasons` turns
   them into the season files, offline, and `--check` compares byte for byte.
@@ -2073,7 +2097,7 @@ nations only, 15 to 24 of them.
 
 The 24 seasons between those World Cups, and 1960/61 before the first, are
 computed the same way, so football has a season ending in every year from 1961
-on ("1971/72 · computed"). Their
+on ("1971/72"). Their
 players come from Wikidata's national-team records (CC0, read through QLever):
 each player's stints for his national team with their years, caps and goals.
 
@@ -2081,14 +2105,17 @@ each player's stints for his national team with their years, caps and goals.
   with a position, one a goalkeeper, and that played a full international in the
   four years before: 39 nations in 1960/61, 37 in 1963/64, 81 in 1992/93. Each plays under the
   federation of its day, as in the World Cup seasons (Syria the United Arab Republic's in 1960/61; the CIS in 1991/92;
-  Yugoslavia sits out its suspension of 1992).
+  Yugoslavia sits out its suspension of 1992). As the game plays them, every other nation of the day that
+  played fields a side too, of generated players, all on [one scale](#every-nation-one-scale): 81 nations in
+  1960/61, 146 in 1992/93.
 - **Ratings:** the World Cup seasons' line from the nation's Elo on 1 July of the
   season's end year; its eleven the players of each role with the most caps a
   year, ordered by Ballon d'Or votes, then caps by then (Cruyff leads the
   Netherlands in 1971/72, Gullit and van Basten in 1987/88).
 - **Theatres:** the world, the Elite 32, and each continent with four sides of its
-  own (Europe and South America throughout, Asia from 1966/67, Africa from
-  1970/71, North America from 1971/72).
+  own: as the game plays them, every continent throughout (the named sides alone:
+  Europe and South America throughout, Asia from 1966/67, Africa from 1970/71,
+  North America from 1971/72).
 - **Rebuild:** `npm run sync:national-team-seasons` reads the pinned sources in
   `data-src/` (`--fetch` downloads what is missing) into the committed facts;
   `npm run build:national-team-seasons` turns them into the season files, and
@@ -2286,7 +2313,7 @@ file in `public/american-football/` (about 30 KB) that loads only when chosen.
 College football can be played on 22 earlier seasons as well as the built-in 2026:
 every FBS season from 2004 to 2025. No game rated them for this game (EA's ratings
 site keeps only College Football 27), so each is computed from what its players did
-(below), labelled "FBS (computed)" and shown in the Season list as "2013 · computed".
+(below), labelled "FBS (computed)" and shown in the Season list by its year alone ("2013").
 Pick one under **Season** in setup; it plays that season's FBS schools, each in its
 conference of the day (the Pac-10, the Big East, the WAC …), on the map of their day.
 Each season is a file in `public/college-football/` (107–138 KB) that loads only when
@@ -2634,7 +2661,7 @@ women's World Cup or Olympic tournament before 2015/16 whose line-ups an allowed
 source gives, its finalists only. Each finalist's strength comes from its Elo the day
 after the final, by the men's seasons' line; its eleven are the players of its squad
 who played the most, ordered by their World Cup awards, goals a minute and minutes.
-The Season list names them "1991/92 · computed".
+The Season list names them by their years alone ("1991/92").
 
 | Season | Tournament | Finalists | Strongest |
 | --- | --- | --- | --- |

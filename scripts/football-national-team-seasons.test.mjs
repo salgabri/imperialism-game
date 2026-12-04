@@ -13,6 +13,8 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { SAVE_KEY } from '../src/config.js';
 import { NATIONS } from '../src/data/teams.js';
+import { FOOTBALL_NORMS, FOOTBALL_NORMS_REFERENCE } from '../src/data/footballNorms.js';
+import { normalizeFootballSet } from '../src/engine/footballNorms.js';
 import { BUILT_IN_SEASONS } from '../src/data/footballSeasons.js';
 import { contentHash } from '../src/data/footballSetBuild.js';
 import { nationTheatres } from '../src/data/scopes.js';
@@ -203,7 +205,8 @@ test('the 25 seasons are built in beside the World Cups, labelled computed, and 
   }
   // The listing names every season of the four builders alike, whichever writes it.
   assert.ok(read('src/data/footballSeasons.js').includes('by npm run build:national-team-seasons, computed'));
-  assert.ok(SEASON_NOTES.football.includes('the seasons between them are computed'), 'the setup note says so');
+  assert.ok(SEASON_NOTES.football.includes('So does every season from 1960/61 to 1992/93'), 'the setup note says so');
+  assert.doesNotMatch(SEASON_NOTES.football, /computed/i, 'in so many words: no season is set apart by how its ratings were made');
 });
 
 test('every season rebuilds byte for byte from its committed facts, with its credits and the shared listing', async () => {
@@ -274,10 +277,17 @@ test('spot checks: the players of the day, the federations of the day, and who s
 });
 
 test('the theatres: the world, the continents with four sides of their own, and the Elite 32', () => {
-  const offered = id => nationTheatres(seasonSport(decodeFootballSet(committed(id)))).map(scope => scope.id);
-  assert.deepEqual(offered('nt-1963'), ['world', 'UEFA', 'CONMEBOL', 'elite']);
-  assert.deepEqual(offered('nt-1993'), ['world', 'UEFA', 'CONMEBOL', 'CAF', 'AFC', 'CONCACAF', 'elite']);
-  for (const id of IDS) assert.ok(offered(id).includes('elite'), `${id} fields 32 or more`);
+  const offered = set => nationTheatres(seasonSport(set)).map(scope => scope.id);
+  const stored = id => decodeFootballSet(committed(id));
+  assert.deepEqual(offered(stored('nt-1963')), ['world', 'UEFA', 'CONMEBOL', 'elite'], 'as stored: its named sides alone');
+  assert.deepEqual(offered(stored('nt-1993')), ['world', 'UEFA', 'CONMEBOL', 'CAF', 'AFC', 'CONCACAF', 'elite']);
+  for (const id of IDS) assert.ok(offered(stored(id)).includes('elite'), `${id} fields 32 or more`);
+  // As the game plays it (docs/design/football-years.md, "Every nation, one scale"): every nation of the day that played
+  // fields a team, so every season offers each continent with four of them.
+  for (const id of IDS) {
+    const played = normalizeFootballSet(stored(id), FOOTBALL_NORMS[id], FOOTBALL_NORMS_REFERENCE);
+    assert.deepEqual(offered(played), ['world', 'UEFA', 'CONMEBOL', 'CAF', 'AFC', 'CONCACAF', 'elite'], id);
+  }
 });
 
 test('a challenge link names a computed national-team season; it plays nations only', () => {
@@ -330,7 +340,7 @@ const B = await bundleComponents({
 }, { jsx: 'automatic' });
 const settle = () => new Promise(resolve => setImmediate(resolve));
 
-test('a 1971/72 campaign plays the Netherlands\' computed eleven, saves its players whole, and resumes without the file', async () => {
+test('a 1971/72 campaign plays the Netherlands\' computed eleven, saves its players packed, and resumes without the file', async () => {
   const doc = committed('nt-1972');
   const calls = [], gone = new Set();
   const fetch = async url => {
@@ -364,11 +374,12 @@ test('a 1971/72 campaign plays the Netherlands\' computed eleven, saves its play
     assert.equal(app.seasonStatus().state, 'ready');
     app.pickSetup('managedTeamId', '528');
     const wall = app.setupTeams();
-    assert.deepEqual(wall.map(team => team.id).sort(), Object.keys(doc.nations).filter(id => NATIONS[id][2] === 'UEFA').sort(),
-      'Europe\'s sides of the season, no one else');
+    const europe = FOOTBALL_NORMS['nt-1972'].order.filter(id => NATIONS[id][2] === 'UEFA');
+    assert.deepEqual(wall.map(team => team.id).sort(), europe.slice().sort(), 'every European nation of the day that played, no one else');
+    assert.ok(Object.keys(doc.nations).filter(id => NATIONS[id][2] === 'UEFA').every(id => europe.includes(id)), 'the computed elevens among them');
     const model = buildSetupModel(app.state.setup, { managerTeams: wall, season: app.seasonStatus() });
     assert.equal(model.campaignSummary, 'Football · Nations · Europe · 1971/72');
-    assert.equal(model.season.options.find(option => option.id === 'nt-1972').name, '1971/72 · computed');
+    assert.equal(model.season.options.find(option => option.id === 'nt-1972').name, '1971/72');
 
     app.startCampaign();
     const st = app.state;
@@ -378,17 +389,21 @@ test('a 1971/72 campaign plays the Netherlands\' computed eleven, saves its play
     assert.ok(st.teams['528'].squad.every(player => player.sourceInfo.source === 'wikidata'));
     assert.deepEqual([st.teams['643'].name, st.teams['643'].flagId], ['Soviet Union', 'URS']);
     assert.equal(st.own['804'], '643', 'the Soviet Union holds Ukraine');
-    // The squad screen's Source column says computed and links to the player's article; its tooltip names the Elo.
+    // The squad screen's Source column names the season's national team, never how its ratings were made, and links to
+    // the player's article; its tooltip names the Elo.
     const player = st.teams['528'].squad[0];
-    assert.equal(sourceLabel(player), '1971/72 national team, computed');
+    assert.equal(player.sourceInfo.edition, '1971/72 national team, computed', 'the season file keeps its own words');
+    assert.equal(sourceLabel(player), '1971/72 national team');
     assert.equal(sourceUrl(player), 'https://en.wikipedia.org/wiki/Johan_Cruyff');
-    const title = `1971/72 national team, computed · Team Elo ${doc.nations['528'][2][0][3].teamElo} on 1972-07-01`;
+    const title = `1971/72 national team · Team Elo ${doc.nations['528'][2][0][3].teamElo} on 1972-07-01`;
     assert.equal(sourceTitle(player), title);
     assert.ok(renderToStaticMarkup(React.createElement(B.PlayerRow, { player })).includes(`title="${title}"`));
 
-    // The checkpoint keeps the players whole and resumes with no file.
+    // The checkpoint packs the players by the source they share and resumes with no file.
     const text = items.get(SAVE_KEY);
-    assert.equal(JSON.parse(text).playerPack, undefined);
+    const stored = JSON.parse(text);
+    assert.deepEqual(stored.playerPack, { kind: 'nt', source: { source: 'wikidata', edition: '1971/72 national team, computed', snapshotDate: '1972-07-01' } });
+    assert.ok(Array.isArray(stored.teams['528'].squad[0]) && stored.teams['528'].squad[0][3].url === player.sourceInfo.url, 'a Dutch player as a tuple');
     B.clearFootballSetCache();
     gone.add('/football/nt-1972.json');
     const before = calls.length;

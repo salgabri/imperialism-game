@@ -12,6 +12,8 @@ import { CLUBS } from '../src/data/clubs.football.js';
 import { BUILT_IN_SEASONS } from '../src/data/footballSeasons.js';
 import { BUILT_IN_SEASON, decodeFootballSet, fillRating, setHasClubs } from '../src/engine/footballSets.js';
 import { EUROPE_MAPS } from '../src/data/europeMaps.js';
+import { FOOTBALL_NORMS } from '../src/data/footballNorms.js';
+import { mapRating } from '../src/engine/footballNorms.js';
 import { ELITE_CLUBS, TOP_CLUBS, strongestClubs } from '../src/data/scopes.js';
 import { BIG_LEAGUES } from '../src/data/footballLeagues.js';
 import { europeMapOf, europeMapsOf, isCountryScope, isEuropeScope } from '../src/data/domesticScope.js';
@@ -574,10 +576,12 @@ test('an earlier season plays its own clubs on its own map of Europe, and saves'
   });
 });
 
-test('a club its EA season lacks plays the Update Team\'s squad of the season, on EA\'s scale', async () => {
+test('a club its EA season lacks plays the Update Team\'s squad of the season, on EA\'s scale and then the one scale', async () => {
   await withApp(async ({ app, time }) => {
     // FIFA 10 rates no Ukrainian club, but by results Dynamo Kyiv and Shakhtar are among 2009/10's Elite 32: they field the
-    // CM 01/02 Update Team's 2009/10 squads (`fill`), each rating put on FIFA 10's scale by the season's `clubFill.scale`.
+    // CM 01/02 Update Team's 2009/10 squads (`fill`), each rating put on FIFA 10's scale by the season's `clubFill.scale`,
+    // then with every other player of the season onto the one scale (src/data/footballNorms.js).
+    const { map } = FOOTBALL_NORMS['ea-fifa-10'];
     app.pickSetup('layer', 'clubs');
     app.pickSetup('clubScope', `domestic:${TODAY_ELITE}`);
     app.pickSetup('dataSet', 'ea-fifa-10');
@@ -594,9 +598,9 @@ test('a club its EA season lacks plays the Update Team\'s squad of the season, o
     assert.deepEqual(filled.map(club => club.name).sort(), ['Dinamo Kiev', 'Shakhtar Donetsk']);
     for (const club of filled) {
       const team = state.teams[club.id];
-      assert.deepEqual(team.squad.map(player => [player.name, player.rating]), club.squad.map(([name, , rating]) => [name, rating]), club.name);
+      assert.deepEqual(team.squad.map(player => [player.name, player.rating]), club.squad.map(([name, , rating]) => [name, mapRating(map, rating)]), club.name);
       assert.ok(team.squad.every(player => player.sourceInfo.source === 'cm0102'
-        && player.rating === fillRating(player.sourceInfo.unscaledRating, set.meta.clubFill.scale)), `${club.name}: the Update Team's players`);
+        && player.rating === mapRating(map, fillRating(player.sourceInfo.unscaledRating, set.meta.clubFill.scale))), `${club.name}: the Update Team's players`);
     }
     assert.doesNotThrow(() => parseCampaign(JSON.stringify({ v: 2, ...checkpoint(state) })), 'a save of it passes the checks');
   });

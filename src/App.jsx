@@ -886,9 +886,10 @@ export default class App extends React.Component {
     return this.seasonIndex;
   }
 
-  /** A season's name for messages: its listed label ("FIFA 18", "CM 01/02 · May 2026"), else its id. */
+  /** A season's name for messages: its years, as the Season choice names it ("1979/80"), else its listed label, else its id. */
   setName(id) {
-    return this.state.footballSets.find(set => set.id === id)?.label || getLoadedFootballSet(id)?.meta.label || id;
+    const set = this.state.footballSets.find(item => item.id === id), meta = getLoadedFootballSet(id)?.meta;
+    return set?.season || meta?.season || set?.label || meta?.label || id;
   }
 
   /**
@@ -1501,7 +1502,7 @@ export default class App extends React.Component {
         ...(loaded ? { meta: [team.conf, loaded.sectionNames[team.home]].filter(Boolean).join(' · ') } : {}),
         players: lineup.starters.filter(player => Number.isFinite(player?.rating))
           .sort((a, b) => b.rating - a.rating || String(a.name).localeCompare(String(b.name))).slice(0, 5)
-          .map(player => ({ pos: player.pos, name: player.name, rating: player.rating })),
+          .map(player => ({ pos: player.pos, name: player.name, rating: player.rating, ...(player.gen ? { gen: true } : {}) })),
         ...(board ? { neighbours: [...empireNeighbors(board, team.id)] } : {}) };
     }).sort((a, b) => a.name.localeCompare(b.name));
     // What each team flies on the step-1 card in Flags mode (setupMapFlags): a nation its flag, a club its crest or,

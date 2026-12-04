@@ -448,12 +448,13 @@ test('a set campaign packs its CM players as tuples and rebuilds them exactly, w
   for (const key of ['teams', 'history', 'match']) assert.equal(JSON.stringify(restored[key]), JSON.stringify(snapshot[key]), `${key}, key order included`);
   assert.equal(restored.settings.dataVersion, SET.version);
 
-  // Records that would not rebuild exactly are stored in full.
+  // A rating of its own (a season on the one scale) rides with the tuple; records that would not rebuild exactly are
+  // stored in full.
   const odd = setCheckpoint(setSport());
   odd.teams['250'].squad[0] = { ...odd.teams['250'].squad[0], rating: 99 };
   odd.teams['250'].squad[1] = { ...odd.teams['250'].squad[1], sourceInfo: { ...odd.teams['250'].squad[1].sourceInfo, url: 'https://example.org/p' } };
   const oddText = serializeCampaign(campaignSnapshot(odd)), oddStored = JSON.parse(oddText);
-  assert.equal(Array.isArray(oddStored.teams['250'].squad[0]), false);
+  assert.deepEqual(oddStored.teams['250'].squad[0].slice(8), [{ rating: 99 }]);
   assert.equal(Array.isArray(oddStored.teams['250'].squad[1]), false);
   assert.ok(Array.isArray(oddStored.teams['250'].squad[2]));
   assert.equal(JSON.stringify(parseCampaign(oddText).teams), JSON.stringify(campaignSnapshot(odd).teams));

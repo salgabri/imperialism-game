@@ -13,6 +13,8 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { SAVE_KEY } from '../src/config.js';
 import { NATIONS, nationIdentity, selectLineup } from '../src/data/teams.js';
+import { FOOTBALL_NORMS, FOOTBALL_NORMS_REFERENCE } from '../src/data/footballNorms.js';
+import { normalizeFootballSet } from '../src/engine/footballNorms.js';
 import { BUILT_IN_SEASONS } from '../src/data/footballSeasons.js';
 import { FOOTBALL_FEDERATIONS } from '../src/data/footballFederations.js';
 import { contentHash, identitiesFor, territoryFor } from '../src/data/footballSetBuild.js';
@@ -225,7 +227,7 @@ test('the nine seasons are built in, after the games\' seasons, labelled compute
     assert.equal(source.results.commit, MANIFEST.sources.results.commit);
     assert.deepEqual(Object.keys(source.wikipedia.ballonDor).map(Number), [doc.year - 1, doc.year]);
   }
-  assert.ok(SEASON_NOTES.football.includes('the World Cups of 1961/62 to 1993/94 and the seasons between them are computed'), 'the setup note says so');
+  assert.ok(SEASON_NOTES.football.includes('each nation\'s eleven taken from its World Cup squad'), 'the setup note says so');
   assert.ok(read('src/data/footballSeasons.js').includes('by npm run build:world-cup-seasons, computed'));
 });
 
@@ -368,11 +370,19 @@ test('the federations of the day: the finalists play under their own names, and 
   }
 });
 
-test('the theatres: the world always, a continent with four finalists, never the Elite 32', () => {
-  const offered = id => nationTheatres(seasonSport(decodeFootballSet(committed(id)))).map(scope => scope.id);
-  assert.deepEqual(IDS.map(offered), [
+test('the theatres: as stored, the world and a continent with four finalists; as played, every continent and the Elite 32', () => {
+  const offered = set => nationTheatres(seasonSport(set)).map(scope => scope.id);
+  const stored = id => decodeFootballSet(committed(id));
+  assert.deepEqual(IDS.map(id => offered(stored(id))), [
     ['world', 'UEFA', 'CONMEBOL'], ['world', 'UEFA', 'CONMEBOL'], ['world', 'UEFA'], ['world', 'UEFA', 'CONMEBOL'], ['world', 'UEFA'],
-    ['world', 'UEFA', 'CONMEBOL'], ['world', 'UEFA', 'CONMEBOL'], ['world', 'UEFA', 'CONMEBOL'], ['world', 'UEFA', 'CONMEBOL']]);
+    ['world', 'UEFA', 'CONMEBOL'], ['world', 'UEFA', 'CONMEBOL'], ['world', 'UEFA', 'CONMEBOL'], ['world', 'UEFA', 'CONMEBOL']],
+  'its finalists alone');
+  // As the game plays it (docs/design/football-years.md, "Every nation, one scale"): every nation of the day that played
+  // fields a team, so each continent with four of them is a theatre, and the Elite 32 too.
+  for (const id of IDS) {
+    const played = normalizeFootballSet(stored(id), FOOTBALL_NORMS[id], FOOTBALL_NORMS_REFERENCE);
+    assert.deepEqual(offered(played), ['world', 'UEFA', 'CONMEBOL', 'CAF', 'AFC', 'CONCACAF', 'elite'], id);
+  }
 });
 
 test('a challenge link names a computed season; it plays nations only', () => {
@@ -430,7 +440,7 @@ const B = await bundleComponents({
 }, { jsx: 'automatic' });
 const settle = () => new Promise(resolve => setImmediate(resolve));
 
-test('a 1969/70 campaign plays the Soviet Union\'s computed eleven, saves its players whole, and resumes without the file', async () => {
+test('a 1969/70 campaign plays the Soviet Union\'s computed eleven, saves its players packed, and resumes without the file', async () => {
   const doc = committed('wc-1970');
   const calls = [], gone = new Set();
   const fetch = async url => {
@@ -464,13 +474,14 @@ test('a 1969/70 campaign plays the Soviet Union\'s computed eleven, saves its pl
     assert.equal(app.seasonStatus().state, 'ready');
     app.pickSetup('managedTeamId', '643');
     const wall = app.setupTeams();
-    assert.deepEqual(wall.map(team => team.id).sort(), Object.keys(doc.nations).filter(id => NATIONS[id][2] === 'UEFA').sort(),
-      'Europe\'s finalists, no one else');
+    const europe = FOOTBALL_NORMS['wc-1970'].order.filter(id => NATIONS[id][2] === 'UEFA');
+    assert.deepEqual(wall.map(team => team.id).sort(), europe.slice().sort(), 'every European nation of the day that played, no one else');
+    assert.ok(Object.keys(doc.nations).filter(id => NATIONS[id][2] === 'UEFA').every(id => europe.includes(id)), 'the finalists among them');
     const soviet = wall.find(team => team.id === '643');
     assert.deepEqual([soviet.name, soviet.code, soviet.flagId], ['Soviet Union', 'URS', 'URS']);
     const model = buildSetupModel(app.state.setup, { managerTeams: wall, season: app.seasonStatus() });
     assert.equal(model.campaignSummary, 'Football · Nations · Europe · 1969/70');
-    assert.match(model.season.note, /1961\/62 to 1993\/94 and the seasons between them are computed/);
+    assert.match(model.season.note, /So does every season from 1960\/61 to 1992\/93/);
 
     app.startCampaign();
     const st = app.state;
@@ -481,20 +492,30 @@ test('a 1969/70 campaign plays the Soviet Union\'s computed eleven, saves its pl
     assert.ok(st.teams['643'].squad.every(player => player.sourceInfo.source === 'world-cup'));
     assert.deepEqual([st.teams['276'].name, st.teams['276'].flagId], ['West Germany', '276']);
     assert.ok(['804', '428'].every(shape => st.own[shape] === '643'), 'the Soviet Union holds its republics');
-    assert.ok(!st.teams['688'] && !st.teams['191'] && !('191' in st.own), 'Yugoslavia, not a finalist, fields no team, its land neutral');
-    // The squad screen's Source column says computed and links to the player's article.
+    assert.equal(st.teams['688'].name, 'Yugoslavia');
+    assert.ok(!st.teams['191'] && ['191', '705', '070', '807', '499'].every(shape => st.own[shape] === '688'),
+      'Yugoslavia, not a finalist, fields a team of its day and holds its republics');
+    assert.ok(st.teams['688'].squad.length >= 11 && st.teams['688'].squad.every(player => player.gen && !player.sourceInfo),
+      'no source names its players: generated, every one marked');
+    // The squad screen's Source column names the World Cup, never how its ratings were made, and links to the player's
+    // article.
     const player = st.teams['643'].squad[0];
-    assert.equal(sourceLabel(player), '1970 World Cup, computed');
+    assert.equal(sourceLabel(player), '1970 World Cup');
     assert.equal(sourceUrl(player), player.sourceInfo.url);
     // Its tooltip names the team's Elo the rating was computed from, on the squad screen and the match's player rows
     // alike, never a database snapshot.
-    const title = `1970 World Cup, computed · Team Elo ${doc.nations['643'][2][0][3].teamElo} on 1970-06-22`;
+    const title = `1970 World Cup · Team Elo ${doc.nations['643'][2][0][3].teamElo} on 1970-06-22`;
     assert.equal(sourceTitle(player), title);
     assert.ok(renderToStaticMarkup(React.createElement(B.PlayerRow, { player })).includes(`title="${title}"`));
 
-    // The checkpoint keeps the players whole (no pack: a computed player is a plain record) and resumes with no file.
+    // The checkpoint packs the computed players by the source they share, keeps the generated ones whole and resumes with
+    // no file.
     const text = items.get(SAVE_KEY);
-    assert.equal(JSON.parse(text).playerPack, undefined);
+    const stored = JSON.parse(text);
+    assert.deepEqual(Object.keys(stored.playerPack), ['kind', 'source']);
+    assert.equal(stored.playerPack.kind, 'wc');
+    assert.ok(stored.teams['643'].squad.every(Array.isArray), 'the Soviet players as tuples');
+    assert.ok(stored.teams['688'].squad.every(entry => !Array.isArray(entry) && entry.gen), 'Yugoslavia\'s generated players whole');
     B.clearFootballSetCache();
     gone.add('/football/wc-1970.json');
     const before = calls.length;

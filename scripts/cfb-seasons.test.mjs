@@ -601,7 +601,7 @@ test('college football\'s Season choice lists its seasons, each "computed"; one 
     app.pickSetup('sport', SPORT);
     const model = modelOf(app);
     assert.deepEqual(model.season.options.map(option => option.label), ['2026 · built in', ...BUILT_IN_COLLEGE_FOOTBALL_SEASONS.map(set => `${set.season} · ${LABEL}`)]);
-    assert.deepEqual(model.season.options.map(option => option.name), ['2026', ...BUILT_IN_COLLEGE_FOOTBALL_SEASONS.map(set => `${set.season} · computed`)]);
+    assert.deepEqual(model.season.options.map(option => option.name), ['2026', ...BUILT_IN_COLLEGE_FOOTBALL_SEASONS.map(set => set.season)]);
     const listed = BUILT_IN_COLLEGE_FOOTBALL_SEASONS.find(set => set.id === 'cfb-2010');
     app.pickSetup('dataSet', 'cfb-2010');
     assert.deepEqual([app.state.setup.layer, app.state.setup.dataSet, app.state.setup.clubScope], ['clubs', 'cfb-2010', `domestic:${listed.map}`]);

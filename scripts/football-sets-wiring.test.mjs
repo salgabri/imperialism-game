@@ -12,9 +12,11 @@ import { CM_CONVERSION, expandCmTuple } from '../src/data/cmPlayers.js';
 import { BUILT_IN_SEASONS } from '../src/data/footballSeasons.js';
 import { HISTORIC_NATIONS, NATIONS, selectLineup } from '../src/data/teams.js';
 import { getSport } from '../src/sports/index.js';
+import { FOOTBALL_NORMS } from '../src/data/footballNorms.js';
+import { mapRating } from '../src/engine/footballNorms.js';
 import { parseCampaign } from '../src/engine/storage.js';
-import { BUILT_IN_SETS, setHasClubs, setHasLayer, setSportOf } from '../src/engine/footballSets.js';
-import { buildSetupModel, seasonTagOf } from '../src/screens/setup/setupModel.js';
+import { BUILT_IN_SETS, onePerSeason, setHasClubs, setHasLayer, setSportOf } from '../src/engine/footballSets.js';
+import { buildSetupModel, plainSourceOf } from '../src/screens/setup/setupModel.js';
 import { seasonForLayer } from '../src/app/shared.js';
 import { bundleComponents, findElement, syncAppFixture, withDom } from './lib/app-harness.mjs';
 import { europeMapOf } from '../src/data/domesticScope.js';
@@ -130,6 +132,8 @@ const setNames = nation => SET.nations[nation][2].map(tuple => tuple[1]);
 /** The listed football seasons' ids (basketball's are listed with them: scripts/nba-seasons.test.mjs). */
 // Football's sets: the list holds every sport's earlier seasons.
 const footballSetIds = app => app.state.footballSets.filter(set => setSportOf(set.id) === 'football').map(set => set.id);
+/** Those the Season choice lists on Nations: each season once, 1993/94's and 1989/90's World Cups giving way to the fans' databases. */
+const listedSetIds = app => footballSetIds(app).filter(id => !['wc-1994', 'wc-1990'].includes(id));
 
 const seasonPicker = document => document.getElementById('setup-season');
 const seasonNames = document => [...seasonPicker(document).options].map(option => option.textContent);
@@ -141,11 +145,9 @@ async function pickSeason(document, id) {
 }
 /** The built-in earlier seasons' names: "2025/26" … "1961/62", without their source. */
 const EARLIER = BUILT_IN_SEASONS.map(set => set.season);
-/** The Season dropdown's names for them: a season with two sets (1993/94 and 1989/90: a fan's database and a computed
- * World Cup) names each one's source, and a computed or fan-made season of its own says so ("1969/70 · computed",
- * "2003/04 · fan-made"). */
-const EARLIER_NAMES = BUILT_IN_SEASONS.map(set => (BUILT_IN_SEASONS.filter(other => other.season === set.season).length > 1
-  ? `${set.season} · ${set.label}` : seasonTagOf(set.label) ? `${set.season} · ${seasonTagOf(set.label)}` : set.season));
+/** The Season dropdown's names for them: each season once, by its years alone, however its ratings were made (1993/94's
+ * and 1989/90's World Cups give way to the fans' databases of those seasons). */
+const EARLIER_NAMES = [...new Set(EARLIER)];
 
 // ---------- setup ----------
 
@@ -162,8 +164,8 @@ test('the Season choice offers the built-in season, then every earlier season bu
       assert.equal(seasonPicker(document).tagName, 'SELECT', 'the seasons are a dropdown');
       assert.equal(seasonPicker(document).getAttribute('aria-labelledby'), 'setup-season-label');
       assert.deepEqual(seasonNames(document), ['2026/27', ...EARLIER_NAMES]);
-      assert.deepEqual(seasonNames(document).slice(-3), ['1962/63 · computed', '1961/62 · computed', '1960/61 · computed'],
-        'a computed season says so on screen, not only in the note');
+      assert.deepEqual(seasonNames(document).slice(-3), ['1962/63', '1961/62', '1960/61'],
+        'a season is named by its years, however its ratings were made');
       assert.deepEqual(EARLIER.slice(0, 3), ['2025/26', '2024/25', '2023/24'], 'the last built-in season, then the earlier ones');
       assert.equal(EARLIER.at(-1), '1960/61', 'back to 1960/61, computed');
       assert.equal(seasonPicker(document).selectedIndex, 0, 'the built-in season by default');
@@ -199,7 +201,7 @@ test('a listed set adds the Season choice; picking it loads the set, and Launch 
       assert.equal(app.seasonStatus().state, 'loading');
       assert.deepEqual(app.setupTeams(), [], 'nobody is listed until the set loads');
       await view.refresh();
-      assert.equal(document.querySelector('.setup-season__loading[role=status]')?.textContent, 'Loading the CM 01/02 · Test 2002 season…');
+      assert.equal(document.querySelector('.setup-season__loading[role=status]')?.textContent, 'Loading the 2001/02 season…');
       assert.equal(document.querySelector('.setup-launch').disabled, true, 'Launch waits for the set');
 
       assert.ok(!calls.includes(SET_URL), 'the request waits for the player to stay on the season');
@@ -234,7 +236,7 @@ test('a set that cannot load shows the error with Retry; Retry loads it again', 
     await settle();
     const status = app.seasonStatus();
     assert.equal(status.state, 'error');
-    assert.equal(status.message, 'The CM 01/02 · Test 2002 season could not be loaded. Football data set cm0102-2002-05 failed to load: offline');
+    assert.equal(status.message, 'The 2001/02 season could not be loaded. Football data set cm0102-2002-05 failed to load: offline');
     app.pickSetup('pacing', 'blitz');
     await settle();
     assert.equal(calls.filter(url => url === SET_URL).length, 1, 'a failed set stays failed until Retry');
@@ -282,67 +284,57 @@ test('stepping through the seasons fetches only the set the player stays on', as
   });
 });
 
-test('the Season choice names a season by its years, and says on screen when its label calls the ratings computed, converted or fan-made', () => {
-  // The tag: a whole word of the label, in any case; fan-made wins over converted, converted over computed.
-  assert.equal(seasonTagOf('Computed · 1970 World Cup'), 'computed');
-  assert.equal(seasonTagOf('Basketball-Reference (computed)'), 'computed');
-  assert.equal(seasonTagOf('NHL 09, converted'), 'converted');
-  assert.equal(seasonTagOf('CM 01/02 · 93/94 by Cam F, fan-made'), 'fan-made');
-  assert.equal(seasonTagOf('COMPUTED, then Converted'), 'converted', 'converted wins over computed');
-  assert.equal(seasonTagOf('Fan-Made, converted and computed'), 'fan-made', 'fan-made wins over both');
-  for (const label of ['FIFA 22', 'Elo from match results, end of 1968 (rough)', 'Precomputed, unconverted, by fan-makers', '', null, undefined]) {
-    assert.equal(seasonTagOf(label), null, `${JSON.stringify(label)} says nothing of how its ratings were made`);
+test('the Season choice names a season by its years alone, each once, never by how its ratings were made', () => {
+  // A source beside its years, where two leagues share a season: its label without the words on how its ratings were
+  // made, in any case, with the brackets, comma or dot that join them.
+  assert.equal(plainSourceOf('AFL (computed)'), 'AFL');
+  assert.equal(plainSourceOf('Super League (Computed)'), 'Super League');
+  assert.equal(plainSourceOf('Computed · 1994 World Cup'), '1994 World Cup');
+  assert.equal(plainSourceOf('NHL 09, converted'), 'NHL 09');
+  assert.equal(plainSourceOf('CM 01/02 · 93/94 by Cam F, fan-made'), 'CM 01/02 · 93/94 by Cam F');
+  // A player's source on the squad screen, the same way.
+  assert.equal(plainSourceOf('1971/72 national team, computed'), '1971/72 national team');
+  assert.equal(plainSourceOf('2012 Women\'s Olympic tournament, computed'), '2012 Women\'s Olympic tournament');
+  assert.equal(plainSourceOf('The 1975 NFL season, computed'), 'The 1975 NFL season');
+  for (const label of ['FIFA 22', 'Elo from match results, end of 1968 (rough)', 'Precomputed, unconverted, by fan-makers']) {
+    assert.equal(plainSourceOf(label), label, `${JSON.stringify(label)} says nothing of how its ratings were made`);
   }
+  for (const label of ['', null, undefined]) assert.equal(plainSourceOf(label), '');
 
-  // A set of a season of its own is named by its years, with the tag its label gives; two sets of one season keep their
-  // whole labels, tag or not; the built-in season and any other set are named by their years alone. Labels never change.
-  const listed = (id, season, label) => ({ id, version: `${id}-0123abcd`, year: 2000, season, label });
-  const sets = [
-    listed('cm0102-2003-05', '2002/03', 'CM 01/02 · Test 2003'),
-    listed('cm0102-1999-05', '1998/99', 'CM 01/02 · 98/99, Converted from CM3'),
-    listed('cm0102-1994-05-fan', '1993/94', 'CM 01/02 · 93/94 by a fan, fan-made'),
-    listed('wc-1994', '1993/94', 'Computed · 1994 World Cup'),
-    listed('cm0102-1989-05', '1988/89', 'CM 01/02 · 88/89 by a fan, FAN-MADE, its ratings computed'),
-    listed('wc-1970', '1969/70', 'Computed · 1970 World Cup'),
-  ];
+  // Football's built-in sets of one season: one is listed, the one chosen first, then a database's over a World Cup's
+  // (1993/94's and 1989/90's give way to the fans' CM databases). A database built on this computer always stays, its
+  // source beside its years when it shares them. Labels never change.
   const setup = { sport: 'football', layer: 'nations', scope: 'UEFA', clubScope: 'all', role: 'spectator' };
-  const options = buildSetupModel(setup, { season: { sets, state: 'idle' } }).season.options;
-  assert.deepEqual(options.map(option => [option.key, option.name]), [
-    ['built-in', '2026/27'],
-    ['cm0102-2003-05', '2002/03'],
-    ['cm0102-1999-05', '1998/99 · converted'],
-    ['cm0102-1994-05-fan', '1993/94 · CM 01/02 · 93/94 by a fan, fan-made'],
-    ['wc-1994', '1993/94 · Computed · 1994 World Cup'],
-    ['cm0102-1989-05', '1988/89 · fan-made'],
-    ['wc-1970', '1969/70 · computed'],
-  ]);
-  assert.deepEqual(options.map(option => option.label), ['2026/27 · built in', ...sets.map(set => `${set.season} · ${set.label}`)]);
+  const optionsOf = (patch = {}, sets = BUILT_IN_SETS) => buildSetupModel({ ...setup, ...patch }, { season: { sets, state: 'idle' } }).season.options;
+  const seasonOf = (options, season) => options.filter(option => option.season === season).map(option => [option.id, option.name]);
+  assert.deepEqual(seasonOf(optionsOf(), '1993/94'), [['cm0102-2020-11-cm93', '1993/94']]);
+  assert.deepEqual(seasonOf(optionsOf(), '1989/90'), [['cm0102-2017-04-cm89', '1989/90']]);
+  assert.deepEqual(seasonOf(optionsOf({ layer: 'clubs' }), '1993/94'), [['cm0102-2020-11-cm93', '1993/94']]);
+  assert.deepEqual(seasonOf(optionsOf({ dataSet: 'wc-1994' }), '1993/94'), [['wc-1994', '1993/94']],
+    'a setup on the World Cup keeps it chosen, in its season\'s place');
+  assert.deepEqual(onePerSeason(BUILT_IN_SETS.filter(set => set.season === '1989/90' && setSportOf(set.id) === 'football')).map(set => set.id), ['cm0102-2017-04-cm89']);
+  const local = { id: 'cm0102-1994-05', version: 'cm0102-1994-05-0123abcd', year: 1994, season: '1993/94', label: 'CM 01/02 · 93/94, converted' };
+  assert.deepEqual(seasonOf(optionsOf({}, [...BUILT_IN_SETS, local]), '1993/94'),
+    [['cm0102-2020-11-cm93', '1993/94 · CM 01/02 · 93/94 by Cam F'], ['cm0102-1994-05', '1993/94 · CM 01/02 · 93/94']]);
+  assert.deepEqual(optionsOf().slice(0, 1).map(option => [option.key, option.name, option.label]), [['built-in', '2026/27', '2026/27 · built in']]);
 
-  // Every sport's built-in seasons: exactly the ones no game rated say so, as their labels do (the computed World Cups
-  // and national-team seasons; the women's computed World Cups and Olympic tournaments; the NBA's, NFL's, AFL's, MLB's,
-  // NHL's, NRL's and the FBS's computed seasons; NHL 08 and NHL 09, converted; the three fans'
-  // databases). Tecmo's and Rugby League 2's overalls are ours and tennis's Elo before 2016 computed, but their labels
-  // do not say so, so they are named by their years.
-  const NHL_EDITIONS = ['nhl-2022', 'nhl-2007', 'nhl-1995', 'nhl-1994', 'nhl-1993'], NHL_CONVERTED = ['nhl-2008', 'nhl-2009'];
-  const FAN_MADE = ['cm0102-2003-10', 'cm0102-2020-11-cm93', 'cm0102-2017-04-cm89'];
-  const tagOf = id => (FAN_MADE.includes(id) ? 'fan-made' : NHL_CONVERTED.includes(id) ? 'converted'
-    : /^(?:wc|nt|wwc|wol|nba-stats|pfa|mlb-war|cfb)-/.test(id) || (/^nrl-/.test(id) && id !== 'nrl-2008') || (/^nhl-/.test(id) && !NHL_EDITIONS.includes(id))
-      ? 'computed' : null);
-  // Each lists the seasons that field the teams chosen, and names them among those: on Clubs, football's 1993/94 is
-  // CM 93/94's alone, named by its years.
+  // Every sport's built-in seasons, as each lists those that field the teams chosen: named by their years, a season two
+  // leagues share (the AFL's and the NFL's 1960s, Super League's and the ARL's 1997) by its years and league, and
+  // none by how its ratings were made.
+  const HIDDEN = ['wc-1994', 'wc-1990'];
   for (const sport of new Set(BUILT_IN_SETS.map(set => setSportOf(set.id)))) {
     for (const layer of ['nations', 'clubs'].filter(layer => !(layer === 'clubs' ? getSport(sport).nationsOnly : getSport(sport).clubsOnly))) {
-      const own = BUILT_IN_SETS.filter(set => setSportOf(set.id) === sport && setHasLayer(set.id, layer));
+      const own = BUILT_IN_SETS.filter(set => setSportOf(set.id) === sport && setHasLayer(set.id, layer) && !HIDDEN.includes(set.id));
       const shared = season => own.filter(set => set.season === season).length > 1;
-      const model = buildSetupModel({ ...setup, sport, layer, scope: 'world' }, { season: { sets: BUILT_IN_SETS, state: 'idle' } });
-      assert.deepEqual(model.season.options.slice(1).map(option => option.name), own.map(set => (shared(set.season) ? `${set.season} · ${set.label}`
-        : tagOf(set.id) ? `${set.season} · ${tagOf(set.id)}` : set.season)), `${sport}'s seasons of ${layer}`);
+      const names = optionsOf({ sport, layer, scope: 'world' }).map(option => option.name);
+      assert.deepEqual(names.slice(1), own.map(set => (shared(set.season) ? `${set.season} · ${plainSourceOf(set.label)}` : set.season)),
+        `${sport}'s seasons of ${layer}`);
+      assert.ok(names.every(name => !/computed|converted|fan-made|built in|estimate/i.test(name)), `${sport}'s ${layer}: ${names.join(', ')}`);
+      if (sport === 'football') assert.equal(new Set(names).size, names.length, `football's ${layer}: each season once`);
     }
   }
-  const footballOf = layer => buildSetupModel({ ...setup, layer }, { season: { sets: BUILT_IN_SETS, state: 'idle' } }).season.options;
-  assert.deepEqual(footballOf('clubs').filter(option => option.season === '1993/94').map(option => [option.id, option.name]),
-    [['cm0102-2020-11-cm93', '1993/94 · fan-made']]);
-  assert.deepEqual(footballOf('nations').filter(option => option.season === '1993/94').map(option => option.id), ['wc-1994', 'cm0102-2020-11-cm93']);
+  assert.deepEqual(optionsOf({ sport: 'american-football', layer: 'clubs', scope: 'world' }).slice(-2).map(option => option.name),
+    ['1960 · AFL', '1960 · NFL']);
 });
 
 test('while a chosen set loads, step 1 shows none of the built-in season\'s figures or leagues', async () => {
@@ -362,7 +354,7 @@ test('while a chosen set loads, step 1 shows none of the built-in season\'s figu
     assert.equal(loading.scopeId, 'elite');
     assert.equal(loading.sports.find(sport => sport.id === 'football').note, 'Nations', 'no built-in club count on the card');
     assert.deepEqual(loading.stats.map(stat => stat.value), ['–', '–', '–']);
-    assert.equal(loading.status, 'Loading the CM 01/02 · Test 2002 season…');
+    assert.equal(loading.status, 'Loading the 2001/02 season…');
     assert.equal(loading.canLaunch, false);
     await withDom(async ({ document, mount }) => {
       const view = await mountPart(app, mount, 'SetupOverlay');
@@ -514,14 +506,14 @@ test('Retry this setup loads the set first, and refuses clearly when it cannot',
       assert.equal(note(), null, 'a saved run needs no note');
       const retrying = app.retryManager();
       await view.refresh();
-      assert.equal(note().textContent, 'Loading the CM 01/02 · Test 2002 season…', 'the dialog says what Retry waits for');
+      assert.equal(note().textContent, 'Loading the 2001/02 season…', 'the dialog says what Retry waits for');
       gate.resolve();
       await retrying;
       await view.refresh();
       assert.ok(app.state.managerElimination, 'the dialog stays open');
       assert.equal(app.state.campaignId, first, 'the campaign stays as it is');
       assert.equal(note().textContent,
-        'This setup needs the CM 01/02 · Test 2002 season, which could not be loaded. Football data set cm0102-2002-05 failed to load: offline');
+        'This setup needs the 2001/02 season, which could not be loaded. Football data set cm0102-2002-05 failed to load: offline');
       assert.ok(note().classList.contains('manager-note--unsaved'));
       assert.deepEqual(app.state.saveStatus, { ok: true, message: 'Progress saved' }, 'the run was saved, and the status still says so');
     });
@@ -595,7 +587,7 @@ test('an earlier season loads its own file and plays that season\'s EA players; 
       await pickSeason(document, EA_ID);
       assert.equal(app.state.setup.dataSet, EA_ID);
       await view.refresh();
-      assert.equal(document.querySelector('.setup-season__loading[role=status]')?.textContent, 'Loading the FIFA 18 season…');
+      assert.equal(document.querySelector('.setup-season__loading[role=status]')?.textContent, 'Loading the 2017/18 season…');
     });
     time.advance(200);
     await app.loadSet(EA_ID);
@@ -651,7 +643,9 @@ test('Clubs list no season with nations only, a season keeps the teams, and Club
     assert.equal(before.length, 1989 - 1960, 'a season for every year back to 1960/61, computed');
     assert.deepEqual(before.slice(-7), ['1966/67', '1965/66', '1964/65', '1963/64', '1962/63', '1961/62', '1960/61']);
     assert.match(modelOf().season.note, /2005\/06, 2004\/05 and 1989\/90 have nations only/);
-    assert.match(modelOf().season.note, /1960\/61, the World Cups of 1961\/62 to 1993\/94 and the seasons between them are computed and have nations only/);
+    assert.match(modelOf().season.note, /So does every season from 1960\/61 to 1992\/93/);
+    assert.match(modelOf().season.note, /Every season fields each nation of its day that played in the four years before, its ratings on one scale/);
+    assert.doesNotMatch(modelOf().season.note, /computed|converted|fan-made/i);
 
     // Clubs list the built-in season and the seasons with clubs. A season with nations only, picked anyway (the
     // dropdown offers no way to), changes nothing: no season changes the teams.
@@ -668,7 +662,7 @@ test('Clubs list no season with nations only, a season keeps the teams, and Club
     // Nations list every season, and the season stays with them. It has no maps of Europe, so the theatre is kept as the
     // plain elite for when clubs come back.
     app.pickSetup('layer', 'nations');
-    assert.deepEqual(offered(), [null, ...footballSetIds(app)], 'every football season has nations');
+    assert.deepEqual(offered(), [null, ...listedSetIds(app)], 'every football season has nations, each listed once');
     app.pickSetup('dataSet', EARLY_ID);
     assert.deepEqual([setup().layer, setup().dataSet, setup().clubScope, setup().managedTeamId], ['nations', EARLY_ID, 'elite', '']);
     assert.equal(modelOf().canLaunch, false, 'Launch waits for the season');
@@ -734,7 +728,7 @@ test('on screen, Nations and Clubs each list their seasons, a season keeps them,
       const choose = async name => { await act(async () => radio(name).click()); await view.refresh(); };
       const offered = () => [...seasonPicker(document).options].map(option => option.value);
       const checked = () => document.querySelector('.setup-segmented [aria-checked=true]').textContent;
-      assert.deepEqual(offered(), ['', ...footballSetIds(app)], 'Nations: every season');
+      assert.deepEqual(offered(), ['', ...listedSetIds(app)], 'Nations: every season, each once');
       await choose('Clubs');
       assert.deepEqual(offered(), ['', ...footballSetIds(app).filter(id => setHasClubs(id))], 'Clubs: the seasons with clubs');
       for (const teams of ['Clubs', 'Nations']) {
@@ -765,7 +759,7 @@ test('a season with nations only launches its own players, and its campaigns res
       assert.equal(seasonPicker(document).options[seasonNames(document).indexOf('2005/06')].value, EARLY_ID);
       await pickSeason(document, EARLY_ID);
       await view.refresh();
-      assert.equal(document.querySelector('.setup-season__loading[role=status]')?.textContent, 'Loading the FIFA 06 season…');
+      assert.equal(document.querySelector('.setup-season__loading[role=status]')?.textContent, 'Loading the 2005/06 season…');
     });
     time.advance(200);
     await app.loadSet(EARLY_ID);
@@ -780,7 +774,8 @@ test('a season with nations only launches its own players, and its campaigns res
     assert.deepEqual(st.teams['250'].squad.map(player => player.name), EARLY_SET.nations['250'][2].map(tuple => tuple[1]), 'France\'s FIFA 06 XI');
     assert.ok(st.teams['250'].squad.some(player => player.name === 'Zinedine Zidane'), 'Zidane, who had retired by FIFA 07');
     assert.ok(st.teams['250'].squad.every(player => player.sourceInfo.edition === 'FIFA 06' && player.sourceInfo.club === ''
-      && player.sourceInfo.url.startsWith('https://fifaindex.com/players/') && player.rating === player.sourceInfo.rawRating));
+      && player.sourceInfo.url.startsWith('https://fifaindex.com/players/')
+      && player.rating === mapRating(FOOTBALL_NORMS[EARLY_ID].map, player.sourceInfo.rawRating)), 'FIFA 06\'s ratings on the one scale');
     assert.ok(!st.teams['499'], 'Montenegro plays as part of Serbia');
     assert.equal(st.own['499'], '688');
     assert.ok(!st.teams.KOS);

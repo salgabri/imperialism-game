@@ -1283,9 +1283,9 @@ test('rugby league\'s Season choice lists 2024 to 1960, its clubs only, and 2008
       ...Array.from({ length: 16 }, (_, i) => `${2024 - i} · Computed from NRL.com match stats`), '2008 · Rugby League 2: World Cup Edition',
       ...Array.from({ length: 10 }, (_, i) => `${2007 - i} · Computed from NRL.com match stats`), '1997 · Super League (computed)', '1997 · ARL (computed)',
       ...Array.from({ length: 37 }, (_, i) => `${1996 - i} · ${competition(1996 - i)} (computed)`)]);
-    // A season names itself by its year, "· computed"; 1997's two by their whole labels.
+    // A season names itself by its year alone; 1997's two by their year and premiership.
     assert.deepEqual(['nrl-1975', 'nrl-1997', 'nrl-sl-1997'].map(id => model.season.options.find(option => option.id === id).name),
-      ['1975 · computed', '1997 · ARL (computed)', '1997 · Super League (computed)']);
+      ['1975', '1997 · ARL', '1997 · Super League']);
     assert.match(model.season.note, /No game rated 1960–2007 or 2009–2024/);
     app.pickSetup('dataSet', 'nrl-2008');
     assert.deepEqual([app.state.setup.layer, app.state.setup.dataSet, app.state.setup.clubScope], ['clubs', 'nrl-2008', 'domestic:nrl2008']);

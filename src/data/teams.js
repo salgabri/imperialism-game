@@ -338,8 +338,10 @@ function genPlayer(rng, culture, pos, baseStr) {
  * Preserve the database identity and rating evidence carried by each export.
  * Basketball tuples list every natural position, primary first ('PG/SG').
  */
-function rosterPlayer([name, listed, rating, metadata]) {
+export function rosterPlayer([name, listed, rating, metadata]) {
   const [pos, ...others] = listed.split('/');
+  // A place no source names, held on one scale by a generated player (src/engine/footballNorms.js): no record of its own.
+  if (metadata?.generated) return { name, pos, rating, gen: true };
   const player = { name, pos, rating, gen: false };
   if (others.length) player.positions = [pos, ...others];
   if (metadata) {

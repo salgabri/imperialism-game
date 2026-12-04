@@ -7,6 +7,8 @@ import { readFileSync } from 'node:fs';
 import { NATIONS, SCOPES, buildTeam, fieldsRealSide, hashStr, makeRng, teamEff } from '../src/data/teams.js';
 import { ELITE_NATIONS, MIN_REAL_SIDES, nationTheatre, nationTheatres } from '../src/data/scopes.js';
 import { decodeFootballSet, fieldedNations, seasonSport } from '../src/engine/footballSets.js';
+import { normalizeFootballSet } from '../src/engine/footballNorms.js';
+import { FOOTBALL_NORMS, FOOTBALL_NORMS_REFERENCE } from '../src/data/footballNorms.js';
 import { SPORT_LIST, getSport } from '../src/sports/index.js';
 import { buildSetupModel } from '../src/screens/setup/setupModel.js';
 import { challengeQuery, readChallenge } from '../src/screens/setup/challenge.js';
@@ -146,7 +148,8 @@ function eliteField(sport) {
 test('the Elite 32 keeps its ranks per sport and is the same field after: a season\'s, and basketball\'s drawn ties', async () => {
   const id = 'ea-fc-25';
   const text = readFileSync(new URL(`../public/football/${id}.json`, import.meta.url), 'utf8');
-  const season = seasonSport(decodeFootballSet(JSON.parse(text), id));
+  // As the app loads it: on the one scale (src/engine/footballNorms.js), every nation of its day fielding a team.
+  const season = seasonSport(normalizeFootballSet(decodeFootballSet(JSON.parse(text), id), FOOTBALL_NORMS[id], FOOTBALL_NORMS_REFERENCE));
   assert.equal(nationTheatre(season, 'elite').id, 'elite');
   const fetchBefore = Object.getOwnPropertyDescriptor(globalThis, 'fetch');
   globalThis.fetch = async url => String(url).endsWith(`football/${id}.json`)

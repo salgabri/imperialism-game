@@ -9,11 +9,12 @@ import { nationPriority } from '../../data/domesticTiers.js';
 import { clubMapOf, countryMapsOf, countryOfEntry, domesticEntry, domesticLabel, fullMapOf, isDomesticScope, isTheatreMap, theatreMapsOf } from '../../data/domesticScope.js';
 import { SPLIT_MIN_CLUBS } from '../../engine/clubSplit.js';
 import { CARD_LIST, cardOf, cardSports, getSport, matchSport } from '../../sports/index.js';
-import { builtInSeasonOf, fieldedNations, setHasLayer, setHasNations, setSportOf } from '../../engine/footballSets.js';
+import { builtInSeasonOf, fieldedNations, onePerSeason, setHasLayer, setHasNations, setSportOf } from '../../engine/footballSets.js';
 import { domesticLands } from '../../engine/domestic.js';
 import { V4, ratingTierOf } from '../../theme.js';
 import { politicalFill } from '../../data/empireColours.js';
 import { clubRanks, empirePalette } from '../../engine/mapPalette.js';
+import { plainSourceOf } from '../../viewModels/format.js';
 
 export const PACING_OPTIONS = [['duel', 'One by one'], ['blitz', 'Blitz round'], ['chaos', 'Chaos draw']];
 export const RESOLUTION_OPTIONS = [['ticker', 'Live ticker'], ['instant', 'Instant result']];
@@ -388,17 +389,17 @@ export const domesticOffered = (sport, clubLayer, dataSet = null) => !!clubLayer
 
 /** Copy under the Season choice, per sport: where the earlier seasons' players come from, and what that leaves out. */
 export const SEASON_NOTES = Object.freeze({
-  football: 'Earlier seasons use EA FIFA ratings of that season, before 2004/05 SI\'s Championship Manager ratings (2003/04: '
-    + 'Alex Sawczuk\'s fan update of them; 1994/95 to 1996/97: Sensible World of Soccer\'s; 1993/94 and 1989/90: fans\' ratings, '
-    + 'Cam F\'s and Simon Treanor\'s), with Europe\'s 124 strongest clubs, and a map of '
-    + 'each country whose clubs that season\'s source rates, ten or more, holding its top clubs of that season (from 2007/08, '
-    + 'the countries EA does not rate: the CM 01/02 Update Team\'s ratings of that season). A nation with fewer than six rated players '
-    + 'fields no team, and one without eleven starts short-handed, except in EA\'s seasons, where the places EA leaves empty go '
-    + 'to players capped for it that season on Wikidata, as far as it names them, rated from its World Football Elo and '
-    + 'marked as estimates. 2005/06, 2004/05 and 1989/90 have nations only. '
-    + '1960/61, the World Cups of 1961/62 to 1993/94 and the seasons between them are computed and have nations only: each '
-    + 'nation rated from its Elo, its eleven from its World Cup squad or, in the other seasons, from its players\' caps on '
-    + 'Wikidata.',
+  football: 'Every season fields each nation of its day that played in the four years before, its ratings on one scale: '
+    + 'the spread of today\'s national XIs (EA FC 27\'s and FM 26\'s), each nation at its place by World Football Elo. A place '
+    + 'no source names goes to a generated player, starred, rated so the XI meets the nation\'s strength. Earlier seasons use '
+    + 'EA FIFA ratings of that season, before 2004/05 SI\'s Championship Manager ratings (2003/04: Alex Sawczuk\'s fan update of '
+    + 'them; 1994/95 to 1996/97: Sensible World of Soccer\'s; 1993/94 and 1989/90: fans\' ratings, Cam F\'s and Simon '
+    + 'Treanor\'s), with Europe\'s 124 strongest clubs, and a map of each country whose clubs that season\'s source rates, ten '
+    + 'or more, holding its top clubs of that season (from 2007/08, the countries EA does not rate: the CM 01/02 Update '
+    + 'Team\'s ratings of that season). In EA\'s seasons the places EA leaves empty go first to players capped for the nation '
+    + 'that season on Wikidata, as far as it names them, rated from its Elo and marked as estimates. 2005/06, 2004/05 and '
+    + '1989/90 have nations only. So does every season from 1960/61 to 1992/93, each nation\'s eleven taken from its World '
+    + 'Cup squad or its players\' caps on Wikidata and rated from its Elo (1989/90: the fans\' ratings above).',
   'womens-football': 'EA SPORTS FC ratings of the women\'s game in each season (2026/27: EA FC 27, as of 7 November 2026). '
     + 'EA rated national teams only until 2021/22. A nation with fewer than six rated players fields no team, and one '
     + 'without eleven starts short-handed. Before EA, the World Cups of 1991, 1995 and 2003 to 2015 and the Olympic '
@@ -482,35 +483,27 @@ export const SEASON_NOTES = Object.freeze({
     + 'one with fewer than two rated players fields no team.',
 });
 
-// What a season's listing label can say of its ratings, the strongest first: whole words, in any case.
-const SEASON_TAGS = Object.freeze([['fan-made', /\bfan-made\b/i], ['converted', /\bconverted\b/i], ['computed', /\bcomputed\b/i]]);
-
-/**
- * How a data set's ratings were made when its listing label says they are no game's own: 'fan-made' ("CM 01/02 · 93/94
- * by Cam F, fan-made"), else 'converted' ("NHL 09, converted"), else 'computed' ("Computed from WAR, end of 1961",
- * "Basketball-Reference (computed)"), each as a whole word in any case; null for any other label.
- */
-export const seasonTagOf = label => SEASON_TAGS.find(([, words]) => words.test(String(label ?? '')))?.[0] ?? null;
+// A season's source as the Season choice shows it beside its years, when it must: its listing label without the words on
+// how its ratings were made (src/viewModels/format.js).
+export { plainSourceOf };
 
 /**
  * The Season choice (docs/design/football-years.md): the sport's built-in season, then each of its listed data sets
- * (`sets`: those fielding the teams chosen) newest first, as `{ id, key, season, source, label, name, credit, checked }`. `credit` is the plain text the set's
- * listing asks to be shown with it ('' for none). `sport` names a chosen set the listing no longer has.
+ * (`sets`: those fielding the teams chosen) newest first, as `{ id, key, season, source, label, name, credit, checked }`.
+ * `credit` is the plain text the set's listing asks to be shown with it ('' for none). `sport` names a chosen set the
+ * listing no longer has. Football lists each season once (onePerSeason).
  */
 function seasonOptions(sets, dataSet, sport) {
   const row = (id, season, source, credit = '') => ({ id, key: id ?? 'built-in', season, source,
     label: [season, source].filter(Boolean).join(' · '), credit, checked: id === dataSet });
-  const rows = [row(null, builtInSeasonOf(sport.id).season, 'built in'), ...sets.map(set => row(set.id, set.season, set.label, set.credit || ''))];
+  const rows = [row(null, builtInSeasonOf(sport.id).season, 'built in'),
+    ...onePerSeason(sets, dataSet).map(set => row(set.id, set.season, set.label, set.credit || ''))];
   if (dataSet != null && !sets.some(set => set.id === dataSet)) rows.push(row(dataSet, sport.dataSeason || '', sport.dataLabel || dataSet));
-  // The dropdown names a season by its years, and says so on screen when its label calls its ratings computed, converted
-  // or fan-made ("1969/70 · computed", seasonTagOf). A set sharing its season with another (or with none) keeps its source.
+  // The dropdown names a season by its years alone, never by how its ratings were made. Two leagues of one season (the
+  // AFL's and the NFL's 1960s) add each one's league ("1969 · AFL"); a set with no season, its source.
   const shared = season => !season || rows.filter(other => other.season === season).length > 1;
-  const optionName = option => {
-    if (shared(option.season)) return option.label;
-    const tag = seasonTagOf(option.source);
-    return tag ? `${option.season} · ${tag}` : option.season;
-  };
-  return rows.map(option => ({ ...option, name: optionName(option) }));
+  return rows.map(option => ({ ...option,
+    name: shared(option.season) ? [option.season, plainSourceOf(option.source)].filter(Boolean).join(' · ') : option.season }));
 }
 
 /**
@@ -852,7 +845,8 @@ export function buildSetupModel(setup = {}, ctx = {}) {
   // A chosen set is ready once its sport is here; a failed load stays failed until Retry.
   const seasonState = dataSet == null ? 'idle' : !pending ? 'ready' : seasonCtx.state === 'error' ? 'error' : 'loading';
   const seasonWaits = pending;
-  const setName = chosenSeason?.source || dataSet;
+  // Messages name a season by its years too ("Loading the 1979/80 season…").
+  const setName = chosenSeason?.season || dataSet;
   const setLoading = dataSet != null ? `Loading the ${setName} season…` : '';
   const setFailed = dataSet != null ? `The ${setName} season could not be loaded.` : '';
   // A sport picked before its players have loaded (App's `sportLoad`, src/sports/sportData.js): its card shows as picked
