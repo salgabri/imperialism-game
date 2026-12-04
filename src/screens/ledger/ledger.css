@@ -242,6 +242,8 @@
   .ledger-side, .chronicle-side { gap:16px; }
   .screen--ledger[data-panel=standings] .ledger-side, .screen--ledger:not([data-panel=standings]) .ledger-main { display:none; }
   .screen--ledger[data-panel=share] .ledger-fallen, .screen--ledger[data-panel=fallen] .ledger-share { display:none; }
+  /* The banner (AdSlot) follows Share of the map: in the Fallen panel it would head the panel, above the wall. */
+  .screen--ledger[data-panel=fallen] .ledger-side > .ad-slot { display:none; }
   .screen--chronicle[data-panel=story] .fi-history, .screen--chronicle:not([data-panel=story]) .chronicle-side { display:none; }
   .fi-history { display:block; }
   .screen--chronicle[data-panel=matches] .fi-history__report, .screen--chronicle[data-panel=result] .fi-history__index { display:none; }

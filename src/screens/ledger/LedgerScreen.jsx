@@ -7,6 +7,7 @@ import LedgerHead from './LedgerHead.jsx';
 import StandingsTable from './StandingsTable.jsx';
 import { FallenList, MapShare } from './LedgerSide.jsx';
 import AdSlot from '../../components/AdSlot.jsx';
+import { SIDE_AD_SIZES } from '../../ads.js';
 import Pager from '../../components/Pager.jsx';
 import { usePagedList } from '../../hooks/useFit.js';
 import './ledger.css';
@@ -53,8 +54,9 @@ export default function LedgerScreen({
           </section>
           <aside className="ledger-side" aria-label="Map share and fallen empires">
             <MapShare share={share} />
-            {/* The ad follows the bounded share list, never the fallen list that grows all campaign. */}
-            <AdSlot />
+            {/* The ad follows the bounded share list, never the fallen list that grows all campaign. Below 1200px it shows
+                in the Map share panel only (ledger.css). */}
+            <AdSlot sizes={SIDE_AD_SIZES} />
             {/* Without a built model (W1 stub { rows }) the fallen list is omitted rather than claiming none have fallen.
                 Below 1200px it is a panel of its own, hidden until chosen: the panel measures its wall again. */}
             {Array.isArray(fallen) && <FallenList fallen={fallen} aside={fallenAside} onSelectTeam={selectTeam} measureKey={panel} />}

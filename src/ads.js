@@ -12,6 +12,26 @@ export const AD_SLOT = (AD_CLIENT && env.VITE_ADSENSE_SLOT) || null;
 export const AD_TEST = !!AD_CLIENT && env.VITE_ADSENSE_TEST === 'on';
 const SCRIPT_URL = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
 
+/**
+ * The side columns' banner (Ledger, Chronicle). A 300×250 where the window leaves the lists beside it room: off a phone
+ * and at least 900px tall, as a maximised browser on a 1080p screen is. Elsewhere a 320×100, under half the height, so
+ * laptops and tablets keep their activity rows and fallen wall, and a phone's banner ends above its bottom bar. Where
+ * even that has no room (a phone with its browser bars showing, a window under 640px tall) ad-slot.css hides the slot.
+ */
+export const SIDE_AD_SIZES = [
+  { media: '(min-width:700px) and (min-height:900px)', size: [300, 250] },
+  { size: [320, 100] },
+];
+
+/**
+ * The size of the first entry whose `media` query matches `win`; an entry without one always matches. Without
+ * matchMedia (a server render, the tests) the first entry's. AdSlot calls it once, as the slot mounts.
+ */
+export function pickAdSize(sizes, win = globalThis.window) {
+  if (typeof win?.matchMedia !== 'function') return sizes[0].size;
+  return (sizes.find(entry => !entry.media || win.matchMedia(entry.media).matches) || sizes[sizes.length - 1]).size;
+}
+
 /** How banners show, set once by loadAds before the first render: 'off', 'preview' (placeholders) or 'live'. */
 export let adsMode = 'off';
 

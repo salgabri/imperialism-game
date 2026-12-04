@@ -33,6 +33,18 @@ async function bundleWithEnv(env) {
   return module.exports;
 }
 
+/** A window whose matchMedia answers the min-width/min-height queries SIDE_AD_SIZES asks; anything else is false. */
+function viewport(width, height) {
+  return {
+    matchMedia: query => ({
+      matches: query.split(' and ').every(part => {
+        const [, feature, px] = part.trim().match(/^\((min-width|min-height):(\d+)px\)$/) || [];
+        return !!feature && (feature === 'min-width' ? width : height) >= Number(px);
+      }),
+    }),
+  };
+}
+
 test('without a publisher nothing loads, renders or queues', async () => {
   const { loadAds, fillAdUnit, AdSlot } = await bundleComponents({ loadAds: ['src/ads.js', 'loadAds'],
     fillAdUnit: ['src/ads.js', 'fillAdUnit'], AdSlot: 'src/components/AdSlot.jsx' });
@@ -130,6 +142,54 @@ test('with a ResizeObserver, a slot asks for its ad once it first has a size, an
   });
 });
 
+test('the side columns take a 300×250 only where the window leaves the lists room, else a 320×100', async () => {
+  const { ads } = await bundleWithEnv(LIVE);
+  const pick = (width, height) => ads.pickAdSize(ads.SIDE_AD_SIZES, viewport(width, height));
+  assert.deepEqual(pick(1920, 945), [300, 250], 'a maximised browser on a 1080p screen');
+  assert.deepEqual(pick(2560, 1300), [300, 250]);
+  assert.deepEqual(pick(768, 950), [300, 250], 'a tablet, portrait');
+  assert.deepEqual(pick(1440, 790), [320, 100], "a 1440×900 laptop's browser");
+  assert.deepEqual(pick(1366, 650), [320, 100], "a 1366×768 laptop's browser");
+  assert.deepEqual(pick(1024, 700), [320, 100], 'a tablet, landscape');
+  assert.deepEqual(pick(390, 844), [320, 100], 'a phone: the 300×250 ran under its bottom bar');
+  assert.deepEqual(pick(430, 932), [320, 100], 'a tall phone too');
+  assert.deepEqual(ads.pickAdSize(ads.SIDE_AD_SIZES, {}), [300, 250], 'no matchMedia (a server render): the first size');
+});
+
+test('a slot with sizes picks one as it mounts and keeps it, as a filled unit must', async () => {
+  const { ads, AdSlot } = await bundleWithEnv(LIVE);
+  await withDom(async ({ window, document, mount }) => {
+    let screen = [390, 844];
+    window.matchMedia = query => viewport(...screen).matchMedia(query);
+    ads.loadAds(document);
+    const sizeOf = view => ['width', 'height'].map(key => view.host.querySelector('ins').style[key]);
+    const phone = await mount(AdSlot, { sizes: ads.SIDE_AD_SIZES });
+    assert.deepEqual(sizeOf(phone), ['320px', '100px'], 'a phone: the 320×100');
+    screen = [1920, 945];
+    await phone.render({ sizes: ads.SIDE_AD_SIZES });
+    assert.deepEqual(sizeOf(phone), ['320px', '100px'], 'a resize waits for the next visit');
+    await phone.unmount();
+    const desktop = await mount(AdSlot, { sizes: ads.SIDE_AD_SIZES });
+    assert.deepEqual(sizeOf(desktop), ['300px', '250px'], 'the next visit takes the 300×250');
+    assert.equal(window.adsbygoogle.length, 2, 'one request per visit');
+  });
+});
+
+test('below 1200px the Ledger banner shows in the Map share panel only, and phones drop it where it has no room', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+  const panels = css('src/screens/ledger/ledger.css').match(/@media \(max-width:1199\.98px\) \{([\s\S]*?)\n\}/)?.[1] || '';
+  assert.match(panels, /\.screen--ledger\[data-panel=fallen\] \.ledger-side > \.ad-slot \{ display:none; \}/,
+    'never above the fallen wall');
+  assert.doesNotMatch(panels, /data-panel=share\][^{]*\.ad-slot/, 'the Map share panel keeps it');
+  const slot = css('src/components/ad-slot.css');
+  assert.match(slot, /@media \(max-width:347\.98px\) \{ \.ad-slot \{ display:none; \} \}/,
+    '14px gutters leave a 320×100 room from 348px');
+  assert.match(slot,
+    /@media \(max-width:699\.98px\) and \(max-height:760px\), \(max-height:639\.98px\) \{ \.ad-slot \{ display:none; \} \}/,
+    'a phone with its browser bars showing (390×664), or any window under 640px tall, has no room for it');
+});
+
 test('the setup rail, the Ledger and the Chronicle each place one banner where the plan says', async () => {
   const { ads, SetupOverlay, LedgerScreen, ChronicleScreen } = await bundleWithEnv({ ...LIVE, DEV: true });
   // SetupOverlay reads the bare localStorage global, which Node 26 only warns about: lend it the jsdom's.
@@ -156,15 +216,19 @@ test('the setup rail, the Ledger and the Chronicle each place one banner where t
     assert.equal(rail.querySelector('nav').getAttribute('aria-label'), 'Setup steps');
     assert.equal(rail.querySelector('.ad-slot__unit').style.width, '200px');
 
+    // The side columns size their banner by the window (SIDE_AD_SIZES): a phone's takes the 320×100.
+    window.matchMedia = query => viewport(390, 844).matchMedia(query);
     const ledger = render(React.createElement(LedgerScreen, {
       share: { total: 1, rows: [{ key: '250', teamId: '250', name: 'France', territories: 1, pct: '100%', width: 100 }] }, fallen: [],
     }));
     assert.deepEqual([...ledger.querySelector('.ledger-side').children].map(child => child.className),
       ['ledger-share', 'ad-slot', 'ledger-fallen'], 'after the bounded share list, above the growing fallen list');
+    assert.equal(ledger.querySelector('.ad-slot__unit').style.width, '320px');
 
     const chronicle = render(React.createElement(ChronicleScreen, { turning: [{ key: 'upset', label: 'Biggest upset', text: 'A beat B' }] }));
     assert.deepEqual([...chronicle.querySelector('.chronicle-side').children].map(child => child.className),
       ['chronicle-turning', 'ad-slot', 'fi-activity'], 'after the turning points, above the activity feed');
+    assert.equal(chronicle.querySelector('.ad-slot__unit').style.height, '100px');
   }).finally(() => {
     if (storage) Object.defineProperty(globalThis, 'localStorage', storage); else delete globalThis.localStorage;
   });

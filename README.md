@@ -3427,14 +3427,30 @@ Banners sit only in space the game leaves empty, each under a muted
   the last step and far from the footer's buttons. It shows only where the rail
   is wide enough for it (1600px wide and up) and the window is at least 740px
   tall.
-- **Ledger:** a 300×250 unit in the side column, after Share of the map.
-- **Chronicle:** a 300×250 unit in the side column, after Turning points and
-  above the activity feed.
+- **Ledger:** a unit in the side column, after Share of the map. Below 1200px
+  wide, where the column's sections take turns as panels, it shows in the Map
+  share panel only.
+- **Chronicle:** a unit in the side column, after Turning points and above the
+  activity feed (the Story panel below 1200px wide).
+
+The two side-column units are 300×250 on windows at least 700px wide and 900px
+tall, as a maximised browser on a 1080p screen is, and 320×100 everywhere else.
+On laptops and tablets a 300×250 left the activity feed a few rows, or one, and
+on a phone it ran under the bottom bar. Each unit picks its size as its screen
+opens (`SIDE_AD_SIZES` in `src/ads.js`). A filled unit keeps its size, so after
+a resize the other size waits for the next visit to the screen.
+
+Neither size fits on a phone with its browser bars showing (up to 760px tall,
+such as 390×664) or on any window under 640px tall, such as a phone on its side.
+There the 320×100 ran under the bottom bar or made the column scroll, so those
+windows show no banner (`ad-slot.css`). A phone shows one only when its window
+is taller, such as 412×800 in Chrome or the game added to the home screen.
 
 The game shows at most one banner at a time. Each unit holds its size from the
 first paint, so nothing moves when the ad arrives, and asks for an ad only once
 it is on screen. It disappears when Google has no ad for it, when the script is
-blocked, and (the 300×250 units) on phones narrower than 336px. The map, match,
+blocked, on the short windows above, and on phones narrower than 348px, where
+the 320×100 doesn't fit between the gutters. The map, match,
 conquest and squad screens never show a banner. Google asks for at least 150px
 between an ad and a game, and on those screens the game is the whole screen.
 The Squad side column is also full.

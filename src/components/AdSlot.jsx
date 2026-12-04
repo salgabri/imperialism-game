@@ -1,14 +1,17 @@
 // An AdSense banner (src/ads.js): one unit under an "Advertisements" kicker, the only label AdSense allows besides
 // "Sponsored Links". `size` is set inline on the unit, as AdSense supports (not from a stylesheet); `className` lets the
-// placement's CSS position the slot and hide it where it doesn't fit. In preview the unit is a placeholder of the same
-// size. Renders nothing while ads are off, or live without a slot.
-import React, { useEffect, useId, useRef } from 'react';
-import { AD_CLIENT, AD_SLOT, AD_TEST, adsMode, fillAdUnit } from '../ads.js';
+// placement's CSS position the slot and hide it where it doesn't fit. `sizes` (SIDE_AD_SIZES in src/ads.js) lets the
+// window choose the size instead, once, as the slot mounts: a filled unit keeps its size, so after a resize the other
+// size waits for the next visit to the screen. In preview the unit is a placeholder of the same size. Renders nothing
+// while ads are off, or live without a slot.
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { AD_CLIENT, AD_SLOT, AD_TEST, adsMode, fillAdUnit, pickAdSize } from '../ads.js';
 import './ad-slot.css';
 
-export default function AdSlot({ className = '', size = [300, 250] }) {
+export default function AdSlot({ className = '', size = [300, 250], sizes = null }) {
   const titleId = useId();
   const slotRef = useRef(null);
+  const [picked] = useState(() => (sizes ? pickAdSize(sizes) : null));
   useEffect(() => {
     const slot = slotRef.current;
     if (!slot || adsMode !== 'live') return undefined;
@@ -28,7 +31,7 @@ export default function AdSlot({ className = '', size = [300, 250] }) {
     return () => observer.disconnect();
   }, []);
   if (adsMode === 'off' || (adsMode === 'live' && !AD_SLOT)) return null;
-  const [width, height] = size;
+  const [width, height] = picked || size;
   return (
     <section ref={slotRef} className={className ? `ad-slot ${className}` : 'ad-slot'} aria-labelledby={titleId}>
       <div className="kicker"><span className="kicker__title" id={titleId}>Advertisements</span></div>

@@ -1,5 +1,6 @@
-/* A banner (AdSlot, src/ads.js): a unit under a muted kicker. 300×250 after the first section of the Ledger and Chronicle
-   side columns; a 200×200 square at the foot of the setup rail (placed in setup.css). Its label and rule are quieter
+/* A banner (AdSlot, src/ads.js): a unit under a muted kicker. After the first section of the Ledger and Chronicle side
+   columns, a 300×250 off a phone on windows at least 900px tall, else a 320×100 (SIDE_AD_SIZES), and none on the short
+   windows below; a 200×200 square at the foot of the setup rail (placed in setup.css). Its label and rule are quieter
    than a section's, so it never reads as game data. */
 
 .ad-slot { flex:none; display:flex; flex-direction:column; gap:10px; min-width:0; }
@@ -12,8 +13,12 @@
    Two rules, so a browser without :has() still drops a blocked slot. */
 .ad-slot:has(.ad-slot__unit[data-ad-status=unfilled]) { display:none; }
 :root[data-ads=blocked] .ad-slot { display:none; }
-/* A phone under 336px leaves less than 300px between the 18px gutters. */
-@media (max-width:335.98px) { .ad-slot { display:none; } }
+/* A phone's banner is the 320×100, and under 348px the Ledger's and Chronicle's 14px gutters leave less than 320px. */
+@media (max-width:347.98px) { .ad-slot { display:none; } }
+/* A phone with its browser bars showing (compact pass), 390×664 or 360×640, and any window under 640px tall (a phone on
+   its side, 1280×600): the extras give way. There the 320×100 would run under a phone's bottom bar in Map share, leave
+   the Story panel's activity feed no row, and make the Ledger's side column scroll. */
+@media (max-width:699.98px) and (max-height:760px), (max-height:639.98px) { .ad-slot { display:none; } }
 
 /* Preview (?ads=preview, or a dev server without VITE_ADSENSE_TEST): the reserved box with a dashed edge and its size,
    so it reads as a placeholder. */
