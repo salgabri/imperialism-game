@@ -72,12 +72,14 @@ test('East Germany is a nation of the map\'s earlier years: a flag, a colour, a 
   assert.equal(FLAG_CODES['278'], 'dd');
   assert.ok(NATION_COLOURS['278']);
   assert.deepEqual(HISTORIC_CUTS.map(cut => [cut.id, cut.of, cut.through]), [['278', '276', 1990], ['RVN', '704', 1975]]);
-  // Fielded by the seasons whose sources rate East German players, on the map of their year...
+  // Fielded by the seasons whose sources rate East German players, on the map of their year: a World Cup season's
+  // finalists and its other nations, whose players' caps Wikidata records (1977/78 and 1989/90, when it was no finalist)...
   const wc1974 = season('wc-1974'), cm89 = season('cm0102-2017-04-cm89');
   assert.ok(fieldedNations(wc1974).includes('278') && fieldedNations(cm89).includes('278'));
+  for (const id of ['wc-1978', 'wc-1990']) assert.ok(fieldedNations(season(id)).includes('278'), id);
   assert.deepEqual(nationIdentity('278', wc1974), { name: 'East Germany', code: 'GDR', flagId: '278' });
-  // ...and by no other: not in 1977/78 (no finalist), not after reunification.
-  for (const id of ['wc-1978', 'wc-1990', 'swos-9495', 'ea-fifa-07', 'tennis-1985', 'wta-1985']) assert.ok(!fieldedNations(season(id)).includes('278'), id);
+  // ...and by no other: not after reunification, nor where no source names an East German.
+  for (const id of ['swos-9495', 'ea-fifa-07', 'tennis-1985', 'wta-1985']) assert.ok(!fieldedNations(season(id)).includes('278'), id);
   // A season after 1990 cannot list East German players.
   const doc = load('football/ea-fifa-07.json');
   const listed = { ...doc, nations: { ...doc.nations, 278: doc.nations['276'] } };

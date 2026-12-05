@@ -202,16 +202,24 @@ test('a set built before Tonga, Samoa and the Cook Islands were on the map lists
   // A set that lists them fields them, here with the fake database's players.
   const current = seasonSport(decodeFootballSet(structuredClone(SET), ID));
   assert.ok(islands.every(id => fieldedNations(current).includes(id) && current.rosters[id][2].length === 11));
-  // EA rated none of their players, so no EA season lists them. SI's CM 01/02 databases, built on today's map, list all
-  // three as they list every nation, and rate a few (3.9.68 nine Cook Islanders, two Tongans and five Samoans, 3.9.60
-  // one Cook Islander), as SI's CM 00/01 does (one Cook Islander) and Sawczuk's October 2003 update of 3.9.68 (3.9.68's
-  // islanders). A listed nation fields a team only with half an XI of rated players (fieldedNations): the Cook Islands in
-  // 3.9.68 and October 2003, nobody else.
-  const ratedIn = {}, fieldedIn = {};
+  // EA rates none of their players, yet every EA season lists all three since 2026-12-05: its fill names their players
+  // from Wikidata and, from 2007/08, the CM 01/02 Update Team's databases (scripts/lib/football-fills.mjs), and none in a
+  // season they played no match in the four years before (the Cook Islands 2019/20 to 2021/22, Tonga and Samoa 2023/24).
+  // SI's CM 01/02 databases, built on today's map, list all three as they list every nation, and rate a few (3.9.68 nine
+  // Cook Islanders, two Tongans and five Samoans, 3.9.60 one Cook Islander), as SI's CM 00/01 does (one Cook Islander)
+  // and Sawczuk's October 2003 update of 3.9.68 (3.9.68's islanders). A listed nation of theirs fields a team only with
+  // half an XI of rated players (fieldedNations): the Cook Islands in 3.9.68 and October 2003, nobody else.
+  const ratedIn = {}, fieldedIn = {}, emptyIn = {};
   for (const { id } of BUILT_IN_SEASONS) {
     const doc = JSON.parse(readFileSync(new URL(`../public/football/${id}.json`, import.meta.url), 'utf8'));
     const listed = islands.filter(island => Object.hasOwn(doc.nations, island));
-    assert.ok(listed.length === 0 || (listed.length === 3 && /^cm(?:0102)?-/.test(id)), id);
+    assert.ok(listed.length === 0 || (listed.length === 3 && /^(?:cm(?:0102)?|ea)-/.test(id)), id);
+    if (id.startsWith('ea-')) {
+      assert.equal(listed.length, 3, id);
+      const empty = listed.filter(island => doc.nations[island][2].length === 0);
+      if (empty.length) emptyIn[id] = empty;
+      continue;
+    }
     const rated = listed.filter(island => doc.nations[island][2].length > 0);
     if (rated.length) ratedIn[id] = rated;
     const fielded = fieldedNations(seasonSport(decodeFootballSet(doc, id)));
@@ -224,6 +232,7 @@ test('a set built before Tonga, Samoa and the Cook Islands were on the map lists
   assert.deepEqual(ratedIn, { 'cm0102-2003-10': ['184', '776', '882'], 'cm0102-2002-11': ['184', '776', '882'], 'cm0102-2001-09': ['184'],
     'cm-0001': ['184'], 'cm0102-2017-04-cm89': ['184'] });
   assert.deepEqual(fieldedIn, { 'cm0102-2003-10': ['184'], 'cm0102-2002-11': ['184'] });
+  assert.deepEqual(emptyIn, { 'ea-fc-24': ['776', '882'], 'ea-fifa-22': ['184'], 'ea-fifa-21': ['184'], 'ea-fifa-20': ['184'] });
 });
 
 // ---------- the index and the loader ----------

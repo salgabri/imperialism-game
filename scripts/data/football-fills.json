@@ -220,7 +220,25 @@
         "San Marino",
         "Faroe Islands",
         "Liechtenstein",
-        "Singapore"
+        "Singapore",
+        "Bahrain",
+        "Hong Kong",
+        "Saint Kitts and Nevis",
+        "Bermuda",
+        "Cayman Islands",
+        "Antigua and Barbuda",
+        "Barbados",
+        "Grenada",
+        "Saint Lucia",
+        "Saint Vincent and the Grenadines",
+        "Martinique",
+        "Tahiti",
+        "Nauru",
+        "Seychelles",
+        "Mauritius",
+        "Réunion",
+        "Maldives",
+        "PDR Yemen"
       ]
     },
     "nationsNote": "The computed national-team seasons' aliases and no-team list, plus Serbia and Montenegro, which Wikidata keeps as a team of its own (2003–2006) and which played as Serbia's shape (688) until Montenegro's own team (src/data/footballFederations.js)."

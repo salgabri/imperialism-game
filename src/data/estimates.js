@@ -6,14 +6,19 @@ const REASONS = Object.freeze({
   EuroLeague: Object.freeze({ reason: 'no game rates EuroLeague players',
     basis: "his EuroLeague minutes and PIR, ranked on NBA 2K27's scale (a past season's also moved toward his club's results)" }),
   // Football's computed fills (scripts/lib/football-fills.mjs): an EA season's nation short of an XI, its empty places
-  // taken by players capped for it that season.
+  // taken by players capped for it that season (then by the Update Team's, DATABASE_FILL below).
   'International football': Object.freeze({ reason: 'EA rated too few of this nation\'s players for an XI',
     basis: 'his caps for it that season and its World Football Elo, levelled across confederations' }),
   // Rugby union's (scripts/lib/rugby-union.mjs): every player's, as no game publishes its ratings.
   'Rugby union': Object.freeze({ reason: 'no game publishes rugby union ratings',
     basis: 'his minutes for his club and in Tests and his RugbyPass match stats, ranked within his position, then moved by his club\'s results (his nation\'s Tests, for his country)' }),
 });
-const reasonOf = player => REASONS[player?.sourceInfo?.league] || REASONS.NHL;
+// A computed football player the CM 01/02 Update Team's database of the season names, where Wikidata's caps run out (his
+// id `cm:<staff id>`, scripts/lib/football-fills.mjs namedPlayer).
+const DATABASE_FILL = Object.freeze({ reason: REASONS['International football'].reason,
+  basis: 'his caps in the CM 01/02 Update Team\'s database of that season and its World Football Elo, levelled across confederations' });
+const reasonOf = player => (player?.sourceInfo?.league === 'International football' && String(player.sourceInfo.id).startsWith('cm:')
+  ? DATABASE_FILL : REASONS[player?.sourceInfo?.league]) || REASONS.NHL;
 
 /** Hockey's words, which a player whose estimate names no league (an NHL player) takes. */
 export const ESTIMATE_TITLE = `Estimated rating: ${REASONS.NHL.reason}, so this one comes from ${REASONS.NHL.basis}`;

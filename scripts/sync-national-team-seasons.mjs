@@ -128,7 +128,11 @@ async function main() {
 
   const answers = {};
   for (const file of wikidata.files) answers[file.query] = sparqlRows(JSON.parse(await pinned(dataDir, wikidata.folder, file, `${wikidata.endpoint} (query ${file.query})`)));
-  const years = [Math.min(...manifest.seasons.map(s => s.year)) - 1, Math.max(...manifest.seasons.map(s => s.year))];
+  // The World Cup seasons name their other nations' players from these facts too (scripts/lib/world-cup-seasons.mjs), so
+  // the stints reach their seasons as well: 1960 to 1994.
+  const worldCup = JSON.parse(await readFile(path.join(root, 'scripts/data/world-cup-seasons.json'), 'utf8'));
+  const seasonYears = [...manifest.seasons, ...worldCup.seasons].map(s => s.year);
+  const years = [Math.min(...seasonYears) - 1, Math.max(...seasonYears)];
   const tables = wikidataTables(answers, { positions: manifest.positions, names: manifest.names, years, openCapsPerYear: manifest.selection.openCapsPerYear });
 
   const matches = resultRows(csvRows(await pinned(dataDir, results.folder, results.files[0], `${results.download}${results.files[0].name}`)));

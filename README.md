@@ -1864,7 +1864,7 @@ that season (FIFA 05 to EA FC 26), twelve before them, from 2003/04 back to
 and the nine World Cups from 1962 to 1994, computed
 ([below](#the-world-cups-1962-to-1994-computed)). They ship with
 the game: pick one under **Season** in setup. Each is a file in
-`public/football/` (52–340 KB) that loads only when chosen.
+`public/football/` (100–580 KB) that loads only when chosen.
 
 - **What a season holds:** every nation's best natural XI by EA nationality,
   and Europe's 124 strongest clubs of that edition, from every European first
@@ -1875,11 +1875,15 @@ the game: pick one under **Season** in setup. Each is a file in
   the same club is in in the nearest other edition. Ratings are EA's overalls, put on [one scale](#every-nation-one-scale)
   with every other season's (for EA's, close to a point for a point).
   EA rates only part of the world, so 49–82 nations have a full XI of EA's own each season (fewer in the older
-  editions). A nation with at least six rated players, half an XI, fields a side; the places EA leaves empty in
-  its natural XI go to players capped for it that season on Wikidata, rated from its World Football Elo (levelled
-  across confederations, as the computed seasons' is) and marked as estimates ([computed fills](docs/design/football-years.md#computed-fills)), and it starts
-  short-handed only where Wikidata names nobody (FIFA 05–09: none). Every other nation of its day that played fields
-  a side of generated players ([one scale](#every-nation-one-scale)). Scotland, Wales and Northern Ireland field their own
+  editions). Every nation of its day that played fields a side ([one scale](#every-nation-one-scale)), and the
+  places EA leaves empty in its natural XI, all of them where EA rates no player of it, go to real players: first
+  those capped for it that season on Wikidata, then, from 2007/08, those the CM 01/02 Update Team's database of the
+  season lists for it (credited to them), each rated from the nation's World Football Elo (levelled across
+  confederations, as the computed seasons' is) and marked as an estimate
+  ([computed fills](docs/design/football-years.md#computed-fills)). Generated players hold only the places neither
+  names: none from 2019/20 on, 1 to 63 starters a season from 2007/08 to 2018/19, 133 to 208 in FIFA 05 to 07, before
+  the databases. Tonga, Samoa and the Cook Islands, whom no edition rates, are filled the same way in the seasons they
+  played. Scotland, Wales and Northern Ireland field their own
   teams; places with no shape on the map (Malta, the Faroe Islands, …) have
   none, and their players still play for their clubs.
 - **Rosters:** EA FC 26 is update 4 of 19 September 2025, the snapshot the
@@ -1932,9 +1936,13 @@ season's ratings are put on one scale, today's: the nations are ranked by their 
 (levelled across confederations), each is given the XI the built-in season's nation at the same place in its field
 has (EA FC 27's and FM 26's ratings: 87.2 at the top, 68.8 in the middle, 38 at the bottom), and one rising line per
 season takes every rating of its source, nations' and clubs' players alike, to where the XIs its source rates in full
-land on that spread, a source point worth between half a point and two. A place no source names goes to a generated
-player, named in the nation's style and starred wherever squads are listed, rated so the XI meets the nation's
-strength; real players stay wherever any source names them. The Season choice lists each season once, by its years
+land on that spread, a source point worth between half a point and two. Real players come first: the national-team
+seasons keep every nation Wikidata names even one player of, the World Cups name the nations beyond the finals from
+Wikidata's caps, and EA's seasons fill the nations EA rates short from Wikidata and the CM 01/02 Update Team's
+databases, each such player rated from the nation's Elo (EA's marked as estimates). Only a place no source names goes
+to a generated player, named in the nation's style and starred wherever squads are listed, rated so the XI meets the
+nation's strength: 27,668 generated starters over the 68 seasons, down from 53,210 (EA's 22 seasons from 17,466 to
+826, the World Cups from 10,373 to 5,290, the national-team seasons from 18,469 to 14,650). The Season choice lists each season once, by its years
 alone. `npm run build:football-norms` fits the lines into `src/data/footballNorms.js` (a chunk loaded with the first
 season) and `docs/design/football-norms-audit.json`; the game applies them as a season loads
 ([details](docs/design/football-years.md#every-nation-one-scale)).
@@ -2062,8 +2070,10 @@ No game rates the players of most nations before 1994 in a form the game can
 read, so nine seasons, 1961/62 to 1993/94, are **computed**, named in the Season
 list by their years alone ("1969/70"; 1993/94 and 1989/90 give way there to the fan
 databases of those seasons, and still load from a save or a link): each World Cup's
-finalists, nations only, 15 to 24 of them, and as the game plays them every other
-nation of the day that played, its places held by generated players
+finalists, 15 to 24 of them, and every other nation of the day that played whose
+players Wikidata's caps name that season (57 in 1961/62 to 111 in 1993/94, rated
+as the national-team seasons rate theirs); nations only. As the
+game plays them, generated players take the places no source names
 ([one scale](#every-nation-one-scale)).
 
 - **Ratings:** a nation's strength comes from its Elo the day after the final,
@@ -2103,13 +2113,14 @@ on ("1971/72"). Their
 players come from Wikidata's national-team records (CC0, read through QLever):
 each player's stints for his national team with their years, caps and goals.
 
-- **Who plays:** every nation whose players' stints cover the season name eleven
-  with a position, one a goalkeeper, and that played a full international in the
-  four years before: 39 nations in 1960/61, 37 in 1963/64, 81 in 1992/93. Each plays under the
+- **Who plays:** every nation whose players' stints cover the season name at least
+  one with a position, and that played a full international in the four years
+  before: its XI where they name eleven with a goalkeeper (39 nations in 1960/61, 37
+  in 1963/64, 81 in 1992/93), else every one of them (30 to 46 more a season). Each plays under the
   federation of its day, as in the World Cup seasons (Syria the United Arab Republic's in 1960/61; the CIS in 1991/92;
   Yugoslavia sits out its suspension of 1992). As the game plays them, every other nation of the day that
-  played fields a side too, of generated players, all on [one scale](#every-nation-one-scale): 81 nations in
-  1960/61, 146 in 1992/93.
+  played fields a side too, generated players taking the places no record names, all on
+  [one scale](#every-nation-one-scale): 81 nations in 1960/61, 146 in 1992/93.
 - **Ratings:** the World Cup seasons' line from the nation's Elo on 1 July of the
   season's end year; its eleven the players of each role with the most caps a
   year, ordered by Ballon d'Or votes, then caps by then (Cruyff leads the

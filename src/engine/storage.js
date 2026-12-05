@@ -130,7 +130,7 @@ function unpackCampaign(data, invalid) {
 // the built-in earlier seasons) and match no bundled roster. Its checkpoints store each one as the set's own tuple
 // (cmTupleOf's or eaTupleOf's, then extras?) under `playerPack: { kind, source }`, so a save resumes without the data
 // set. A player whose record would not rebuild exactly stays in full. A pack without `kind` is the country campaigns'
-// FM pack.
+// FM pack. A men's EA season's estimates, which no edition rates, ride beside its tuples under `estimates`.
 const optionalText = value => value === undefined || (typeof value === 'string' && value.trim().length > 0);
 const text = value => typeof value === 'string';
 // Per kind: the player source, the pack's source block taken from a player's record (null when it has none), the
@@ -182,8 +182,12 @@ function packSetCampaign(data, kind) {
   const first = Object.values(data.teams || {}).flatMap(team => team?.squad || []).find(player => setPlayer(player, kind));
   if (!first) return data;
   const pack = { kind, source: SET_PACKS[kind].sourceOf(first.sourceInfo) };
+  // A men's EA season's estimates (its fill's players, rated from their nation's Elo) are no EA records: the source most
+  // of them share is packed under `estimates`, as a computed season's players are, each tuple led by his name.
+  const estimates = sharedComputedSource(data, ESTIMATE_SHARED, player => player?.sourceInfo?.source === 'estimate');
+  const estimatePack = estimates && { kind: 'estimates', source: estimates };
   const packed = mapPlayers(data, player => {
-    if (!setPlayer(player, kind, pack.source)) return player;
+    if (!setPlayer(player, kind, pack.source)) return estimatePack ? packComputedPlayer(player, estimatePack, ESTIMATE_SHARED) : player;
     const { name, pos, rating, gen, sourceInfo, id, positions, ...extras } = player;
     const tuple = SET_PACKS[kind].tupleOf(name, sourceInfo);
     if (!tuple) return player;
@@ -195,14 +199,19 @@ function packSetCampaign(data, kind) {
     if (Object.keys(more).length) tuple.push(more);
     return packsExactly(player, tuple, pack, unpackSetPlayer) ? tuple : player;
   });
-  return { ...packed, playerPack: pack };
+  return { ...packed, playerPack: estimates ? { ...pack, estimates: { source: estimates } } : pack };
 }
 
 function unpackSetCampaign(rest, pack, invalid) {
   const { size, roles, valid } = SET_PACKS[pack.kind];
   if (!record(pack.source) || !valid(pack.source)) invalid('Campaign squads are incomplete.');
+  const { estimates } = pack;
+  if (estimates !== undefined && (!record(estimates) || Object.keys(estimates).length !== 1
+    || !validComputedSource(estimates.source, ESTIMATE_SHARED))) invalid('Campaign squads are incomplete.');
   return mapPlayers(rest, value => {
     if (!Array.isArray(value)) return value;
+    // An estimate's tuple starts with his name, a set player's with its id.
+    if (estimates && typeof value[0] === 'string') return unpackComputedValue(value, estimates, invalid);
     const positions = value[4];
     // Own keys only, as for FM: the tuple expansions alone would drop an unknown key instead of refusing it.
     if (value.length < size || value.length > size + 1 || typeof positions !== 'string'
@@ -219,15 +228,18 @@ function unpackSetCampaign(rest, pack, invalid) {
 // whose record would not rebuild exactly stays in full, as a generated one (`gen`, no source) always does.
 const COMPUTED_PACKS = new Set(['wc', 'nt']);
 const COMPUTED_SHARED = Object.freeze(['source', 'edition', 'snapshotDate']);
+// A men's EA season's computed players (its fill's estimates beside EA's players, scripts/lib/football-fills.mjs) share
+// their league too, which their sources hold before the day: the keys come back in that order.
+const ESTIMATE_SHARED = Object.freeze(['source', 'edition', 'league', 'snapshotDate']);
 const COMPUTED_ROLES = new Set(['GK', 'DF', 'MF', 'FW']);
-const computedSourceOf = info => (record(info) && COMPUTED_SHARED.every(key => text(info[key]) && info[key].trim())
-  ? Object.fromEntries(COMPUTED_SHARED.map(key => [key, info[key]])) : null);
-const validComputedSource = source => record(source) && Object.keys(source).length === COMPUTED_SHARED.length
-  && JSON.stringify(computedSourceOf(source)) === JSON.stringify(source);
+const computedSourceOf = (info, shared = COMPUTED_SHARED) => (record(info) && shared.every(key => text(info[key]) && info[key].trim())
+  ? Object.fromEntries(shared.map(key => [key, info[key]])) : null);
+const validComputedSource = (source, shared = COMPUTED_SHARED) => record(source) && Object.keys(source).length === shared.length
+  && JSON.stringify(computedSourceOf(source, shared)) === JSON.stringify(source);
 
-function computedPlayer(player, source) {
+function computedPlayer(player, source, shared = COMPUTED_SHARED) {
   if (!record(player) || player.gen !== false || typeof player.name !== 'string' || !record(player.sourceInfo)) return false;
-  const own = computedSourceOf(player.sourceInfo);
+  const own = computedSourceOf(player.sourceInfo, shared);
   return !!own && (!source || JSON.stringify(own) === JSON.stringify(source));
 }
 
@@ -237,32 +249,52 @@ function unpackComputedPlayer(packed, pack) {
   return { ...rosterPlayer([name, listed, rating, { ...(id !== undefined ? { id } : {}), ...pack.source, ...others }]), ...extras };
 }
 
+/**
+ * The source (its `shared` keys) most of a checkpoint's computed players share, the first met on a tie, of those `keep`
+ * takes, or null where there are none.
+ */
+function sharedComputedSource(data, shared = COMPUTED_SHARED, keep = () => true) {
+  const shares = new Map();
+  for (const player of Object.values(data.teams || {}).flatMap(team => team?.squad || [])) {
+    if (!keep(player) || !computedPlayer(player, null, shared)) continue;
+    const key = JSON.stringify(computedSourceOf(player.sourceInfo, shared));
+    shares.set(key, (shares.get(key) || 0) + 1);
+  }
+  return shares.size ? JSON.parse([...shares].reduce((best, entry) => (entry[1] > best[1] ? entry : best))[0]) : null;
+}
+
+/** A computed player of `pack.source` as [name, positions, rating, the rest of his source, extras?], where that rebuilds him exactly. */
+function packComputedPlayer(player, pack, shared = COMPUTED_SHARED) {
+  if (!computedPlayer(player, pack.source, shared)) return player;
+  const { name, pos, rating, gen, positions, sourceInfo, id, ...extras } = player;
+  const rest = Object.fromEntries(Object.entries(sourceInfo).filter(([key]) => !shared.includes(key)));
+  const tuple = [name, positions && !sourceInfo.positions ? positions.join('/') : pos, rating, rest];
+  if (Object.keys(extras).length) tuple.push(extras);
+  return packsExactly(player, tuple, pack, unpackComputedPlayer) ? tuple : player;
+}
+
+/** packComputedPlayer's tuple, read back. */
+function unpackComputedValue(value, pack, invalid) {
+  const [name, listed, rating, source, extras] = value;
+  // Own keys only, as for the other packs.
+  if (value.length < 4 || value.length > 5 || typeof name !== 'string' || typeof listed !== 'string'
+      || !listed.split('/').every(key => COMPUTED_ROLES.has(key)) || !Number.isFinite(rating) || !record(source)
+      || (value.length === 5 && !record(extras))) invalid('Campaign squads are incomplete.');
+  try { return unpackComputedPlayer(value, pack); } catch { return invalid('Campaign squads are incomplete.'); }
+}
+
 function packComputedCampaign(data, kind) {
-  const first = Object.values(data.teams || {}).flatMap(team => team?.squad || []).find(player => computedPlayer(player));
-  if (!first) return data;
-  const pack = { kind, source: computedSourceOf(first.sourceInfo) };
-  const packed = mapPlayers(data, player => {
-    if (!computedPlayer(player, pack.source)) return player;
-    const { name, pos, rating, gen, positions, sourceInfo, id, ...extras } = player;
-    const rest = Object.fromEntries(Object.entries(sourceInfo).filter(([key]) => !COMPUTED_SHARED.includes(key)));
-    const tuple = [name, positions && !sourceInfo.positions ? positions.join('/') : pos, rating, rest];
-    if (Object.keys(extras).length) tuple.push(extras);
-    return packsExactly(player, tuple, pack, unpackComputedPlayer) ? tuple : player;
-  });
-  return { ...packed, playerPack: pack };
+  // A World Cup season's finalists and its other nations name two sources (the World Cup's squads, Wikidata): the one
+  // most of the squads' players share is packed (the first met on a tie), and the other's players stay whole.
+  const source = sharedComputedSource(data);
+  if (!source) return data;
+  const pack = { kind, source };
+  return { ...mapPlayers(data, player => packComputedPlayer(player, pack)), playerPack: pack };
 }
 
 function unpackComputedCampaign(rest, pack, invalid) {
   if (!validComputedSource(pack.source)) invalid('Campaign squads are incomplete.');
-  return mapPlayers(rest, value => {
-    if (!Array.isArray(value)) return value;
-    const [name, listed, rating, source, extras] = value;
-    // Own keys only, as for the other packs.
-    if (value.length < 4 || value.length > 5 || typeof name !== 'string' || typeof listed !== 'string'
-        || !listed.split('/').every(key => COMPUTED_ROLES.has(key)) || !Number.isFinite(rating) || !record(source)
-        || (value.length === 5 && !record(extras))) invalid('Campaign squads are incomplete.');
-    try { return unpackComputedPlayer(value, pack); } catch { return invalid('Campaign squads are incomplete.'); }
-  });
+  return mapPlayers(rest, value => (Array.isArray(value) ? unpackComputedValue(value, pack, invalid) : value));
 }
 
 /** The portable text of a checkpoint, used for exports (country campaigns pack their players). */

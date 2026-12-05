@@ -12,7 +12,8 @@
 //
 // Each season's clubs are Europe's strongest TOP_CLUBS by results (scripts/data/club-strength.json,
 // scripts/lib/europe-field.mjs): EA's where EA rates them, else the Update Team's database of the same season,
-// its ratings put on EA's scale (scripts/lib/update-team-fill.mjs).
+// its ratings put on EA's scale (scripts/lib/update-team-fill.mjs). A nation short of an XI takes players capped for it
+// from Wikidata, then from that database, each rated from its Elo (scripts/lib/football-fills.mjs).
 //
 // EA FC 26 comes from the committed snapshot the built-in 2025/26 was built from (scripts/data/ea-fc26.csv), EA FC 25
 // from an export of EA's ratings website joined to a later SoFIFA scrape (scripts/lib/ea-site-seasons.mjs), FIFA 15 –
@@ -33,7 +34,7 @@ import { pinned, readExport, readLaterEditions } from './lib/ea-season-files.mjs
 import { buildClubSeasons } from './lib/ea-season-builds.mjs';
 import { assembleEaSeason } from './lib/ea-seasons.mjs';
 import { seasonField } from './lib/europe-field.mjs';
-import { readUpdateTeam, updateTeamFill, updateTeamRelease } from './lib/update-team-fill.mjs';
+import { readUpdateTeam, updateTeamFill, updateTeamNations, updateTeamRelease } from './lib/update-team-fill.mjs';
 import { seasonMapIds } from './lib/season-map-ids.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -53,10 +54,11 @@ function parseArgs(argv) {
 
 /**
  * assembleEaSeason with each season's computed fills (scripts/lib/football-fills.mjs): the facts of
- * scripts/data/football-fills/ and its manifest, read once; and, for a season with clubs, its field by results
- * (`fields`, by season id).
+ * scripts/data/football-fills/ and its manifest, read once, and the Update Team's database of the season where it made
+ * one (`named`, its players by nation, by season id); and, for a season with clubs, its field by results (`fields`, by
+ * season id).
  */
-async function fillingAssemble(fields = new Map()) {
+async function fillingAssemble({ fields = new Map(), named = new Map() } = {}) {
   const fills = JSON.parse(await readFile(path.join(root, 'scripts/data/football-fills.json'), 'utf8'));
   const wikidata = JSON.parse(await readFile(path.join(root, 'scripts/data/football-fills/wikidata.json'), 'utf8'));
   const { seasons: elo } = JSON.parse(await readFile(path.join(root, 'scripts/data/football-fills/elo.json'), 'utf8'));
@@ -64,7 +66,7 @@ async function fillingAssemble(fields = new Map()) {
     if (!elo[season.id]) throw new Error(`${season.id}: no Elo in scripts/data/football-fills/elo.json; add the season to scripts/data/football-fills.json and sync`);
     const field = season.noClubs ? null : fields.get(season.id) ?? null;
     if (!season.noClubs && !field) throw new Error(`${season.id}: no field by results`);
-    return assembleEaSeason(records, { ...season, fill: { elo: elo[season.id], wikidata, manifest: fills }, field });
+    return assembleEaSeason(records, { ...season, fill: { elo: elo[season.id], wikidata, manifest: fills }, named: named.get(season.id) ?? null, field });
   };
 }
 
@@ -74,16 +76,19 @@ const seasonYears = manifest => new Map([...manifest.snapshots, ...manifest.site
 
 /**
  * Every EA season's field by results (scripts/lib/europe-field.mjs seasonField), by id: the committed strengths and
- * names, and the Update Team's database of the season where it made one (2007/08 on) for the clubs EA lacks.
+ * names, and the Update Team's database of the season where it made one (2007/08 on) for the clubs EA lacks; and that
+ * database's players by nation (`named`, by id), for the places its nations are left short of. Each database is read once.
  */
 async function seasonFields(manifest, cmDir, candidates = null) {
   const strengths = JSON.parse(await readFile(path.join(root, 'scripts/data/club-strength.json'), 'utf8'));
   const { names } = JSON.parse(await readFile(path.join(root, 'scripts/data/club-strength-names.json'), 'utf8'));
   const updates = JSON.parse(await readFile(path.join(root, 'scripts/data/cm0102-updates.json'), 'utf8'));
-  const fields = new Map();
+  const fields = new Map(), named = new Map();
   for (const [id, year] of seasonYears(manifest)) {
     const release = updateTeamRelease(updates, `${year - 1}/${String(year % 100).padStart(2, '0')}`);
-    const fill = release ? { ...updateTeamFill(await readUpdateTeam(updates, release, cmDir), year), ids: await seasonMapIds(root, year, { kind: 'cm0102' }) } : null;
+    const database = release ? await readUpdateTeam(updates, release, cmDir) : null;
+    const fill = database ? { ...updateTeamFill(database, year), ids: await seasonMapIds(root, year, { kind: 'cm0102' }) } : null;
+    if (database) named.set(id, updateTeamNations(database));
     const field = seasonField({ strengths, names, year, fill, ids: await seasonMapIds(root, year, { kind: 'ea' }),
       reserved: new Set((await seasonMapIds(root, year)).values()) });
     // --candidates: every name each source gives, for scripts/data/club-strength-names.json.
@@ -92,7 +97,7 @@ async function seasonFields(manifest, cmDir, candidates = null) {
       return field(built);
     });
   }
-  return fields;
+  return { fields, named };
 }
 
 /** FIFA 05 and FIFA 06: each edition's ratings, with nationalities from the later editions and Wikidata (scripts/lib/ea-early-seasons.mjs). */

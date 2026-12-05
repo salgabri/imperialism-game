@@ -23,6 +23,18 @@ EA's edition of that season does not rate. The user was told they carry no licen
 that request 1 was never sent, and that the forum attachments need a login, so the user
 downloads them. Request 1 stays open; an answer, either way, is recorded here.
 
+**A further use, shipping by the user's choice of 2026-12-05** ("Yes, ship it"): the same databases name
+the national players EA's edition of a season leaves out. Where EA and Wikidata's caps
+together name too few of a nation's players for an XI, an EA season of 2007/08 to
+2025/26 takes the places still empty from that season's database: the players it records
+for the nation (name, full name, positions, caps, club and date of birth), most caps
+first, their ratings estimates from the nation's Elo (the database's own rating only
+orders players with equal caps), credited to the Update Team in the season's
+`fill.database` ([football-years.md](football-years.md#computed-fills)). The 2026-11-17
+choice named the country maps' leagues, and the clubs EA lacks have used the databases
+since. The user was told national players are a new use beyond that choice, and approved
+it. Request 1 stays open; an answer, either way, is recorded here.
+
 These requests cover the community's databases. On 2026-11-08 the user chose to
 ship five seasons whose data no one has licensed, credited to their makers
 ([football-years.md](football-years.md#seasons-before-fifa-05)): SI's own CM 01/02

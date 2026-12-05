@@ -446,13 +446,15 @@ function withoutTrailingBytes(files, trailing) {
  * strongest (a built-in season keeps TOP_CLUBS, src/data/scopes.js), and with none every one stays. A `field`
  * (scripts/lib/europe-field.mjs resultsField) keeps Europe's strongest by results instead, from those and every other
  * club of a European nation with a first division the game names (src/data/footballLeagues.js firstDivisionOf). Returns
- * `{ doc, text, audit, summary, warnings }`; throws on an unknown layout, an unmapped nation (unless allowed) or an
- * unnamed database.
+ * `{ doc, text, audit, summary, warnings }`, with `everyPlayer` also `players`, every eligible player with his nation as
+ * the game names it (`nationId`) and his caps for it (`caps`), for the EA seasons' nations the database names more of
+ * (scripts/lib/football-fills.mjs); throws on an unknown layout, an unmapped nation (unless allowed) or an unnamed
+ * database.
  */
 export function buildFootballSet(files, {
   databases = CM0102_RELEASES, nationMap = CM0102_NATIONS, federations = FOOTBALL_FEDERATIONS, identity = {}, allowUnmapped = false,
   famous = FAMOUS_BIRTHDAYS, verifyFiles = true, local = true, sourceExtra = {}, kind, noNationAt = null, clubs: withClubs = true, topClubs = null,
-  everyClub = false, field = null,
+  everyClub = false, everyPlayer = false, field = null,
 } = {}) {
   const warnings = [];
   const warn = message => warnings.push(message);
@@ -569,7 +571,7 @@ export function buildFootballSet(files, {
     const [name, pos, rating, sourceInfo] = expandCmTuple(tuple, source);
     if (JSON.stringify(cmTupleOf(name, sourceInfo)) !== JSON.stringify(tuple)) throw new Error(`CM player ${player.id} (${player.name}) does not rebuild from its tuple`);
     return { name, pos, positions: sourceInfo.positions, rating, sourceInfo, tuple, club: player.club,
-      nationId: stateless ? noNationAt.playsFor ?? null : nation.id };
+      nationId: stateless ? noNationAt.playsFor ?? null : nation.id, caps: player.caps };
   });
 
   // A federation of the day fields its members' players: a Ukrainian of a 1989/90 database plays for the Soviet Union.
@@ -714,7 +716,7 @@ export function buildFootballSet(files, {
     `Dropped: ${Object.entries(dropped).map(([why, n]) => `${n} ${why}`).join(', ')}`,
   ];
   return { doc, text: serializeFootballSet(doc), audit, summary, warnings: [...parsed.warnings.map(w => `cm0102: ${w}`), ...warnings],
-    ...(allClubs ? { allClubs } : {}) };
+    ...(allClubs ? { allClubs } : {}), ...(everyPlayer ? { players } : {}) };
 }
 
 /** index.json for the sets present, newest season first, checking each set's format, id and version. */

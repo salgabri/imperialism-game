@@ -43,6 +43,15 @@ const committed = id => JSON.parse(read(`public/football/${id}.json`));
 const eleven = (doc, id) => doc.nations[id][2];
 const names = (doc, id) => eleven(doc, id).map(([name]) => name);
 const mean = xs => xs.reduce((sum, x) => sum + x, 0) / xs.length;
+// A season's other nations: the computed national-team seasons' manifest and facts, and the day's Elo of every team.
+const NATIONAL = JSON.parse(read('scripts/data/national-team-seasons.json'));
+const WIKIDATA = JSON.parse(read('scripts/data/national-team-seasons/wikidata.json'));
+const VOTES = JSON.parse(read('scripts/data/national-team-seasons/ballon-dor.json')).years;
+const DAY_ELO = JSON.parse(read('scripts/data/football-norms/elo.json')).seasons;
+const others = id => ({ manifest: NATIONAL, wikidata: WIKIDATA, votes: VOTES, elo: DAY_ELO[id] });
+const sourceOf = (doc, nation) => doc.nations[nation][2][0][3].source;
+const finalistsOf = doc => Object.keys(doc.nations).filter(nation => sourceOf(doc, nation) === 'world-cup');
+const othersOf = doc => Object.keys(doc.nations).filter(nation => sourceOf(doc, nation) === 'wikidata');
 
 // ---------- the Elo engine ----------
 
@@ -234,32 +243,38 @@ test('the nine seasons are built in, after the games\' seasons, labelled compute
 test('every season rebuilds byte for byte from its committed facts, with its credits', () => {
   const docs = [];
   for (const id of IDS) {
-    const { doc, text } = buildWorldCupSeason(facts(id), MANIFEST);
+    const { doc, text } = buildWorldCupSeason(facts(id), MANIFEST, { others: others(id) });
     assert.equal(text, read(`public/football/${id}.json`).replace(/\r\n/g, '\n'), id);
     docs.push(doc);
     assert.equal(factsText(facts(id)), read(`scripts/data/world-cup-seasons/${id}.json`).replace(/\r\n/g, '\n'), `${id}: the facts' own form`);
+    // The other nations change no finalist's side: built without them, the finalists are the same.
+    const alone = buildWorldCupSeason(facts(id), MANIFEST).doc;
+    assert.deepEqual(Object.keys(alone.nations).sort(), finalistsOf(doc).sort(), id);
+    for (const nation of Object.keys(alone.nations)) assert.deepEqual(alone.nations[nation], doc.nations[nation], `${id} ${nation}`);
   }
   const attribution = read('public/football/ATTRIBUTION-world-cup.txt').replace(/\r\n/g, '\n');
-  assert.equal(attribution, attributionText(MANIFEST, docs));
+  assert.equal(attribution, attributionText(MANIFEST, docs, NATIONAL));
   for (const doc of docs) assert.ok(attribution.includes(doc.version), doc.id);
   for (const needed of ['© 2023 Joshua C. Fjelstul, Ph.D.', 'https://github.com/jfjelstul/worldcup', 'https://creativecommons.org/licenses/by-sa/4.0/legalcode',
-    'Changes:', 'oldid=1354464059']) assert.ok(attribution.includes(needed), needed);
+    'Changes:', 'oldid=1354464059', 'Wikidata', 'CC0 1.0', 'qlever.dev']) assert.ok(attribution.includes(needed), needed);
   const run = spawnSync(process.execPath, [path.join(root, 'scripts/build-world-cup-seasons.mjs'), '--check'], { cwd: root, encoding: 'utf8' });
   assert.equal(run.status, 0, run.stderr);
   assert.match(run.stdout, /12 files rebuild byte for byte/);
 });
 
 const NATION_COUNTS = { 'wc-1962': 16, 'wc-1966': 16, 'wc-1970': 16, 'wc-1974': 16, 'wc-1978': 16, 'wc-1982': 24, 'wc-1986': 24, 'wc-1990': 24, 'wc-1994': 24 };
+const articleOf = url => decodeURIComponent(url.replace('https://en.wikipedia.org/wiki/', '')).replace(/_/g, ' ');
 
 test('each season decodes: its finalists, eleven players each, rated 1–99 strongest first, the XI\'s mean the nation\'s T', () => {
   for (const id of IDS) {
     const doc = committed(id), own = facts(id);
     const set = decodeFootballSet(doc);
-    assert.equal(Object.keys(doc.nations).length, NATION_COUNTS[id], id);
-    assert.deepEqual(doc.coverage.nations, NATION_COUNTS[id]);
-    assert.equal(doc.coverage.players, 11 * NATION_COUNTS[id]);
+    assert.equal(finalistsOf(doc).length, NATION_COUNTS[id], id);
+    assert.deepEqual([doc.coverage.nations, othersOf(doc).length + NATION_COUNTS[id]], [Object.keys(doc.nations).length, Object.keys(doc.nations).length]);
+    assert.equal(doc.coverage.players, Object.values(doc.nations).reduce((sum, [, , players]) => sum + players.length, 0));
     assert.deepEqual(doc.clubs, []);
-    for (const [nation, [str, size, players]] of Object.entries(doc.nations)) {
+    for (const nation of finalistsOf(doc)) {
+      const [str, size, players] = doc.nations[nation];
       const at = `${id} ${NATIONS[nation][0]}`;
       const team = own.nations.find(entry => entry.squad.some(player => `wc:${player.id}` === players[0][3].id));
       assert.equal(size, team.squad.length, at);
@@ -274,7 +289,33 @@ test('each season decodes: its finalists, eleven players each, rated 1–99 stro
       assert.ok(players.every(([name, pos, , source]) => team.squad.some(p => `wc:${p.id}` === source.id && p.name === name && p.position === pos)), at);
       assert.ok(players.every(([, , , source]) => source.minutes > 0 || source.starts > 0), `${at}: a player who never played`);
     }
-    assert.ok(Object.keys(set.rosters).length === NATION_COUNTS[id] && set.clubs.length === 0, id);
+    assert.ok(Object.keys(set.rosters).length === Object.keys(doc.nations).length && set.clubs.length === 0, id);
+  }
+});
+
+test('each season\'s other nations name Wikidata\'s players, as a national-team season would, and none of a finalist\'s squad', () => {
+  const audit = JSON.parse(read('docs/design/football-world-cup-seasons-audit.json'));
+  for (const id of IDS) {
+    const doc = committed(id), own = facts(id);
+    const squads = own.nations.flatMap(nation => nation.squad);
+    const articles = new Set(squads.filter(player => player.wikipedia).map(player => articleOf(player.wikipedia)));
+    const births = new Set(squads.map(player => `${player.born} ${player.name}`));
+    const audited = audit.seasons.find(season => season.id === id).others;
+    assert.deepEqual(audited.map(entry => entry.id).sort(), othersOf(doc).sort(), id);
+    assert.ok(othersOf(doc).length >= 50, `${id} names ${othersOf(doc).length} other nations`);
+    for (const nation of othersOf(doc)) {
+      const [str, size, players] = doc.nations[nation];
+      const at = `${id} ${NATIONS[nation][0]}`, entry = audited.find(({ id: key }) => key === nation);
+      assert.ok(players.length >= 1 && players.length <= 11 && size >= players.length, at);
+      // A side of m sums to round(m × T): its mean is within 1/(2m) of T, which the audit gives to two decimals.
+      assert.ok(Math.abs(mean(players.map(([, , rating]) => rating)) - entry.T) <= 1 / (2 * players.length) + 0.005 + 1e-9, `${at}: T ${entry.T}`);
+      assert.equal(str, entry.strength, at);
+      assert.ok(players.every(([, , rating, source], k) => source.source === 'wikidata' && source.xiRank === k + 1
+        && source.snapshotDate === own.elo.date && source.edition === `${doc.season} national team, computed`
+        && (!k || rating <= players[k - 1][2])), at);
+      const url = source => (source.url.startsWith('https://en.wikipedia.org/wiki/') ? articleOf(source.url) : null);
+      assert.ok(players.every(([name, , , source]) => !articles.has(url(source)) && !births.has(`${source.dateOfBirth} ${name}`)), `${at}: a finalist's player`);
+    }
   }
 });
 
@@ -333,15 +374,17 @@ test('the federations of the day: the finalists play under their own names, and 
   const sportOf = id => seasonSport(decodeFootballSet(committed(id)));
   const held = (id, holder) => Object.entries(committed(id).territory.merged).filter(([, h]) => h === holder).map(([shape]) => shape).sort();
   const URS = { name: 'Soviet Union', code: 'URS', flagId: 'URS' };
-  // 1969/70: the Soviet Union holds Ukraine and the Baltic states; Yugoslavia, not a finalist, holds nothing.
+  // 1969/70: the Soviet Union holds Ukraine and the Baltic states; Yugoslavia, not a finalist, fields the players
+  // Wikidata names for it and holds its republics; Egypt plays as the United Arab Republic.
   const s1970 = sportOf('wc-1970');
   assert.deepEqual(nationIdentity('643', s1970), URS);
   assert.deepEqual(committed('wc-1970').identities, { 203: { name: 'Czechoslovakia', code: 'TCH', flagId: '203' },
-    276: { name: 'West Germany', code: 'FRG', flagId: '276' }, 643: URS });
+    276: { name: 'West Germany', code: 'FRG', flagId: '276' }, 643: URS, 688: { name: 'Yugoslavia', code: 'YUG', flagId: 'YUG' },
+    818: { name: 'United Arab Republic', code: 'UAR', flagId: 'UAR' } });
   assert.ok(['804', '233', '428', '440'].every(shape => committed('wc-1970').territory.merged[shape] === '643'));
   assert.deepEqual(held('wc-1970', '203'), ['703']);
-  assert.ok(['191', '705', '070', '807', '499', 'KOS'].every(shape => committed('wc-1970').territory.inactive.includes(shape)), 'Yugoslavia\'s land neutral');
-  assert.ok(!fieldedNations(s1970).includes('688') && !fieldedNations(s1970).includes('804'));
+  assert.deepEqual(held('wc-1970', '688'), ['070', '191', '499', '705', '807', 'KOS'], 'Yugoslavia holds its republics');
+  assert.ok(fieldedNations(s1970).includes('688') && !fieldedNations(s1970).includes('804'));
   // 1981/82: Yugoslavia holds Croatia; 1989/90: Czechoslovakia holds Slovakia.
   assert.equal(committed('wc-1982').territory.merged['191'], '688');
   assert.equal(nationIdentity('688', sportOf('wc-1982')).name, 'Yugoslavia');
@@ -355,28 +398,33 @@ test('the federations of the day: the finalists play under their own names, and 
   assert.deepEqual(nationIdentity('278', s1974), { name: 'East Germany', code: 'GDR', flagId: '278' });
   assert.ok(fieldedNations(s1974).includes('278') && fieldedNations(s1974).includes('276'));
   assert.ok(['Jürgen Sparwasser', 'Jürgen Croy', 'Joachim Streich'].every(name => names(committed('wc-1974'), '278').includes(name)));
-  // 1993/94: no federation of the day; Russia and Germany under their own names.
-  assert.ok(!('identities' in committed('wc-1994')));
+  // 1993/94: no federation of the day among the finalists, Zaire's name among the other nations; Russia and Germany
+  // under their own names.
+  assert.deepEqual(committed('wc-1994').identities, { 180: { name: 'Zaire', code: 'ZAI', flagId: 'ZAI' } });
   assert.equal(nationIdentity('643', sportOf('wc-1994')).name, 'Russia');
   assert.equal(nationIdentity('276', sportOf('wc-1994')).name, 'Germany');
-  // Each season's territory and identities are the federations table's, with its finalists fielding.
+  // Each season's territory and identities are the federations table's, with its listed nations fielding: as stored,
+  // the finalists and the other nations whose named players hold half a lineup (teams.js fieldsRealSide); as played on
+  // one scale, every one of them.
   for (const id of IDS) {
     const doc = committed(id), fields = shape => Object.hasOwn(doc.nations, shape);
     assert.deepEqual(doc.territory, territoryFor(FOOTBALL_FEDERATIONS, doc.year, { fields }), id);
     assert.deepEqual(doc.identities ?? {}, identitiesFor(FOOTBALL_FEDERATIONS, doc.year, { fields }), id);
     const sport = sportOf(id);
-    assert.deepEqual(fieldedNations(sport).slice().sort(), Object.keys(doc.nations).sort(), `${id}: every finalist, and only they, field a team`);
-    assert.ok(heldShapes(sport).every(([shape]) => !Object.hasOwn(doc.nations, shape)), `${id}: no finalist starts in another's empire`);
+    assert.ok(finalistsOf(doc).every(nation => fieldedNations(sport).includes(nation)), `${id}: every finalist fields a team`);
+    assert.ok(fieldedNations(sport).every(fields), `${id}: only the listed nations, as stored`);
+    const played = fieldedNations(seasonSport(normalizeFootballSet(decodeFootballSet(doc), FOOTBALL_NORMS[id], FOOTBALL_NORMS_REFERENCE)));
+    assert.deepEqual(Object.keys(doc.nations).filter(nation => !played.includes(nation)), [], `${id}: every listed nation plays`);
+    assert.ok(heldShapes(sport).every(([shape]) => !Object.hasOwn(doc.nations, shape)), `${id}: no listed nation starts in another's empire`);
   }
 });
 
-test('the theatres: as stored, the world and a continent with four finalists; as played, every continent and the Elite 32', () => {
+test('the theatres: as stored, the world and the continents with four real sides; as played, every continent and the Elite 32', () => {
   const offered = set => nationTheatres(seasonSport(set)).map(scope => scope.id);
   const stored = id => decodeFootballSet(committed(id));
-  assert.deepEqual(IDS.map(id => offered(stored(id))), [
-    ['world', 'UEFA', 'CONMEBOL'], ['world', 'UEFA', 'CONMEBOL'], ['world', 'UEFA'], ['world', 'UEFA', 'CONMEBOL'], ['world', 'UEFA'],
-    ['world', 'UEFA', 'CONMEBOL'], ['world', 'UEFA', 'CONMEBOL'], ['world', 'UEFA', 'CONMEBOL'], ['world', 'UEFA', 'CONMEBOL']],
-  'its finalists alone');
+  const all = ['world', 'UEFA', 'CONMEBOL', 'CAF', 'AFC', 'CONCACAF', 'elite'];
+  assert.deepEqual(IDS.map(id => offered(stored(id))), [['world', 'UEFA', 'CONMEBOL', 'CAF', 'AFC', 'elite'], ...IDS.slice(1).map(() => all)],
+    'its finalists and the other nations whose named players hold half a lineup');
   // As the game plays it (docs/design/football-years.md, "Every nation, one scale"): every nation of the day that played
   // fields a team, so each continent with four of them is a theatre, and the Elite 32 too.
   for (const id of IDS) {
@@ -422,9 +470,16 @@ test('the loader refuses a damaged World Cup season', () => {
   refuses(copy => { copy.nations['076'][2][1][0] = copy.nations['076'][2][0][0]; }, /repeats one/);
   refuses(copy => { copy.nations['076'][1] = 10; }, /squad of 10 cannot hold/);
   refuses(copy => { copy.nations['032'] = copy.nations['076']; }, /repeats player/);
-  refuses(copy => { copy.territory.merged['804'] = '688'; }, /names no nation of this season as its holder/);
+  refuses(copy => { copy.territory.merged['804'] = '156'; }, /names no nation of this season as its holder/);
   refuses(copy => { copy.territory.inactive.push('076'); }, /fields a team of its own|names no nation/);
-  refuses(copy => { copy.identities['688'] = { name: 'Yugoslavia', code: 'YUG', flagId: 'YUG' }; }, /identities\[688\] names no nation the season fields/);
+  refuses(copy => { copy.identities['156'] = { name: 'China', code: 'CHN', flagId: '156' }; }, /identities\[156\] names no nation the season fields/);
+  // Another nation names the players Wikidata names for it, one to eleven, each with a national-team season's record.
+  const yugoslav = copy => copy.nations['688'][2][0];
+  refuses(copy => { copy.nations['688'][2].push(structuredClone(copy.nations['688'][2][1])); }, /must name one to eleven players/);
+  refuses(copy => { yugoslav(copy)[1] = 'MF/MF'; }, /must be GK, DF, MF or FW, then any others once/);
+  refuses(copy => { yugoslav(copy)[3].to = 1960; }, /a stint covering the season/);
+  refuses(copy => { yugoslav(copy)[3].url = 'https://example.com/dzajic'; }, /Wikipedia article or Wikidata item/);
+  refuses(copy => { copy.nations['688'][2][1][3] = structuredClone(copy.nations['076'][2][1][3]); }, /source must name the player/);
   refuses(copy => { delete copy.identities; copy.nations = { '076': copy.nations['076'] }; copy.territory = { merged: {}, inactive: [] }; },
     /at least two nations/);
   assert.ok(decodeFootballSet(structuredClone(doc)), 'the file itself loads');
@@ -495,8 +550,14 @@ test('a 1969/70 campaign plays the Soviet Union\'s computed eleven, saves its pl
     assert.equal(st.teams['688'].name, 'Yugoslavia');
     assert.ok(!st.teams['191'] && ['191', '705', '070', '807', '499'].every(shape => st.own[shape] === '688'),
       'Yugoslavia, not a finalist, fields a team of its day and holds its republics');
-    assert.ok(st.teams['688'].squad.length >= 11 && st.teams['688'].squad.every(player => player.gen && !player.sourceInfo),
-      'no source names its players: generated, every one marked');
+    assert.deepEqual(st.teams['688'].squad.map(player => player.name), names(doc, '688'), 'the eleven Wikidata names for it');
+    assert.ok(st.teams['688'].squad.every(player => !player.gen && player.sourceInfo.source === 'wikidata'));
+    assert.equal(sourceLabel(st.teams['688'].squad[0]), '1969/70 national team');
+    // Iceland's records name eight: generated players, every one marked, take only the places they leave.
+    const iceland = st.teams['352'].squad;
+    assert.deepEqual(iceland.filter(player => !player.gen).map(player => player.name), names(doc, '352'));
+    assert.ok(names(doc, '352').length === 8 && iceland.length > 8 && iceland.slice(8).every(player => player.gen && !player.sourceInfo),
+      'no source names the rest: generated, every one marked');
     // The squad screen's Source column names the World Cup, never how its ratings were made, and links to the player's
     // article.
     const player = st.teams['643'].squad[0];
@@ -508,14 +569,14 @@ test('a 1969/70 campaign plays the Soviet Union\'s computed eleven, saves its pl
     assert.equal(sourceTitle(player), title);
     assert.ok(renderToStaticMarkup(React.createElement(B.PlayerRow, { player })).includes(`title="${title}"`));
 
-    // The checkpoint packs the computed players by the source they share, keeps the generated ones whole and resumes with
-    // no file.
+    // The checkpoint packs the computed players by the source most of them share (Wikidata's, the other nations'), keeps
+    // the finalists' World Cup players and the generated ones whole, and resumes with no file.
     const text = items.get(SAVE_KEY);
     const stored = JSON.parse(text);
-    assert.deepEqual(Object.keys(stored.playerPack), ['kind', 'source']);
-    assert.equal(stored.playerPack.kind, 'wc');
-    assert.ok(stored.teams['643'].squad.every(Array.isArray), 'the Soviet players as tuples');
-    assert.ok(stored.teams['688'].squad.every(entry => !Array.isArray(entry) && entry.gen), 'Yugoslavia\'s generated players whole');
+    assert.deepEqual(stored.playerPack, { kind: 'wc', source: { source: 'wikidata', edition: '1969/70 national team, computed', snapshotDate: '1970-06-22' } });
+    assert.ok(stored.teams['688'].squad.every(Array.isArray), 'the Yugoslav players as tuples');
+    assert.ok(stored.teams['643'].squad.every(entry => !Array.isArray(entry) && entry.sourceInfo.source === 'world-cup'), 'the Soviet players whole');
+    assert.ok(stored.teams['352'].squad.slice(8).every(entry => !Array.isArray(entry) && entry.gen), 'Iceland\'s generated players whole');
     B.clearFootballSetCache();
     gone.add('/football/wc-1970.json');
     const before = calls.length;

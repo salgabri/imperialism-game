@@ -1,7 +1,8 @@
 // A computed national-team season (docs/design/football-years.md, "Computed national-team seasons"): a season between
-// two computed World Cups, every nation whose Wikidata records name eleven players of that season, each rated from its
-// Elo on 1 July of the season's end year by the World Cup seasons' line, its XI the players with the most caps a year,
-// ordered by Ballon d'Or votes and caps, in the data set format the game loads (src/engine/footballSets.js, kind 'nt').
+// two computed World Cups, every nation whose Wikidata records name a player of that season, each rated from its Elo on
+// 1 July of the season's end year by the World Cup seasons' line, its XI the players with the most caps a year (every one
+// of them where they name fewer than eleven), ordered by Ballon d'Or votes and caps, in the data set format the game
+// loads (src/engine/footballSets.js, kind 'nt').
 // No I/O: scripts/build-national-team-seasons.mjs reads the committed facts (scripts/sync-national-team-seasons.mjs) and
 // the manifest, and writes the files. Every constant is the manifest's; nothing is invented: every player is one of
 // Wikidata's for his team that season, and his rating follows from the nation's Elo and the rule.
@@ -10,7 +11,7 @@ import { FOOTBALL_FEDERATIONS } from '../../src/data/footballFederations.js';
 import {
   FOOTBALL_SET_FORMAT, NO_TEAM, contentHash, dayNationResolver, identitiesFor, nationResolver, serializeFootballSet, territoryFor,
 } from '../../src/data/footballSetBuild.js';
-import { elevenRatings, seasonOfYear, strengthOf } from './world-cup-seasons.mjs';
+import { elevenRatings, partialRatings, seasonOfYear, strengthOf } from './football-side-ratings.mjs';
 import { levelOf, levelled, levelsText } from './confederation-levels.mjs';
 
 /** A computed player's `source`, as his record names it. */
@@ -88,6 +89,27 @@ export function pickNationalEleven(pool, xi) {
   return { eleven: [...picked, ...filled], filled };
 }
 
+/**
+ * A nation's side from its pool: the XI (pickNationalEleven) when the pool holds eleven players or more, one of them a
+ * goalkeeper; else the players Wikidata names, so the game's generated players (src/engine/footballNorms.js) take only
+ * the places no source names: a pool of eleven or more without a goalkeeper gives the outfield of an XI (its roles less
+ * the goalkeeper, the goal left empty), a smaller pool every one of its players, each in his first position.
+ * → `{ side: [{ ...player, role }], filled, full }`, full when the side is an XI.
+ */
+export function nationalSide(pool, xi) {
+  const size = Object.values(xi).reduce((sum, n) => sum + n, 0);
+  if (pool.length >= size && pool.some(player => player.positions.includes('GK'))) {
+    const { eleven, filled } = pickNationalEleven(pool, xi);
+    return { side: eleven, filled, full: true };
+  }
+  if (pool.length >= size) {
+    const { GK: _keeper, ...outfield } = xi;
+    const { eleven, filled } = pickNationalEleven(pool, outfield);
+    return { side: eleven, filled, full: false };
+  }
+  return { side: pool.map(player => ({ ...player, role: player.positions[0] })), filled: [], full: false };
+}
+
 /** A player's Ballon d'Or points over the season's two years: `{ [year]: points }` of `votes` (year → Map(qid → points)). */
 export const ballonDorOf = (qid, years, votes) => Object.fromEntries(years.map(y => [y, votes[y]?.get(qid) ?? 0]).filter(([, points]) => points > 0));
 const sumOf = record => Object.values(record).reduce((sum, x) => sum + x, 0);
@@ -119,14 +141,14 @@ Seasons: ${docs.map(doc => doc.version).join(', ')}
 These files are licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0,
 ${ballonDor.licenceUrl}), as the Ballon d'Or tables they are partly derived from ask.
 Their ratings are computed by this project, not a game's: each nation's strength from its Elo on 1 July of the
-season's end year, its eleven the players of its Wikidata records with the most caps a year that season, ordered by
-Ballon d'Or votes and caps (docs/design/football-years.md, "Computed national-team seasons";
-scripts/data/national-team-seasons.json).
+season's end year, its eleven the players of its Wikidata records with the most caps a year that season (all of them
+where they name fewer), ordered by Ballon d'Or votes and caps (docs/design/football-years.md, "Computed national-team
+seasons"; scripts/data/national-team-seasons.json).
 
 Wikidata (${wikidata.url}), ${wikidata.licence} (${wikidata.licenceUrl})
   Read through ${wikidata.endpoint} on ${manifest.retrieved}: ${wikidata.name}.
   Changes: each player's stints reduced to the seasons they cover and his caps a year; each team's players reduced to an
-  eleven, ordered and given a computed rating.
+  eleven at most, ordered and given a computed rating.
 
 Wikipedia (English), by its contributors, ${ballonDor.licence} (${ballonDor.licenceUrl})
   Ballon d'Or voting tables (the votes are France Football's):
@@ -149,21 +171,23 @@ export function nationalTeamsConversion(manifest, elo) {
     + `levels ${levelsText(elo.levels)}, one step ahead, and E′_best the best E′ of the teams active in the four years before `
     + `(${elo.levelledBest.team}, ${elo.levelledBest.elo}); the XI (${roles}) the players of the nation's Wikidata stints covering the season `
     + 'with the most caps a year, ordered by Ballon d\'Or points and caps for the team by then; its k-th player T + D_k, '
-    + `D = ${manifest.profile.map(plus).join(', ')}, rounded so the XI sums to round(11 × T)`;
+    + `D = ${manifest.profile.map(plus).join(', ')}, rounded so the XI sums to round(11 × T); where they name fewer than `
+    + 'eleven, every one of them, or no goalkeeper, the outfield of such an XI, its m players T + D read at m evenly spaced '
+    + 'places and centred, rounded so they sum to round(m × T)';
 }
 
 /**
- * Build one season from the facts (`wikidata`: { teams, players, stints }; `elo`: the season's; `votes`: { [year]:
- * { points } }) and the manifest. Each Wikidata team plays as the game nation its country resolves to that year
- * (dayNationResolver: the Soviet Union, West Germany, Yugoslavia, Czechoslovakia and Zaire are their holders; the
- * manifest's `byYear` names a country's nation where Wikidata keeps one team across two federations); a team whose
- * country has no shape (East Germany, the manifest's `noTeam`) fields no team, nor does a shape the year merges or
- * leaves out, nor a nation with fewer than `least` players with a position, no goalkeeper, or no match in the four
- * years before. A country no game nation answers to stops the build when it has `least` players that season.
- * → { doc, text, audit }
+ * The nations Wikidata's records field in the season ending in `year` (`id` the season's, for errors), from the facts
+ * (`wikidata`: { teams, players, stints }; `elo`: the season's, every team that played in the four years before) and the
+ * manifest. Each Wikidata team plays as the game nation its country resolves to that year (dayNationResolver: the
+ * Soviet Union, West Germany, Yugoslavia, Czechoslovakia and Zaire are their holders; the manifest's `byYear` names a
+ * country's nation where Wikidata keeps one team across two federations); a team whose country has no shape (the
+ * manifest's `noTeam`) fields no team, nor does a shape the year merges or leaves out, nor a nation with no match in the
+ * four years before. A nation fields every player its pool holds (nationalSide), however few. A country no game nation
+ * answers to stops the build when it has `least` players that season.
+ * → `{ entries: [{ nation, team, country, pool, elo }], dropped, countryOf }`
  */
-export function buildNationalTeamSeason({ wikidata, elo, votes }, manifest, season, { federations = FOOTBALL_FEDERATIONS } = {}) {
-  const { year, id } = season;
+export function nationalTeamEntries({ wikidata, elo }, manifest, { id, year }, { federations = FOOTBALL_FEDERATIONS } = {}) {
   const { least } = manifest.selection;
   const { byYear = {}, ...nationNames } = manifest.names.nations;
   const dayResolve = dayNationResolver(nationResolver(nationNames), federations, year);
@@ -171,16 +195,14 @@ export function buildNationalTeamSeason({ wikidata, elo, votes }, manifest, seas
   // the later one in its years; a span with no nation is a team that did not play that season (`why`).
   const spanOf = country => byYear[country]?.find(entry => entry.from <= year && year <= entry.through);
   const resolve = country => {
-    const id = spanOf(country) ? spanOf(country).nation : dayResolve(country);
+    const nation = spanOf(country) ? spanOf(country).nation : dayResolve(country);
     // A nation of the map's earlier years (East Germany, to 1990; South Vietnam, to 1975) has no shape after them.
-    return HISTORIC_NATIONS.includes(id) && year > HISTORIC_THROUGH[id] ? NO_TEAM : id;
+    return HISTORIC_NATIONS.includes(nation) && year > HISTORIC_THROUGH[nation] ? NO_TEAM : nation;
   };
   const plain = territoryFor(federations, year);
   const plainNames = identitiesFor(federations, year);
   const nameOf = nation => plainNames[nation]?.name ?? NATIONS[nation][0];
   const eloOf = new Map(elo.ratings.map(([team, value, rank, confederation]) => [team, { value, rank, confederation }]));
-  const yearVotes = Object.fromEntries(season.ballonDor.map(y => [y, new Map(votes[y]?.points ?? [])]));
-  if (season.ballonDor.some(y => !votes[y])) throw new Error(`${id}: no Ballon d'Or facts for ${season.ballonDor.join(', ')}`);
 
   // Each team's nation this season, or why it has none; then the pools of the nations that take part.
   const named = new Set(wikidata.players.filter(([, name, , , positions]) => name && positions.length).map(([qid]) => qid));
@@ -205,13 +227,85 @@ export function buildNationalTeamSeason({ wikidata, elo, votes }, manifest, seas
     const countries = teams.map(team => countryOf.get(team));
     const results = [...new Set(countries.map(country => manifest.names.results[country] ?? country))];
     if (results.length !== 1) throw new Error(`${id}: ${countries.join(' and ')} are one nation but not one team in the results (${results.join(', ')})`);
-    const why = pool.length < least ? `${pool.length} players with a position`
-      : !pool.some(player => player.positions.includes('GK')) ? 'no goalkeeper'
-        : !eloOf.has(results[0]) ? 'no full international in the four years before' : '';
-    if (why) { dropped.push({ team: countries.join(' / '), qid: teams.join(' '), players: pool.length, why }); continue; }
+    if (!eloOf.has(results[0])) {
+      dropped.push({ team: countries.join(' / '), qid: teams.join(' '), players: pool.length, why: 'no full international in the four years before' });
+      continue;
+    }
     entries.push({ nation, team: teams.join(' '), country: countries.join(' / '), pool, elo: eloOf.get(results[0]) });
   }
   dropped.sort((a, b) => b.players - a.players || (a.team < b.team ? -1 : 1));
+  return { entries, dropped, countryOf };
+}
+
+/**
+ * One nation's side as a season writes it (`entry`: one of nationalTeamEntries'), strongest first: its strength T from
+ * its Elo, levelled by its confederation (`elo`: the season's), by the manifest's line; its side (nationalSide) ordered
+ * by Ballon d'Or points of the `ballonDor` years (`votes`: year → Map(qid → points)) and caps; an XI rated T + D_k
+ * (elevenRatings), a shorter side as the computed fills rate their players (partialRatings), its mean T all the same.
+ * Each player `[name, position, rating, source]`, his source naming him (`wd:Q…`), `edition`, the Elo's day, his team,
+ * its Elo, his place in the side and his stint. → `{ players, order, ratings, strength, level, levelledElo, filled, full }`
+ */
+export function nationalSideOf(entry, { manifest, elo, ballonDor, votes, edition, countryOf, where }) {
+  const level = levelOf(elo.levels, entry.elo.confederation);
+  if (level == null) throw new Error(`${where}: ${entry.country} has no confederation`);
+  const levelledElo = levelled(entry.elo.value, level);
+  const strength = strengthOf(levelledElo, elo.levelledBest.elo, manifest.strength);
+  const { side, filled, full } = nationalSide(entry.pool, manifest.xi);
+  const order = orderNationalEleven(side.map(player => ({ ...player, ballonDor: ballonDorOf(player.qid, ballonDor, votes) })));
+  const ratings = full ? elevenRatings(strength, manifest.profile) : partialRatings(strength, order.length, manifest.profile);
+  const names = order.map(player => player.name);
+  const players = order.map((player, k) => {
+    const shared = names.filter(name => name === player.name).length > 1;
+    const name = shared ? `${player.name} (${player.born ? player.born.slice(0, 4) : player.qid})` : player.name;
+    return [name, listedPosition(player), ratings[k], {
+      id: `wd:${player.qid}`, source: WIKIDATA_SOURCE, edition, snapshotDate: elo.date,
+      url: player.title ? `https://en.wikipedia.org/wiki/${encodeURIComponent(player.title.replace(/ /g, '_'))}` : `https://www.wikidata.org/wiki/${player.qid}`,
+      team: countryOf.get(player.team), teamElo: entry.elo.value, xiRank: k + 1,
+      ...(player.caps != null ? { caps: player.caps } : {}), ...(player.goals != null ? { goals: player.goals } : {}),
+      from: player.from, to: player.to, ...(player.ended ? { toEstimated: true } : {}),
+      ...(Object.keys(player.ballonDor).length ? { ballonDor: player.ballonDor } : {}),
+      ...(player.born ? { dateOfBirth: player.born } : {}),
+    }];
+  });
+  if (new Set(players.map(([name]) => name)).size !== players.length) throw new Error(`${where} ${entry.country}: two players of the XI share a name`);
+  return { players, order, ratings, strength, level, levelledElo, filled, full };
+}
+
+/** A side's lineup as the game picks it (teams.js selectLineup), from its roster tuples. */
+export const sideLineup = players => selectLineup({ sport: 'football', squad: players.map(([name, listed, rating]) => {
+  const [pos, ...others] = listed.split('/');
+  return { name, pos, rating, ...(others.length ? { positions: [pos, ...others] } : {}) };
+}) });
+
+/**
+ * A nation's line in a season's audit: its Elo, level, T and strength, its pool, the side's out-of-position and filled
+ * places, its players (and the places a side short of an XI leaves to generated players).
+ */
+export function sideAudit(entry, sideOf, lineup, { name, strength }) {
+  const { order, players, ratings, filled, full } = sideOf;
+  return {
+    id: entry.nation, name, team: entry.country, qid: entry.team, elo: entry.elo.value, rank: entry.elo.rank,
+    confederation: entry.elo.confederation, level: sideOf.level, levelled: sideOf.levelledElo, T: round2(sideOf.strength), strength,
+    pool: entry.pool.length, ...(full ? {} : { named: players.length }),
+    outOfPosition: lineup.slots.filter(slot => slot.player && slot.outOfPosition).map(slot => `${slot.player.name} (${slot.player.pos} as ${slot.position})`),
+    ...(full ? {} : { empty: lineup.slots.filter(slot => !slot.player).map(slot => slot.position) }),
+    filled: filled.map(player => `${player.name} (${player.positions.join('/')} as ${player.role})`),
+    eleven: order.map((player, k) => `${players[k][0]} ${players[k][1]} ${ratings[k]}${sumOf(player.ballonDor) ? ` BdO ${sumOf(player.ballonDor)}` : ''}`
+      + ` ${player.caps ?? '?'} caps ${player.from}–${player.to} (${round2(player.figure)})`),
+  };
+}
+
+/**
+ * Build one season from the facts (`wikidata`: { teams, players, stints }; `elo`: the season's; `votes`: { [year]:
+ * { points } }) and the manifest: every nation nationalTeamEntries fields, each with its side (nationalSideOf), an XI
+ * where Wikidata names eleven players or more and a goalkeeper, else every player it names.
+ * → { doc, text, audit }
+ */
+export function buildNationalTeamSeason({ wikidata, elo, votes }, manifest, season, { federations = FOOTBALL_FEDERATIONS } = {}) {
+  const { year, id } = season;
+  const yearVotes = Object.fromEntries(season.ballonDor.map(y => [y, new Map(votes[y]?.points ?? [])]));
+  if (season.ballonDor.some(y => !votes[y])) throw new Error(`${id}: no Ballon d'Or facts for ${season.ballonDor.join(', ')}`);
+  const { entries, dropped, countryOf } = nationalTeamEntries({ wikidata, elo }, manifest, season, { federations });
   const fielded = new Set(entries.map(entry => entry.nation));
   const fields = nation => fielded.has(nation);
   const territory = territoryFor(federations, year, { fields });
@@ -222,41 +316,10 @@ export function buildNationalTeamSeason({ wikidata, elo, votes }, manifest, seas
   const nations = {}, nationAudit = [];
   for (const nation of Object.keys(NATIONS).filter(fields)) {
     const entry = entries.find(e => e.nation === nation);
-    const level = levelOf(elo.levels, entry.elo.confederation);
-    if (level == null) throw new Error(`${id}: ${entry.country} has no confederation`);
-    const levelledElo = levelled(entry.elo.value, level);
-    const strength = strengthOf(levelledElo, elo.levelledBest.elo, manifest.strength);
-    const { eleven, filled } = pickNationalEleven(entry.pool, manifest.xi);
-    const order = orderNationalEleven(eleven.map(player => ({ ...player, ballonDor: ballonDorOf(player.qid, season.ballonDor, yearVotes) })));
-    const ratings = elevenRatings(strength, manifest.profile);
-    const names = order.map(player => player.name);
-    const players = order.map((player, k) => {
-      const shared = names.filter(name => name === player.name).length > 1;
-      const name = shared ? `${player.name} (${player.born ? player.born.slice(0, 4) : player.qid})` : player.name;
-      return [name, listedPosition(player), ratings[k], {
-        id: `wd:${player.qid}`, source: WIKIDATA_SOURCE, edition, snapshotDate: elo.date,
-        url: player.title ? `https://en.wikipedia.org/wiki/${encodeURIComponent(player.title.replace(/ /g, '_'))}` : `https://www.wikidata.org/wiki/${player.qid}`,
-        team: countryOf.get(player.team), teamElo: entry.elo.value, xiRank: k + 1,
-        ...(player.caps != null ? { caps: player.caps } : {}), ...(player.goals != null ? { goals: player.goals } : {}),
-        from: player.from, to: player.to, ...(player.ended ? { toEstimated: true } : {}),
-        ...(Object.keys(player.ballonDor).length ? { ballonDor: player.ballonDor } : {}),
-        ...(player.born ? { dateOfBirth: player.born } : {}),
-      }];
-    });
-    if (new Set(players.map(([name]) => name)).size !== players.length) throw new Error(`${id} ${entry.country}: two players of the XI share a name`);
-    const lineup = selectLineup({ sport: 'football', squad: players.map(([name, listed, rating]) => {
-      const [pos, ...others] = listed.split('/');
-      return { name, pos, rating, ...(others.length ? { positions: [pos, ...others] } : {}) };
-    }) });
-    nations[nation] = [Math.round(lineup.rating), entry.pool.length, players];
-    nationAudit.push({
-      id: nation, name: identities[nation]?.name ?? NATIONS[nation][0], team: entry.country, qid: entry.team, elo: entry.elo.value, rank: entry.elo.rank,
-      confederation: entry.elo.confederation, level, levelled: levelledElo, T: round2(strength), strength: nations[nation][0], pool: entry.pool.length,
-      outOfPosition: lineup.slots.filter(slot => slot.outOfPosition).map(slot => `${slot.player.name} (${slot.player.pos} as ${slot.position})`),
-      filled: filled.map(player => `${player.name} (${player.positions.join('/')} as ${player.role})`),
-      eleven: order.map((player, k) => `${players[k][0]} ${players[k][1]} ${ratings[k]}${sumOf(player.ballonDor) ? ` BdO ${sumOf(player.ballonDor)}` : ''}`
-        + ` ${player.caps ?? '?'} caps ${player.from}–${player.to} (${round2(player.figure)})`),
-    });
+    const sideOf = nationalSideOf(entry, { manifest, elo, ballonDor: season.ballonDor, votes: yearVotes, edition, countryOf, where: id });
+    const lineup = sideLineup(sideOf.players);
+    nations[nation] = [Math.round(lineup.rating), entry.pool.length, sideOf.players];
+    nationAudit.push(sideAudit(entry, sideOf, lineup, { name: identities[nation]?.name ?? NATIONS[nation][0], strength: nations[nation][0] }));
   }
   if (nationAudit.length < 2) throw new Error(`${id}: ${nationAudit.length} nations field a team`);
   const all = nationAudit.flatMap(entry => nations[entry.id][2].map(([, , rating]) => ({ T: entry.T, rating })));
@@ -265,7 +328,7 @@ export function buildNationalTeamSeason({ wikidata, elo, votes }, manifest, seas
   const withinVariance = meanOf(all.map(x => (x.rating - x.T) ** 2));
   const coverage = {
     players: all.length, nations: entries.length,
-    completeXIs: nationAudit.filter(entry => !entry.outOfPosition.length).length, clubs: 0, leagues: 0,
+    completeXIs: nationAudit.filter(entry => entry.named === undefined && !entry.outOfPosition.length).length, clubs: 0, leagues: 0,
   };
   const { wikidata: wd, results, ballonDor } = manifest.sources;
   const doc = {

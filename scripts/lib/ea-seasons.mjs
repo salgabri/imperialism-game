@@ -2,9 +2,10 @@
 // becomes that season's national squads, top-flight clubs and territory, in the data set format the game loads
 // (src/engine/footballSets.js, kind 'ea'). No I/O here: scripts/build-ea-seasons.mjs reads the sources and writes the
 // files, and tests build seasons from invented rows. Every EA player written is EA's own record, rating unchanged. A
-// nation with fewer than eleven natural players keeps the ones it has; given the computed fills' facts (`fill`), one that
-// fields a side has the places EA leaves empty filled by players capped for it that season, rated from its Elo and
-// marked as estimates (scripts/lib/football-fills.mjs).
+// nation with fewer than eleven natural players keeps the ones it has; given the computed fills' facts (`fill`), a nation
+// of the day has the places EA leaves empty filled by players capped for it that season, and given the Update Team's
+// database of the season (`named`), the places still empty by players it records for the nation, each rated from its
+// Elo and marked as an estimate (scripts/lib/football-fills.mjs).
 //
 // buildEaSeason reads the FIFA 15 – EA FC 24 export, buildSnapshotEaSeason the committed EA FC 26 snapshot and
 // scripts/lib/ea-legacy-seasons.mjs joins the FIFA 07 – FIFA 14 sources. All hand their players to assembleEaSeason,
@@ -168,11 +169,12 @@ export function buildSnapshotEaSeason(players, { id, fifaVersion, edition, updat
  * Europe's first divisions). The season is `{ id, year, edition, update, source, federations }`, plus `auditExtra` (fields
  * the audit adds after the snapshot date), `everyLeague` (stop, not warn, on one of the seven big leagues left with no
  * club), `noClubs` (a season with nations only, so a league with no club is no news), `fill` (the computed fills'
- * facts for the season: `{ elo, wikidata, manifest }`, scripts/lib/football-fills.mjs fillSeason) and `field` (the
- * season's field by results, scripts/lib/europe-field.mjs resultsField). The season keeps Europe's strongest TOP_CLUBS
+ * facts for the season: `{ elo, wikidata, manifest }`, scripts/lib/football-fills.mjs fillSeason), `named` (the Update
+ * Team's database of the season, its players by nation: scripts/lib/update-team-fill.mjs updateTeamNations) and `field`
+ * (the season's field by results, scripts/lib/europe-field.mjs resultsField). The season keeps Europe's strongest TOP_CLUBS
  * clubs: by results where `field` is given, else by the ratings of their XIs. Returns `{ doc, text, audit, warnings }`.
  */
-export function assembleEaSeason(records, { id, year, edition, update, source, federations = FOOTBALL_FEDERATIONS, auditExtra = {}, everyLeague = false, noClubs = false, fill = null, field = null }) {
+export function assembleEaSeason(records, { id, year, edition, update, source, federations = FOOTBALL_FEDERATIONS, auditExtra = {}, everyLeague = false, noClubs = false, fill = null, named = null, field = null }) {
   const warnings = [];
   const warn = message => warnings.push(message);
   const { players, noTeam } = eaPlayersOf(records, { edition, source });
@@ -180,10 +182,11 @@ export function assembleEaSeason(records, { id, year, edition, update, source, f
   const pools = new Map();
   for (const player of players) if (player.nationId) (pools.get(player.nationId) || pools.set(player.nationId, []).get(player.nationId)).push(player);
   const nations = {}, nationAudit = [], picks = {};
-  // Tonga, Samoa and the Cook Islands are listed only when the edition rates a player of theirs, and no edition does:
-  // without them a season plays as on the map it was built for, where they field no team (src/engine/footballSets.js),
-  // and every season rebuilds byte for byte.
-  const islands = PACIFIC_ISLANDS.some(nation => pools.get(nation)?.length);
+  // Tonga, Samoa and the Cook Islands are listed only when the edition rates a player of theirs, as none does, or when the
+  // fill completes the season's nations: the one scale fields them (src/engine/footballNorms.js), and Wikidata and the
+  // Update Team's databases name their players. Without them a season plays as on the map it was built for, where they
+  // field no team (src/engine/footballSets.js).
+  const islands = !!fill || PACIFIC_ISLANDS.some(nation => pools.get(nation)?.length);
   for (const [nation, rec] of Object.entries(NATIONS)) {
     if (!islands && PACIFIC_ISLANDS.includes(nation)) continue;
     // East Germany is no EA nation: a nation of the map's earlier years is listed only with players of its own.
@@ -198,13 +201,14 @@ export function assembleEaSeason(records, { id, year, edition, update, source, f
   }
   let fillSource = null, fillAudit = null;
   if (fill) {
-    const filled = fillSeason({ nations: picks, players, fill: { ...fill, year, season: seasonOf(year) }, federations });
+    const filled = fillSeason({ nations: picks, players, fill: { ...fill, year, season: seasonOf(year) }, named, federations });
     for (const [nation, { players: list, strength, added }] of filled.squads) {
       nations[nation] = [Math.round(strength), nations[nation][1] + added, list];
       const row = nationAudit.find(entry => entry.id === nation);
       const lineup = selectLineup({ sport: 'football', squad: list.map(expandListed) });
+      // A nation EA fields no side of keeps every EA player, so one may list more than an XI.
       Object.assign(row, { players: list.length, strength: nations[nation][0], computed: added,
-        naturalLineup: list.length === CLUB_SIZE && lineup.slots.every(slot => slot.player && !slot.outOfPosition) });
+        naturalLineup: list.length >= CLUB_SIZE && lineup.slots.every(slot => slot.player && !slot.outOfPosition) });
     }
     if (filled.squads.size) fillSource = filled.source;
     fillAudit = filled.audit;

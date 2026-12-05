@@ -178,7 +178,9 @@ test('a computed season\'s checkpoint packs its players by the source they share
   assert.deepEqual(stored.playerPack, { kind: 'nt', source: { source: 'wikidata', edition: '1971/72 national team, computed', snapshotDate: '1972-07-01' } });
   assert.ok(stored.teams['528'].squad.every(Array.isArray) && stored.teams['276'].squad.every(Array.isArray), 'the computed players as tuples');
   assert.deepEqual(stored.teams['528'].squad.at(-1)[4], { from: 'FRG', fromId: '276', joined: 1, claimGain: 0.4 }, 'the transfer\'s extras ride along');
-  assert.ok(stored.teams['008'].squad.every(player => !Array.isArray(player) && player.gen === true), 'Albania\'s generated players whole');
+  const albania = stored.teams['008'].squad;
+  assert.ok(albania.filter(Array.isArray).length === 8 && albania.filter(player => !Array.isArray(player)).every(player => player.gen === true),
+    'Albania\'s eight Wikidata players packed, its generated players whole');
   assert.ok(Array.isArray(stored.history[0].result.player));
   assert.ok(text.length * 1.4 < JSON.stringify(snapshot).length, `${text.length} packed vs ${JSON.stringify(snapshot).length} full`);
   const restored = parseCampaign(text);

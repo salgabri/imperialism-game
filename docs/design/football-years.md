@@ -781,11 +781,55 @@ as the roster audit's `npm run validate:football-elo` scores it (on the unmerged
 reaches far fewer nations after 2015: Wikidata's dated national-team records thin out there (a cliff after 2015/16 in
 the stints that have a start), and the goalkeeper is the place it most often cannot fill.
 
-How a season is filled (`scripts/lib/football-fills.mjs`, called by `assembleEaSeason` with the season's facts):
+**Every nation's places (2026-12-05).** Once the one scale fielded every nation of its day ([Every nation, one
+scale](#every-nation-one-scale)), the places EA's players leave went to generated players wherever the fill did not
+reach: every nation EA rates too thinly to field a side, and every place Wikidata names nobody for. The coordinating
+session asked for real players wherever a source names them, so the fill now takes every nation of the day with an Elo,
+and a second source: from 2007/08, the CM 01/02 Update Team's database of the season, the one its country maps and the
+clubs EA lacks already come from (its use for national players is by the user's choice of 2026-12-05:
+[football-year-permissions.md](football-year-permissions.md)). Nothing an EA season held before changed: no player lost
+or re-rated, Wikidata's players of the first fill all kept.
 
-- **Who is short.** A nation the season fields (its EA players hold at least half the lineup, `fieldsRealSide`'s rule),
-  that takes part that year, has an Elo, and whose EA players do not make a natural XI. A nation EA rates too thinly to
-  field stays out: the fill completes sides, it does not make new ones.
+| Season | Nations filled (of them EA fields none) | Wikidata's players | The database's players | Nations with eleven named, before → after | Generated starters, before → after |
+| --- | --- | --- | --- | --- | --- |
+| 2025/26 EA FC 26 | 81 (63) | 35 | 638 | 96 → 175 | 671 → 0 |
+| 2024/25 EA FC 25 | 88 (70) | 75 | 644 | 94 → 175 | 710 → 0 |
+| 2023/24 EA FC 24 | 82 (67) | 74 | 613 | 96 → 173 | 677 → 0 |
+| 2022/23 FIFA 23 | 85 (67) | 81 | 626 | 100 → 176 | 699 → 0 |
+| 2021/22 FIFA 22 | 87 (68) | 93 | 619 | 94 → 175 | 695 → 0 |
+| 2020/21 FIFA 21 | 90 (69) | 98 | 620 | 93 → 175 | 700 → 0 |
+| 2019/20 FIFA 20 | 91 (71) | 104 | 638 | 92 → 175 | 727 → 0 |
+| 2018/19 FIFA 19 | 89 (75) | 136 | 618 | 92 → 175 | 746 → 1 |
+| 2017/18 FIFA 18 | 92 (72) | 127 | 622 | 97 → 174 | 722 → 11 |
+| 2016/17 FIFA 17 | 96 (74) | 188 | 578 | 93 → 174 | 748 → 12 |
+| 2015/16 FIFA 16 | 95 (75) | 432 | 347 | 97 → 174 | 746 → 11 |
+| 2014/15 FIFA 15 | 97 (78) | 551 | 259 | 96 → 172 | 770 → 21 |
+| 2013/14 FIFA 14 | 106 (81) | 578 | 262 | 94 → 172 | 798 → 21 |
+| 2012/13 FIFA 13 | 106 (81) | 696 | 174 | 94 → 173 | 796 → 9 |
+| 2011/12 FIFA 12 | 104 (85) | 785 | 95 | 89 → 172 | 840 → 9 |
+| 2010/11 FIFA 11 | 108 (89) | 820 | 76 | 84 → 166 | 882 → 30 |
+| 2009/10 FIFA 10 | 112 (88) | 786 | 98 | 84 → 161 | 881 → 63 |
+| 2008/09 FIFA 09 | 124 (87) | 870 | 82 | 86 → 165 | 887 → 41 |
+| 2007/08 FIFA 08 | 123 (89) | 921 | 50 | 84 → 163 | 911 → 51 |
+| 2006/07 FIFA 07 | 120 (92) | 941 | — | 80 → 148 | 948 → 133 |
+| 2005/06 FIFA 06 | 117 (95) | 856 | — | 76 → 138 | 967 → 208 |
+| 2004/05 FIFA 05 | 114 (91) | 828 | — | 78 → 136 | 945 → 205 |
+
+2,207 nation-seasons are filled (1,727 of nations EA fields no side of) with 17,734 players: 10,075 of Wikidata's (1,057
+of them the first fill's) and 7,659 of the databases'. Generated starters fall from 17,466 to 826 over the 22 seasons;
+the generated starters and full XIs are `docs/design/football-norms-audit.json`'s, before (main at `a5090145`) and
+after. The databases name enough for every nation that played from 2018/19 on; before 2007/08 Wikidata is the only
+source, and its records thin out in the small nations. The one scale's fit now rests on all but a few nations of a
+season, whose order agrees with Elo at 0.94–0.97 (0.82–0.91 before), as the fill rates its players from Elo.
+
+How a season is filled (`scripts/lib/football-fills.mjs`, called by `assembleEaSeason` with the season's facts and,
+from 2007/08, the Update Team's database of the season):
+
+- **Who is short.** A nation of the day (taking part that year) with an Elo whose EA players do not make a natural XI,
+  whether or not they field a side (`fieldsRealSide`'s rule); until 2026-12-05 only a nation they field, as the fill
+  completed sides and made none. A nation EA fields no side of keeps every EA player, and one a capped player of his
+  position displaces is listed beyond the XI (19 over the 22 seasons). Tonga, Samoa and the Cook Islands, whom no
+  edition rates, are listed in every filled season so the fill can name their players (below).
 - **Candidates.** The players of the nation's teams with a Wikidata stint (P54) covering the season's end year or the
   year before, each with his caps a year, halved when the stint covers only one of the two (the computed national-team
   seasons' figure, `seasonPools`). A stint Wikidata has not closed ends as its caps would run out at 8 a year; one with
@@ -798,14 +842,29 @@ How a season is filled (`scripts/lib/football-fills.mjs`, called by `assembleEaS
   it in 2014/15 to 2021/22). Nobody EA rates in that edition is a candidate: one
   born the same day with a name word in common, or whose name agrees (`namesAgree`) and who plays for the same nation
   or was born the same year, is EA's player already. Serbia and Montenegro, a team of its own on Wikidata, plays as
-  Serbia's shape (688).
+  Serbia's shape (688). A label the roster audit calls damaged (`nameDamaged`: three of the 22,222, such as "Siёvush
+  Asrori", a Cyrillic letter inside a Latin name) gives way to the title of the player's English Wikipedia article, less
+  its disambiguation ("Siyovush Asrorov"); with no article he would be left out.
 - **The XI.** A natural 4-4-2. EA's natural part stays (the squad pick's own: the most players in natural positions,
   then the highest ratings); each role it leaves short takes the candidates of that position, the most caps a year
   first (then caps for the nation by the season's end, then the lower Wikidata id). A place still empty keeps EA's own
   player out of position, as the unfilled squad had him, and only then takes a candidate out of position. So an EA
   player who played out of position gives his place to a capped player of that position: 427 over the 22 seasons, the
   formation's surplus (a third forward, a fifth midfielder, a second goalkeeper), among them Paolo Guerrero for Peru
-  and Amr Zaki for Egypt in 2008/09. A squad stays at most eleven, as every EA season's does.
+  and Amr Zaki for Egypt in 2008/09. A squad stays at most eleven, as every EA season's does, but for a nation EA
+  fields no side of, whose displaced players stay on the bench.
+- **The Update Team's players** (from 2007/08). The places still empty go to the players the CM 01/02 Update Team's
+  database of the season records for the nation (`scripts/lib/update-team-fill.mjs` `updateTeamNations`): the most caps
+  there first, then the database's rating, then the lower staff id; each role still short takes players of its
+  position (GK, then DF, MF and FW), and a place left after that the next player out of position (`placeCandidates`).
+  Nobody EA rates in the edition is a candidate, nor anyone Wikidata adds to any nation of the season (the person rule
+  above, on his name and his full name): Wikidata's players are chosen for every nation first. Nor is one under 14 or
+  over 45 when the season starts (2023/24's database has a Djibouti player born in 1973), one whose name the roster
+  audit calls damaged (`nameDamaged`, as for Wikidata's labels), or a second record of one person (born the same day under
+  agreeing names, or under agreeing full names in the same year: Gathouch Panom at two Ethiopian clubs); Bhutan's two
+  Dorjis, born ten months apart, stay two. A nation's list keeps its 120 strongest claims, and the build stops if a
+  nation would read past them. The database's rating only orders players with equal caps: the ratings are the Elo's,
+  as Wikidata's are.
 - **Target.** T = L − 3.2 × (E′_best − E′) / 100: E′ the nation's World Football Elo on the season's ratings date (EA's
   roster date, `ratingsDate` where the season has one: the date the gate reads, D_Y), computed by
   `scripts/lib/football-elo.mjs` from martj42's results at the computed seasons' pinned commit, plus its
@@ -822,7 +881,9 @@ How a season is filled (`scripts/lib/football-fills.mjs`, called by `assembleEaS
   can be: one place beside ten EA players far below the line would otherwise ask 99 of its player (Ivan Ivanov for
   Bulgaria in 2008/09), and far above it 36 (Algeria's keeper). The hold binds in 292 of the 400 filled nations, 221 of
   them because EA's own players sit below the line; filled XIs end a median 1.5 points below T (quartiles −3.6 and
-  −0.1), from 7.9 before (297, 222, and −4.0 to 0.0 before the confederation levels).
+  −0.1), from 7.9 before (297, 222, and −4.0 to 0.0 before the confederation levels). Each source's players are rated
+  in turn by this rule: Wikidata's against EA's, then the database's against both, so the side so far sums to
+  round(n × T), n its players.
 - **Marking.** A computed player is `[name, position, rating, source]` beside EA's tuples: his source names him
   (`wd:Q…`, linked to his English Wikipedia article, else his Wikidata item), `source: 'estimate'`, `league:
   'International football'` (src/data/estimates.js gives the words: "Estimated rating: EA rated too few of this nation's
@@ -831,14 +892,24 @@ How a season is filled (`scripts/lib/football-fills.mjs`, called by `assembleEaS
   ("2008/09 national team, computed"), his team, its Elo and the day, and his stint (`from`, `to`, `caps`, `goals`,
   `toEstimated` where the end is the rule's). The season gains `fill`, beside EA's `source` (which its country maps
   credit unchanged): `method: 'computed'`, `rawScale: 'Elo'`, the day, the rule with its constants and L
-  (`conversion`), and the pinned answers and results. `coverage.computed` counts the players. The loader
-  (`validateFootballSet`) takes a computed player only in a men's EA season's nation, with `fill` present, and only with
-  every field above; saves keep him whole, as the computed seasons' players are.
+  (`conversion`), and the pinned answers and results. `coverage.computed` counts the players. A player the Update
+  Team's database names is `cm:<staff id>`, linked to the database's page, with his nation as the database names it
+  (`team`), its Elo and day, his caps there and, where the database gives them, his full name, club and date of birth;
+  the season's `fill.database` credits the database as its country maps do, and his tooltip says his rating "comes from
+  his caps in the CM 01/02 Update Team's database of that season and its World Football Elo, levelled across
+  confederations". The loader (`validateFootballSet`) takes a computed player only in a men's EA season's nation, with
+  `fill` present, and only with every field above (a `cm:` player only with `fill.database` and its url). Saves pack
+  them beside EA's tuples under `playerPack.estimates` (`[name, positions, rating, the rest of the source]`, their
+  source, edition, league and day shared): with them whole, a FIFA 08 world campaign (971 of them) passed the 700k
+  checkpoint budget by mid-campaign (701k); packed, it peaks at 679k (FIFA 07 669k, EA FC 26 652k, FIFA 05 634k).
 
-Tonga, Samoa and the Cook Islands, the other gap computed-ratings.md lists, stay out. The built-in season fields every
-nation but them, and the method would field them where caps give eleven with a goalkeeper; but Wikidata holds 150
-memberships of their three national teams in all, and none starts after 2015 (asked of QLever on 2026-11-17, dated or
-not). The EA seasons field none of them either, having no player of theirs, and the fill makes no new sides.
+Tonga, Samoa and the Cook Islands, the other gap computed-ratings.md lists, stayed out until 2026-12-05: no edition
+rates a player of theirs, and Wikidata holds 150 memberships of their three national teams in all, none starting after
+2015 (asked of QLever on 2026-11-17, dated or not). The one scale fields them in every season they played in the four
+years before, so every filled season lists them now: Wikidata names 2 to 9 of each in 2004/05 to 2006/07, and from
+2007/08 Wikidata and the Update Team's databases (5 to 75 players of each a season, Tonga's of 2007/08 to 2010/11 all
+midfielders) name an XI of each in every season it plays. Each sits out the seasons with no match in the four years
+before, as any nation does: the Cook Islands 2019/20 to 2021/22, Tonga and Samoa 2023/24.
 
 Sources:
 
@@ -847,29 +918,42 @@ Sources:
 | Wikidata, through QLever (`https://qlever.dev/api/wikidata`) | five answers by SHA-256, saved 2026-11-17 (22:36–22:40 UTC, a minute apart, and the players' sex or gender at 23:44) | The men's national teams (instances of Q135408445); every membership (P54) that began in 1970 or later and ended in 2003 or later or has no end, with start, end, caps and goals; the players' names, births, English Wikipedia articles, positions (P413) and sex or gender (P21) | CC0 1.0 |
 | [martj42/international_results](https://github.com/martj42/international_results), `results.csv` | the computed seasons' commit `b0948cb` | Every men's full international to 2026-10-06, for the Elo | CC0-1.0 |
 | eloratings.net's yearly tables | not pinned; the cached copies the roster audit and the gate read | The before and after check above only, never an input | none stated |
+| The CM 01/02 Update Team's databases, 2007/08 to 2025/26 (`scripts/data/cm0102-updates.json`, `data-src/cm0102/<release>/`) | each table by size and SHA-256, the country maps' pins | The players each records for a nation: name, full name, positions, caps, club and date of birth (its rating only orders equal caps) | none stated; credited to the Update Team by the user's choice ([football-year-permissions.md](football-year-permissions.md)) |
 
-Both inputs are CC0, so the season files need no attribution beyond their own credits.
+Wikidata and the results are CC0, so the season files need no attribution for them beyond their own credits; the
+databases' players are credited to the Update Team in each season's `fill.database`, as its country maps credit them.
 
 ```bash
 npm run sync:football-fills -- --fetch   # download what data-src/wikidata-football-fills/ lacks (QLever a minute apart), then sync
 npm run sync:football-fills -- --pin     # record the SHA-256 of each answer after a deliberate new download
 npm run sync:football-fills              # data-src/ → scripts/data/football-fills/{wikidata,elo}.json (--check compares)
 npm run build:ea-seasons                 # reads the facts, fills each season, writes it (--check)
+npm run build:football-norms             # then the seasons' one-scale lines, which a rebuilt season needs
 ```
+
+`build:ea-seasons` reads the Update Team's databases from `data-src/cm0102/` (or `--cm-data=<a data-src>`), as the
+seasons' country maps do; without them it cannot rebuild the seasons of 2007/08 on.
 
 - `scripts/data/football-fills.json`: the manifest (the queries and pins, the constants, equal by test to the computed
   national-team seasons' where they share them, the four position items they lack, the rule, and every season with its
   ratings date: the EA seasons and the built-in's, kept for the islands).
 - `scripts/data/football-fills/wikidata.json`: the teams, players and stints of 2004–2027 (CC0); `elo.json` each
-  season's Elo of every team active then, with its confederation, and the season's confederation levels. The build
-  reads only these and the manifest, so it rebuilds offline.
-- `docs/design/football-seasons-audit.json`: per season `fill` with L, the full XIs it rests on, and per short nation its
-  Elo, T, strength before and after, the players added (rating, caps, stint, figure), the EA players who lost their
-  place, the hold, the places still out of position or empty, and why a nation could not be filled.
+  season's Elo of every team active then, with its confederation, and the season's confederation levels. Beside the
+  databases, the build reads only these and the manifest.
+- `scripts/lib/update-team-fill.mjs`: the database's players by nation (`updateTeamNations`, `sameRecord`), read with
+  every player (`buildFootballSet`'s `everyPlayer`, which keeps each one's caps).
+- `docs/design/football-seasons-audit.json`: per season `fill` with L, the full XIs it rests on, the database and how
+  many players it gave (`named`), and per short nation its Elo, T, strength before and after, the players added
+  (Wikidata's: rating, caps, stint, figure; the database's, `named`: rating, caps, its own rating), the EA players who
+  lost their place or were benched, each hold, the places still out of position or empty, those the database's players
+  left out and why (`namedLeftOut`: age, EA's, Wikidata's), `fielded: false` for a nation EA fields no side of, and why
+  a nation could not be filled.
 - `scripts/football-fills.test.mjs`: the rule on invented players, the constants and dates, every computed player
-  against the facts (capped that season for that nation, listed once, no EA player of the season, within his hold),
-  FIFA 05–09 with no fielded XI under eleven, the loader's refusals, a 2008/09 campaign that shows Egypt's computed
-  players as estimates and saves and resumes them, the facts rebuilt byte for byte where data-src/ has the answers.
+  against the facts (Wikidata's capped that season for that nation; the database's in its database, of age, no one
+  Wikidata adds; each listed once, no EA player of the season, within his hold), the database's order, records and
+  places on invented players, every filled nation fielding on the one scale with every real player kept, the loader's
+  refusals, the tooltip's words, a 2008/09 campaign that shows Egypt's computed players as estimates and saves, packs
+  and resumes them, the facts rebuilt byte for byte where data-src/ has the answers.
 
 The roster audit (`npm run audit:rosters`, [roster-audit.md](roster-audit.md)) finds no error in the filled seasons;
 its lineup gaps fall from 709 to 444, and five computed players are among its unusual ages (under 16 or over 40 when
@@ -877,12 +961,18 @@ the season starts: Roman Berezovsky, Armenia's keeper at 41 in 2016/17, and Vinc
 2015/16, as they played). `npm run validate:football-elo` rescored football-elo-agreement.json from the same cached
 tables: the 35 seasons' median rises from 0.852 to 0.869, and FIFA 11 (0.805) is now the lowest. The confederation
 levels of 2026-11-21 moved the filled seasons' figures by −0.004 to +0.001 (the table shows them; the median 0.8686 →
-0.8688, FIFA 11 0.804).
+0.8688, FIFA 11 0.804). The 2026-12-05 fill keeps it at no error: on its way it caught a Djibouti player of a
+database born in 1973 and Gathouch Panom stored twice, whom the database stage now leaves out or keeps once, and
+Wikidata's "Siёvush Asrori", now named by his article; its new warnings are islanders' ages (Tonga's debutants of 14
+and 15, a few players of 41) and short sides.
 
 The gate (`npm run validate:football`) scores the 2025/26 file, EA FC 26: its four filled nations take it from 0.8457
 to 0.8577 against Elo (still below the 0.90 bar it failed before) and its forecast log loss from 0.9169 to 0.9077
 (0.9079 since the confederation levels, rescored 2026-11-21 from the gate's own Elo tables of 2026-11-10). The
-built-in season is unchanged (0.9291, pass).
+built-in season is unchanged (0.9291, pass). With every nation's places named (2026-12-05), EA FC 26 fields 175
+nations of its own players in the gate's build check (112 before) and passes both gates: Spearman 0.9355 [0.9033,
+0.9567] on 174 gate nations against Elo, and a forecast log loss of 0.8705 against Elo's 0.8653 (the margin 0.0239),
+rescored offline from the same Elo tables (`node scripts/football-validate.mjs --offline --elo-dir=<a copy>`).
 
 ## Seasons before FIFA 05
 
@@ -1662,7 +1752,20 @@ CC BY-SA asks for and licenses the season files under it.
   (`fields`): a federation of the day holds its members' land only where it is a
   finalist (the Soviet Union in 1969/70 holds Ukraine and the Baltic states;
   Yugoslavia, not a finalist, holds nothing, and its republics are neutral), and
-  plays under its name and flag. A nation that is not a finalist fields no team.
+  plays under its name and flag. A nation that is not a finalist fields no team,
+  unless Wikidata names its players (next point; the territory is drawn with them
+  fielding too).
+- **Other nations** (since 2026-12-05, `otherNationsOf`). Every nation of the day
+  that played in the four years before and is no finalist is listed with the
+  players Wikidata's caps name for it that season, by the computed national-team
+  seasons' pool, XI, order and ratings: an XI where they name eleven or more with a
+  goalkeeper, else every one of them, its strength from its Elo on the finalists'
+  day (`scripts/data/football-norms/elo.json`). A finalist's squad player is none
+  of theirs. From 57 nations in 1961/62 to 111 in 1993/94 (369 to 917 players), 23
+  to 67 of them with an XI; generated starters, as the one scale plays a season,
+  fall from 10,373 to 5,290 over the nine World Cups (1993/94: 1,452 to 550). The
+  finalists' XIs are unchanged; `public/football/ATTRIBUTION-world-cup.txt` credits
+  Wikidata.
 - **Theatres** follow the existing rule: the world, and a continent with four
   finalists of its own (South America in all but 1969/70 and 1977/78, which have
   three). Never the Elite 32.
@@ -1827,9 +1930,13 @@ England, Masopust for Czechoslovakia.
 They field far more nations than the World Cups (37 to 81 against 15 to 24), so
 they offer the Elite 32 and, from 1966/67, more continents. East Germany fields its
 side in every one up to 1988/89, on its own land of the day. The table gives the seasons
-as stored: as the game plays them since 2026-12-04, every nation of the day that played
+as stored until 2026-12-05: as the game plays them since 2026-12-04, every nation of the day that played
 fields a side (81 in 1960/61, 146 in 1992/93) and every continent is a theatre ([Every
-nation, one scale](#every-nation-one-scale)).
+nation, one scale](#every-nation-one-scale)). Since 2026-12-05 a season also lists the
+nations Wikidata names one to ten players of, or eleven with no goalkeeper, with those
+players (below): 69 nations in 1960/61 to 126 in 1992/93, 30 to 46 of them short of an
+XI, so generated starters fall from 18,469 to 14,650 over the 25 seasons (1992/93: 715
+to 543).
 
 ### Sources
 
@@ -1837,7 +1944,7 @@ nation, one scale](#every-nation-one-scale)).
 | --- | --- | --- | --- |
 | Wikidata, through QLever (`https://qlever.dev/api/wikidata`) | four answers by SHA-256, saved 2026-11-13 | The men's national teams (instances of Q135408445); their players' memberships (P54) with start (P580), end (P582), matches played (P1350) and goals (P1351); the players' names, dates of birth, English Wikipedia articles and positions (P413) | CC0 1.0 |
 | [martj42/international_results](https://github.com/martj42/international_results), `results.csv` | the World Cup seasons' commit `b0948cb` | Every men's full international to 1993, for the Elo | CC0-1.0 |
-| English Wikipedia, "<year> Ballon d'Or" | 34 revisions, 1960–1993 (the World Cup seasons' 17, 16 saved 2026-11-13 and 1960's saved 2026-11-14) | The voting tables: points per player | CC BY-SA 4.0 (the votes are France Football's) |
+| English Wikipedia, "<year> Ballon d'Or" | 35 revisions, 1960–1994 (the World Cup seasons' 18, 16 saved 2026-11-13 and 1960's saved 2026-11-14; 1994's, for the World Cup's other nations of 1993/94) | The voting tables: points per player | CC BY-SA 4.0 (the votes are France Football's) |
 
 The Wikidata Query Service and Wikidata's API are disallowed for every agent by
 their robots.txt, so the queries go to QLever (no robots.txt), one at a time a
@@ -1892,12 +1999,18 @@ the credits and licenses the season files under CC BY-SA 4.0.
   Salvador from 1988, in its XI from 1988/89 to 1992/93 (Raúl Díaz Arce takes his
   place); Rusdi Suparman (born 1973) for Malaysia from 1986, in its 1986/87 XI; and
   Antoine Tassy (born 1924), Haiti's coach, as its player from 1965 to 1976, in its
-  1970/71 XI. Without him Haiti names 10 players for 1970/71 and fields no team.
-- **Who fields a team.** A nation whose pool holds 11 players or more, one a
-  goalkeeper, that played a full international in the four years before (so it has
-  an Elo), and whose shape takes part that year. The rest are listed with why in
-  the audit (`dropped`): from 1966/67 on, Ghana, Indonesia, Guatemala and Panama
-  among those with players but no goalkeeper on Wikidata.
+  1970/71 XI. Without him Haiti names 10 players for 1970/71: it fielded no team until 2026-12-05, and now fields
+  those ten (below).
+- **Who fields a team.** A nation whose pool holds a player, that played a full
+  international in the four years before (so it has an Elo), and whose shape takes
+  part that year: its XI where the pool holds 11 players or more, one a goalkeeper;
+  else every player of the pool, each in his first position, or where eleven or more
+  have no goalkeeper the outfield of an XI (`nationalSide`), so the game's generated
+  players take only the places no record names. Until 2026-12-05 only an XI fielded
+  (the manifest's `selection.least` was 11), and the rest were listed as dropped:
+  from 1966/67 on, Ghana, Indonesia, Guatemala and Panama among those with players
+  but no goalkeeper on Wikidata. The audit (`dropped`) still lists why a team fields
+  no side.
 - **Strength.** The World Cup seasons' line: T = 87 − 3.2 × (E′_best − E′) / 100, E′
   the nation's Elo on 1 July of the season's end year (every match up to 30 June,
   the federations' cutoff) plus its confederation's level on that day
@@ -1913,7 +2026,9 @@ the credits and licenses the season files under CC BY-SA 4.0.
   then the player's caps for the nation by the season's end (each stint's caps
   spread evenly over its years, so a newcomer of that season ranks below the
   regulars who would outlast him), then the figure. The k-th player is T + D_k with
-  the World Cup seasons' profile and rounding. A vote is a player's by its article
+  the World Cup seasons' profile and rounding; a side of m short of an XI is T + D
+  read at m evenly spaced places, rounded so it sums to round(m × T)
+  (`partialRatings`, as the computed fills rate their players). A vote is a player's by its article
   (his English Wikipedia sitelink), else by one of three pinned redirects (Jef
   Jurion, Fedor Cherenkov, Harald Schumacher), else by his name within the
   nation's players of that year: of 32 years' votes, two stay unmatched (Joaquín
@@ -1978,7 +2093,7 @@ npm run build:national-team-seasons             # facts → public/football/nt-<
   no side and why, and the Ballon d'Or votes matched to no player.
 - The loader (`KINDS.nt`, `validateNationalTeamSeason` in
   `src/engine/footballSets.js`) refuses a season whose source does not say it is
-  computed, a nation without eleven players or out of order, a player whose source
+  computed, a nation with no player or more than eleven, or out of order, a player whose source
   does not name him, his team, its Elo, his place and a stint covering the season,
   any club, and a holder that fields no team.
 - `src/data/footballSeasons.js` is written alike by the four football builders
@@ -2146,8 +2261,28 @@ and plays as before; women's football is untouched):
   outfielder in goal ahead of a generated keeper rated low): the total is shared again among those still starting until
   the lineup holds. A generated player is `{ generated: true }` in the season (`gen: true` in a squad) and starred on
   the squad screen and the setup card. A nation whose source names eleven or more is its source's own: no generated
-  player. 40 of the 5,210 filled squads across the seasons miss their strength by more than 1.5, each because its real
+  player. 33 of the 3,176 squads filled across the seasons miss their strength by more than 1.5, each because its real
   players alone sit beyond what the generated ones' range can make up.
+
+**Real players first** (2026-12-05). Generated players hold only the places no source names. The national-team
+seasons keep every nation Wikidata names one to ten players of ([Computed national-team
+seasons](#computed-national-team-seasons)); the World Cup seasons name the players of the nations that did not reach
+the finals from Wikidata's caps ([Computed World Cup seasons](#computed-world-cup-seasons)); an EA season fills every
+nation EA rates short, or not at all, from Wikidata first and then, from 2007/08, from the CM 01/02 Update Team's
+database of the season ([Computed fills](#computed-fills)). Each such player is rated from his nation's Elo, as the
+computed seasons' players are; EA's are marked as estimates.
+Generated starters across the 68 seasons fell from 53,210 to 27,668:
+
+| Seasons | Before | After |
+|---|---|---|
+| EA's 22, 2004/05–2025/26 | 17,466 | 826 (none from 2019/20; FIFA 05–07 keep 133–208, no database before 2007/08) |
+| the World Cups' 9 | 10,373 | 5,290 |
+| the national-team seasons' 25 | 18,469 | 14,650 |
+| CM's, SWOS's and the fan-made 12 | 6,902 | 6,902 |
+
+No nation lost a real player: every player the 56 rebuilt season files named before is in them still, his record
+unchanged (19 of EA's now listed beyond the XI, displaced by a capped player of their position in a nation EA fields no
+side of).
 
 The squad screen and the match's player rows name a player's source the same way, without the words on how its
 ratings were made (`plainSourceOf` in `src/viewModels/format.js`: "1971/72 national team", "1970 World Cup", "2012
@@ -2162,20 +2297,21 @@ loads). Other sports keep a source beside the season only where two leagues shar
 
 | Season | Source | Nations | Full XIs | Generated starters | Top XI | Middle | Line (source → rating) |
 |---|---|---|---|---|---|---|---|
-| 2025/26 | EA FC 26 | 175 | 96 | 671 | 86.7 | 68.7 | 62.5→61.6, 69.4→69.2, 72.5→72.4, 76.7→76.7, 86.7→86.9 |
-| 2009/10 | FIFA 10 | 173 | 84 | 881 | 87.5 | 69.5 | 62.6→64.5, 68.4→70.5, 71.9→74, 75.2→77.3, 86.4→87.7 |
+| 2025/26 | EA FC 26, Wikidata, the Update Team | 175 | 175 | 0 | 86.7 | 69.3 | 45.3→45, 63.1→62.6, 66.7→66.4, 71.5→71.5, 77.3→77.5, 86.7→86.9 |
+| 2009/10 | FIFA 10, Wikidata, the Update Team | 173 | 161 | 63 | 88.4 | 69.6 | 44.7→44.4, 61.2→63.1, 66.3→68.3, 70.5→72.5, 75.2→77.2, 86.4→87.9 |
 | 2003/04 | Sawczuk's CM 01/02 | 172 | 119 | 414 | 87.8 | 69.5 | 16.2→49.8, 50.6→67, 61→72.2, 69.1→76.2, 74.9→79.1, 90.4→86.9 |
 | 1996/97 | SWOS 96/97 | 161 | 133 | 308 | 87.2 | 69 | 42.2→50.5, 49→62.5, 55.8→69.1, 62.6→73.3, 71.2→77.6, 88.1→86 |
-| 1992/93 | Wikidata's caps | 146 | 81 | 715 | 86.8 | 68.8 | 59.9→57.3, 69.6→68.8, 73.8→73.4, 81.5→80.9, 87→86.6 |
-| 1979/80 | Wikidata's caps | 126 | 61 | 715 | 87.4 | 69.1 | 58.2→55.7, 68.5→69.8, 73→75, 80.5→81.6, 87→87.3 |
-| 1969/70 | the World Cup's squads | 116 | 16 | 1,100 | 89.2 | 69.1 | 66.4→70.3, 87→89.3 |
-| 1960/61 | Wikidata's caps | 81 | 39 | 462 | 86.5 | 68.8 | 60.9→58.2, 73.6→73.1, 79.1→78.5, 87→86.5 |
+| 1992/93 | Wikidata's caps | 146 | 81 | 543 | 86.8 | 68.8 | 59.9→57.3, 69.6→68.8, 73.8→73.4, 81.5→80.9, 87→86.6 |
+| 1979/80 | Wikidata's caps | 126 | 61 | 597 | 87.4 | 69.2 | 58.2→55.7, 68.5→69.8, 73→75, 80.5→81.6, 87→87.3 |
+| 1969/70 | the World Cup's squads, Wikidata's caps | 116 | 46 | 588 | 89 | 68.8 | 59→61.5, 68.1→71.7, 73.6→77.5, 76.7→80.4, 87→88.7 |
+| 1960/61 | Wikidata's caps | 81 | 39 | 354 | 86.5 | 68.8 | 60.9→58.2, 73.6→73.1, 79.1→78.5, 87→86.5 |
 
 EA's seasons come out close to a point for a point, as they should: EA's scale is the baseline's. CM's and SWOS's
 weakest ratings are pulled up hard (CM rates a minor nation's players from 12 to 30), held there by the slope's floor,
 so the weakest of their full XIs stand above their places (SWOS's weakest XI is 46.7, the baseline's 38). A nation's
 place in the source's order is the source's: Fiji, 75th of 170 by levelled Elo in 2000/01, fields CM 00/01's XI rated
-47.5. The middle of every season's XIs lies within 1.5 of 68.8, the top within 2.5 of 87.2
+47.5. With the fills, an EA season's line rests on nearly every nation it fields (all 175 in 2025/26, 96 before),
+reaching down to the weakest. The middle of every season's XIs lies within 1.4 of 68.8, the top within 2.2 of 87.2
 (`docs/design/football-norms-audit.json` lists every season's counts, line, fit and order).
 
 ### Runtime and saves
@@ -2187,8 +2323,11 @@ it, every nation with a real side, as before). The season's `fielded` list then 
 (`fieldedNations`); a season country map's clubs go through the same line (`src/engine/domestic.js`). A saved player
 whose rating is not its source's rides with its tuple as a `rating` extra, and a computed season's players ('wc',
 'nt') are packed too now, `[name, positions, rating, the rest of the source, extras?]` under `playerPack: { kind,
-source }`: a full 1992/93 campaign of 146 nations peaks at 554k code units, under the 700k budget (720k unpacked).
-Generated players are saved whole (`{ name, pos, rating, gen: true }`).
+source }`: a full 1992/93 campaign of 146 nations peaks at 591k code units, under the 700k budget (554k before
+Wikidata's short lists were kept). An EA season's estimates (its filled players, `sourceInfo.source` 'estimate') are
+packed the same way beside its own players, under `playerPack.estimates: { source }`, an estimate's tuple led by his
+name where an EA player's is led by its id: a full FIFA 08 campaign, the season with the most of them (971), peaks at
+679k (701k with them whole, over the budget). Generated players are saved whole (`{ name, pos, rating, gen: true }`).
 
 ### Files and commands
 
@@ -2205,12 +2344,15 @@ Generated players are saved whole (`{ name, pos, rating, gen: true }`).
 
 ### Limits
 
-- The fit sees only full XIs: in a season of World Cup squads (16 or 24) the line rests on a few, and every other
-  nation is generated at its strength.
+- The fit sees only full XIs: in a World Cup season the line rests on the finalists' 16 or 24 and the nations
+  Wikidata names eleven of (39 to 91 full XIs in all), and every other nation's empty places are generated at its
+  strength.
 - Generated players have no history: the same name can turn up in another season. Clubs are never generated.
 - A nation's strength comes from its Elo, levelled by confederation; the source's order of the XIs it rates in full
-  is kept, so where the two disagree (Spearman's rho 0.79–0.91 in the game seasons) a nation plays as its source rates
-  it, not as its Elo says.
+  is kept, so where the two disagree (Spearman's rho 0.79–0.90 in CM's and SWOS's seasons, 0.94–0.97 in EA's with
+  the fills) a nation plays as its source rates it, not as its Elo says.
+- A database's list for a minor nation can be all one position (Tonga's of 2007/08 to 2010/11 are all midfielders),
+  so some of its players start out of position.
 
 ## Earlier basketball seasons
 

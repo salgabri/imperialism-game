@@ -375,8 +375,14 @@ const RUNS = {
   // A computed World Cup season fields every nation of its day on one scale (136 in 1989/90, docs/design/football-years.md),
   // its players packed by the source they share (src/engine/storage.js), its generated players whole.
   'World Cup 1989/90': { sport: 'football', layer: 'nations', scope: 'world', dataSet: 'wc-1990' },
-  // So does a computed national-team season: 1992/93 is the largest, 146 nations, 81 of them with Wikidata's elevens.
+  // So does a computed national-team season: 1992/93 is the largest, 146 nations, 81 of them with Wikidata's elevens and
+  // 45 with fewer of its players.
   'national teams 1992/93': { sport: 'football', layer: 'nations', scope: 'world', dataSet: 'nt-1993' },
+  // An EA season fields every nation of its day as well, the places EA leaves empty held by real players rated as
+  // estimates (docs/design/football-years.md, "Computed fills"), packed under the EA pack's `estimates`: 2007/08 lists
+  // the most of them, 971, and peaked at 679k (357k at kickoff; 701k by mid-campaign with them whole). FIFA 07 peaked at
+  // 669k, EA FC 26 at 652k, FIFA 05 at 634k.
+  'FIFA 08 2007/08': { sport: 'football', layer: 'nations', scope: 'world', dataSet: 'ea-fifa-08' },
 };
 const played = new Map();
 /** Each run is played once per process into its own fresh 5M storage, which later tests may keep using. */

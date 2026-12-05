@@ -608,9 +608,13 @@ test('an earlier season loads its own file and plays that season\'s EA players; 
       && player.sourceInfo.url.endsWith('/180002') && player.rating === player.sourceInfo.rawRating), 'EA ratings, unchanged');
     assert.ok(st.teams.KOS, 'Kosovo had joined FIFA by the end of 2017/18');
 
-    // The checkpoint packs the season's players as EA tuples and needs no file to come back.
+    // The checkpoint packs the season's players as EA tuples, and the fill's estimates (the nations EA rates short) by the
+    // source they share, each led by his name; it needs no file to come back.
     const text = items.get(SAVE_KEY);
-    assert.deepEqual(JSON.parse(text).playerPack, { kind: 'ea', source: { edition: 'FIFA 18', update: 2, snapshotDate: '2017-09-18', roster: '180002' } });
+    assert.deepEqual(JSON.parse(text).playerPack, { kind: 'ea', source: { edition: 'FIFA 18', update: 2, snapshotDate: '2017-09-18', roster: '180002' },
+      estimates: { source: { source: 'estimate', edition: '2017/18 national team, computed', league: 'International football', snapshotDate: '2017-09-18' } } });
+    assert.ok(Object.values(JSON.parse(text).teams).some(team => team.squad.some(value => Array.isArray(value) && typeof value[0] === 'string')),
+      'an estimate packed');
     B.clearFootballSetCache();
     files[EA_URL] = new Error('the season file is gone');
     const before = calls.length;
@@ -780,9 +784,10 @@ test('a season with nations only launches its own players, and its campaigns res
     assert.equal(st.own['499'], '688');
     assert.ok(!st.teams.KOS);
 
-    // The checkpoint needs no file to come back.
+    // The checkpoint, its estimates packed beside EA's players, needs no file to come back.
     const text = items.get(SAVE_KEY);
-    assert.deepEqual(JSON.parse(text).playerPack, { kind: 'ea', source: { edition: 'FIFA 06', update: 1, snapshotDate: '2005-09-30', roster: '060001' } });
+    assert.deepEqual(JSON.parse(text).playerPack, { kind: 'ea', source: { edition: 'FIFA 06', update: 1, snapshotDate: '2005-09-30', roster: '060001' },
+      estimates: { source: { source: 'estimate', edition: '2005/06 national team, computed', league: 'International football', snapshotDate: '2005-09-30' } } });
     B.clearFootballSetCache();
     files[EARLY_URL] = new Error('the season file is gone');
     const before = calls.length;

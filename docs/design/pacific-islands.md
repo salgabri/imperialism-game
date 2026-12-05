@@ -68,9 +68,12 @@ still leaves their land neutral ([football-years.md](football-years.md#computed-
 
 Earlier football seasons were built before the islands and list none of them. The loader treats a set that lists
 none of the three as one built for the map without them: they field no team. The EA and CM 01/02 builders list
-them only when their source rates a player of theirs, all three or none. No EA edition does, so every EA season
-still rebuilds byte for byte. CM 01/02's nation file has all three, which had been on its no-team list; a CM
-database with a Tongan player now lists the islands, and he plays for Tonga.
+them only when their source rates a player of theirs, all three or none. CM 01/02's nation file has all three, which
+had been on its no-team list; a CM database with a Tongan player now lists the islands, and he plays for Tonga. No EA
+edition rates one, so the EA seasons listed none of them until 2026-12-05; since then every EA season lists all three,
+its fill naming their players from Wikidata and, from 2007/08, the CM 01/02 Update Team's databases
+([football-years.md](football-years.md#computed-fills)), and each fields a side in the seasons it played a match in
+the four years before (not the Cook Islands in 2019/20 to 2021/22, nor Tonga and Samoa in 2023/24).
 
 ## What changes for existing play
 

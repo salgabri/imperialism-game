@@ -439,25 +439,25 @@
       "sources": "EA FC 26",
       "ratingsDate": "2025-09-19",
       "informationDate": "2025-09-19",
-      "contentHash": "ea-fc-26-753197a9",
+      "contentHash": "ea-fc-26-8b1c29dd",
       "gate": "provisional",
-      "verdict": "fail",
+      "verdict": "pass",
       "verdicts": {
         "build": "pass",
-        "crossSectional": "fail",
+        "crossSectional": "pass",
         "linking": "not applicable"
       },
-      "provisionalVerdict": "fail",
-      "shipVerdict": "fail",
+      "provisionalVerdict": "pass",
+      "shipVerdict": "pass",
       "shipPartial": true,
       "shipVerdicts": {
-        "provisional": "fail",
+        "provisional": "pass",
         "reepLinking": "not applicable",
         "forecast": "pass",
         "engineScale": "not applicable",
         "auditXIs": "pass"
       },
-      "implication": "Fails the full gate (provisional fail). The season ships regardless, as every season does: the verdict is a report. The forecast rests on a partial window: results.csv covers (2025-09-19, 2026-10-06] of (2025-09-19, 2026-11-01], so it is re-scored when a results.csv that covers 2026-11-01 is pinned.",
+      "implication": "Passes the full gate. The forecast rests on a partial window: results.csv covers (2025-09-19, 2026-10-06] of (2025-09-19, 2026-11-01], so it is re-scored when a results.csv that covers 2026-11-01 is pinned.",
       "elo": {
         "method": "replay",
         "date": "2025-09-19",
@@ -479,118 +479,55 @@
       },
       "build": {
         "verdict": "pass",
-        "nations": 112,
-        "fielded": 112,
+        "nations": 175,
+        "fielded": 175,
         "noTeam": [
-          "004",
-          "044",
-          "050",
-          "064",
-          "072",
-          "084",
-          "090",
-          "096",
-          "104",
-          "108",
-          "112",
-          "116",
-          "140",
-          "144",
-          "148",
-          "158",
-          "184",
-          "192",
-          "222",
-          "231",
-          "232",
-          "242",
-          "262",
-          "275",
-          "320",
-          "398",
-          "400",
-          "408",
-          "414",
-          "417",
-          "418",
-          "422",
-          "426",
-          "434",
-          "454",
-          "458",
-          "496",
-          "508",
-          "512",
-          "516",
-          "524",
-          "540",
-          "548",
-          "558",
-          "562",
-          "586",
-          "598",
-          "608",
-          "626",
-          "630",
-          "646",
-          "704",
-          "706",
-          "728",
-          "729",
-          "748",
-          "762",
-          "764",
-          "776",
-          "795",
-          "834",
-          "860",
-          "882",
-          "887"
+          "232"
         ],
         "missing": [],
         "unknownIds": [],
         "wrongShirtCount": [],
-        "shortXIs": 16,
+        "shortXIs": 0,
         "badRatings": [],
         "badStrength": [],
         "badNationStatus": [],
-        "contentHash": "ea-fc-26-753197a9",
+        "contentHash": "ea-fc-26-8b1c29dd",
         "failures": []
       },
       "crossSectional": {
-        "verdict": "fail",
+        "verdict": "pass",
         "gateSet": {
-          "n": 111,
-          "spearman": 0.8577,
-          "pearson": 0.8401,
+          "n": 174,
+          "spearman": 0.9355,
+          "pearson": 0.9569,
           "spearmanCi95": [
-            0.7875,
-            0.9024
+            0.9033,
+            0.9567
           ]
         },
         "gateSetWithoutOfc": {
-          "n": 110,
-          "spearman": 0.8586,
-          "pearson": 0.8401
+          "n": 165,
+          "spearman": 0.9268,
+          "pearson": 0.9515
         },
         "ofc": {
-          "n": 1,
-          "spearman": null,
-          "pearson": null
+          "n": 9,
+          "spearman": 1,
+          "pearson": 0.9927
         },
         "allNations": {
-          "n": 112,
-          "spearman": 0.853,
-          "pearson": 0.8371
+          "n": 175,
+          "spearman": 0.9341,
+          "pearson": 0.9556
         },
         "withinConfederation": {
-          "weightedSpearman": 0.8341,
+          "weightedSpearman": 0.9216,
           "weighting": "n-weighted mean of the per-confederation Spearman values over the gate set",
           "byConfederation": {
             "UEFA": {
-              "n": 46,
-              "spearman": 0.9569,
-              "pearson": 0.9224
+              "n": 48,
+              "spearman": 0.9614,
+              "pearson": 0.9479
             },
             "CONMEBOL": {
               "n": 10,
@@ -598,31 +535,31 @@
               "pearson": 0.8842
             },
             "CAF": {
-              "n": 30,
-              "spearman": 0.781,
-              "pearson": 0.7261
+              "n": 48,
+              "spearman": 0.873,
+              "pearson": 0.8976
             },
             "AFC": {
-              "n": 12,
-              "spearman": 0.5891,
-              "pearson": 0.6096
+              "n": 40,
+              "spearman": 0.9481,
+              "pearson": 0.9727
             },
             "CONCACAF": {
-              "n": 12,
-              "spearman": 0.7171,
-              "pearson": 0.803
+              "n": 19,
+              "spearman": 0.8819,
+              "pearson": 0.9128
             },
             "OFC": {
-              "n": 1,
-              "spearman": null,
-              "pearson": null
+              "n": 9,
+              "spearman": 1,
+              "pearson": 0.9927
             }
           }
         },
         "top50ByElo": {
           "n": 50,
-          "spearman": 0.7885,
-          "pearson": 0.7533
+          "spearman": 0.7873,
+          "pearson": 0.7716
         },
         "eaOnlyXIs": {
           "n": 93,
@@ -636,9 +573,9 @@
             "name": "Russia",
             "confederation": "UEFA",
             "strength": 72,
-            "strengthRank": 64.5,
+            "strengthRank": 67.5,
             "eloRank": 28,
-            "rankGap": -36.5,
+            "rankGap": -39.5,
             "status": "suspended"
           }
         ],
@@ -648,13 +585,13 @@
           "note": "Ranks among all scored nations (1 = strongest); rankGap = eloRank − strengthRank, so positive means the XI ranks above its Elo.",
           "squadAboveElo": [
             {
-              "id": "566",
-              "name": "Nigeria",
+              "id": "624",
+              "name": "Guinea-Bissau",
               "confederation": "CAF",
-              "strength": 80,
-              "strengthRank": 18,
-              "eloRank": 63.5,
-              "rankGap": 45.5
+              "strength": 70,
+              "strengthRank": 81,
+              "eloRank": 136,
+              "rankGap": 55
             },
             {
               "id": "288",
@@ -662,17 +599,26 @@
               "confederation": "CAF",
               "strength": 78,
               "strengthRank": 32.5,
-              "eloRank": 77,
-              "rankGap": 44.5
+              "eloRank": 81,
+              "rankGap": 48.5
             },
             {
-              "id": "624",
-              "name": "Guinea-Bissau",
+              "id": "566",
+              "name": "Nigeria",
               "confederation": "CAF",
-              "strength": 70,
-              "strengthRank": 73.5,
-              "eloRank": 108,
-              "rankGap": 34.5
+              "strength": 80,
+              "strengthRank": 18,
+              "eloRank": 65.5,
+              "rankGap": 47.5
+            },
+            {
+              "id": "196",
+              "name": "Cyprus",
+              "confederation": "UEFA",
+              "strength": 69,
+              "strengthRank": 88.5,
+              "eloRank": 125,
+              "rankGap": 36.5
             },
             {
               "id": "384",
@@ -680,70 +626,59 @@
               "confederation": "CAF",
               "strength": 79,
               "strengthRank": 25.5,
-              "eloRank": 59,
-              "rankGap": 33.5
-            },
-            {
-              "id": "120",
-              "name": "Cameroon",
-              "confederation": "CAF",
-              "strength": 78,
-              "strengthRank": 32.5,
-              "eloRank": 65,
-              "rankGap": 32.5
+              "eloRank": 61,
+              "rankGap": 35.5
             }
           ],
           "squadBelowElo": [
+            {
+              "id": "784",
+              "name": "United Arab Emirates",
+              "confederation": "AFC",
+              "strength": 63,
+              "strengthRank": 140,
+              "eloRank": 73,
+              "rankGap": -67
+            },
             {
               "id": "591",
               "name": "Panama",
               "confederation": "CONCACAF",
               "strength": 68,
-              "strengthRank": 82.5,
+              "strengthRank": 95.5,
               "eloRank": 35,
-              "rankGap": -47.5
+              "rankGap": -60.5
             },
             {
-              "id": "364",
-              "name": "Iran",
+              "id": "368",
+              "name": "Iraq",
               "confederation": "AFC",
-              "strength": 69,
-              "strengthRank": 78.5,
-              "eloRank": 32,
-              "rankGap": -46.5
-            },
-            {
-              "id": "818",
-              "name": "Egypt",
-              "confederation": "CAF",
-              "strength": 67,
-              "strengthRank": 88.5,
-              "eloRank": 50,
-              "rankGap": -38.5
+              "strength": 65,
+              "strengthRank": 124.5,
+              "eloRank": 71,
+              "rankGap": -53.5
             },
             {
               "id": "068",
               "name": "Bolivia",
               "confederation": "CONMEBOL",
               "strength": 68,
-              "strengthRank": 82.5,
-              "eloRank": 48,
-              "rankGap": -34.5
+              "strengthRank": 95.5,
+              "eloRank": 49,
+              "rankGap": -46.5
             },
             {
               "id": "188",
               "name": "Costa Rica",
               "confederation": "CONCACAF",
               "strength": 68,
-              "strengthRank": 82.5,
-              "eloRank": 49,
-              "rankGap": -33.5
+              "strengthRank": 95.5,
+              "eloRank": 50,
+              "rankGap": -45.5
             }
           ]
         },
-        "reasons": [
-          "Gate-set Spearman 0.8577 is below 0.9"
-        ]
+        "reasons": []
       },
       "linking": {
         "verdict": "not applicable",
@@ -780,10 +715,10 @@
         },
         "counts": {
           "inWindow": 1215,
-          "offMap": 605,
+          "offMap": 289,
           "unknownNames": 0,
-          "excludedStatus": 10,
-          "gate": 600
+          "excludedStatus": 12,
+          "gate": 914
         },
         "matchWindows": [
           {
@@ -791,8 +726,8 @@
             "kind": "window",
             "from": "2025-10-08",
             "to": "2025-10-14",
-            "matches": 71,
-            "fold": 4
+            "matches": 134,
+            "fold": 1
           },
           {
             "index": 1,
@@ -801,44 +736,62 @@
             "from": "2025-10-10",
             "to": "2025-11-18",
             "matches": 4,
-            "fold": 1
+            "fold": 3
           },
           {
             "index": 2,
             "kind": "window",
             "from": "2025-11-12",
-            "to": "2025-11-18",
-            "matches": 75,
+            "to": "2025-11-26",
+            "matches": 113,
             "fold": 2
           },
           {
             "index": 3,
             "kind": "tournament",
-            "label": "Arab Cup 2025",
-            "from": "2025-12-01",
-            "to": "2025-12-15",
-            "matches": 9,
-            "fold": 2
+            "label": "MSG Prime Minister's Cup 2025",
+            "from": "2025-11-13",
+            "to": "2025-11-23",
+            "matches": 5,
+            "fold": 1
           },
           {
             "index": 4,
             "kind": "tournament",
-            "label": "African Cup of Nations 2025",
-            "from": "2025-12-22",
-            "to": "2026-01-18",
-            "matches": 34,
-            "fold": 3
+            "label": "Al Ain International Cup 2025",
+            "from": "2025-11-14",
+            "to": "2025-11-18",
+            "matches": 2,
+            "fold": 2
           },
           {
             "index": 5,
-            "kind": "window",
-            "from": "2026-01-18",
-            "to": "2026-01-25",
-            "matches": 3,
-            "fold": 1
+            "kind": "tournament",
+            "label": "Arab Cup 2025",
+            "from": "2025-12-01",
+            "to": "2025-12-18",
+            "matches": 25,
+            "fold": 2
           },
           {
             "index": 6,
+            "kind": "tournament",
+            "label": "African Cup of Nations 2025",
+            "from": "2025-12-22",
+            "to": "2026-01-18",
+            "matches": 49,
+            "fold": 3
+          },
+          {
+            "index": 7,
+            "kind": "window",
+            "from": "2026-01-18",
+            "to": "2026-01-26",
+            "matches": 4,
+            "fold": 3
+          },
+          {
+            "index": 8,
             "kind": "window",
             "from": "2026-02-25",
             "to": "2026-02-25",
@@ -846,58 +799,68 @@
             "fold": 2
           },
           {
-            "index": 7,
+            "index": 9,
             "kind": "window",
             "from": "2026-03-15",
-            "to": "2026-03-15",
-            "matches": 1,
-            "fold": 2
-          },
-          {
-            "index": 8,
-            "kind": "window",
-            "from": "2026-03-26",
             "to": "2026-03-31",
-            "matches": 68,
+            "matches": 80,
             "fold": 4
-          },
-          {
-            "index": 9,
-            "kind": "tournament",
-            "label": "FIFA Series 2026",
-            "from": "2026-03-27",
-            "to": "2026-03-31",
-            "matches": 9,
-            "fold": 2
           },
           {
             "index": 10,
             "kind": "tournament",
-            "label": "Jordan International Tournament 2026",
-            "from": "2026-03-27",
+            "label": "FIFA Series 2026",
+            "from": "2026-03-25",
             "to": "2026-03-31",
-            "matches": 2,
-            "fold": 1
+            "matches": 14,
+            "fold": 2
           },
           {
             "index": 11,
             "kind": "tournament",
-            "label": "Morocco, Capital of African Football 2026",
-            "from": "2026-03-27",
-            "to": "2026-03-31",
+            "label": "CONCACAF Series 2026",
+            "from": "2026-03-26",
+            "to": "2026-03-30",
             "matches": 3,
             "fold": 2
           },
           {
             "index": 12,
-            "kind": "window",
-            "from": "2026-05-22",
-            "to": "2026-06-10",
-            "matches": 72,
-            "fold": 3
+            "kind": "tournament",
+            "label": "Jordan International Tournament 2026",
+            "from": "2026-03-27",
+            "to": "2026-03-31",
+            "matches": 4,
+            "fold": 1
           },
           {
             "index": 13,
+            "kind": "tournament",
+            "label": "Morocco, Capital of African Football 2026",
+            "from": "2026-03-27",
+            "to": "2026-03-31",
+            "matches": 6,
+            "fold": 2
+          },
+          {
+            "index": 14,
+            "kind": "tournament",
+            "label": "Mukuru 4 Nations 2026",
+            "from": "2026-03-28",
+            "to": "2026-03-31",
+            "matches": 2,
+            "fold": 3
+          },
+          {
+            "index": 15,
+            "kind": "window",
+            "from": "2026-05-22",
+            "to": "2026-06-10",
+            "matches": 105,
+            "fold": 3
+          },
+          {
+            "index": 16,
             "kind": "tournament",
             "label": "Unity Cup 2026",
             "from": "2026-05-26",
@@ -906,62 +869,124 @@
             "fold": 2
           },
           {
-            "index": 14,
+            "index": 17,
             "kind": "tournament",
             "label": "Baltic Cup 2026",
             "from": "2026-06-06",
             "to": "2026-06-09",
             "matches": 2,
+            "fold": 4
+          },
+          {
+            "index": 18,
+            "kind": "tournament",
+            "label": "Diamond Jubilee International Football Tournament 2026",
+            "from": "2026-06-07",
+            "to": "2026-06-10",
+            "matches": 2,
             "fold": 1
           },
           {
-            "index": 15,
+            "index": 19,
+            "kind": "tournament",
+            "label": "Tri-Nations Cup 2026",
+            "from": "2026-06-09",
+            "to": "2026-06-09",
+            "matches": 1,
+            "fold": 3
+          },
+          {
+            "index": 20,
             "kind": "tournament",
             "label": "FIFA World Cup 2026",
             "from": "2026-06-11",
             "to": "2026-07-19",
-            "matches": 91,
+            "matches": 97,
+            "fold": 4
+          },
+          {
+            "index": 21,
+            "kind": "window",
+            "from": "2026-07-18",
+            "to": "2026-07-18",
+            "matches": 1,
+            "fold": 4
+          },
+          {
+            "index": 22,
+            "kind": "tournament",
+            "label": "ASEAN Championship 2026",
+            "from": "2026-07-24",
+            "to": "2026-08-26",
+            "matches": 20,
             "fold": 1
           },
           {
-            "index": 16,
+            "index": 23,
             "kind": "window",
-            "from": "2026-09-24",
+            "from": "2026-09-18",
             "to": "2026-10-06",
-            "matches": 143,
+            "matches": 194,
             "fold": 0
           },
           {
-            "index": 17,
+            "index": 24,
             "kind": "tournament",
-            "label": "Gulf Cup 2026",
-            "from": "2026-09-29",
-            "to": "2026-10-06",
-            "matches": 4,
+            "label": "MSG Prime Minister's Cup 2026",
+            "from": "2026-09-18",
+            "to": "2026-10-03",
+            "matches": 11,
             "fold": 1
           },
           {
-            "index": 18,
+            "index": 25,
+            "kind": "tournament",
+            "label": "Gulf Cup 2026",
+            "from": "2026-09-23",
+            "to": "2026-10-06",
+            "matches": 12,
+            "fold": 2
+          },
+          {
+            "index": 26,
+            "kind": "tournament",
+            "label": "FIFA ASEAN Challenge Cup 2026",
+            "from": "2026-09-24",
+            "to": "2026-09-30",
+            "matches": 4,
+            "fold": 3
+          },
+          {
+            "index": 27,
+            "kind": "tournament",
+            "label": "FIFA ASEAN Cup 2026",
+            "from": "2026-09-25",
+            "to": "2026-10-05",
+            "matches": 11,
+            "fold": 3
+          },
+          {
+            "index": 28,
             "kind": "tournament",
             "label": "Kirin Cup 2026",
             "from": "2026-10-01",
             "to": "2026-10-05",
             "matches": 4,
-            "fold": 2
+            "fold": 1
           }
         ],
-        "method": "5-fold cross-validation grouped by match window (k = min(5, 19 windows); each finals tournament is a window, friendlies, qualifiers and Nations Leagues split at date gaps over 10 days; windows go whole, largest first, to the fold with the fewest matches), every match scored out of fold.",
+        "method": "5-fold cross-validation grouped by match window (k = min(5, 29 windows); each finals tournament is a window, friendlies, qualifiers and Nations Leagues split at date gaps over 10 days; windows go whole, largest first, to the fold with the fewest matches), every match scored out of fold.",
         "outcomeShares": {
-          "home": 0.4683,
-          "draw": 0.2483,
-          "away": 0.2833,
-          "neutral": 0.37,
-          "friendlies": 0.345
+          "home": 0.4705,
+          "draw": 0.2385,
+          "away": 0.291,
+          "neutral": 0.3982,
+          "friendlies": 0.3096
         },
         "strengthScale": {
           "roster": {
-            "mean": 72.5349,
-            "sd": 7.8322
+            "mean": 68.7906,
+            "sd": 9.3225
           },
           "note": "Z = (value − mean) / population SD over every nation fielding a side; Elo scale stays offline"
         },
@@ -969,72 +994,72 @@
           "baseRates": {
             "label": "Home advantage and draw rate only (β = 0)",
             "features": [],
-            "n": 600,
-            "logLoss": 1.0698,
-            "rps": 0.2297,
-            "brier": 0.6466,
+            "n": 914,
+            "logLoss": 1.0615,
+            "rps": 0.2296,
+            "brier": 0.6411,
             "competitive": {
-              "n": 393,
-              "logLoss": 1.0702,
-              "rps": 0.2318,
-              "brier": 0.6471
+              "n": 631,
+              "logLoss": 1.061,
+              "rps": 0.2337,
+              "brier": 0.6414
             },
             "friendlies": {
-              "n": 207,
-              "logLoss": 1.0692,
-              "rps": 0.2258,
-              "brier": 0.6456
+              "n": 283,
+              "logLoss": 1.0627,
+              "rps": 0.2204,
+              "brier": 0.6403
             },
             "fitAllMatches": {
               "beta": [],
-              "h": 0.4156,
-              "c": 0.5208,
+              "h": 0.4576,
+              "c": 0.5014,
               "converged": true
             },
             "folds": [
               {
                 "fold": 0,
-                "trainMatches": 457,
-                "testMatches": 143,
+                "trainMatches": 720,
+                "testMatches": 194,
                 "beta": [],
-                "h": 0.5268,
-                "c": 0.5436,
+                "h": 0.5264,
+                "c": 0.514,
                 "converged": true
               },
               {
                 "fold": 1,
-                "trainMatches": 494,
-                "testMatches": 106,
+                "trainMatches": 734,
+                "testMatches": 180,
                 "beta": [],
-                "h": 0.3965,
-                "c": 0.5272,
+                "h": 0.4535,
+                "c": 0.518,
                 "converged": true
               },
               {
                 "fold": 2,
-                "trainMatches": 494,
-                "testMatches": 106,
+                "trainMatches": 734,
+                "testMatches": 180,
                 "beta": [],
-                "h": 0.43,
-                "c": 0.5276,
+                "h": 0.4565,
+                "c": 0.4927,
                 "converged": true
               },
               {
                 "fold": 3,
-                "trainMatches": 494,
-                "testMatches": 106,
+                "trainMatches": 734,
+                "testMatches": 180,
                 "beta": [],
-                "h": 0.3615,
-                "c": 0.5195,
+                "h": 0.3836,
+                "c": 0.4825,
                 "converged": true
               },
               {
                 "fold": 4,
-                "trainMatches": 461,
-                "testMatches": 139,
+                "trainMatches": 734,
+                "testMatches": 180,
                 "beta": [],
-                "h": 0.386,
-                "c": 0.4875,
+                "h": 0.4787,
+                "c": 0.501,
                 "converged": true
               }
             ]
@@ -1044,92 +1069,92 @@
             "features": [
               "roster"
             ],
-            "n": 600,
-            "logLoss": 0.9079,
-            "rps": 0.1758,
-            "brier": 0.5377,
+            "n": 914,
+            "logLoss": 0.8705,
+            "rps": 0.1685,
+            "brier": 0.5134,
             "competitive": {
-              "n": 393,
-              "logLoss": 0.891,
-              "rps": 0.1728,
-              "brier": 0.5282
+              "n": 631,
+              "logLoss": 0.8602,
+              "rps": 0.1688,
+              "brier": 0.5065
             },
             "friendlies": {
-              "n": 207,
-              "logLoss": 0.9401,
-              "rps": 0.1813,
-              "brier": 0.5556
+              "n": 283,
+              "logLoss": 0.8933,
+              "rps": 0.1679,
+              "brier": 0.5288
             },
             "fitAllMatches": {
               "beta": [
-                1.0988
+                1.6858
               ],
-              "h": 0.2703,
-              "c": 0.6811,
+              "h": 0.3395,
+              "c": 0.6891,
               "converged": true
             },
             "folds": [
               {
                 "fold": 0,
-                "trainMatches": 457,
-                "testMatches": 143,
+                "trainMatches": 720,
+                "testMatches": 194,
                 "beta": [
-                  1.1632
+                  1.6813
                 ],
-                "h": 0.2854,
-                "c": 0.7263,
+                "h": 0.3625,
+                "c": 0.7173,
                 "converged": true
               },
               {
                 "fold": 1,
-                "trainMatches": 494,
-                "testMatches": 106,
+                "trainMatches": 734,
+                "testMatches": 180,
                 "beta": [
-                  1.0429
+                  1.7053
                 ],
-                "h": 0.247,
-                "c": 0.6815,
+                "h": 0.3501,
+                "c": 0.7,
                 "converged": true
               },
               {
                 "fold": 2,
-                "trainMatches": 494,
-                "testMatches": 106,
+                "trainMatches": 734,
+                "testMatches": 180,
                 "beta": [
-                  1.138
+                  1.7854
                 ],
-                "h": 0.2506,
-                "c": 0.6896,
+                "h": 0.2839,
+                "c": 0.6857,
                 "converged": true
               },
               {
                 "fold": 3,
-                "trainMatches": 494,
-                "testMatches": 106,
+                "trainMatches": 734,
+                "testMatches": 180,
                 "beta": [
-                  1.1117
+                  1.6381
                 ],
-                "h": 0.2555,
-                "c": 0.6817,
+                "h": 0.2988,
+                "c": 0.6584,
                 "converged": true
               },
               {
                 "fold": 4,
-                "trainMatches": 461,
-                "testMatches": 139,
+                "trainMatches": 734,
+                "testMatches": 180,
                 "beta": [
-                  1.0502
+                  1.6333
                 ],
-                "h": 0.3235,
-                "c": 0.6302,
+                "h": 0.4023,
+                "c": 0.6874,
                 "converged": true
               }
             ],
             "excludedStatusMatches": {
-              "n": 10,
-              "logLoss": 0.8843,
-              "rps": 0.1626,
-              "brier": 0.5217
+              "n": 12,
+              "logLoss": 0.8992,
+              "rps": 0.1756,
+              "brier": 0.5298
             }
           },
           "eloAtR": {
@@ -1137,92 +1162,92 @@
             "features": [
               "elo"
             ],
-            "n": 600,
-            "logLoss": 0.8935,
-            "rps": 0.1718,
-            "brier": 0.5289,
+            "n": 914,
+            "logLoss": 0.8653,
+            "rps": 0.1664,
+            "brier": 0.5104,
             "competitive": {
-              "n": 393,
-              "logLoss": 0.8733,
-              "rps": 0.1674,
-              "brier": 0.5149
+              "n": 631,
+              "logLoss": 0.8486,
+              "rps": 0.1644,
+              "brier": 0.4981
             },
             "friendlies": {
-              "n": 207,
-              "logLoss": 0.9319,
-              "rps": 0.18,
-              "brier": 0.5555
+              "n": 283,
+              "logLoss": 0.9025,
+              "rps": 0.1709,
+              "brier": 0.5378
             },
             "fitAllMatches": {
               "beta": [
-                1.2106
+                1.8675
               ],
-              "h": 0.2714,
-              "c": 0.6968,
+              "h": 0.3547,
+              "c": 0.6933,
               "converged": true
             },
             "folds": [
               {
                 "fold": 0,
-                "trainMatches": 457,
-                "testMatches": 143,
+                "trainMatches": 720,
+                "testMatches": 194,
                 "beta": [
-                  1.2399
+                  1.8935
                 ],
-                "h": 0.2983,
-                "c": 0.7507,
+                "h": 0.3711,
+                "c": 0.7302,
                 "converged": true
               },
               {
                 "fold": 1,
-                "trainMatches": 494,
-                "testMatches": 106,
+                "trainMatches": 734,
+                "testMatches": 180,
                 "beta": [
-                  1.1709
+                  1.8561
                 ],
-                "h": 0.2481,
-                "c": 0.6937,
+                "h": 0.3414,
+                "c": 0.6981,
                 "converged": true
               },
               {
                 "fold": 2,
-                "trainMatches": 494,
-                "testMatches": 106,
+                "trainMatches": 734,
+                "testMatches": 180,
                 "beta": [
-                  1.2303
+                  1.9306
                 ],
-                "h": 0.2346,
-                "c": 0.7021,
+                "h": 0.295,
+                "c": 0.6846,
                 "converged": true
               },
               {
                 "fold": 3,
-                "trainMatches": 494,
-                "testMatches": 106,
+                "trainMatches": 734,
+                "testMatches": 180,
                 "beta": [
-                  1.2169
+                  1.8351
                 ],
-                "h": 0.3004,
-                "c": 0.6956,
+                "h": 0.3509,
+                "c": 0.6666,
                 "converged": true
               },
               {
                 "fold": 4,
-                "trainMatches": 461,
-                "testMatches": 139,
+                "trainMatches": 734,
+                "testMatches": 180,
                 "beta": [
-                  1.2022
+                  1.8308
                 ],
-                "h": 0.2864,
-                "c": 0.6468,
+                "h": 0.4132,
+                "c": 0.6902,
                 "converged": true
               }
             ],
             "excludedStatusMatches": {
-              "n": 10,
-              "logLoss": 1.0112,
-              "rps": 0.2024,
-              "brier": 0.6265
+              "n": 12,
+              "logLoss": 0.8611,
+              "rps": 0.1693,
+              "brier": 0.5272
             }
           },
           "eloPlusRoster": {
@@ -1231,135 +1256,135 @@
               "elo",
               "roster"
             ],
-            "n": 600,
-            "logLoss": 0.8766,
-            "rps": 0.1672,
-            "brier": 0.5198,
+            "n": 914,
+            "logLoss": 0.8509,
+            "rps": 0.1626,
+            "brier": 0.5018,
             "competitive": {
-              "n": 393,
-              "logLoss": 0.8538,
-              "rps": 0.1626,
-              "brier": 0.5059
+              "n": 631,
+              "logLoss": 0.8374,
+              "rps": 0.1618,
+              "brier": 0.4925
             },
             "friendlies": {
-              "n": 207,
-              "logLoss": 0.9198,
-              "rps": 0.176,
-              "brier": 0.5462
+              "n": 283,
+              "logLoss": 0.8809,
+              "rps": 0.1644,
+              "brier": 0.5225
             },
             "fitAllMatches": {
               "beta": [
-                0.7799,
-                0.5648
+                1.0907,
+                0.8908
               ],
-              "h": 0.2489,
-              "c": 0.7185,
+              "h": 0.3322,
+              "c": 0.7129,
               "converged": true
             },
             "folds": [
               {
                 "fold": 0,
-                "trainMatches": 457,
-                "testMatches": 143,
+                "trainMatches": 720,
+                "testMatches": 194,
                 "beta": [
-                  0.8098,
-                  0.5955
+                  1.1766,
+                  0.829
                 ],
-                "h": 0.251,
-                "c": 0.7748,
+                "h": 0.3427,
+                "c": 0.7491,
                 "converged": true
               },
               {
                 "fold": 1,
-                "trainMatches": 494,
-                "testMatches": 106,
+                "trainMatches": 734,
+                "testMatches": 180,
                 "beta": [
-                  0.7444,
-                  0.5338
+                  1.031,
+                  0.9687
                 ],
-                "h": 0.2266,
-                "c": 0.7131,
+                "h": 0.3313,
+                "c": 0.7226,
                 "converged": true
               },
               {
                 "fold": 2,
-                "trainMatches": 494,
-                "testMatches": 106,
+                "trainMatches": 734,
+                "testMatches": 180,
                 "beta": [
-                  0.7785,
-                  0.6222
+                  1.0661,
+                  1.0124
                 ],
-                "h": 0.2098,
-                "c": 0.7289,
+                "h": 0.2678,
+                "c": 0.708,
                 "converged": true
               },
               {
                 "fold": 3,
-                "trainMatches": 494,
-                "testMatches": 106,
+                "trainMatches": 734,
+                "testMatches": 180,
                 "beta": [
-                  0.7821,
-                  0.5562
+                  1.1254,
+                  0.8005
                 ],
-                "h": 0.2702,
-                "c": 0.7158,
+                "h": 0.3196,
+                "c": 0.6815,
                 "converged": true
               },
               {
                 "fold": 4,
-                "trainMatches": 461,
-                "testMatches": 139,
+                "trainMatches": 734,
+                "testMatches": 180,
                 "beta": [
-                  0.7901,
-                  0.5268
+                  1.0598,
+                  0.8548
                 ],
-                "h": 0.2929,
-                "c": 0.6661,
+                "h": 0.3981,
+                "c": 0.7079,
                 "converged": true
               }
             ],
             "excludedStatusMatches": {
-              "n": 10,
-              "logLoss": 0.9049,
-              "rps": 0.1712,
-              "brier": 0.5371
+              "n": 12,
+              "logLoss": 0.8154,
+              "rps": 0.1549,
+              "brier": 0.4772
             }
           }
         },
         "rosterVsElo": {
-          "meanDifference": 0.0144,
-          "seByMatchWindow": 0.0084,
+          "meanDifference": 0.0052,
+          "seByMatchWindow": 0.0094,
           "seMethodByMatchWindow": "cluster bootstrap",
-          "matchWindows": 19,
-          "seByTeamPair": 0.0174,
+          "matchWindows": 29,
+          "seByTeamPair": 0.0119,
           "seMethodByTeamPair": "cluster bootstrap",
-          "teamPairs": 534,
-          "sePerMatch": 0.0171,
-          "se": 0.0174,
+          "teamPairs": 801,
+          "sePerMatch": 0.0118,
+          "se": 0.0119,
           "seUsed": "team pair",
           "critical": 2,
-          "criticalRule": "2·SE: 19 clusters, at least 8",
+          "criticalRule": "2·SE: 29 clusters, at least 8",
           "gate": "roster log loss ≤ Elo-at-R_Y log loss + 2·SE, and roster β > 0",
-          "margin": 0.0348,
-          "rosterBeta": 1.0988,
+          "margin": 0.0239,
+          "rosterBeta": 1.6858,
           "pass": true
         },
         "eloPlusRosterVsElo": {
-          "meanDifference": -0.0169,
-          "seByMatchWindow": 0.0041,
+          "meanDifference": -0.0144,
+          "seByMatchWindow": 0.0047,
           "seMethodByMatchWindow": "cluster bootstrap",
-          "matchWindows": 19,
-          "seByTeamPair": 0.0084,
+          "matchWindows": 29,
+          "seByTeamPair": 0.006,
           "seMethodByTeamPair": "cluster bootstrap",
-          "teamPairs": 534,
-          "sePerMatch": 0.0079,
-          "se": 0.0084,
+          "teamPairs": 801,
+          "sePerMatch": 0.0059,
+          "se": 0.006,
           "seUsed": "team pair",
           "critical": 2,
-          "criticalRule": "2·SE: 19 clusters, at least 8"
+          "criticalRule": "2·SE: 29 clusters, at least 8"
         },
         "excludedStatusMatches": {
-          "n": 10,
+          "n": 12,
           "nations": [
             "643"
           ],
@@ -1370,9 +1395,9 @@
             "2025-09-19",
             "2026-09-19"
           ],
-          "ratingsYearMatches": 457,
+          "ratingsYearMatches": 690,
           "lost": 0,
-          "gained": 153,
+          "gained": 236,
           "note": "Matches between nations fielding a side (excluded-status nations included) in (D_Y, D_Y + 365] against those in (R_Y, R_next], as far as results.csv reaches"
         },
         "reasons": [],
@@ -1404,26 +1429,9 @@
       "auditXIs": {
         "verdict": "pass",
         "source": "public/football/ea-fc-26.json",
-        "nationsWithPlayers": 144,
-        "completeNaturalXIs": 81,
-        "incompleteFieldedXIs": [
-          "051",
-          "214",
-          "233",
-          "266",
-          "328",
-          "364",
-          "428",
-          "430",
-          "440",
-          "450",
-          "478",
-          "498",
-          "780",
-          "800",
-          "818",
-          "894"
-        ],
+        "nationsWithPlayers": 175,
+        "completeNaturalXIs": 155,
+        "incompleteFieldedXIs": [],
         "reasons": []
       }
     }

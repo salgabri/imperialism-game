@@ -19,32 +19,36 @@
   "seasons": [
     {
       "id": "ea-fc-26",
-      "version": "ea-fc-26-753197a9",
+      "version": "ea-fc-26-8b1c29dd",
       "season": "2025/26",
       "eloDate": "2025-09-19",
       "nations": 175,
-      "full": 96,
-      "partial": 48,
-      "none": 31,
+      "full": 175,
+      "partial": 0,
+      "none": 0,
       "idle": [
         "Eritrea (Eritrea)"
       ],
       "map": [
         [
-          62.5,
-          61.6
+          45.3,
+          45
         ],
         [
-          69.4,
-          69.2
+          63.1,
+          62.6
         ],
         [
-          72.5,
-          72.4
+          66.7,
+          66.4
         ],
         [
-          76.7,
-          76.7
+          71.5,
+          71.5
+        ],
+        [
+          77.3,
+          77.5
         ],
         [
           86.7,
@@ -52,11 +56,11 @@
         ]
       ],
       "fit": {
-        "squads": 96,
-        "meanShareMiss": 0.84,
-        "largestShareMiss": 3.9,
-        "rmsFromTarget": 3.51,
-        "spearman": 0.84
+        "squads": 175,
+        "meanShareMiss": 1.39,
+        "largestShareMiss": 7.3,
+        "rmsFromTarget": 2.76,
+        "spearman": 0.94
       },
       "order": [
         "724 Spain 2110.9 → 87.2",
@@ -236,15 +240,15 @@
         "776 Tonga 665.4 → 38"
       ],
       "fielded": 175,
-      "generatedStarters": 671,
+      "generatedStarters": 0,
       "spread": {
         "max": 86.7,
         "p90": 79.6,
         "p75": 75.5,
-        "p50": 68.7,
-        "p25": 63.9,
-        "p10": 55.6,
-        "min": 37.9
+        "p50": 69.3,
+        "p25": 64.2,
+        "p10": 55,
+        "min": 45.3
       },
       "strongest": [
         "France 86.7",
@@ -254,55 +258,55 @@
         "Germany 85.5"
       ],
       "weakest": [
-        "Brunei 46.5",
-        "Bhutan 45.5",
-        "Tonga 37.9"
+        "Brunei 46.7",
+        "Bhutan 45.4",
+        "Tonga 45.3"
       ]
     },
     {
       "id": "ea-fc-25",
-      "version": "ea-fc-25-b4c0e381",
+      "version": "ea-fc-25-4e390728",
       "season": "2024/25",
       "eloDate": "2024-09-26",
       "nations": 175,
-      "full": 94,
-      "partial": 45,
-      "none": 36,
+      "full": 175,
+      "partial": 0,
+      "none": 0,
       "idle": [
         "Eritrea (Eritrea)"
       ],
       "map": [
         [
-          62.7,
-          62.1
+          45,
+          44.4
         ],
         [
-          69.3,
-          69.4
+          63,
+          62.5
         ],
         [
-          73,
-          73.4
+          67,
+          66.9
         ],
         [
-          76.1,
-          76.7
+          71.4,
+          71.7
         ],
         [
-          79.2,
-          79.7
+          76.5,
+          77.1
         ],
         [
           86.3,
-          86.3
+          86.5
         ]
       ],
       "fit": {
-        "squads": 94,
-        "meanShareMiss": 0.91,
-        "largestShareMiss": 4,
-        "rmsFromTarget": 3.35,
-        "spearman": 0.84
+        "squads": 175,
+        "meanShareMiss": 1.28,
+        "largestShareMiss": 6,
+        "rmsFromTarget": 2.72,
+        "spearman": 0.94
       },
       "order": [
         "724 Spain 2084.5 → 87.2",
@@ -482,15 +486,15 @@
         "776 Tonga 654.3 → 38"
       ],
       "fielded": 175,
-      "generatedStarters": 710,
+      "generatedStarters": 0,
       "spread": {
         "max": 86.3,
-        "p90": 80,
-        "p75": 75.6,
+        "p90": 79.8,
+        "p75": 75.7,
         "p50": 68.7,
-        "p25": 63.7,
-        "p10": 55.6,
-        "min": 37.9
+        "p25": 63.4,
+        "p10": 54.9,
+        "min": 44
       },
       "strongest": [
         "Brazil 86.3",
@@ -500,20 +504,20 @@
         "Portugal 85.5"
       ],
       "weakest": [
-        "Bhutan 46.5",
-        "Timor-Leste 45.5",
-        "Tonga 37.9"
+        "Bhutan 44.5",
+        "Timor-Leste 44.5",
+        "Tonga 44"
       ]
     },
     {
       "id": "ea-fc-24",
-      "version": "ea-fc-24-dee8cbac",
+      "version": "ea-fc-24-bc81973c",
       "season": "2023/24",
       "eloDate": "2023-09-22",
       "nations": 173,
-      "full": 96,
-      "partial": 47,
-      "none": 30,
+      "full": 173,
+      "partial": 0,
+      "none": 0,
       "idle": [
         "Eritrea (Eritrea)",
         "Tonga (Tonga)",
@@ -521,20 +525,24 @@
       ],
       "map": [
         [
-          62.6,
-          62.6
+          43.5,
+          42.6
         ],
         [
-          69.3,
-          69.7
+          62.4,
+          61.9
         ],
         [
-          72.7,
-          73.3
+          66.2,
+          66.3
         ],
         [
-          76.1,
-          76.8
+          71.2,
+          71.9
+        ],
+        [
+          76.8,
+          77.6
         ],
         [
           86.3,
@@ -542,11 +550,11 @@
         ]
       ],
       "fit": {
-        "squads": 96,
-        "meanShareMiss": 0.55,
-        "largestShareMiss": 1.2,
-        "rmsFromTarget": 2.97,
-        "spearman": 0.86
+        "squads": 173,
+        "meanShareMiss": 1.03,
+        "largestShareMiss": 4.5,
+        "rmsFromTarget": 2.38,
+        "spearman": 0.96
       },
       "order": [
         "032 Argentina 2053.5 → 87.2",
@@ -724,67 +732,71 @@
         "064 Bhutan 634.6 → 38"
       ],
       "fielded": 173,
-      "generatedStarters": 677,
+      "generatedStarters": 0,
       "spread": {
         "max": 86.3,
-        "p90": 80.1,
+        "p90": 80.2,
         "p75": 76.1,
-        "p50": 68.6,
-        "p25": 64.3,
-        "p10": 55.7,
-        "min": 37.9
+        "p50": 68.5,
+        "p25": 63.6,
+        "p10": 56,
+        "min": 42.5
       },
       "strongest": [
         "Brazil 86.3",
         "France 86.2",
         "Germany 85.5",
         "England 85.5",
-        "Portugal 85.1"
+        "Portugal 85.4"
       ],
       "weakest": [
-        "Brunei 46.5",
-        "Timor-Leste 45.7",
-        "Bhutan 37.9"
+        "Brunei 43.1",
+        "Timor-Leste 43",
+        "Bhutan 42.5"
       ]
     },
     {
       "id": "ea-fifa-23",
-      "version": "ea-fifa-23-623afc8a",
+      "version": "ea-fifa-23-7bfc9e2a",
       "season": "2022/23",
       "eloDate": "2022-09-26",
       "nations": 176,
-      "full": 100,
-      "partial": 40,
-      "none": 36,
+      "full": 176,
+      "partial": 0,
+      "none": 0,
       "idle": [],
       "map": [
         [
-          59.5,
-          60.1
+          44.3,
+          44
         ],
         [
-          69.2,
-          69.6
+          61.6,
+          61.6
         ],
         [
-          75.8,
-          76.6
+          66.5,
+          66.8
         ],
         [
-          78.9,
-          79.6
+          71.2,
+          71.9
+        ],
+        [
+          76.3,
+          77.1
         ],
         [
           86.5,
-          86.5
+          86.6
         ]
       ],
       "fit": {
-        "squads": 100,
-        "meanShareMiss": 0.56,
-        "largestShareMiss": 1.21,
-        "rmsFromTarget": 2.9,
-        "spearman": 0.87
+        "squads": 176,
+        "meanShareMiss": 1.26,
+        "largestShareMiss": 6.3,
+        "rmsFromTarget": 2.47,
+        "spearman": 0.95
       },
       "order": [
         "076 Brazil 2062.9 → 87.2",
@@ -965,15 +977,15 @@
         "064 Bhutan 641.8 → 38"
       ],
       "fielded": 176,
-      "generatedStarters": 699,
+      "generatedStarters": 0,
       "spread": {
         "max": 86.5,
         "p90": 80.3,
         "p75": 76.1,
-        "p50": 69.2,
-        "p25": 63.9,
+        "p50": 68.8,
+        "p25": 62.9,
         "p10": 55.6,
-        "min": 37.9
+        "min": 44.3
       },
       "strongest": [
         "France 86.5",
@@ -983,39 +995,43 @@
         "Portugal 85.4"
       ],
       "weakest": [
-        "Tonga 46.5",
-        "Timor-Leste 45.3",
-        "Bhutan 37.9"
+        "Tonga 45.1",
+        "Timor-Leste 44.4",
+        "Bhutan 44.3"
       ]
     },
     {
       "id": "ea-fifa-22",
-      "version": "ea-fifa-22-ac151c0d",
+      "version": "ea-fifa-22-4bd4df53",
       "season": "2021/22",
       "eloDate": "2021-09-23",
       "nations": 175,
-      "full": 94,
-      "partial": 52,
-      "none": 29,
+      "full": 175,
+      "partial": 0,
+      "none": 0,
       "idle": [
         "Cook Islands (Cook Islands)"
       ],
       "map": [
         [
-          61.9,
-          60.8
+          44.6,
+          43.7
         ],
         [
-          70.2,
-          70.3
+          62.1,
+          61.7
         ],
         [
-          73.5,
-          73.9
+          66.5,
+          66.5
         ],
         [
-          79.6,
-          80
+          71,
+          71.3
+        ],
+        [
+          76.6,
+          77.1
         ],
         [
           86.5,
@@ -1023,11 +1039,11 @@
         ]
       ],
       "fit": {
-        "squads": 94,
-        "meanShareMiss": 1.08,
-        "largestShareMiss": 2.9,
-        "rmsFromTarget": 2.91,
-        "spearman": 0.88
+        "squads": 175,
+        "meanShareMiss": 1.32,
+        "largestShareMiss": 5.7,
+        "rmsFromTarget": 2.33,
+        "spearman": 0.96
       },
       "order": [
         "056 Belgium 2060.5 → 87.2",
@@ -1207,15 +1223,15 @@
         "064 Bhutan 634.6 → 38"
       ],
       "fielded": 175,
-      "generatedStarters": 695,
+      "generatedStarters": 0,
       "spread": {
         "max": 86.5,
         "p90": 79.7,
-        "p75": 75.5,
-        "p50": 68.7,
-        "p25": 63.8,
-        "p10": 55.6,
-        "min": 38.1
+        "p75": 75.3,
+        "p50": 68.5,
+        "p25": 63.5,
+        "p10": 56.7,
+        "min": 43.7
       },
       "strongest": [
         "France 86.5",
@@ -1225,39 +1241,43 @@
         "England 85.5"
       ],
       "weakest": [
-        "Tonga 46.5",
-        "Timor-Leste 45.5",
-        "Bhutan 38.1"
+        "Timor-Leste 44",
+        "Tonga 44",
+        "Bhutan 43.7"
       ]
     },
     {
       "id": "ea-fifa-21",
-      "version": "ea-fifa-21-7817cc49",
+      "version": "ea-fifa-21-1676cf64",
       "season": "2020/21",
       "eloDate": "2020-09-23",
       "nations": 175,
-      "full": 93,
-      "partial": 50,
-      "none": 32,
+      "full": 175,
+      "partial": 0,
+      "none": 0,
       "idle": [
         "Cook Islands (Cook Islands)"
       ],
       "map": [
         [
-          61.4,
-          61
+          43.8,
+          43
         ],
         [
-          70.4,
-          70.6
+          61.6,
+          61.7
+        ],
+        [
+          66.1,
+          66.6
+        ],
+        [
+          71.7,
+          72.3
         ],
         [
           76.5,
           77
-        ],
-        [
-          79.5,
-          80
         ],
         [
           86.5,
@@ -1265,11 +1285,11 @@
         ]
       ],
       "fit": {
-        "squads": 93,
-        "meanShareMiss": 0.85,
-        "largestShareMiss": 1.52,
-        "rmsFromTarget": 2.68,
-        "spearman": 0.89
+        "squads": 175,
+        "meanShareMiss": 1.25,
+        "largestShareMiss": 4.8,
+        "rmsFromTarget": 2.26,
+        "spearman": 0.96
       },
       "order": [
         "056 Belgium 2037.4 → 87.2",
@@ -1449,15 +1469,15 @@
         "064 Bhutan 630.9 → 38"
       ],
       "fielded": 175,
-      "generatedStarters": 700,
+      "generatedStarters": 0,
       "spread": {
         "max": 86.5,
-        "p90": 80,
-        "p75": 75.8,
-        "p50": 68.5,
-        "p25": 64.2,
-        "p10": 55.6,
-        "min": 37.9
+        "p90": 79.8,
+        "p75": 76.3,
+        "p50": 68.9,
+        "p25": 63.1,
+        "p10": 57.4,
+        "min": 42.8
       },
       "strongest": [
         "Brazil 86.5",
@@ -1467,39 +1487,43 @@
         "England 85.2"
       ],
       "weakest": [
-        "Tonga 46.5",
-        "Timor-Leste 45.5",
-        "Bhutan 37.9"
+        "Tonga 43.9",
+        "Timor-Leste 43.5",
+        "Bhutan 42.8"
       ]
     },
     {
       "id": "ea-fifa-20",
-      "version": "ea-fifa-20-6361817a",
+      "version": "ea-fifa-20-9478e386",
       "season": "2019/20",
       "eloDate": "2019-09-19",
       "nations": 175,
-      "full": 92,
-      "partial": 50,
-      "none": 33,
+      "full": 175,
+      "partial": 0,
+      "none": 0,
       "idle": [
         "Cook Islands (Cook Islands)"
       ],
       "map": [
         [
+          44.4,
+          43.5
+        ],
+        [
           61.5,
-          61.5
+          61.2
         ],
         [
-          70.3,
-          70
+          66.5,
+          66.5
         ],
         [
-          73.9,
-          73.8
+          71.8,
+          72
         ],
         [
-          79.6,
-          79.7
+          77,
+          77.2
         ],
         [
           87.2,
@@ -1507,11 +1531,11 @@
         ]
       ],
       "fit": {
-        "squads": 92,
-        "meanShareMiss": 0.7,
-        "largestShareMiss": 1.68,
-        "rmsFromTarget": 2.68,
-        "spearman": 0.89
+        "squads": 175,
+        "meanShareMiss": 1.12,
+        "largestShareMiss": 5.4,
+        "rmsFromTarget": 2.22,
+        "spearman": 0.97
       },
       "order": [
         "076 Brazil 2018 → 87.2",
@@ -1691,15 +1715,15 @@
         "064 Bhutan 639.1 → 38"
       ],
       "fielded": 175,
-      "generatedStarters": 727,
+      "generatedStarters": 0,
       "spread": {
         "max": 87.2,
         "p90": 79.9,
-        "p75": 75.8,
-        "p50": 68.7,
-        "p25": 63.8,
-        "p10": 55.5,
-        "min": 37.9
+        "p75": 75.7,
+        "p50": 68.6,
+        "p25": 63.6,
+        "p10": 56.7,
+        "min": 43.4
       },
       "strongest": [
         "Spain 87.2",
@@ -1709,37 +1733,41 @@
         "Belgium 86.1"
       ],
       "weakest": [
-        "Tonga 46.5",
-        "Timor-Leste 45.5",
-        "Bhutan 37.9"
+        "Tonga 44.1",
+        "Timor-Leste 43.8",
+        "Bhutan 43.4"
       ]
     },
     {
       "id": "ea-fifa-19",
-      "version": "ea-fifa-19-fbff9e68",
+      "version": "ea-fifa-19-b46bf246",
       "season": "2018/19",
       "eloDate": "2018-08-21",
       "nations": 176,
-      "full": 92,
-      "partial": 50,
-      "none": 34,
+      "full": 175,
+      "partial": 1,
+      "none": 0,
       "idle": [],
       "map": [
         [
-          59.1,
-          60.9
+          45.4,
+          44.8
         ],
         [
-          70.6,
-          70.6
+          62.2,
+          61.4
         ],
         [
-          73.9,
-          73.9
+          66.5,
+          66.3
         ],
         [
-          79.1,
-          79.3
+          71.3,
+          71.6
+        ],
+        [
+          77,
+          77.4
         ],
         [
           87.8,
@@ -1747,11 +1775,11 @@
         ]
       ],
       "fit": {
-        "squads": 92,
-        "meanShareMiss": 0.98,
-        "largestShareMiss": 2.5,
-        "rmsFromTarget": 2.72,
-        "spearman": 0.89
+        "squads": 175,
+        "meanShareMiss": 0.76,
+        "largestShareMiss": 1.48,
+        "rmsFromTarget": 2.32,
+        "spearman": 0.96
       },
       "order": [
         "250 France 2050.7 → 87.2",
@@ -1932,15 +1960,15 @@
         "626 Timor-Leste 647.7 → 38"
       ],
       "fielded": 176,
-      "generatedStarters": 746,
+      "generatedStarters": 1,
       "spread": {
         "max": 87.8,
         "p90": 79.2,
         "p75": 75.4,
-        "p50": 69.4,
-        "p25": 63.7,
-        "p10": 55.6,
-        "min": 37.9
+        "p50": 68.8,
+        "p25": 63.1,
+        "p10": 57.1,
+        "min": 38
       },
       "strongest": [
         "Spain 87.8",
@@ -1950,53 +1978,53 @@
         "France 86.4"
       ],
       "weakest": [
-        "Tonga 46.5",
-        "Bhutan 45.3",
-        "Timor-Leste 37.9"
+        "Tonga 45.3",
+        "Bhutan 44.4",
+        "Timor-Leste 38"
       ]
     },
     {
       "id": "ea-fifa-18",
-      "version": "ea-fifa-18-1c3089d0",
+      "version": "ea-fifa-18-63e315d6",
       "season": "2017/18",
       "eloDate": "2017-09-18",
       "nations": 176,
-      "full": 97,
-      "partial": 49,
-      "none": 30,
+      "full": 174,
+      "partial": 2,
+      "none": 0,
       "idle": [],
       "map": [
         [
-          61.3,
-          60.7
+          40.5,
+          40.1
         ],
         [
-          69.5,
-          69.6
+          62.9,
+          62
         ],
         [
-          73.2,
-          73.5
+          66.5,
+          66.1
         ],
         [
-          76.2,
-          76.6
+          71.4,
+          71.7
         ],
         [
-          79.5,
-          79.8
+          76.9,
+          77.3
         ],
         [
           86.9,
-          86.8
+          86.9
         ]
       ],
       "fit": {
-        "squads": 97,
-        "meanShareMiss": 0.44,
-        "largestShareMiss": 0.82,
-        "rmsFromTarget": 3.05,
-        "spearman": 0.86
+        "squads": 174,
+        "meanShareMiss": 1.38,
+        "largestShareMiss": 5.5,
+        "rmsFromTarget": 2.51,
+        "spearman": 0.95
       },
       "order": [
         "076 Brazil 2037.2 → 87.2",
@@ -2177,15 +2205,15 @@
         "626 Timor-Leste 632.2 → 38"
       ],
       "fielded": 176,
-      "generatedStarters": 722,
+      "generatedStarters": 11,
       "spread": {
         "max": 86.9,
         "p90": 79.5,
         "p75": 75.3,
-        "p50": 69,
-        "p25": 63.9,
-        "p10": 55.6,
-        "min": 37.9
+        "p50": 68.7,
+        "p25": 63.5,
+        "p10": 57.4,
+        "min": 38
       },
       "strongest": [
         "Spain 86.9",
@@ -2195,37 +2223,41 @@
         "France 85.7"
       ],
       "weakest": [
-        "Brunei 46.5",
-        "Bhutan 45.3",
-        "Timor-Leste 37.9"
+        "Brunei 45.9",
+        "Bhutan 39.8",
+        "Timor-Leste 38"
       ]
     },
     {
       "id": "ea-fifa-17",
-      "version": "ea-fifa-17-df101017",
+      "version": "ea-fifa-17-dc447233",
       "season": "2016/17",
       "eloDate": "2016-09-20",
       "nations": 176,
-      "full": 93,
-      "partial": 50,
-      "none": 33,
+      "full": 174,
+      "partial": 2,
+      "none": 0,
       "idle": [],
       "map": [
         [
-          60.8,
-          59.1
+          40.1,
+          38.9
         ],
         [
-          70.1,
-          70
+          63.3,
+          62.1
         ],
         [
-          73.7,
-          73.9
+          66.7,
+          66
         ],
         [
-          76.7,
-          77
+          72,
+          72.1
+        ],
+        [
+          77.3,
+          77.6
         ],
         [
           87.5,
@@ -2233,11 +2265,11 @@
         ]
       ],
       "fit": {
-        "squads": 93,
-        "meanShareMiss": 0.6,
-        "largestShareMiss": 2.1,
-        "rmsFromTarget": 2.73,
-        "spearman": 0.89
+        "squads": 174,
+        "meanShareMiss": 0.69,
+        "largestShareMiss": 2.31,
+        "rmsFromTarget": 2.29,
+        "spearman": 0.96
       },
       "order": [
         "032 Argentina 2032.2 → 87.2",
@@ -2418,15 +2450,15 @@
         "064 Bhutan 655.3 → 38"
       ],
       "fielded": 176,
-      "generatedStarters": 748,
+      "generatedStarters": 12,
       "spread": {
         "max": 87.5,
         "p90": 79.7,
         "p75": 75.5,
-        "p50": 68.5,
-        "p25": 64.3,
-        "p10": 55.6,
-        "min": 37.9
+        "p50": 68.4,
+        "p25": 64,
+        "p10": 58,
+        "min": 39.1
       },
       "strongest": [
         "Germany 87.5",
@@ -2436,49 +2468,53 @@
         "Argentina 85.6"
       ],
       "weakest": [
-        "Timor-Leste 46.5",
-        "Brunei 45.3",
-        "Bhutan 37.9"
+        "Timor-Leste 46.4",
+        "Brunei 45.8",
+        "Bhutan 39.1"
       ]
     },
     {
       "id": "ea-fifa-16",
-      "version": "ea-fifa-16-c73828c8",
+      "version": "ea-fifa-16-2a11d0ba",
       "season": "2015/16",
       "eloDate": "2015-09-21",
       "nations": 176,
-      "full": 97,
-      "partial": 40,
-      "none": 39,
+      "full": 174,
+      "partial": 2,
+      "none": 0,
       "idle": [],
       "map": [
         [
-          59.4,
-          59
+          42.5,
+          40.7
         ],
         [
-          68.5,
-          69.1
+          62,
+          62.2
         ],
         [
-          72.7,
-          73.6
+          65.9,
+          66.6
         ],
         [
-          78.5,
-          79.7
+          70.8,
+          71.8
+        ],
+        [
+          76.2,
+          77.4
         ],
         [
           86.3,
-          87.7
+          87.6
         ]
       ],
       "fit": {
-        "squads": 97,
-        "meanShareMiss": 0.91,
-        "largestShareMiss": 4.2,
-        "rmsFromTarget": 2.83,
-        "spearman": 0.88
+        "squads": 174,
+        "meanShareMiss": 0.86,
+        "largestShareMiss": 2.9,
+        "rmsFromTarget": 2.31,
+        "spearman": 0.96
       },
       "order": [
         "276 Germany 2037.9 → 87.2",
@@ -2659,15 +2695,15 @@
         "064 Bhutan 686 → 38"
       ],
       "fielded": 176,
-      "generatedStarters": 746,
+      "generatedStarters": 11,
       "spread": {
         "max": 87.3,
         "p90": 80.2,
-        "p75": 75.8,
-        "p50": 68.9,
-        "p25": 64.1,
-        "p10": 56.1,
-        "min": 37.9
+        "p75": 75.9,
+        "p50": 68.8,
+        "p25": 63.3,
+        "p10": 57.1,
+        "min": 40.9
       },
       "strongest": [
         "Germany 87.3",
@@ -2677,49 +2713,53 @@
         "France 85.2"
       ],
       "weakest": [
-        "Timor-Leste 46.2",
-        "Brunei 45.3",
-        "Bhutan 37.9"
+        "Tonga 45.1",
+        "Brunei 44.8",
+        "Bhutan 40.9"
       ]
     },
     {
       "id": "ea-fifa-15",
-      "version": "ea-fifa-15-58ac3f1a",
+      "version": "ea-fifa-15-be58253d",
       "season": "2014/15",
       "eloDate": "2014-09-18",
       "nations": 175,
-      "full": 96,
-      "partial": 36,
-      "none": 43,
+      "full": 172,
+      "partial": 3,
+      "none": 0,
       "idle": [],
       "map": [
         [
-          58.5,
-          61
+          40,
+          38.2
         ],
         [
-          67.5,
-          69.6
+          60.7,
+          62.3
         ],
         [
-          71.5,
-          73.6
+          65.1,
+          67.2
         ],
         [
-          77.7,
-          79.8
+          69.1,
+          71.3
+        ],
+        [
+          75.3,
+          77.5
         ],
         [
           86.1,
-          88.1
+          88
         ]
       ],
       "fit": {
-        "squads": 96,
-        "meanShareMiss": 0.87,
-        "largestShareMiss": 3.2,
-        "rmsFromTarget": 2.89,
-        "spearman": 0.88
+        "squads": 172,
+        "meanShareMiss": 0.62,
+        "largestShareMiss": 0.9,
+        "rmsFromTarget": 2.36,
+        "spearman": 0.96
       },
       "order": [
         "276 Germany 2115.2 → 87.2",
@@ -2899,15 +2939,15 @@
         "064 Bhutan 634.4 → 38"
       ],
       "fielded": 175,
-      "generatedStarters": 770,
+      "generatedStarters": 21,
       "spread": {
         "max": 88.1,
         "p90": 80.1,
         "p75": 75.8,
-        "p50": 69.6,
-        "p25": 63.8,
-        "p10": 55.5,
-        "min": 37.9
+        "p50": 69.5,
+        "p25": 63.3,
+        "p10": 56.5,
+        "min": 38.8
       },
       "strongest": [
         "Germany 88.1",
@@ -2917,49 +2957,53 @@
         "France 85.1"
       ],
       "weakest": [
-        "Brunei 46.5",
-        "Cambodia 45.3",
-        "Bhutan 37.9"
+        "Brunei 46.4",
+        "Cambodia 45.7",
+        "Bhutan 38.8"
       ]
     },
     {
       "id": "ea-fifa-14",
-      "version": "ea-fifa-14-43326a47",
+      "version": "ea-fifa-14-df5f5170",
       "season": "2013/14",
       "eloDate": "2014-09-19",
       "nations": 175,
-      "full": 94,
-      "partial": 36,
-      "none": 45,
+      "full": 172,
+      "partial": 3,
+      "none": 0,
       "idle": [],
       "map": [
         [
-          61.1,
-          62.8
+          40,
+          39.4
         ],
         [
-          67.5,
-          69.4
+          60.7,
+          62
         ],
         [
-          71.3,
-          73.5
+          65.1,
+          66.9
         ],
         [
-          77.5,
-          79.8
+          69.7,
+          71.9
+        ],
+        [
+          74.6,
+          76.9
         ],
         [
           86,
-          87.9
+          88
         ]
       ],
       "fit": {
-        "squads": 94,
-        "meanShareMiss": 0.56,
-        "largestShareMiss": 1.06,
-        "rmsFromTarget": 2.58,
-        "spearman": 0.89
+        "squads": 172,
+        "meanShareMiss": 0.77,
+        "largestShareMiss": 1.7,
+        "rmsFromTarget": 2.15,
+        "spearman": 0.97
       },
       "order": [
         "276 Germany 2115.2 → 87.2",
@@ -3139,15 +3183,15 @@
         "064 Bhutan 634.4 → 38"
       ],
       "fielded": 175,
-      "generatedStarters": 798,
+      "generatedStarters": 21,
       "spread": {
         "max": 88,
         "p90": 79.7,
         "p75": 75.6,
-        "p50": 69.4,
-        "p25": 63.9,
-        "p10": 55.5,
-        "min": 37.9
+        "p50": 69.1,
+        "p25": 63.5,
+        "p10": 57,
+        "min": 39.7
       },
       "strongest": [
         "Spain 88",
@@ -3157,37 +3201,41 @@
         "France 85.2"
       ],
       "weakest": [
-        "Brunei 46.5",
-        "Cambodia 45.3",
-        "Bhutan 37.9"
+        "Cambodia 42.9",
+        "Samoa 42.7",
+        "Bhutan 39.7"
       ]
     },
     {
       "id": "ea-fifa-13",
-      "version": "ea-fifa-13-dea7be67",
+      "version": "ea-fifa-13-4f66a8ec",
       "season": "2012/13",
       "eloDate": "2013-09-20",
       "nations": 175,
-      "full": 94,
-      "partial": 41,
-      "none": 40,
+      "full": 173,
+      "partial": 2,
+      "none": 0,
       "idle": [],
       "map": [
         [
-          61.6,
-          62.8
+          42,
+          41
         ],
         [
-          68.3,
-          69.6
+          60,
+          61.5
         ],
         [
-          72.5,
-          74.1
+          65.3,
+          67.1
         ],
         [
-          77.5,
-          79.5
+          70.2,
+          72
+        ],
+        [
+          75.6,
+          77.4
         ],
         [
           86.7,
@@ -3195,11 +3243,11 @@
         ]
       ],
       "fit": {
-        "squads": 94,
-        "meanShareMiss": 0.77,
-        "largestShareMiss": 1.5,
-        "rmsFromTarget": 2.92,
-        "spearman": 0.86
+        "squads": 173,
+        "meanShareMiss": 1.13,
+        "largestShareMiss": 3.2,
+        "rmsFromTarget": 2.3,
+        "spearman": 0.96
       },
       "order": [
         "076 Brazil 2040.5 → 87.2",
@@ -3379,15 +3427,15 @@
         "064 Bhutan 635.7 → 38"
       ],
       "fielded": 175,
-      "generatedStarters": 796,
+      "generatedStarters": 9,
       "spread": {
         "max": 88.7,
         "p90": 79.6,
-        "p75": 75.6,
-        "p50": 69.4,
-        "p25": 63.9,
-        "p10": 55.5,
-        "min": 37.9
+        "p75": 75.9,
+        "p50": 70.2,
+        "p25": 63.2,
+        "p10": 56.4,
+        "min": 41.2
       },
       "strongest": [
         "Spain 88.7",
@@ -3397,39 +3445,43 @@
         "Brazil 85.5"
       ],
       "weakest": [
-        "Brunei 46.5",
-        "Cambodia 45.5",
-        "Bhutan 37.9"
+        "Brunei 45.3",
+        "Cambodia 44.7",
+        "Bhutan 41.2"
       ]
     },
     {
       "id": "ea-fifa-12",
-      "version": "ea-fifa-12-ba727562",
+      "version": "ea-fifa-12-d118de74",
       "season": "2011/12",
       "eloDate": "2012-02-22",
       "nations": 174,
-      "full": 89,
-      "partial": 41,
-      "none": 44,
+      "full": 172,
+      "partial": 2,
+      "none": 0,
       "idle": [
         "South Sudan (South Sudan)"
       ],
       "map": [
         [
-          59.6,
-          61.8
+          44.4,
+          41.9
         ],
         [
-          67.6,
-          68.7
+          60.8,
+          62
         ],
         [
-          72.4,
-          73.6
+          65.5,
+          67
         ],
         [
-          78,
-          79.7
+          71,
+          72.5
+        ],
+        [
+          75.7,
+          77.3
         ],
         [
           87.6,
@@ -3437,11 +3489,11 @@
         ]
       ],
       "fit": {
-        "squads": 89,
-        "meanShareMiss": 0.72,
-        "largestShareMiss": 1.5,
-        "rmsFromTarget": 2.89,
-        "spearman": 0.87
+        "squads": 172,
+        "meanShareMiss": 1.16,
+        "largestShareMiss": 4.5,
+        "rmsFromTarget": 2.33,
+        "spearman": 0.96
       },
       "order": [
         "724 Spain 2028.7 → 87.2",
@@ -3620,69 +3672,73 @@
         "064 Bhutan 650.5 → 38"
       ],
       "fielded": 174,
-      "generatedStarters": 840,
+      "generatedStarters": 9,
       "spread": {
-        "max": 88.7,
-        "p90": 79.8,
-        "p75": 75.7,
+        "max": 88.6,
+        "p90": 79.9,
+        "p75": 76.2,
         "p50": 69.2,
-        "p25": 64,
-        "p10": 55.6,
-        "min": 37.9
+        "p25": 62.9,
+        "p10": 55.8,
+        "min": 42.5
       },
       "strongest": [
-        "Spain 88.7",
-        "Brazil 86.3",
-        "Argentina 86.1",
-        "Germany 85.9",
-        "England 85.9"
+        "Spain 88.6",
+        "Argentina 85.8",
+        "Brazil 85.8",
+        "Germany 85.5",
+        "England 85.3"
       ],
       "weakest": [
-        "Timor-Leste 46.5",
-        "Brunei 45.5",
-        "Bhutan 37.9"
+        "Timor-Leste 45",
+        "Brunei 43.5",
+        "Bhutan 42.5"
       ]
     },
     {
       "id": "ea-fifa-11",
-      "version": "ea-fifa-11-5d51d344",
+      "version": "ea-fifa-11-273bd63c",
       "season": "2010/11",
       "eloDate": "2010-08-30",
       "nations": 173,
-      "full": 84,
-      "partial": 45,
-      "none": 44,
+      "full": 166,
+      "partial": 7,
+      "none": 0,
       "idle": [
         "Central African Rep. (Central African Republic)"
       ],
       "map": [
         [
-          61.5,
-          63.3
+          45.6,
+          44.2
         ],
         [
-          68.4,
-          70.3
+          61.4,
+          62.9
         ],
         [
-          71.9,
-          73.8
+          66.5,
+          68.2
         ],
         [
-          76.2,
-          77.9
+          70.2,
+          71.9
+        ],
+        [
+          76.3,
+          78
         ],
         [
           86.2,
-          87.9
+          88
         ]
       ],
       "fit": {
-        "squads": 84,
-        "meanShareMiss": 0.53,
-        "largestShareMiss": 1,
-        "rmsFromTarget": 3.14,
-        "spearman": 0.82
+        "squads": 166,
+        "meanShareMiss": 0.69,
+        "largestShareMiss": 1.3,
+        "rmsFromTarget": 2.51,
+        "spearman": 0.96
       },
       "order": [
         "724 Spain 2069.5 → 87.2",
@@ -3860,15 +3916,15 @@
         "096 Brunei 710.3 → 38"
       ],
       "fielded": 173,
-      "generatedStarters": 882,
+      "generatedStarters": 30,
       "spread": {
         "max": 88.2,
-        "p90": 80.6,
+        "p90": 80.5,
         "p75": 76,
-        "p50": 69.1,
-        "p25": 64.2,
-        "p10": 55.6,
-        "min": 37.9
+        "p50": 69.8,
+        "p25": 63,
+        "p10": 54.9,
+        "min": 38.3
       },
       "strongest": [
         "Spain 88.2",
@@ -3878,51 +3934,55 @@
         "France 85.6"
       ],
       "weakest": [
-        "Cambodia 46.5",
-        "Bhutan 45.7",
-        "Brunei 37.9"
+        "Laos 48.6",
+        "Bhutan 44.7",
+        "Brunei 38.3"
       ]
     },
     {
       "id": "ea-fifa-10",
-      "version": "ea-fifa-10-ed3bdc09",
+      "version": "ea-fifa-10-818129d4",
       "season": "2009/10",
       "eloDate": "2009-08-30",
       "nations": 173,
-      "full": 84,
-      "partial": 42,
-      "none": 47,
+      "full": 161,
+      "partial": 12,
+      "none": 0,
       "idle": [
         "Central African Rep. (Central African Republic)"
       ],
       "map": [
         [
-          62.6,
-          64.5
+          44.7,
+          44.4
         ],
         [
-          68.4,
-          70.5
+          61.2,
+          63.1
         ],
         [
-          71.9,
-          74
+          66.3,
+          68.3
+        ],
+        [
+          70.5,
+          72.5
         ],
         [
           75.2,
-          77.3
+          77.2
         ],
         [
           86.4,
-          87.7
+          87.9
         ]
       ],
       "fit": {
-        "squads": 84,
-        "meanShareMiss": 0.48,
-        "largestShareMiss": 1.5,
-        "rmsFromTarget": 2.85,
-        "spearman": 0.84
+        "squads": 161,
+        "meanShareMiss": 0.67,
+        "largestShareMiss": 1.2,
+        "rmsFromTarget": 2.35,
+        "spearman": 0.96
       },
       "order": [
         "076 Brazil 2056.4 → 87.2",
@@ -4100,73 +4160,73 @@
         "096 Brunei 714.4 → 38"
       ],
       "fielded": 173,
-      "generatedStarters": 881,
+      "generatedStarters": 63,
       "spread": {
-        "max": 87.5,
-        "p90": 79.7,
-        "p75": 76.3,
-        "p50": 69.5,
-        "p25": 63.9,
+        "max": 88.4,
+        "p90": 79.8,
+        "p75": 76.1,
+        "p50": 69.6,
+        "p25": 63.2,
         "p10": 55.6,
-        "min": 37.9
+        "min": 38
       },
       "strongest": [
-        "Spain 87.5",
-        "Brazil 86.7",
-        "England 86.2",
-        "Italy 86",
-        "Argentina 85.8"
+        "Spain 88.4",
+        "Brazil 87.7",
+        "England 86.9",
+        "Italy 86.7",
+        "Argentina 86.5"
       ],
       "weakest": [
         "Cambodia 46.5",
-        "Bhutan 45.7",
-        "Brunei 37.9"
+        "Bhutan 44.9",
+        "Brunei 38"
       ]
     },
     {
       "id": "ea-fifa-09",
-      "version": "ea-fifa-09-53f258e7",
+      "version": "ea-fifa-09-df00af25",
       "season": "2008/09",
       "eloDate": "2008-08-30",
       "nations": 173,
-      "full": 86,
-      "partial": 35,
-      "none": 52,
+      "full": 165,
+      "partial": 8,
+      "none": 0,
       "idle": [
         "Central African Rep. (Central African Republic)"
       ],
       "map": [
         [
-          60.1,
-          61.8
+          43.7,
+          41.3
         ],
         [
-          68.5,
-          70.6
+          61.7,
+          63.3
         ],
         [
-          71.5,
-          73.9
+          66.3,
+          68.2
         ],
         [
-          74.6,
-          77.1
+          70,
+          72
         ],
         [
-          77.7,
-          80.1
+          74.8,
+          77
         ],
         [
           86.1,
-          87
+          87.5
         ]
       ],
       "fit": {
-        "squads": 86,
-        "meanShareMiss": 0.42,
-        "largestShareMiss": 0.75,
-        "rmsFromTarget": 2.48,
-        "spearman": 0.91
+        "squads": 165,
+        "meanShareMiss": 0.96,
+        "largestShareMiss": 4.1,
+        "rmsFromTarget": 2.24,
+        "spearman": 0.97
       },
       "order": [
         "724 Spain 1983.3 → 87.2",
@@ -4344,69 +4404,73 @@
         "096 Brunei 727 → 38"
       ],
       "fielded": 173,
-      "generatedStarters": 887,
+      "generatedStarters": 41,
       "spread": {
         "max": 87.3,
-        "p90": 79.6,
+        "p90": 79.7,
         "p75": 75.8,
-        "p50": 69.2,
-        "p25": 64,
-        "p10": 55.6,
-        "min": 37.9
+        "p50": 69.8,
+        "p25": 63.4,
+        "p10": 54.1,
+        "min": 42.1
       },
       "strongest": [
+        "Italy 87.3",
         "Spain 87.3",
-        "Italy 87.1",
-        "Brazil 86.9",
-        "England 86.3",
-        "Argentina 86.2"
+        "Brazil 87.2",
+        "Argentina 86.5",
+        "England 86.5"
       ],
       "weakest": [
-        "Cambodia 46.5",
-        "Bhutan 45.7",
-        "Brunei 37.9"
+        "Cambodia 46.2",
+        "Bhutan 45.5",
+        "Brunei 42.1"
       ]
     },
     {
       "id": "ea-fifa-08",
-      "version": "ea-fifa-08-c1f4415e",
+      "version": "ea-fifa-08-433db5a1",
       "season": "2007/08",
       "eloDate": "2007-08-30",
       "nations": 173,
-      "full": 84,
-      "partial": 34,
-      "none": 55,
+      "full": 163,
+      "partial": 10,
+      "none": 0,
       "idle": [
         "Central African Rep. (Central African Republic)"
       ],
       "map": [
         [
-          61.7,
+          43.8,
+          41.2
+        ],
+        [
+          62,
           63.9
         ],
         [
-          69.1,
-          71.3
+          65.8,
+          68
         ],
         [
-          72.2,
-          74.3
+          70.3,
+          72.4
         ],
         [
-          75.7,
+          75.8,
           77.6
         ],
         [
           87.4,
-          87.6
+          87.7
         ]
       ],
       "fit": {
-        "squads": 84,
-        "meanShareMiss": 0.39,
-        "largestShareMiss": 0.8,
-        "rmsFromTarget": 2.29,
-        "spearman": 0.9
+        "squads": 163,
+        "meanShareMiss": 0.93,
+        "largestShareMiss": 3.9,
+        "rmsFromTarget": 1.94,
+        "spearman": 0.97
       },
       "order": [
         "076 Brazil 2008.6 → 87.2",
@@ -4584,15 +4648,15 @@
         "096 Brunei 736.9 → 38"
       ],
       "fielded": 173,
-      "generatedStarters": 911,
+      "generatedStarters": 51,
       "spread": {
         "max": 87.5,
         "p90": 79.9,
-        "p75": 75.3,
-        "p50": 68.8,
-        "p25": 64,
-        "p10": 55.6,
-        "min": 37.9
+        "p75": 75.1,
+        "p50": 69.3,
+        "p25": 63.5,
+        "p10": 53.2,
+        "min": 41.9
       },
       "strongest": [
         "Brazil 87.5",
@@ -4602,55 +4666,55 @@
         "France 86.1"
       ],
       "weakest": [
-        "Philippines 46.5",
-        "Bhutan 45.7",
-        "Brunei 37.9"
+        "Cambodia 46.7",
+        "Bhutan 45.6",
+        "Brunei 41.9"
       ]
     },
     {
       "id": "ea-fifa-07",
-      "version": "ea-fifa-07-294a1688",
+      "version": "ea-fifa-07-509c36fc",
       "season": "2006/07",
       "eloDate": "2006-08-30",
       "nations": 173,
-      "full": 80,
-      "partial": 33,
-      "none": 60,
+      "full": 148,
+      "partial": 24,
+      "none": 1,
       "idle": [
         "Montenegro (Montenegro)"
       ],
       "map": [
         [
-          59.7,
-          61.9
+          47.4,
+          43.8
         ],
         [
-          69.5,
-          71.4
+          63.1,
+          64.9
         ],
         [
-          73.3,
-          75.1
+          67.4,
+          69.4
         ],
         [
-          76.3,
-          77.9
+          71.3,
+          73.1
         ],
         [
-          79.4,
-          80.5
+          76.6,
+          78
         ],
         [
           87.8,
-          87.2
+          87.5
         ]
       ],
       "fit": {
-        "squads": 80,
-        "meanShareMiss": 0.41,
-        "largestShareMiss": 2.3,
-        "rmsFromTarget": 2.25,
-        "spearman": 0.89
+        "squads": 148,
+        "meanShareMiss": 1.25,
+        "largestShareMiss": 5.9,
+        "rmsFromTarget": 2.08,
+        "spearman": 0.97
       },
       "order": [
         "076 Brazil 1979.1 → 87.2",
@@ -4828,71 +4892,71 @@
         "608 Philippines 731.7 → 38"
       ],
       "fielded": 173,
-      "generatedStarters": 948,
+      "generatedStarters": 133,
       "spread": {
-        "max": 87.2,
-        "p90": 80,
-        "p75": 76.1,
-        "p50": 69.1,
-        "p25": 63.9,
-        "p10": 55.6,
-        "min": 37.9
+        "max": 87.8,
+        "p90": 79.9,
+        "p75": 75.9,
+        "p50": 69.4,
+        "p25": 62.8,
+        "p10": 55.1,
+        "min": 43.9
       },
       "strongest": [
-        "Brazil 87.2",
-        "Italy 86.9",
-        "England 86.6",
-        "France 86.2",
-        "Spain 85.6"
+        "Brazil 87.8",
+        "Italy 87.4",
+        "England 86.9",
+        "France 86.5",
+        "Spain 85.9"
       ],
       "weakest": [
-        "Bhutan 46.5",
-        "Brunei 45.7",
-        "Philippines 37.9"
+        "Brunei 45.5",
+        "Cambodia 45",
+        "Philippines 43.9"
       ]
     },
     {
       "id": "ea-fifa-06",
-      "version": "ea-fifa-06-357e2b5f",
+      "version": "ea-fifa-06-41d9a361",
       "season": "2005/06",
       "eloDate": "2005-09-30",
       "nations": 173,
-      "full": 76,
-      "partial": 43,
-      "none": 54,
+      "full": 138,
+      "partial": 33,
+      "none": 2,
       "idle": [],
       "map": [
         [
-          62.1,
-          65
+          48.5,
+          42.9
         ],
         [
-          70.5,
-          72
+          64.5,
+          65.6
         ],
         [
-          73.6,
-          74.7
+          68.7,
+          70.2
         ],
         [
-          77.1,
-          77.8
+          73,
+          74.3
         ],
         [
-          80.4,
-          80.5
+          77.5,
+          78.2
         ],
         [
           90.8,
-          87.4
+          87.7
         ]
       ],
       "fit": {
-        "squads": 76,
-        "meanShareMiss": 0.47,
-        "largestShareMiss": 0.9,
-        "rmsFromTarget": 2.45,
-        "spearman": 0.89
+        "squads": 138,
+        "meanShareMiss": 1.43,
+        "largestShareMiss": 5.1,
+        "rmsFromTarget": 2.31,
+        "spearman": 0.95
       },
       "order": [
         "076 Brazil 1953 → 87.2",
@@ -5070,15 +5134,15 @@
         "608 Philippines 722.5 → 38"
       ],
       "fielded": 173,
-      "generatedStarters": 967,
+      "generatedStarters": 208,
       "spread": {
         "max": 88.1,
-        "p90": 79.9,
-        "p75": 76,
-        "p50": 68.8,
-        "p25": 64.2,
+        "p90": 79.7,
+        "p75": 75.6,
+        "p50": 68.9,
+        "p25": 63.2,
         "p10": 55.6,
-        "min": 38
+        "min": 43.1
       },
       "strongest": [
         "Brazil 88.1",
@@ -5088,49 +5152,53 @@
         "England 86.5"
       ],
       "weakest": [
-        "Cambodia 46.5",
-        "Brunei 45.7",
-        "Philippines 38"
+        "Cambodia 46.4",
+        "Brunei 45.4",
+        "Philippines 43.1"
       ]
     },
     {
       "id": "ea-fifa-05",
-      "version": "ea-fifa-05-ec23ff4c",
+      "version": "ea-fifa-05-caef1524",
       "season": "2004/05",
       "eloDate": "2004-10-08",
       "nations": 172,
-      "full": 78,
-      "partial": 38,
-      "none": 56,
+      "full": 136,
+      "partial": 33,
+      "none": 3,
       "idle": [],
       "map": [
         [
-          62.5,
-          65.4
+          46.4,
+          40.5
         ],
         [
-          70.4,
-          72.3
+          65.4,
+          66
         ],
         [
-          77.2,
-          77.9
+          69.6,
+          70.8
         ],
         [
-          80.8,
-          80.5
+          73.2,
+          74.5
+        ],
+        [
+          78.2,
+          78.7
         ],
         [
           91.7,
-          87
+          87.4
         ]
       ],
       "fit": {
-        "squads": 78,
-        "meanShareMiss": 0.38,
-        "largestShareMiss": 1.05,
-        "rmsFromTarget": 2.44,
-        "spearman": 0.88
+        "squads": 136,
+        "meanShareMiss": 1.06,
+        "largestShareMiss": 3.2,
+        "rmsFromTarget": 2.49,
+        "spearman": 0.94
       },
       "order": [
         "032 Argentina 1931.8 → 87.2",
@@ -5307,27 +5375,27 @@
         "608 Philippines 709.1 → 38"
       ],
       "fielded": 172,
-      "generatedStarters": 945,
+      "generatedStarters": 205,
       "spread": {
-        "max": 87.3,
-        "p90": 79.6,
-        "p75": 75.6,
-        "p50": 69,
-        "p25": 64,
-        "p10": 55.7,
-        "min": 38
+        "max": 87.9,
+        "p90": 79.9,
+        "p75": 75.3,
+        "p50": 69.1,
+        "p25": 63.4,
+        "p10": 55,
+        "min": 41.2
       },
       "strongest": [
-        "Italy 87.3",
-        "France 87.1",
-        "Brazil 86.3",
-        "England 86.3",
-        "Netherlands 85.5"
+        "Italy 87.9",
+        "France 87.6",
+        "Brazil 87",
+        "England 86.7",
+        "Netherlands 85.8"
       ],
       "weakest": [
-        "Bhutan 46.5",
-        "Brunei 45.7",
-        "Philippines 38"
+        "Bhutan 46.3",
+        "Brunei 45.5",
+        "Philippines 41.2"
       ]
     },
     {
@@ -7724,13 +7792,13 @@
     },
     {
       "id": "wc-1994",
-      "version": "wc-1994-c1588b5e",
+      "version": "wc-1994-8ef5a981",
       "season": "1993/94",
       "eloDate": "1994-07-18",
       "nations": 156,
-      "full": 24,
-      "partial": 0,
-      "none": 132,
+      "full": 91,
+      "partial": 44,
+      "none": 21,
       "idle": [
         "Cambodia (Cambodia)",
         "Cook Islands (Cook Islands)",
@@ -7744,23 +7812,31 @@
       ],
       "map": [
         [
-          72,
-          74.2
+          57.8,
+          55.9
         ],
         [
-          79.5,
-          80.1
+          67.9,
+          69.2
+        ],
+        [
+          71.2,
+          73.1
+        ],
+        [
+          79.2,
+          80.6
         ],
         [
           87,
-          87.7
+          87.5
         ]
       ],
       "fit": {
-        "squads": 24,
-        "meanShareMiss": 0.67,
-        "largestShareMiss": 1.15,
-        "rmsFromTarget": 0.84,
+        "squads": 91,
+        "meanShareMiss": 1.24,
+        "largestShareMiss": 4.9,
+        "rmsFromTarget": 1.23,
         "spearman": 1
       },
       "order": [
@@ -7922,27 +7998,27 @@
         "608 Philippines 836.1 → 38.4"
       ],
       "fielded": 156,
-      "generatedStarters": 1452,
+      "generatedStarters": 550,
       "spread": {
         "max": 88,
-        "p90": 80.5,
-        "p75": 76,
-        "p50": 68.9,
-        "p25": 63.9,
-        "p10": 55.6,
-        "min": 38.5
+        "p90": 80.7,
+        "p75": 75.5,
+        "p50": 69.3,
+        "p25": 63.5,
+        "p10": 56.2,
+        "min": 38.4
       },
       "strongest": [
         "Brazil 88",
         "Italy 87",
         "Germany 85.5",
         "Sweden 85.4",
-        "France 84.9"
+        "Netherlands 84.9"
       ],
       "weakest": [
         "Sri Lanka 46.7",
-        "Brunei 45.8",
-        "Philippines 38.5"
+        "Brunei 45.7",
+        "Philippines 38.4"
       ]
     },
     {
@@ -8182,13 +8258,13 @@
     },
     {
       "id": "nt-1993",
-      "version": "nt-1993-1e9dccf5",
+      "version": "nt-1993-ad194850",
       "season": "1992/93",
       "eloDate": "1993-07-01",
       "nations": 146,
       "full": 81,
-      "partial": 0,
-      "none": 65,
+      "partial": 45,
+      "none": 20,
       "idle": [
         "Cambodia (Cambodia)",
         "Rwanda (Rwanda)",
@@ -8376,15 +8452,15 @@
         "608 Philippines 830.9 → 38.7"
       ],
       "fielded": 146,
-      "generatedStarters": 715,
+      "generatedStarters": 543,
       "spread": {
         "max": 86.8,
         "p90": 80.8,
         "p75": 75,
         "p50": 68.8,
-        "p25": 63.7,
+        "p25": 63.8,
         "p10": 56.1,
-        "min": 38.8
+        "min": 38.5
       },
       "strongest": [
         "Germany 86.8",
@@ -8394,20 +8470,20 @@
         "Brazil 84.5"
       ],
       "weakest": [
-        "Brunei 46.7",
+        "Brunei 46.6",
         "Sri Lanka 45.8",
-        "Philippines 38.8"
+        "Philippines 38.5"
       ]
     },
     {
       "id": "nt-1992",
-      "version": "nt-1992-827d9269",
+      "version": "nt-1992-1398bda9",
       "season": "1991/92",
       "eloDate": "1992-07-01",
       "nations": 138,
       "full": 72,
-      "partial": 0,
-      "none": 66,
+      "partial": 46,
+      "none": 20,
       "idle": [
         "Cambodia (Cambodia)",
         "Laos (Laos)",
@@ -8588,15 +8664,15 @@
         "608 Philippines 847 → 39"
       ],
       "fielded": 138,
-      "generatedStarters": 726,
+      "generatedStarters": 556,
       "spread": {
         "max": 86,
         "p90": 80.5,
         "p75": 75.2,
         "p50": 68.8,
-        "p25": 64,
+        "p25": 63.7,
         "p10": 55.6,
-        "min": 38.9
+        "min": 39
       },
       "strongest": [
         "Netherlands 86",
@@ -8607,19 +8683,19 @@
       ],
       "weakest": [
         "Sri Lanka 46.8",
-        "Brunei 45.8",
-        "Philippines 38.9"
+        "Brunei 45.7",
+        "Philippines 39"
       ]
     },
     {
       "id": "nt-1991",
-      "version": "nt-1991-934f034c",
+      "version": "nt-1991-b8b4c970",
       "season": "1990/91",
       "eloDate": "1991-07-01",
       "nations": 134,
       "full": 68,
-      "partial": 0,
-      "none": 66,
+      "partial": 42,
+      "none": 24,
       "idle": [
         "Cambodia (Cambodia)",
         "Laos (Laos)",
@@ -8797,15 +8873,15 @@
         "608 Philippines 840.4 → 39.1"
       ],
       "fielded": 134,
-      "generatedStarters": 726,
+      "generatedStarters": 567,
       "spread": {
         "max": 87,
         "p90": 80.3,
         "p75": 74.8,
         "p50": 68.9,
-        "p25": 63.8,
+        "p25": 63.9,
         "p10": 55.6,
-        "min": 38.9
+        "min": 39.1
       },
       "strongest": [
         "Germany 87",
@@ -8817,18 +8893,18 @@
       "weakest": [
         "Sri Lanka 46.8",
         "Brunei 45.9",
-        "Philippines 38.9"
+        "Philippines 39.1"
       ]
     },
     {
       "id": "wc-1990",
-      "version": "wc-1990-c8132928",
+      "version": "wc-1990-bb6e5efd",
       "season": "1989/90",
       "eloDate": "1990-07-09",
       "nations": 136,
-      "full": 24,
-      "partial": 0,
-      "none": 112,
+      "full": 66,
+      "partial": 43,
+      "none": 27,
       "idle": [
         "Cambodia (Cambodia)",
         "Laos (Laos)",
@@ -8841,23 +8917,31 @@
       ],
       "map": [
         [
-          67.7,
-          68.6
+          57.2,
+          53.2
+        ],
+        [
+          71.1,
+          72.1
+        ],
+        [
+          76.5,
+          77.6
         ],
         [
           80.6,
-          81.1
+          81.3
         ],
         [
           87,
-          87.8
+          87.3
         ]
       ],
       "fit": {
-        "squads": 24,
-        "meanShareMiss": 0.81,
-        "largestShareMiss": 1.8,
-        "rmsFromTarget": 1.05,
+        "squads": 66,
+        "meanShareMiss": 0.79,
+        "largestShareMiss": 2.2,
+        "rmsFromTarget": 0.97,
         "spearman": 1
       },
       "order": [
@@ -8999,27 +9083,27 @@
         "608 Philippines 828.3 → 39"
       ],
       "fielded": 136,
-      "generatedStarters": 1232,
+      "generatedStarters": 600,
       "spread": {
-        "max": 88,
+        "max": 87.1,
         "p90": 81.5,
-        "p75": 75.9,
+        "p75": 75.1,
         "p50": 68.9,
         "p25": 63.9,
-        "p10": 55.6,
-        "min": 38.9
+        "p10": 55.8,
+        "min": 39
       },
       "strongest": [
-        "Germany 88",
-        "Italy 86.6",
-        "Brazil 85.9",
-        "England 84.9",
-        "Netherlands 84.4"
+        "Germany 87.1",
+        "Italy 85.9",
+        "Brazil 85.3",
+        "England 84.4",
+        "Netherlands 84"
       ],
       "weakest": [
         "Sri Lanka 46.8",
-        "Brunei 45.9",
-        "Philippines 38.9"
+        "Brunei 45.7",
+        "Philippines 39"
       ]
     },
     {
@@ -9238,13 +9322,13 @@
     },
     {
       "id": "nt-1989",
-      "version": "nt-1989-7641c28d",
+      "version": "nt-1989-37d77394",
       "season": "1988/89",
       "eloDate": "1989-07-01",
       "nations": 135,
       "full": 68,
-      "partial": 0,
-      "none": 67,
+      "partial": 43,
+      "none": 24,
       "idle": [
         "Cambodia (Cambodia)",
         "Laos (Laos)",
@@ -9423,13 +9507,13 @@
         "608 Philippines 862.6 → 39.1"
       ],
       "fielded": 135,
-      "generatedStarters": 737,
+      "generatedStarters": 587,
       "spread": {
         "max": 87,
         "p90": 81,
         "p75": 74.9,
         "p50": 69.3,
-        "p25": 63.9,
+        "p25": 63.8,
         "p10": 56.1,
         "min": 38.9
       },
@@ -9442,19 +9526,19 @@
       ],
       "weakest": [
         "Nepal 46.8",
-        "Brunei 45.9",
+        "Brunei 45.7",
         "Philippines 38.9"
       ]
     },
     {
       "id": "nt-1988",
-      "version": "nt-1988-aa463c20",
+      "version": "nt-1988-23959e74",
       "season": "1987/88",
       "eloDate": "1988-07-01",
       "nations": 135,
       "full": 66,
-      "partial": 0,
-      "none": 69,
+      "partial": 42,
+      "none": 27,
       "idle": [
         "Cambodia (Cambodia)",
         "Laos (Laos)",
@@ -9633,14 +9717,14 @@
         "608 Philippines 849 → 39.1"
       ],
       "fielded": 135,
-      "generatedStarters": 759,
+      "generatedStarters": 608,
       "spread": {
         "max": 87.5,
         "p90": 80.5,
         "p75": 75.4,
         "p50": 69,
-        "p25": 64.1,
-        "p10": 55.5,
+        "p25": 64,
+        "p10": 55.7,
         "min": 38.9
       },
       "strongest": [
@@ -9652,19 +9736,19 @@
       ],
       "weakest": [
         "Sri Lanka 46.8",
-        "Brunei 45.9",
+        "Brunei 45.7",
         "Philippines 38.9"
       ]
     },
     {
       "id": "nt-1987",
-      "version": "nt-1987-d1b955ad",
+      "version": "nt-1987-e2228dda",
       "season": "1986/87",
       "eloDate": "1987-07-01",
       "nations": 136,
       "full": 64,
-      "partial": 0,
-      "none": 72,
+      "partial": 42,
+      "none": 30,
       "idle": [
         "Burundi (Burundi)",
         "Cambodia (Cambodia)",
@@ -9841,14 +9925,14 @@
         "608 Philippines 839.8 → 39"
       ],
       "fielded": 136,
-      "generatedStarters": 792,
+      "generatedStarters": 660,
       "spread": {
         "max": 87,
         "p90": 80.7,
         "p75": 75.6,
         "p50": 69.4,
         "p25": 63.9,
-        "p10": 55.6,
+        "p10": 55.8,
         "min": 38.9
       },
       "strongest": [
@@ -9859,20 +9943,20 @@
         "Germany 84.5"
       ],
       "weakest": [
-        "Yemen 46.8",
+        "Yemen 46.5",
         "Brunei 45.9",
         "Philippines 38.9"
       ]
     },
     {
       "id": "wc-1986",
-      "version": "wc-1986-08b6d3de",
+      "version": "wc-1986-0101519e",
       "season": "1985/86",
       "eloDate": "1986-06-30",
       "nations": 137,
-      "full": 24,
-      "partial": 0,
-      "none": 113,
+      "full": 63,
+      "partial": 41,
+      "none": 33,
       "idle": [
         "Cambodia (Cambodia)",
         "Laos (Laos)",
@@ -9882,24 +9966,28 @@
       ],
       "map": [
         [
-          71.5,
-          71.4
+          57.7,
+          53.2
         ],
         [
-          79.6,
-          79.9
+          72.1,
+          72.3
+        ],
+        [
+          77.4,
+          77.9
         ],
         [
           87,
-          87.4
+          87.2
         ]
       ],
       "fit": {
-        "squads": 24,
-        "meanShareMiss": 0.35,
-        "largestShareMiss": 0.8,
-        "rmsFromTarget": 0.68,
-        "spearman": 0.99
+        "squads": 63,
+        "meanShareMiss": 0.57,
+        "largestShareMiss": 2.6,
+        "rmsFromTarget": 1,
+        "spearman": 1
       },
       "order": [
         "032 Argentina 1900.1 → 87.1",
@@ -10041,11 +10129,11 @@
         "608 Philippines 845.6 → 39"
       ],
       "fielded": 137,
-      "generatedStarters": 1243,
+      "generatedStarters": 676,
       "spread": {
         "max": 87,
         "p90": 79.8,
-        "p75": 75.9,
+        "p75": 75,
         "p50": 68.8,
         "p25": 63.9,
         "p10": 55.5,
@@ -10059,20 +10147,20 @@
         "England 84.1"
       ],
       "weakest": [
-        "Yemen 46.8",
+        "Yemen 46.6",
         "Brunei 45.9",
         "Philippines 38.9"
       ]
     },
     {
       "id": "nt-1985",
-      "version": "nt-1985-2c3d1152",
+      "version": "nt-1985-36c152c9",
       "season": "1984/85",
       "eloDate": "1985-07-01",
       "nations": 132,
       "full": 63,
-      "partial": 0,
-      "none": 69,
+      "partial": 42,
+      "none": 27,
       "idle": [
         "Cambodia (Cambodia)",
         "Dominican Rep. (Dominican Republic)",
@@ -10241,13 +10329,13 @@
         "608 Philippines 855.5 → 39.2"
       ],
       "fielded": 132,
-      "generatedStarters": 759,
+      "generatedStarters": 622,
       "spread": {
         "max": 85.9,
         "p90": 81,
         "p75": 75.3,
-        "p50": 68.8,
-        "p25": 63.9,
+        "p50": 68.7,
+        "p25": 63.8,
         "p10": 55.8,
         "min": 39.3
       },
@@ -10259,20 +10347,20 @@
         "Brazil 84"
       ],
       "weakest": [
-        "Yemen 46.8",
+        "Yemen 46.5",
         "Brunei 45.9",
         "Philippines 39.3"
       ]
     },
     {
       "id": "nt-1984",
-      "version": "nt-1984-df2f658f",
+      "version": "nt-1984-3cfbe99d",
       "season": "1983/84",
       "eloDate": "1984-07-01",
       "nations": 128,
       "full": 63,
-      "partial": 0,
-      "none": 65,
+      "partial": 38,
+      "none": 27,
       "idle": [
         "Cambodia (Cambodia)",
         "Central African Rep. (Central African Republic)",
@@ -10441,14 +10529,14 @@
         "144 Sri Lanka 895.2 → 39.3"
       ],
       "fielded": 128,
-      "generatedStarters": 715,
+      "generatedStarters": 602,
       "spread": {
         "max": 87,
         "p90": 81,
         "p75": 76,
-        "p50": 69.1,
+        "p50": 69.2,
         "p25": 63.9,
-        "p10": 55.8,
+        "p10": 55.9,
         "min": 39.3
       },
       "strongest": [
@@ -10466,13 +10554,13 @@
     },
     {
       "id": "nt-1983",
-      "version": "nt-1983-ba09f73f",
+      "version": "nt-1983-7c58daa9",
       "season": "1982/83",
       "eloDate": "1983-07-01",
       "nations": 127,
       "full": 62,
-      "partial": 0,
-      "none": 65,
+      "partial": 37,
+      "none": 28,
       "idle": [
         "Cambodia (Cambodia)",
         "Central African Rep. (Central African Republic)",
@@ -10645,12 +10733,12 @@
         "608 Philippines 887.3 → 39.4"
       ],
       "fielded": 127,
-      "generatedStarters": 715,
+      "generatedStarters": 602,
       "spread": {
         "max": 88.2,
         "p90": 80.9,
         "p75": 75.6,
-        "p50": 68.8,
+        "p50": 68.7,
         "p25": 64.1,
         "p10": 55.4,
         "min": 39.5
@@ -10670,13 +10758,13 @@
     },
     {
       "id": "wc-1982",
-      "version": "wc-1982-4ca68c9d",
+      "version": "wc-1982-e4b3c039",
       "season": "1981/82",
       "eloDate": "1982-07-12",
       "nations": 129,
-      "full": 24,
-      "partial": 0,
-      "none": 105,
+      "full": 61,
+      "partial": 38,
+      "none": 30,
       "idle": [
         "Cambodia (Cambodia)",
         "Central African Rep. (Central African Republic)",
@@ -10690,23 +10778,31 @@
       ],
       "map": [
         [
-          69,
-          71.6
+          57.8,
+          53.5
         ],
         [
-          78.2,
-          80.4
+          69,
+          71.2
+        ],
+        [
+          72.6,
+          75.6
+        ],
+        [
+          78.7,
+          81.1
         ],
         [
           87,
-          88
+          87.8
         ]
       ],
       "fit": {
-        "squads": 24,
-        "meanShareMiss": 0.64,
-        "largestShareMiss": 1.18,
-        "rmsFromTarget": 0.93,
+        "squads": 61,
+        "meanShareMiss": 0.76,
+        "largestShareMiss": 2.9,
+        "rmsFromTarget": 1.01,
         "spearman": 0.99
       },
       "order": [
@@ -10841,14 +10937,14 @@
         "608 Philippines 891 → 39.3"
       ],
       "fielded": 129,
-      "generatedStarters": 1155,
+      "generatedStarters": 626,
       "spread": {
         "max": 88.1,
-        "p90": 80.4,
-        "p75": 75.9,
+        "p90": 80.8,
+        "p75": 76.2,
         "p50": 68.8,
         "p25": 63.9,
-        "p10": 55.6,
+        "p10": 55.4,
         "min": 39.3
       },
       "strongest": [
@@ -10866,13 +10962,13 @@
     },
     {
       "id": "nt-1981",
-      "version": "nt-1981-26ccfe79",
+      "version": "nt-1981-58f3f6f5",
       "season": "1980/81",
       "eloDate": "1981-07-01",
       "nations": 126,
       "full": 62,
-      "partial": 0,
-      "none": 64,
+      "partial": 38,
+      "none": 26,
       "idle": [
         "Burundi (Burundi)",
         "Cambodia (Cambodia)",
@@ -11045,12 +11141,12 @@
         "144 Sri Lanka 895.4 → 39.4"
       ],
       "fielded": 126,
-      "generatedStarters": 704,
+      "generatedStarters": 587,
       "spread": {
         "max": 87.2,
         "p90": 81.3,
         "p75": 75.6,
-        "p50": 68.8,
+        "p50": 68.7,
         "p25": 63.8,
         "p10": 56.6,
         "min": 39.5
@@ -11070,13 +11166,13 @@
     },
     {
       "id": "nt-1980",
-      "version": "nt-1980-ec837bdf",
+      "version": "nt-1980-9031de90",
       "season": "1979/80",
       "eloDate": "1980-07-01",
       "nations": 126,
       "full": 61,
-      "partial": 0,
-      "none": 65,
+      "partial": 39,
+      "none": 26,
       "idle": [
         "Cambodia (Cambodia)",
         "Central African Rep. (Central African Republic)",
@@ -11248,13 +11344,13 @@
         "144 Sri Lanka 894.2 → 39.4"
       ],
       "fielded": 126,
-      "generatedStarters": 715,
+      "generatedStarters": 597,
       "spread": {
         "max": 87.4,
         "p90": 81.5,
         "p75": 75.5,
-        "p50": 69.1,
-        "p25": 63.8,
+        "p50": 69.2,
+        "p25": 63.9,
         "p10": 55.6,
         "min": 39.5
       },
@@ -11267,19 +11363,19 @@
       ],
       "weakest": [
         "Philippines 46.8",
-        "Oman 45.9",
+        "Oman 46",
         "Sri Lanka 39.5"
       ]
     },
     {
       "id": "nt-1979",
-      "version": "nt-1979-242bde45",
+      "version": "nt-1979-ab5e675f",
       "season": "1978/79",
       "eloDate": "1979-07-01",
       "nations": 124,
       "full": 57,
-      "partial": 0,
-      "none": 67,
+      "partial": 39,
+      "none": 28,
       "idle": [
         "Cambodia (Cambodia)",
         "Central African Rep. (Central African Republic)",
@@ -11451,7 +11547,7 @@
         "608 Philippines 940.8 → 39.5"
       ],
       "fielded": 124,
-      "generatedStarters": 737,
+      "generatedStarters": 582,
       "spread": {
         "max": 88.1,
         "p90": 80.9,
@@ -11469,20 +11565,20 @@
         "England 84.3"
       ],
       "weakest": [
-        "Afghanistan 46.8",
-        "Bangladesh 45.9",
+        "Afghanistan 46.6",
+        "Bangladesh 46.2",
         "Philippines 39.7"
       ]
     },
     {
       "id": "wc-1978",
-      "version": "wc-1978-14bbf3aa",
+      "version": "wc-1978-e4b69483",
       "season": "1977/78",
       "eloDate": "1978-06-26",
       "nations": 126,
-      "full": 16,
-      "partial": 0,
-      "none": 110,
+      "full": 56,
+      "partial": 38,
+      "none": 32,
       "idle": [
         "Central African Rep. (Central African Republic)",
         "Sri Lanka (Sri Lanka)",
@@ -11494,20 +11590,32 @@
       ],
       "map": [
         [
-          71.5,
-          75.3
+          57,
+          56.5
+        ],
+        [
+          67.1,
+          70.2
+        ],
+        [
+          71.4,
+          75
+        ],
+        [
+          79,
+          81.3
         ],
         [
           87,
-          87.7
+          87.9
         ]
       ],
       "fit": {
-        "squads": 16,
-        "meanShareMiss": 0.61,
-        "largestShareMiss": 1,
-        "rmsFromTarget": 0.81,
-        "spearman": 1
+        "squads": 56,
+        "meanShareMiss": 0.85,
+        "largestShareMiss": 2.3,
+        "rmsFromTarget": 1.3,
+        "spearman": 0.99
       },
       "order": [
         "076 Brazil 1967.5 → 87.1",
@@ -11638,14 +11746,14 @@
         "418 Laos 907.7 → 39.4"
       ],
       "fielded": 126,
-      "generatedStarters": 1210,
+      "generatedStarters": 620,
       "spread": {
         "max": 88.1,
-        "p90": 80.3,
-        "p75": 76,
-        "p50": 68.9,
-        "p25": 64,
-        "p10": 55.6,
+        "p90": 81,
+        "p75": 75.5,
+        "p50": 69.1,
+        "p25": 63.8,
+        "p10": 56.2,
         "min": 39.5
       },
       "strongest": [
@@ -11653,7 +11761,7 @@
         "Netherlands 85.9",
         "Argentina 85.3",
         "Germany 84.9",
-        "England 84.3"
+        "Italy 84.2"
       ],
       "weakest": [
         "Brunei 46.8",
@@ -11663,13 +11771,13 @@
     },
     {
       "id": "nt-1977",
-      "version": "nt-1977-cc921b4b",
+      "version": "nt-1977-4016d13d",
       "season": "1976/77",
       "eloDate": "1977-07-01",
       "nations": 125,
       "full": 55,
-      "partial": 0,
-      "none": 70,
+      "partial": 40,
+      "none": 30,
       "idle": [
         "Sri Lanka (Sri Lanka)",
         "Madagascar (Madagascar)",
@@ -11838,7 +11946,7 @@
         "608 Philippines 906.8 → 39.4"
       ],
       "fielded": 125,
-      "generatedStarters": 770,
+      "generatedStarters": 617,
       "spread": {
         "max": 88,
         "p90": 80.7,
@@ -11863,13 +11971,13 @@
     },
     {
       "id": "nt-1976",
-      "version": "nt-1976-b5986728",
+      "version": "nt-1976-59051cee",
       "season": "1975/76",
       "eloDate": "1976-07-01",
       "nations": 127,
       "full": 54,
-      "partial": 0,
-      "none": 73,
+      "partial": 39,
+      "none": 34,
       "idle": [
         "Vietnam (Vietnam)",
         "Zimbabwe (Zimbabwe)",
@@ -12038,13 +12146,13 @@
         "144 Sri Lanka 896.3 → 39.4"
       ],
       "fielded": 127,
-      "generatedStarters": 803,
+      "generatedStarters": 651,
       "spread": {
         "max": 88,
         "p90": 80.6,
-        "p75": 75.9,
+        "p75": 75.8,
         "p50": 68.8,
-        "p25": 64.1,
+        "p25": 64.2,
         "p10": 55.5,
         "min": 39.5
       },
@@ -12063,13 +12171,13 @@
     },
     {
       "id": "nt-1975",
-      "version": "nt-1975-1f150a7c",
+      "version": "nt-1975-b88af5df",
       "season": "1974/75",
       "eloDate": "1975-07-01",
       "nations": 123,
       "full": 53,
-      "partial": 0,
-      "none": 70,
+      "partial": 39,
+      "none": 31,
       "idle": [
         "Chad (Chad)",
         "Dominican Rep. (Dominican Republic)",
@@ -12238,7 +12346,7 @@
         "144 Sri Lanka 891.6 → 39.5"
       ],
       "fielded": 123,
-      "generatedStarters": 770,
+      "generatedStarters": 624,
       "spread": {
         "max": 87.1,
         "p90": 80.1,
@@ -12263,13 +12371,13 @@
     },
     {
       "id": "wc-1974",
-      "version": "wc-1974-9bfca9fc",
+      "version": "wc-1974-b950bce5",
       "season": "1973/74",
       "eloDate": "1974-07-08",
       "nations": 124,
-      "full": 16,
-      "partial": 0,
-      "none": 108,
+      "full": 50,
+      "partial": 38,
+      "none": 36,
       "idle": [
         "Chad (Chad)",
         "Dominican Rep. (Dominican Republic)",
@@ -12280,20 +12388,32 @@
       ],
       "map": [
         [
-          68.4,
-          72.2
+          63.9,
+          67.2
+        ],
+        [
+          68.6,
+          72.7
+        ],
+        [
+          75.6,
+          78.8
+        ],
+        [
+          78.7,
+          81.3
         ],
         [
           87,
-          88.3
+          87.8
         ]
       ],
       "fit": {
-        "squads": 16,
-        "meanShareMiss": 0.73,
-        "largestShareMiss": 1.3,
-        "rmsFromTarget": 0.8,
-        "spearman": 1
+        "squads": 50,
+        "meanShareMiss": 0.87,
+        "largestShareMiss": 1.1,
+        "rmsFromTarget": 1.31,
+        "spearman": 0.98
       },
       "order": [
         "276 Germany 1959.8 → 87.1",
@@ -12422,22 +12542,22 @@
         "144 Sri Lanka 881.6 → 39.5"
       ],
       "fielded": 124,
-      "generatedStarters": 1188,
+      "generatedStarters": 642,
       "spread": {
-        "max": 88.4,
-        "p90": 80,
-        "p75": 76,
-        "p50": 68.9,
+        "max": 88.1,
+        "p90": 80.6,
+        "p75": 75.5,
+        "p50": 69.2,
         "p25": 63.9,
         "p10": 55.6,
         "min": 39.7
       },
       "strongest": [
-        "Germany 88.4",
-        "Netherlands 86.2",
-        "Poland 85.8",
-        "Brazil 85.1",
-        "England 84.3"
+        "Germany 88.1",
+        "Netherlands 86",
+        "Poland 85.5",
+        "Brazil 85",
+        "Italy 83.5"
       ],
       "weakest": [
         "Laos 46.8",
@@ -12447,13 +12567,13 @@
     },
     {
       "id": "nt-1973",
-      "version": "nt-1973-7b7ef6ae",
+      "version": "nt-1973-2bc44063",
       "season": "1972/73",
       "eloDate": "1973-07-01",
       "nations": 124,
       "full": 51,
-      "partial": 0,
-      "none": 73,
+      "partial": 40,
+      "none": 33,
       "idle": [
         "Chad (Chad)",
         "Dominican Rep. (Dominican Republic)",
@@ -12613,14 +12733,14 @@
         "144 Sri Lanka 883.9 → 39.5"
       ],
       "fielded": 124,
-      "generatedStarters": 803,
+      "generatedStarters": 632,
       "spread": {
         "max": 88.4,
         "p90": 80.9,
-        "p75": 75.9,
-        "p50": 68.8,
-        "p25": 63.9,
-        "p10": 55.6,
+        "p75": 76,
+        "p50": 68.7,
+        "p25": 64,
+        "p10": 55.4,
         "min": 39.7
       },
       "strongest": [
@@ -12638,13 +12758,13 @@
     },
     {
       "id": "nt-1972",
-      "version": "nt-1972-40aaf6dd",
+      "version": "nt-1972-922c7155",
       "season": "1971/72",
       "eloDate": "1972-07-01",
       "nations": 122,
       "full": 49,
-      "partial": 0,
-      "none": 73,
+      "partial": 42,
+      "none": 31,
       "idle": [
         "Central African Rep. (Central African Republic)",
         "Chad (Chad)",
@@ -12804,11 +12924,11 @@
         "418 Laos 920.4 → 39.6"
       ],
       "fielded": 122,
-      "generatedStarters": 803,
+      "generatedStarters": 629,
       "spread": {
         "max": 89,
         "p90": 80.4,
-        "p75": 75.7,
+        "p75": 75.9,
         "p50": 68.9,
         "p25": 64,
         "p10": 55.9,
@@ -12829,13 +12949,13 @@
     },
     {
       "id": "nt-1971",
-      "version": "nt-1971-e11b7b0f",
+      "version": "nt-1971-52d892e1",
       "season": "1970/71",
       "eloDate": "1971-07-01",
       "nations": 115,
       "full": 47,
-      "partial": 0,
-      "none": 68,
+      "partial": 44,
+      "none": 24,
       "idle": [
         "Central African Rep. (Central African Republic)",
         "Sri Lanka (Sri Lanka)",
@@ -12995,13 +13115,13 @@
         "608 Philippines 927.3 → 39.9"
       ],
       "fielded": 115,
-      "generatedStarters": 748,
+      "generatedStarters": 574,
       "spread": {
         "max": 89.1,
         "p90": 80.2,
         "p75": 76,
-        "p50": 68.8,
-        "p25": 63.9,
+        "p50": 68.7,
+        "p25": 63.7,
         "p10": 55.7,
         "min": 39.9
       },
@@ -13020,13 +13140,13 @@
     },
     {
       "id": "wc-1970",
-      "version": "wc-1970-a1ae69fa",
+      "version": "wc-1970-acf158de",
       "season": "1969/70",
       "eloDate": "1970-06-22",
       "nations": 116,
-      "full": 16,
-      "partial": 0,
-      "none": 100,
+      "full": 46,
+      "partial": 43,
+      "none": 27,
       "idle": [
         "Sri Lanka (Sri Lanka)",
         "Chad (Chad)",
@@ -13040,19 +13160,31 @@
       ],
       "map": [
         [
-          66.4,
-          70.3
+          59,
+          61.5
+        ],
+        [
+          68.1,
+          71.7
+        ],
+        [
+          73.6,
+          77.5
+        ],
+        [
+          76.7,
+          80.4
         ],
         [
           87,
-          89.3
+          88.7
         ]
       ],
       "fit": {
-        "squads": 16,
-        "meanShareMiss": 0.77,
-        "largestShareMiss": 2.1,
-        "rmsFromTarget": 0.82,
+        "squads": 46,
+        "meanShareMiss": 0.92,
+        "largestShareMiss": 2.3,
+        "rmsFromTarget": 0.83,
         "spearman": 1
       },
       "order": [
@@ -13174,21 +13306,21 @@
         "608 Philippines 916.5 → 39.8"
       ],
       "fielded": 116,
-      "generatedStarters": 1100,
+      "generatedStarters": 588,
       "spread": {
-        "max": 89.2,
-        "p90": 79.9,
-        "p75": 76,
-        "p50": 69.1,
-        "p25": 63.9,
+        "max": 89,
+        "p90": 80.3,
+        "p75": 76.3,
+        "p50": 68.8,
+        "p25": 64.1,
         "p10": 55.6,
         "min": 39.8
       },
       "strongest": [
-        "Brazil 89.2",
-        "Germany 86.6",
-        "England 86",
-        "Italy 85.5",
+        "Brazil 89",
+        "Germany 86.4",
+        "England 85.7",
+        "Italy 85.4",
         "Russia 84.2"
       ],
       "weakest": [
@@ -13199,13 +13331,13 @@
     },
     {
       "id": "nt-1969",
-      "version": "nt-1969-0a3b20ab",
+      "version": "nt-1969-cc93a73f",
       "season": "1968/69",
       "eloDate": "1969-07-01",
       "nations": 116,
       "full": 45,
-      "partial": 0,
-      "none": 71,
+      "partial": 46,
+      "none": 25,
       "idle": [
         "Sri Lanka (Sri Lanka)",
         "Chad (Chad)",
@@ -13363,13 +13495,13 @@
         "608 Philippines 914 → 39.8"
       ],
       "fielded": 116,
-      "generatedStarters": 781,
+      "generatedStarters": 596,
       "spread": {
         "max": 88,
         "p90": 80.4,
         "p75": 76.1,
         "p50": 68.9,
-        "p25": 63.9,
+        "p25": 64.1,
         "p10": 55.6,
         "min": 39.8
       },
@@ -13388,13 +13520,13 @@
     },
     {
       "id": "nt-1968",
-      "version": "nt-1968-b77054d2",
+      "version": "nt-1968-50b50ca7",
       "season": "1967/68",
       "eloDate": "1968-07-01",
       "nations": 113,
       "full": 43,
-      "partial": 0,
-      "none": 70,
+      "partial": 46,
+      "none": 24,
       "idle": [
         "Canada (Canada)",
         "Chad (Chad)",
@@ -13552,14 +13684,14 @@
         "608 Philippines 916.5 → 40"
       ],
       "fielded": 113,
-      "generatedStarters": 770,
+      "generatedStarters": 576,
       "spread": {
         "max": 87.2,
         "p90": 80.6,
         "p75": 75.9,
         "p50": 68.9,
         "p25": 63.9,
-        "p10": 55.8,
+        "p10": 55.7,
         "min": 39.9
       },
       "strongest": [
@@ -13577,13 +13709,13 @@
     },
     {
       "id": "nt-1967",
-      "version": "nt-1967-6faa6c63",
+      "version": "nt-1967-0e243f2c",
       "season": "1966/67",
       "eloDate": "1967-07-01",
       "nations": 113,
       "full": 39,
-      "partial": 0,
-      "none": 74,
+      "partial": 46,
+      "none": 28,
       "idle": [
         "Canada (Canada)",
         "Dominican Rep. (Dominican Republic)",
@@ -13734,13 +13866,13 @@
         "608 Philippines 947.7 → 40"
       ],
       "fielded": 113,
-      "generatedStarters": 814,
+      "generatedStarters": 619,
       "spread": {
         "max": 87,
         "p90": 80.3,
         "p75": 75.7,
         "p50": 68.8,
-        "p25": 63.9,
+        "p25": 64,
         "p10": 55.8,
         "min": 39.9
       },
@@ -13752,20 +13884,20 @@
         "Portugal 84.3"
       ],
       "weakest": [
-        "Jordan 46.9",
+        "Jordan 46.7",
         "Puerto Rico 46.3",
         "Philippines 39.9"
       ]
     },
     {
       "id": "wc-1966",
-      "version": "wc-1966-32572e04",
+      "version": "wc-1966-b1576a93",
       "season": "1965/66",
       "eloDate": "1966-07-31",
       "nations": 112,
-      "full": 16,
-      "partial": 0,
-      "none": 96,
+      "full": 40,
+      "partial": 46,
+      "none": 26,
       "idle": [
         "Canada (Canada)",
         "Dominican Rep. (Dominican Republic)",
@@ -13778,20 +13910,32 @@
       ],
       "map": [
         [
-          72.2,
-          74.8
+          62.8,
+          62.1
+        ],
+        [
+          72.1,
+          74.1
+        ],
+        [
+          75.6,
+          77.7
+        ],
+        [
+          78.9,
+          80.6
         ],
         [
           87,
-          87.5
+          87.4
         ]
       ],
       "fit": {
-        "squads": 16,
-        "meanShareMiss": 0.54,
-        "largestShareMiss": 1,
-        "rmsFromTarget": 0.89,
-        "spearman": 0.98
+        "squads": 40,
+        "meanShareMiss": 0.66,
+        "largestShareMiss": 1.84,
+        "rmsFromTarget": 1.06,
+        "spearman": 0.99
       },
       "order": [
         "826 England 1892.2 → 87.1",
@@ -13908,21 +14052,21 @@
         "608 Philippines 947.9 → 40"
       ],
       "fielded": 112,
-      "generatedStarters": 1056,
+      "generatedStarters": 609,
       "spread": {
-        "max": 88,
-        "p90": 79.8,
-        "p75": 76,
-        "p50": 68.9,
-        "p25": 64.2,
+        "max": 87.5,
+        "p90": 80.1,
+        "p75": 76.3,
+        "p50": 68.7,
+        "p25": 64.3,
         "p10": 55.9,
         "min": 39.9
       },
       "strongest": [
-        "England 88",
-        "Russia 85.8",
-        "Portugal 85.6",
-        "Germany 85.3",
+        "England 87.5",
+        "Russia 85.5",
+        "Portugal 85.4",
+        "Germany 85",
         "Hungary 84.1"
       ],
       "weakest": [
@@ -13933,13 +14077,13 @@
     },
     {
       "id": "nt-1965",
-      "version": "nt-1965-e0a7bfff",
+      "version": "nt-1965-ec6405e2",
       "season": "1964/65",
       "eloDate": "1965-07-01",
       "nations": 110,
       "full": 38,
-      "partial": 0,
-      "none": 72,
+      "partial": 45,
+      "none": 27,
       "idle": [
         "Canada (Canada)",
         "Dominican Rep. (Dominican Republic)",
@@ -14088,13 +14232,13 @@
         "608 Philippines 960.9 → 40.1"
       ],
       "fielded": 110,
-      "generatedStarters": 792,
+      "generatedStarters": 605,
       "spread": {
         "max": 85.9,
         "p90": 80.5,
         "p75": 75.4,
         "p50": 68.9,
-        "p25": 64,
+        "p25": 64.1,
         "p10": 55.7,
         "min": 39.9
       },
@@ -14113,13 +14257,13 @@
     },
     {
       "id": "nt-1964",
-      "version": "nt-1964-e7627c1a",
+      "version": "nt-1964-cbac4041",
       "season": "1963/64",
       "eloDate": "1964-07-01",
       "nations": 110,
       "full": 37,
-      "partial": 0,
-      "none": 73,
+      "partial": 44,
+      "none": 29,
       "idle": [
         "Canada (Canada)",
         "Dominican Rep. (Dominican Republic)",
@@ -14268,13 +14412,13 @@
         "608 Philippines 961.2 → 40.1"
       ],
       "fielded": 110,
-      "generatedStarters": 803,
+      "generatedStarters": 644,
       "spread": {
         "max": 86,
         "p90": 82.2,
         "p75": 75.5,
-        "p50": 68.8,
-        "p25": 64,
+        "p50": 68.6,
+        "p25": 64.1,
         "p10": 55.7,
         "min": 39.9
       },
@@ -14286,20 +14430,20 @@
         "Serbia 83.5"
       ],
       "weakest": [
-        "Thailand 46.9",
+        "Thailand 46.7",
         "Puerto Rico 46.3",
         "Philippines 39.9"
       ]
     },
     {
       "id": "nt-1963",
-      "version": "nt-1963-2ee8c439",
+      "version": "nt-1963-4f82c4bb",
       "season": "1962/63",
       "eloDate": "1963-07-01",
       "nations": 88,
       "full": 38,
-      "partial": 0,
-      "none": 50,
+      "partial": 38,
+      "none": 12,
       "idle": [
         "Canada (Canada)",
         "Sri Lanka (Sri Lanka)",
@@ -14426,7 +14570,7 @@
         "608 Philippines 966.6 → 41.6"
       ],
       "fielded": 88,
-      "generatedStarters": 550,
+      "generatedStarters": 416,
       "spread": {
         "max": 85,
         "p90": 82,
@@ -14445,19 +14589,19 @@
       ],
       "weakest": [
         "Puerto Rico 48.3",
-        "Nicaragua 46.7",
+        "Nicaragua 46.5",
         "Philippines 41.8"
       ]
     },
     {
       "id": "wc-1962",
-      "version": "wc-1962-458c307f",
+      "version": "wc-1962-13c2260d",
       "season": "1961/62",
       "eloDate": "1962-07-18",
       "nations": 83,
-      "full": 16,
-      "partial": 0,
-      "none": 67,
+      "full": 39,
+      "partial": 34,
+      "none": 10,
       "idle": [
         "Canada (Canada)",
         "Sri Lanka (Sri Lanka)",
@@ -14473,20 +14617,28 @@
       ],
       "map": [
         [
-          63.5,
-          67.7
+          58.7,
+          60.1
+        ],
+        [
+          69.9,
+          74
+        ],
+        [
+          75.7,
+          79.8
         ],
         [
           84.8,
-          88.4
+          87.5
         ]
       ],
       "fit": {
-        "squads": 16,
-        "meanShareMiss": 1.14,
-        "largestShareMiss": 1.8,
-        "rmsFromTarget": 1.67,
-        "spearman": 0.94
+        "squads": 39,
+        "meanShareMiss": 1.05,
+        "largestShareMiss": 3.4,
+        "rmsFromTarget": 1.8,
+        "spearman": 0.98
       },
       "order": [
         "076 Brazil 1996.7 → 87",
@@ -14574,38 +14726,38 @@
         "608 Philippines 1046 → 42.1"
       ],
       "fielded": 83,
-      "generatedStarters": 737,
+      "generatedStarters": 379,
       "spread": {
-        "max": 88.8,
-        "p90": 80.3,
-        "p75": 75.9,
-        "p50": 68.8,
-        "p25": 64.1,
+        "max": 87.8,
+        "p90": 81.3,
+        "p75": 75.2,
+        "p50": 69,
+        "p25": 64.3,
         "p10": 55.9,
         "min": 41.9
       },
       "strongest": [
-        "Brazil 88.8",
-        "Russia 85.6",
-        "Germany 82.8",
-        "Czechia 82.7",
-        "Spain 82.7"
+        "Brazil 87.8",
+        "Russia 84.9",
+        "Germany 82.5",
+        "Spain 82.4",
+        "Serbia 82.3"
       ],
       "weakest": [
         "Cambodia 48.9",
-        "Thailand 46.8",
+        "Thailand 46.5",
         "Philippines 41.9"
       ]
     },
     {
       "id": "nt-1961",
-      "version": "nt-1961-47d232e8",
+      "version": "nt-1961-833f8464",
       "season": "1960/61",
       "eloDate": "1961-07-01",
       "nations": 81,
       "full": 39,
-      "partial": 0,
-      "none": 42,
+      "partial": 30,
+      "none": 12,
       "idle": [
         "Sri Lanka (Sri Lanka)",
         "Dominican Rep. (Dominican Republic)",
@@ -14726,13 +14878,13 @@
         "608 Philippines 1032.5 → 42.3"
       ],
       "fielded": 81,
-      "generatedStarters": 462,
+      "generatedStarters": 354,
       "spread": {
         "max": 86.5,
         "p90": 81.4,
         "p75": 74.5,
         "p50": 68.8,
-        "p25": 63.9,
+        "p25": 64.1,
         "p10": 55.9,
         "min": 42.3
       },
@@ -14745,7 +14897,7 @@
       ],
       "weakest": [
         "Cuba 49.3",
-        "Thailand 46.8",
+        "Thailand 46.4",
         "Philippines 42.3"
       ]
     }

@@ -397,7 +397,8 @@ export const SEASON_NOTES = Object.freeze({
     + 'Treanor\'s), with Europe\'s 124 strongest clubs, and a map of each country whose clubs that season\'s source rates, ten '
     + 'or more, holding its top clubs of that season (from 2007/08, the countries EA does not rate: the CM 01/02 Update '
     + 'Team\'s ratings of that season). In EA\'s seasons the places EA leaves empty go first to players capped for the nation '
-    + 'that season on Wikidata, as far as it names them, rated from its Elo and marked as estimates. 2005/06, 2004/05 and '
+    + 'that season on Wikidata, then (from 2007/08) to those the Update Team\'s database of that season records for it, '
+    + 'rated from its Elo and marked as estimates. 2005/06, 2004/05 and '
     + '1989/90 have nations only. So does every season from 1960/61 to 1992/93, each nation\'s eleven taken from its World '
     + 'Cup squad or its players\' caps on Wikidata and rated from its Elo (1989/90: the fans\' ratings above).',
   'womens-football': 'EA SPORTS FC ratings of the women\'s game in each season (2026/27: EA FC 27, as of 7 November 2026). '

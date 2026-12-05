@@ -17,15 +17,18 @@ import { parseCampaign } from '../src/engine/storage.js';
 import { sourceLabel, sourceTitle, sourceUrl } from '../src/viewModels/squad.js';
 import { bundleComponents, syncAppFixture } from './lib/app-harness.mjs';
 import { estimateReason, estimateTitle, isEstimated } from '../src/data/estimates.js';
-import { decodeFootballSet, fieldedNations } from '../src/engine/footballSets.js';
+import { decodeFootballSet, fieldedNations, seasonSport } from '../src/engine/footballSets.js';
 import { SEASON_NOTES } from '../src/screens/setup/setupModel.js';
 import { expandEaTuple } from '../src/data/eaPlayers.js';
 import { wikidataTables } from './lib/national-team-facts.mjs';
 import { coverOf } from './lib/national-team-seasons.mjs';
 import {
-  FEMALE, FILL_LEAGUE, FILL_SOURCE, FILL_YEARS, addedSum, fillEleven, fillTarget, lineLevel, personIndex, playerRange, profileOf,
-  samePersonIn, spreadRatings, teamNations, withoutMalformedDays, womenOf,
+  FEMALE, FILL_LEAGUE, FILL_SOURCE, FILL_YEARS, addedSum, fillEleven, fillTarget, lineLevel, personIndex, placeCandidates, playerRange,
+  profileOf, samePersonIn, spreadRatings, teamNations, wikidataName, withoutMalformedDays, womenOf,
 } from './lib/football-fills.mjs';
+import { sameRecord, updateTeamNations } from './lib/update-team-fill.mjs';
+import { FOOTBALL_NORMS, FOOTBALL_NORMS_REFERENCE } from '../src/data/footballNorms.js';
+import { normalizeFootballSet } from '../src/engine/footballNorms.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const json = file => JSON.parse(readFileSync(path.join(root, file), 'utf8'));
@@ -186,11 +189,13 @@ test('the manifest shares the computed seasons\' constants and names every EA se
   assert.deepEqual(FILL_YEARS, [Math.min(...MANIFEST.seasons.map(s => s.year)) - 1, Math.max(...MANIFEST.seasons.map(s => s.year))]);
 });
 
-test('every computed player of the EA seasons is capped for his nation that season, marked, no one twice and no EA player again', () => {
+test('every computed player of the EA seasons is named for his nation that season, marked, no one twice and no EA player again', () => {
   const person = new Map(WIKIDATA.players.map(row => [row[0], row]));
   const stintsOf = new Map();
   for (const stint of WIKIDATA.stints) (stintsOf.get(stint[0]) || stintsOf.set(stint[0], []).get(stint[0])).push(stint);
-  let computed = 0;
+  const { least, most } = MANIFEST.selection.ages;
+  const untagged = name => name.replace(/ \(\d{4}\)$/, '');
+  let computed = 0, named = 0;
   for (const id of EA_IDS) {
     const doc = season(id);
     const audit = AUDIT.seasons.find(s => s.id === id).fill;
@@ -207,41 +212,108 @@ test('every computed player of the EA seasons is capped for his nation that seas
       assert.equal(doc.fill.snapshotDate, ELO[id].date);
       assert.equal(doc.coverage.computed, listed.length);
     }
+    // The database's players are no one Wikidata adds to any nation of the season.
+    const fromWikidata = personIndex(listed.filter(([, [, , , info]]) => info.id.startsWith('wd:')).map(([nation, [name, , , info]]) =>
+      ({ name: untagged(name), nationId: nation, sourceInfo: { dateOfBirth: info.dateOfBirth ?? '', fullName: untagged(name) } })));
     for (const [nation, [name, position, rating, info]] of listed) {
       computed++;
-      const qid = info.id.slice(3);
       assert.equal(isEstimated({ sourceInfo: info }), true);
       assert.deepEqual([info.source, info.league, info.snapshotDate], [FILL_SOURCE, FILL_LEAGUE, ELO[id].date], `${id} ${name}`);
-      assert.ok(!seen.has(qid), `${id}: ${name} is listed once`);
-      seen.add(qid);
-      const [, label, born, , positions] = person.get(qid);
-      assert.ok(name === label || name.startsWith(`${label} (`), `${id}: ${name} is Wikidata's ${label}`);
+      assert.ok(!seen.has(info.id), `${id}: ${name} is listed once`);
+      seen.add(info.id);
+      // Any nation of the day with an Elo, whether or not EA's own players field a side.
+      const row = audit.nations.find(entry => entry.id === nation);
+      assert.ok(Number.isFinite(row.elo) && !row.why, `${id}: ${NATIONS[nation][0]} has an Elo of the season and was filled`);
+      // The audit rounds T to hundredths, so its range may reach half a hundredth further either way.
+      const [lo, hi] = [playerRange(row.T - 0.005, MANIFEST.profile)[0], playerRange(row.T + 0.005, MANIFEST.profile)[1]];
+      assert.ok(rating >= lo && rating <= hi, `${id}: ${name} at ${rating} lies within ${lo}–${hi} of T ${row.T}`);
+      if (info.id.startsWith('cm:')) {
+        named++;
+        assert.ok(doc.fill.database && info.url === doc.fill.database.url, `${id}: ${name} is in the fill's database`);
+        assert.ok(Number.isInteger(info.caps) && info.caps >= 0, `${id}: ${name} has his caps there`);
+        assert.ok(row.named.some(text => text.startsWith(`${name} ${position} ${rating} ${info.caps} caps `)), `${id}: the audit names ${name}`);
+        const born = info.dateOfBirth ?? null;
+        for (const who of [untagged(name), info.fullName].filter(Boolean)) {
+          assert.equal(samePersonIn(index, { name: who, born }, nation), null, `${id}: ${name} is no EA player of the season`);
+          assert.equal(samePersonIn(fromWikidata, { name: who, born }, nation), null, `${id}: ${name} is no one Wikidata adds`);
+        }
+        if (born) assert.ok(born <= `${doc.year - 1 - least}-07-01` && born > `${doc.year - 2 - most}-07-01`, `${id}: ${name}, born ${born}, is of age`);
+        continue;
+      }
+      const qid = info.id.slice(3);
+      const [, label, born, title, positions] = person.get(qid);
+      const shown = wikidataName({ name: label, title }).name;
+      assert.ok(name === shown || name.startsWith(`${shown} (`), `${id}: ${name} is Wikidata's ${label}`);
       assert.ok(position.split('/').every(role => positions.includes(role)) || position === positions.join('/'), `${id} ${name} plays ${position}`);
       const stint = stintsOf.get(qid).find(([, team, from, to]) => teamNation.get(team) === nation && from === info.from && to === info.to);
       assert.ok(stint && coverOf(stint[2], stint[3], doc.year) > 0, `${id}: ${name}'s stint covers the season`);
       assert.notEqual(stint[4], 0, `${id}: ${name} was capped`);
-      assert.equal(samePersonIn(index, { name: label, born }, nation), null, `${id}: ${name} is no EA player of the season`);
-      const row = audit.nations.find(entry => entry.id === nation);
-      assert.ok(row.ea * 2 >= 11, `${id}: ${NATIONS[nation][0]} fielded a side of EA's own`);
-      const [lo, hi] = playerRange(row.T, MANIFEST.profile);
-      assert.ok(rating >= lo && rating <= hi, `${id}: ${name} at ${rating} lies within ${lo}–${hi} of T ${row.T}`);
+      assert.equal(samePersonIn(index, { name: shown, born }, nation), null, `${id}: ${name} is no EA player of the season`);
     }
   }
-  assert.ok(computed > 1000, `${computed} computed players`);
+  assert.ok(computed > 10000, `${computed} computed players`);
+  assert.ok(named > 5000, `${named} of them from the Update Team's databases`);
 });
 
-test('FIFA 05 to FIFA 09 field no short XI: every nation that plays has eleven, and every XI the fill touched stays fielded', () => {
-  for (const id of ['ea-fifa-05', 'ea-fifa-06', 'ea-fifa-07', 'ea-fifa-08', 'ea-fifa-09']) {
-    const set = decodeFootballSet(season(id), id);
-    const sport = { id: 'football', rosters: set.rosters, territory: set.territory, dataYear: season(id).year };
-    const fielded = fieldedNations(sport);
+test('a damaged Wikidata label gives way to his article\'s title, and the database\'s order keeps one record of a person', () => {
+  assert.deepEqual(wikidataName({ name: 'Siёvush Asrori', title: 'Siyovush Asrorov' }), { name: 'Siyovush Asrorov', title: 'Siyovush Asrorov' });
+  assert.equal(wikidataName({ name: 'Robert0 Arboleda', title: 'Robert Arboleda (footballer)' }).name, 'Robert Arboleda');
+  assert.equal(wikidataName({ name: 'Αrda Güler', title: null }), null, 'no title, no player');
+  const plain = { name: 'Arda Güler', title: 'Arda Güler' };
+  assert.equal(wikidataName(plain), plain);
+  // One person stored twice: the same day under agreeing names, or agreeing full names in the same year.
+  const panom = { name: 'Gatoch Panom', fullName: 'Gatoch Panom Yiech', born: '1994-12-30' };
+  assert.equal(sameRecord(panom, { name: 'G. Panom', fullName: 'Gatoch Panom', born: '1994-12-30' }), true);
+  assert.equal(sameRecord(panom, { name: 'Gatoch Panom', fullName: '', born: '1994-01-01' }), true);
+  assert.equal(sameRecord({ name: 'Dorji', fullName: 'Dorji Drudra', born: '1990-03-01' }, { name: 'Dorji', fullName: 'Dorji Dorji', born: '1989-05-01' }), false);
+  // The database's players by nation: most caps first, a person once, a damaged name left out, the list cut at `most`.
+  const tuple = (cmId, name) => [cmId, name];
+  const player = (cmId, name, caps, rating, born, nationId = '231') => ({ name, nationId, caps, rating, tuple: tuple(cmId, name),
+    sourceInfo: { fullName: name, dateOfBirth: born, positions: ['MF'], club: 'Club', nationality: 'Ethiopia' } });
+  const result = { doc: { source: { id: 'source' } }, players: [
+    player(1, 'Gatoch Panom', 30, 50, '1994-12-30'), player(2, 'Gatoch Panom', 30, 48, '1994-12-30'),
+    player(3, 'Abel Yalew', 40, 45, '1991-01-01'), player(4, 'Siёvush Asrori', 99, 60, '1992-07-21'),
+    player(5, 'Shimelis Bekele', 10, 55, '1990-01-01'), player(6, 'Getaneh Kebede', 10, 58, '1992-01-01'),
+  ] };
+  const { nations } = updateTeamNations(result, { most: 2 });
+  assert.deepEqual(nations.get('231').list.map(entry => [entry.cmId, entry.caps]), [[3, 40], [1, 30]]);
+  assert.equal(nations.get('231').cut, true);
+  assert.deepEqual(updateTeamNations(result).nations.get('231').list.map(entry => entry.cmId), [3, 1, 6, 5]);
+});
+
+test('the database\'s players take each short role in its position first, then the places left out of position', () => {
+  const p = (cmId, positions) => ({ cmId, positions });
+  const ordered = [p(1, ['FW']), p(2, ['DF']), p(3, ['GK']), p(4, ['MF']), p(5, ['DF']), p(6, ['FW'])];
+  assert.deepEqual(placeCandidates({ GK: 1, DF: 1, MF: 0, FW: 0 }, 2, ordered).map(c => [c.cmId, c.role, !!c.outOfPosition]), [[3, 'GK', false], [2, 'DF', false]]);
+  // No keeper among them: his place goes to the next player out of position, after every role that has its own.
+  assert.deepEqual(placeCandidates({ GK: 1, DF: 2, MF: 0, FW: 0 }, 3, [p(1, ['FW']), p(2, ['DF']), p(5, ['DF'])])
+    .map(c => [c.cmId, c.role, !!c.outOfPosition]), [[2, 'DF', false], [5, 'DF', false], [1, 'GK', true]]);
+  // Never more than the places left.
+  assert.equal(placeCandidates({ GK: 1, DF: 4, MF: 4, FW: 2 }, 3, ordered).length, 3);
+});
+
+test('every nation the fill names players for fields on the one scale, a side of EA\'s plays no weaker, and generated players only fill a short side', () => {
+  let filled = 0;
+  for (const id of EA_IDS) {
+    const raw = decodeFootballSet(season(id), id);
+    const set = normalizeFootballSet(raw, FOOTBALL_NORMS[id], FOOTBALL_NORMS_REFERENCE);
+    const fielded = fieldedNations(seasonSport(set));
     const short = fielded.filter(nation => set.rosters[nation][2].length < 11);
     assert.deepEqual(short, [], `${id}: ${short.map(nation => NATIONS[nation][0]).join(', ')}`);
-    for (const row of AUDIT.seasons.find(s => s.id === id).fill.nations.filter(entry => entry.added)) {
-      assert.ok(fielded.includes(row.id), `${id}: ${row.name} still fields`);
-      assert.ok(row.after >= row.before, `${id}: ${row.name} plays no weaker`);
+    for (const row of AUDIT.seasons.find(s => s.id === id).fill.nations.filter(entry => entry.added || entry.named)) {
+      filled++;
+      assert.ok(fielded.includes(row.id), `${id}: ${row.name} fields`);
+      // A side of EA's own plays no weaker; one EA fields none of had only empty places at 40 before, and the one scale
+      // holds its XI to its strength (scripts/football-norms.test.mjs).
+      if (row.fielded !== false) assert.ok(row.after >= row.before, `${id}: ${row.name} plays no weaker`);
+      // Its real players, EA's and the fill's, are the season's; generated players only where they number under eleven.
+      const players = set.rosters[row.id][2];
+      const real = players.filter(([, , , info]) => !info?.generated);
+      assert.equal(real.length, raw.rosters[row.id][2].length, `${id}: ${row.name} keeps every real player`);
+      if (real.length >= 11) assert.equal(players.length, real.length, `${id}: ${row.name} is its sources' own`);
     }
   }
+  assert.ok(filled > 1500, `${filled} nation-seasons filled`);
 });
 
 test('the loader takes computed players only in an EA season\'s nations, named by its fill', () => {
@@ -270,13 +342,40 @@ test('the loader takes computed players only in an EA season\'s nations, named b
     change(d);
     assert.throws(() => decodeFootballSet(d, d.id), error);
   }
+
+  // A player the Update Team's database names: in the fill's database, with his caps there.
+  const named = season('ea-fc-26');
+  const isNamed = tuple => isComputed(tuple) && tuple[3].id.startsWith('cm:');
+  const [other] = Object.entries(named.nations).find(([, [, , players]]) => players.some(isNamed));
+  assert.ok(decodeFootballSet(named, named.id).rosters[other][2].some(([, , , info]) => info.id.startsWith('cm:')));
+  const namedCopy = () => JSON.parse(JSON.stringify(named));
+  const refused = [
+    [d => { delete d.fill.database; }, /computed player in the fill's database/],
+    [d => { d.fill.database = 'the Update Team'; }, /fill database is not a source/],
+    [d => { d.nations[other][2].find(isNamed)[3].url = 'https://example.org/'; }, /computed player in the fill's database/],
+    [d => { d.nations[other][2].find(isNamed)[3].caps = 1.5; }, /computed player in the fill's database/],
+    [d => { delete d.nations[other][2].find(isNamed)[3].caps; }, /computed player in the fill's database/],
+    [d => { d.nations[other][2].find(isNamed)[3].dateOfBirth = '1990'; }, /computed player in the fill's database/],
+    [d => { d.nations[other][2].find(isNamed)[3].teamElo = 'high'; }, /computed player in the fill's database/],
+    [d => { d.nations[other][2].find(isNamed)[3].id = 'cm:x'; }, /computed player on Wikidata/],
+  ];
+  for (const [change, error] of refused) {
+    const d = namedCopy();
+    change(d);
+    assert.throws(() => decodeFootballSet(d, d.id), error);
+  }
 });
 
 test('a computed player says why his rating is an estimate, and the setup\'s note says how EA\'s seasons fill their XIs', () => {
   const player = { sourceInfo: { source: FILL_SOURCE, league: FILL_LEAGUE } };
   assert.equal(estimateTitle(player), 'Estimated rating: EA rated too few of this nation\'s players for an XI, so this one comes from his caps for it that season and its World Football Elo, levelled across confederations');
   assert.equal(estimateReason(player), 'EA rated too few of this nation\'s players for an XI');
+  // One the Update Team's database names says so.
+  const named = { sourceInfo: { source: FILL_SOURCE, league: FILL_LEAGUE, id: 'cm:17318' } };
+  assert.equal(estimateTitle(named), 'Estimated rating: EA rated too few of this nation\'s players for an XI, so this one comes from his caps in the CM 01/02 Update Team\'s database of that season and its World Football Elo, levelled across confederations');
+  assert.equal(estimateReason(named), estimateReason(player));
   assert.match(SEASON_NOTES.football, /places EA leaves empty go first to players capped for the nation that season on Wikidata/);
+  assert.match(SEASON_NOTES.football, /then \(from 2007\/08\) to those the Update Team's database of that season records for it/);
 });
 
 const B = await bundleComponents({
@@ -330,10 +429,25 @@ test('a 2008/09 campaign plays Egypt\'s filled eleven, marks the computed player
     const row = renderToStaticMarkup(React.createElement(B.PlayerRow, { player }));
     assert.ok(row.includes('<sup>*</sup>') && row.includes(`title="${estimateTitle(player).replace(/'/g, '&#x27;')}"`), 'marked as an estimate');
 
-    // The checkpoint packs EA's players, keeps the computed ones whole, and resumes with no file.
+    // The checkpoint packs EA's players and, under `estimates`, the computed ones, and resumes with no file.
     const text = items.get(SAVE_KEY);
-    assert.equal(JSON.parse(text).playerPack?.kind, 'ea');
-    assert.ok(text.includes('"source":"estimate"'), 'the computed players are stored whole');
+    const { playerPack, teams } = JSON.parse(text);
+    assert.equal(playerPack?.kind, 'ea');
+    assert.deepEqual(playerPack.estimates, { source: { source: FILL_SOURCE, edition: '2008/09 national team, computed', league: FILL_LEAGUE,
+      snapshotDate: doc.fill.snapshotDate } });
+    assert.deepEqual(teams['818'].squad.filter(value => Array.isArray(value) && typeof value[0] === 'string').map(value => value[0]),
+      computed.map(player => player.name), 'the computed players packed, led by their names');
+    // A header or tuple that would not rebuild them is refused.
+    for (const change of [
+      s => { s.playerPack.estimates.source.league = ''; },
+      s => { s.playerPack.estimates.extra = 1; },
+      s => { delete s.playerPack.estimates; },
+      s => { s.teams['818'].squad.find(value => typeof value[0] === 'string')[1] = 'ST'; },
+    ]) {
+      const copy = JSON.parse(text);
+      change(copy);
+      assert.throws(() => parseCampaign(JSON.stringify(copy)), /squads are incomplete/);
+    }
     B.clearFootballSetCache();
     gone.add('/football/ea-fifa-09.json');
     const before = calls.length;

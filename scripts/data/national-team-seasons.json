@@ -66,7 +66,7 @@
       "name": "English Wikipedia, \"<year> Ballon d'Or\": the voting tables (the votes are France Football's)",
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/legalcode",
-      "fetched": "The article pages (https://en.wikipedia.org/wiki/<title>), one every 2 s: robots.txt disallows /w/ and /api/ to every user agent and allows /wiki/. Seventeen were saved for the World Cup seasons on 2026-11-09, sixteen on 2026-11-13 and 1960's on 2026-11-14. A page saved again shows the same revision, not always the same bytes.",
+      "fetched": "The article pages (https://en.wikipedia.org/wiki/<title>), one every 2 s: robots.txt disallows /w/ and /api/ to every user agent and allows /wiki/. Eighteen were saved for the World Cup seasons on 2026-11-09 (1994's read here since 2026-12-04, for the World Cup seasons' other nations), sixteen on 2026-11-13 and 1960's on 2026-11-14. A page saved again shows the same revision, not always the same bytes.",
       "folder": "wikipedia-ballon-dor-1961-1994",
       "pages": [
         {
@@ -306,6 +306,13 @@
           "file": "1993.html",
           "sha256": "dd5d39c3429fbbbc21aa1770a09394f3e33798c7d51cb98a8c621014cb46456f",
           "bytes": 246002
+        },
+        {
+          "title": "1994 Ballon d'Or",
+          "revision": 1363542180,
+          "file": "1994.html",
+          "sha256": "ebd2421cb0dbb244dfbf292550c072ae6fc000654df2227a607c369075306f71",
+          "bytes": 260798
         }
       ]
     }
@@ -388,14 +395,14 @@
   "profileSource": "The mean sorted deviation from the XI's mean of the 32 strongest built-in XIs (2026/27), to one decimal.",
   "selection": {
     "cutoff": "07-01",
-    "least": 11,
+    "least": 1,
     "openCapsPerYear": 8,
     "ages": {
       "least": 14,
       "most": 45,
       "why": "A player younger than 14 or older than 45 on 1 July of Y − 1, when the season starts, is in no pool: his Wikidata stint and his date of birth cannot both be right. The roster audit (scripts/audit-rosters.mjs) found three: Óscar Ulloa (Q8078877, born 1986) for El Salvador from 1988, Rusdi Suparman (born 1973) for Malaysia from 1986, and Antoine Tassy (born 1924), Haiti's coach, as its player from 1965 to 1976."
     },
-    "rule": "A nation's pool for the season ending in Y: the players of its team with a Wikidata stint covering Y − 1 or Y (a stint Wikidata has not closed, such as Paolo Maldini's for Italy from 1988, ends as its caps would run out at 8 a year: start + ⌈caps / 8⌉ − 1; one with neither end nor caps is left out), each with his stint's caps a year, caps / (end − start + 1), halved when the stint covers only one of the two years. A player in two nations' pools plays for the one where that figure is higher. The XI: for each role (1 GK, 4 DF, 4 MF, 2 FW) the pool's players of that position, the highest figure first (then the most caps for the team by then, then the lower Wikidata id); a role short of them takes the highest figures left. A nation fields a team when its pool holds at least 11 players with a position, one a goalkeeper, it played a full international in the four years before, and its shape takes part that year. The XI's order: Ballon d'Or points of the season's two years, then the caps for the team by the season's end (each stint's caps spread evenly over its years), then the figure, then the lower Wikidata id."
+    "rule": "A nation's pool for the season ending in Y: the players of its team with a Wikidata stint covering Y − 1 or Y (a stint Wikidata has not closed, such as Paolo Maldini's for Italy from 1988, ends as its caps would run out at 8 a year: start + ⌈caps / 8⌉ − 1; one with neither end nor caps is left out), each with his stint's caps a year, caps / (end − start + 1), halved when the stint covers only one of the two years. A player in two nations' pools plays for the one where that figure is higher. The XI: for each role (1 GK, 4 DF, 4 MF, 2 FW) the pool's players of that position, the highest figure first (then the most caps for the team by then, then the lower Wikidata id); a role short of them takes the highest figures left. A nation fields a team when its pool holds a player with a position, it played a full international in the four years before, and its shape takes part that year: an XI when the pool holds 11 players or more, one a goalkeeper; else every player Wikidata names (the outfield of an XI, its roles less the goalkeeper, where 11 or more have no goalkeeper), each rated as the computed fills rate theirs (the profile read at as many evenly spaced places, its mean T), and the game's generated players take the places left (docs/design/football-years.md, \"Every nation, one scale\"; since 2026-12-04). A country no game nation answers to stops the build when it has `least` players or more that season. The XI's order: Ballon d'Or points of the season's two years, then the caps for the team by the season's end (each stint's caps spread evenly over its years), then the figure, then the lower Wikidata id."
   },
   "positions": {
     "Q201330": "GK",
@@ -436,9 +443,12 @@
       "Q775352",
       "Q918214",
       "Q1413794",
-      "Q738846"
+      "Q738846",
+      "Q17228",
+      "Q910598",
+      "Q17560906"
     ],
-    "ignoreTeamsNote": "Q1516237 the pre-1950 IFA Ireland team (not the Republic of Ireland), Q922698 Italy's under-21s, Q775352 the \"Golden Team\" (Hungary's 1950s side, not a team of its own), Q918214 Great Britain's Olympic team, Q1413794 the FLN team (1958–1962, no FIFA member), Q738846 the Basque Country's regional side (no FIFA member): classed as men's national teams on Wikidata, but none is a FIFA member's full national team.",
+    "ignoreTeamsNote": "Q1516237 the pre-1950 IFA Ireland team (not the Republic of Ireland), Q922698 Italy's under-21s, Q775352 the \"Golden Team\" (Hungary's 1950s side, not a team of its own), Q918214 Great Britain's Olympic team, Q1413794 the FLN team (1958–1962, no FIFA member), Q738846 the Basque Country's regional side, and since 2026-12-04, when a side of one to ten named players began to count, Q17228 Catalonia's and Q910598 Brittany's regional sides and Q17560906 the Shadhin Bangla team (Bangladesh's side of the 1971 war, before its association joined FIFA in 1976), none a FIFA member: classed as men's national teams on Wikidata, but none is a FIFA member's full national team.",
     "countries": {
       "Canadian": "Canada",
       "Cuban": "Cuba",
@@ -460,7 +470,25 @@
         "San Marino",
         "Faroe Islands",
         "Liechtenstein",
-        "Singapore"
+        "Singapore",
+        "Bahrain",
+        "Hong Kong",
+        "Saint Kitts and Nevis",
+        "Bermuda",
+        "Cayman Islands",
+        "Antigua and Barbuda",
+        "Barbados",
+        "Grenada",
+        "Saint Lucia",
+        "Saint Vincent and the Grenadines",
+        "Martinique",
+        "Tahiti",
+        "Nauru",
+        "Seychelles",
+        "Mauritius",
+        "Réunion",
+        "Maldives",
+        "PDR Yemen"
       ],
       "byYear": {
         "Yugoslavia": [
@@ -506,9 +534,25 @@
             "nation": null,
             "why": "its last match was on 18 June 1992, before the season; Russia and the other republics played for themselves"
           }
+        ],
+        "Serbia and Montenegro": [
+          {
+            "from": 1946,
+            "through": 2002,
+            "nation": null,
+            "why": "no team before 2003, when FR Yugoslavia was renamed: Wikidata keeps SFR and FR Yugoslavia as one team to 2003, so a stint of Serbia and Montenegro's dated earlier is Yugoslavia's"
+          }
+        ],
+        "Czechoslovakia": [
+          {
+            "from": 1994,
+            "through": 2100,
+            "nation": null,
+            "why": "no team after 1992/93 on the map: its players of 1993, the Representation of Czechs and Slovaks, played for the Czech Republic or Slovakia from February 1994, and Wikidata does not say which"
+          }
         ]
       },
-      "byYearNote": "Where Wikidata keeps one team across two federations, or a team began after the season: SFR and FR Yugoslavia are one team (to 2003), and FR Yugoslavia, Serbia's shape (688), was suspended from 31 May 1992 to December 1994 (src/data/footballFederations.js), so its players field no team in 1991/92 and 1992/93; the Soviet Union's players of autumn 1991 and the CIS's of 1992 are one side in 1991/92, the CIS (643); Russia's own team, whose stints start in 1992 (a year, not a day), first played after that season, and the Czech Republic's from 1994: a stint of theirs dated earlier is the predecessor's and is left out."
+      "byYearNote": "Where Wikidata keeps one team across two federations, or a team began after the season: SFR and FR Yugoslavia are one team (to 2003), and FR Yugoslavia, Serbia's shape (688), was suspended from 31 May 1992 to December 1994 (src/data/footballFederations.js), so its players field no team in 1991/92 and 1992/93; the Soviet Union's players of autumn 1991 and the CIS's of 1992 are one side in 1991/92, the CIS (643); Russia's own team, whose stints start in 1992 (a year, not a day), first played after that season, and the Czech Republic's from 1994: a stint of theirs dated earlier is the predecessor's and is left out. Since 2026-12-04 (the World Cup seasons' other nations, to 1993/94): Czechoslovakia's players of 1993 field no team in 1993/94, as Wikidata does not say which of its two successors they played for, and Serbia and Montenegro's stints dated before 2003 are Yugoslavia's."
     },
     "results": {
       "Soviet Union": "Russia",
@@ -522,7 +566,7 @@
       "USSR": "Soviet Union",
       "Ireland": "Republic of Ireland"
     },
-    "noTeamNote": "Countries with no shape on the map: the small associations the world map leaves out as the built-in season does (Malta, San Marino, the Faroe Islands, Liechtenstein, Singapore). Their players field no team. East Germany has a shape of its own on the map of its years, to 1990 (src/data/teams.js HISTORIC_NATIONS), and fields its team in the seasons up to 1988/89; after them its land is Germany's.",
+    "noTeamNote": "Countries with no shape on the map: the small associations the world map leaves out as the built-in season does (Malta, San Marino, the Faroe Islands, Liechtenstein, Singapore; since 2026-12-04, when a side of one to ten named players began to count, the ones that name one to six in a season: Bahrain, Hong Kong, the Maldives, South Yemen (PDR Yemen, whose land is Yemen's shape, held by North Yemen's team), Seychelles, Mauritius, Réunion, Tahiti, Nauru, Bermuda, the Cayman Islands and the small Caribbean islands). Their players field no team. East Germany has a shape of its own on the map of its years, to 1990 (src/data/teams.js HISTORIC_NATIONS), and fields its team in the seasons up to 1988/89; after them its land is Germany's.",
     "ballonDorPlayers": [
       {
         "vote": "Jef Jurion",

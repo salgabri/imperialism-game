@@ -52,6 +52,8 @@ export const BIRTH_DATE_SLACK_DAYS = 31;
 const PERSON_ID = /^(?:ea|wd):/;
 // Two spellings of a name glued together: a Latin letter against a letter of another script, with no space between.
 const GLUED = /\p{Script=Latin}[\p{L}--\p{Script=Latin}]|[\p{L}--\p{Script=Latin}]\p{Script=Latin}/v;
+/** Whether a name glues two scripts together ("Vitaliy BuyalskyiБуяльський", "Siёvush Asrori"). */
+export const scriptsGlued = name => GLUED.test(String(name));
 
 // A disambiguating tag the builders add to namesakes: a birth year or date ("Petr Sykora (1976)",
 // "Steve Smith (1963-04-30)"), or SWOS's own "(i)"/"(ii)".
@@ -90,6 +92,9 @@ export function nameSpacing(name) {
   if (/ {2}/.test(text)) return 'a doubled space';
   return null;
 }
+
+/** Whether a name (not a gamer tag) has one of the errors the audit raises on names: damaged, badly spaced or two scripts glued. */
+export const nameDamaged = name => !!name && !!(nameCorruption(name) || nameSpacing(name) || scriptsGlued(name));
 
 /** A name folded for comparison: no diacritics, case or punctuation ("Nikola Jokić" → "nikolajokic"). */
 export const foldName = name => String(name).normalize('NFD').replace(/\p{M}/gu, '').replace(/[øØ]/g, 'o').replace(/[łŁ]/g, 'l')

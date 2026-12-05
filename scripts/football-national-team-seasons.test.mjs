@@ -27,8 +27,8 @@ import { SEASON_NOTES, buildSetupModel } from '../src/screens/setup/setupModel.j
 import { sourceLabel, sourceTitle, sourceUrl } from '../src/viewModels/squad.js';
 import { ballonDorPoints, sparqlRows, teamCountry, wikidataTables } from './lib/national-team-facts.mjs';
 import {
-  NATIONAL_TEAMS_LABEL, buildNationalTeamSeason, capsBy, coverOf, listedPosition, nationalTeamsAttribution, orderNationalEleven,
-  pickNationalEleven, seasonPools,
+  NATIONAL_TEAMS_LABEL, buildNationalTeamSeason, capsBy, coverOf, listedPosition, nationalSide, nationalTeamsAttribution,
+  orderNationalEleven, pickNationalEleven, seasonPools,
 } from './lib/national-team-seasons.mjs';
 import { committedSeasons, eaSeasonIds, footballSeasonsModule, nationalTeamSeasonIds, retroSeasonIds, worldCupSeasonIds } from './lib/football-seasons-listing.mjs';
 import { bundleComponents, syncAppFixture } from './lib/app-harness.mjs';
@@ -148,6 +148,15 @@ test('pools, the XI and its order', () => {
   assert.deepEqual([listedPosition(eleven[4]), listedPosition(eleven[8]), listedPosition(eleven[10])], ['MF/FW', 'FW/MF', 'GK']);
   const ordered = orderNationalEleven(eleven.map(p => ({ ...p, ballonDor: p.qid === 'Q11' ? { 1972: 3 } : {} })));
   assert.deepEqual(ordered.slice(0, 3).map(p => p.qid), ['Q11', 'Q1', 'Q6'], 'Ballon d\'Or points first, then caps by then');
+  // A side: the XI where eleven or more include a keeper; where none is a keeper, the XI's outfield (a generated
+  // keeper takes the goal in play); where fewer than eleven, every one of them in his first position.
+  const full = nationalSide(pool, MANIFEST.xi);
+  assert.deepEqual([full.full, full.side.map(p => p.qid)], [true, eleven.map(p => p.qid)]);
+  const outfield = nationalSide(pool.filter(p => !p.positions.includes('GK')).concat({ qid: 'Q13', positions: ['DF'], figure: 2, total: 3 },
+    { qid: 'Q14', positions: ['MF'], figure: 1, total: 2 }), MANIFEST.xi);
+  assert.deepEqual([outfield.full, outfield.side.length, outfield.side.filter(p => p.role === 'GK').length], [false, 10, 0], 'ten outfield players');
+  const short = nationalSide(pool.slice(0, 3), MANIFEST.xi);
+  assert.deepEqual([short.full, short.side.map(p => `${p.qid}:${p.role}`), short.filled], [false, ['Q1:GK', 'Q2:GK', 'Q3:DF'], []]);
 });
 
 test('Ballon d\'Or votes match Wikidata players by article, a pinned redirect, or name within the team', () => {
@@ -229,19 +238,28 @@ test('every season rebuilds byte for byte from its committed facts, with its cre
     read('src/data/footballSeasons.js').replace(/\r\n/g, '\n'), 'src/data/footballSeasons.js is the listing every builder writes');
 });
 
-test('each season decodes: every listed nation fields its eleven, rated 1–99 strongest first, mean the nation\'s T', () => {
+test('each season decodes: every listed nation fields its eleven or the players Wikidata names, rated 1–99 strongest first, mean the nation\'s T', () => {
   for (const id of IDS) {
     const doc = committed(id);
-    const sport = seasonSport(decodeFootballSet(doc));
-    assert.deepEqual([...fieldedNations(sport)].sort(), Object.keys(doc.nations).sort(), `${id}: the listed nations, every one a real side`);
-    assert.ok(Object.keys(doc.nations).length >= 36, `${id} fields ${Object.keys(doc.nations).length}`);
+    const stored = decodeFootballSet(doc);
+    const sport = seasonSport(stored);
+    // As stored, a nation plays where its named players hold half its lineup (teams.js fieldsRealSide): every eleven does.
+    const elevens = Object.keys(doc.nations).filter(nation => doc.nations[nation][2].length === 11);
+    assert.ok(elevens.every(nation => fieldedNations(sport).includes(nation)), `${id}: every eleven a real side`);
+    assert.ok(fieldedNations(sport).every(nation => Object.hasOwn(doc.nations, nation)), `${id}: only listed nations`);
+    assert.ok(elevens.length >= 36, `${id} names ${elevens.length} elevens`);
+    // As played, on one scale (src/engine/footballNorms.js): every listed nation, generated players in the places Wikidata leaves empty.
+    const played = fieldedNations(seasonSport(normalizeFootballSet(stored, FOOTBALL_NORMS[id], FOOTBALL_NORMS_REFERENCE)));
+    assert.deepEqual(Object.keys(doc.nations).filter(nation => !played.includes(nation)), [], `${id}: every listed nation plays`);
     const audit = json('docs/design/football-national-team-seasons-audit.json').seasons.find(season => season.id === id);
     for (const [nation, [, size, eleven]] of Object.entries(doc.nations)) {
-      const T = audit.nations.find(entry => entry.id === nation).T;
-      const mean = eleven.reduce((sum, player) => sum + player[2], 0) / 11;
-      // T is the audit's, to two decimals: the XI sums to round(11 × T), so its mean is within 1/22 of the exact T.
-      assert.ok(Math.abs(mean - T) <= 1 / 22 + 0.005 + 1e-9, `${id} ${nation}: mean ${mean} against T ${T}`);
-      assert.ok(size >= 11 && eleven.some(([, position]) => position.startsWith('GK')), `${id} ${nation} names a keeper`);
+      const entry = audit.nations.find(({ id: key }) => key === nation);
+      const mean = eleven.reduce((sum, player) => sum + player[2], 0) / eleven.length;
+      // T is the audit's, to two decimals: a side of m sums to round(m × T), so its mean is within 1/(2m) of the exact T.
+      assert.ok(Math.abs(mean - entry.T) <= 1 / (2 * eleven.length) + 0.005 + 1e-9, `${id} ${nation}: mean ${mean} against T ${entry.T}`);
+      const keeper = eleven.some(([, position]) => position.split('/').includes('GK'));
+      if (eleven.length === 11) assert.ok(size >= 11 && keeper && entry.named === undefined, `${id} ${nation} names a keeper`);
+      else assert.ok(entry.named === eleven.length && (size < 11 || (eleven.length === 10 && !keeper)), `${id} ${nation}: short of eleven or of a keeper`);
       for (const [, , rating, source] of eleven) assert.ok(rating >= 1 && rating <= 99 && source.from <= doc.year && source.to >= doc.year - 1);
     }
   }
@@ -279,7 +297,7 @@ test('spot checks: the players of the day, the federations of the day, and who s
 test('the theatres: the world, the continents with four sides of their own, and the Elite 32', () => {
   const offered = set => nationTheatres(seasonSport(set)).map(scope => scope.id);
   const stored = id => decodeFootballSet(committed(id));
-  assert.deepEqual(offered(stored('nt-1963')), ['world', 'UEFA', 'CONMEBOL', 'elite'], 'as stored: its named sides alone');
+  assert.deepEqual(offered(stored('nt-1961')), ['world', 'UEFA', 'CONMEBOL', 'CAF', 'CONCACAF', 'elite'], 'as stored: its real sides alone');
   assert.deepEqual(offered(stored('nt-1993')), ['world', 'UEFA', 'CONMEBOL', 'CAF', 'AFC', 'CONCACAF', 'elite']);
   for (const id of IDS) assert.ok(offered(stored(id)).includes('elite'), `${id} fields 32 or more`);
   // As the game plays it (docs/design/football-years.md, "Every nation, one scale"): every nation of the day that played
@@ -311,7 +329,8 @@ test('the loader refuses a damaged national-team season', () => {
   refuses(copy => { delete copy.source.method; }, /ratings are computed/);
   refuses(copy => { copy.source.rawScale = 99; }, /rawScale must be "Elo"/);
   refuses(copy => { copy.clubs = [{ id: 'f-ajax' }]; }, /nations only/);
-  refuses(copy => { copy.nations['528'][2].pop(); }, /must name its eleven/);
+  refuses(copy => { copy.nations['528'][2] = []; }, /must name one to eleven players/);
+  refuses(copy => { copy.nations['528'][2].push(structuredClone(copy.nations['032'][2][0])); }, /must name one to eleven players/);
   refuses(copy => { first(copy)[2] = 100; }, /rating must be a whole number 1-99/);
   refuses(copy => { first(copy)[1] = 'ST'; }, /must be GK, DF, MF or FW/);
   refuses(copy => { first(copy)[1] = 'MF/MF'; }, /must be GK, DF, MF or FW/);

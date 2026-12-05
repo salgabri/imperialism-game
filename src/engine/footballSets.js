@@ -214,8 +214,9 @@ export function onePerSeason(sets, keep = null) {
   return sets.filter(set => !builtInFootball(set.id) || first.get(set.season) === set);
 }
 // A computed player an EA season's nation lists beside EA's (scripts/lib/football-fills.mjs): `[name, 'DF/MF', rating,
-// source]`, a real player capped for the nation that season, rated from its Elo and marked as an estimate
-// (src/data/estimates.js) of international football's. EA's tuples have nine fields.
+// source]`, a real player capped for the nation that season (Wikidata's) or recorded for it by the CM 01/02 Update Team's
+// database of the season, rated from its Elo and marked as an estimate (src/data/estimates.js) of international
+// football's. EA's tuples have nine fields.
 const FILL_LEAGUE = 'International football';
 const FILL_ROLES = new Set(['GK', 'DF', 'MF', 'FW']);
 const isFilledPlayer = tuple => Array.isArray(tuple) && tuple.length === 4;
@@ -757,19 +758,33 @@ function validateFootballSet(data, id) {
 
   // A men's EA season's nation may list computed players (isFilledPlayer) beside EA's, and then the season says how they
   // were rated (`fill`, beside EA's source): each names himself on Wikidata, his team, its Elo of the fill's day and the
-  // stint that covers the season, and is marked as an estimate of international football's.
+  // stint that covers the season, or, where the fill names the CM 01/02 Update Team's database of the season
+  // (`fill.database`), in that database with his caps there; each is marked as an estimate of international football's.
   const fill = data.fill;
   const filling = setKindOf(id) === 'ea' && fill !== undefined;
   if (fill !== undefined && (setKindOf(id) !== 'ea' || !isObject(fill) || fill.method !== 'computed' || fill.computed !== true
     || !text(fill.conversion) || fill.rawScale !== 'Elo' || !/^\d{4}-\d{2}-\d{2}$/.test(String(fill.snapshotDate)))) {
     fail('fill must say its players are computed (method "computed"), from Elo of which day and by what rule');
   }
+  if (filling && fill.database !== undefined) {
+    const problem = isObject(fill.database) ? KINDS.cm0102.source(fill.database, id) : 'is not a source';
+    if (problem) fail(`fill database ${problem}`);
+    if (typeof fill.database.url !== 'string' || !/^https?:\/\/\S+$/i.test(fill.database.url)) fail('fill database url must be an http(s) link');
+  }
   const filledPlayer = (where, [name, listed, value, info]) => {
     const roles = String(listed).split('/');
     if (!text(name) || !roles.every(role => FILL_ROLES.has(role)) || new Set(roles).size !== roles.length || !Number.isInteger(value)
       || !rating(value)) fail(`${where} is not a computed player [name, position, rating, source]`);
-    if (!isObject(info) || info.source !== 'estimate' || info.league !== FILL_LEAGUE || !/^wd:Q\d+$/.test(String(info.id))
-      || !text(info.edition) || !text(info.team) || !Number.isFinite(info.teamElo) || info.snapshotDate !== fill.snapshotDate
+    const common = isObject(info) && info.source === 'estimate' && info.league === FILL_LEAGUE && text(info.edition) && text(info.team)
+      && Number.isFinite(info.teamElo) && info.snapshotDate === fill.snapshotDate;
+    if (/^cm:\d+$/.test(String(info?.id))) {
+      if (!common || fill.database === undefined || info.url !== fill.database.url || !Number.isInteger(info.caps) || info.caps < 0
+        || (info.dateOfBirth !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(String(info.dateOfBirth)))) {
+        fail(`${where} must name the computed player in the fill's database, his team, its Elo of ${fill.snapshotDate} and his caps, as an estimate of ${FILL_LEAGUE}`);
+      }
+      return;
+    }
+    if (!common || !/^wd:Q\d+$/.test(String(info.id))
       || !Number.isInteger(info.from) || !Number.isInteger(info.to) || info.from > info.to
       || typeof info.url !== 'string' || !/^https:\/\/(?:en\.wikipedia\.org\/wiki\/|www\.wikidata\.org\/wiki\/Q\d+$)\S*$/.test(info.url)) {
       fail(`${where} must name the computed player on Wikidata, his team, its Elo of ${fill.snapshotDate} and his stint, as an estimate of ${FILL_LEAGUE}`);
@@ -1086,10 +1101,11 @@ const WORLD_CUP_POSITIONS = new Set(['GK', 'DF', 'MF', 'FW']);
 const WORLD_CUP_PLAYER_ID = /^wc:P-\d{5}$/;
 
 /**
- * A computed World Cup season: the finalists that field a team, each with the eleven of its World Cup squad strongest
- * first, as `[name, 'GK' | 'DF' | 'MF' | 'FW', rating, source]`, `source` naming the player (`wc:<database id>`), the
- * team's Elo, his place in the XI and his record; no clubs; and its territory, whose holders are its finalists. Every
- * nation it does not list fields no team.
+ * A computed World Cup season: the finalists, each with the eleven of its World Cup squad strongest first, as `[name,
+ * 'GK' | 'DF' | 'MF' | 'FW', rating, source]`, `source` naming the player (`wc:<database id>`), the team's Elo, his
+ * place in the XI and his record; the other nations of the day whose Wikidata records field a team, each with the
+ * players a computed national-team season would name for it (validateNationalTeamPlayer), one to eleven of them; no
+ * clubs; and its territory, whose holders field teams. Every nation it does not list fields no team.
  */
 function validateWorldCupSeason(data, id, fail) {
   const isObject = v => v != null && typeof v === 'object' && !Array.isArray(v);
@@ -1106,8 +1122,13 @@ function validateWorldCupSeason(data, id, fail) {
     if (!Array.isArray(entry) || entry.length !== 3) fail(`${at} must be [strength, squad size, eleven]`);
     const [str, size, eleven] = entry;
     if (typeof str !== 'number' || !(str >= 1 && str <= 99)) fail(`${at} strength must be a rating 1-99`);
-    if (!Array.isArray(eleven) || eleven.length !== 11) fail(`${at} must name its eleven`);
+    // A finalist names its World Cup eleven; another nation the players Wikidata names for it, as its first one shows.
+    const other = Array.isArray(eleven) && Array.isArray(eleven[0]) && eleven[0][3]?.source === 'wikidata';
+    if (!Array.isArray(eleven) || (other ? eleven.length < 1 || eleven.length > 11 : eleven.length !== 11)) {
+      fail(other ? `${at} must name one to eleven players` : `${at} must name its eleven`);
+    }
     if (!Number.isInteger(size) || size < eleven.length) fail(`${at} squad of ${size} cannot hold its ${eleven.length}`);
+    if (HISTORIC_NATIONS.includes(key) && !(data.year <= HISTORIC_THROUGH[key])) fail(`${at} has players, but ${NATIONS[key][0]} is on the map only up to ${HISTORIC_THROUGH[key]}`);
     const names = new Set();
     eleven.forEach((player, j) => {
       const where = `${at}[${j}]`;
@@ -1115,16 +1136,20 @@ function validateWorldCupSeason(data, id, fail) {
       const [name, position, rating, source] = player;
       if (!text(name) || name !== name.trim() || names.has(name)) fail(`${where} has no name, or repeats one`);
       names.add(name);
-      if (!WORLD_CUP_POSITIONS.has(position)) fail(`${where} position ${JSON.stringify(position)} must be GK, DF, MF or FW`);
+      if (other) validateNationalTeamPosition(position, where, fail);
+      else if (!WORLD_CUP_POSITIONS.has(position)) fail(`${where} position ${JSON.stringify(position)} must be GK, DF, MF or FW`);
       if (!Number.isInteger(rating) || rating < 1 || rating > 99) fail(`${where} rating must be a whole number 1-99`);
       if (j && rating > eleven[j - 1][2]) fail(`${at} must run strongest first`);
-      if (!isObject(source) || source.source !== 'world-cup' || typeof source.id !== 'string' || !WORLD_CUP_PLAYER_ID.test(source.id)
-        || !text(source.edition) || source.snapshotDate !== data.source.snapshotDate || typeof source.teamElo !== 'number'
-        || source.xiRank !== j + 1 || ![source.shirt, source.minutes, source.starts, source.goals].every(count)) {
-        fail(`${where} source must name the player, his team's Elo, his place in the XI and his record`);
+      if (other) validateNationalTeamSource(source, j, where, data, fail);
+      else {
+        if (!isObject(source) || source.source !== 'world-cup' || typeof source.id !== 'string' || !WORLD_CUP_PLAYER_ID.test(source.id)
+          || !text(source.edition) || source.snapshotDate !== data.source.snapshotDate || typeof source.teamElo !== 'number'
+          || source.xiRank !== j + 1 || ![source.shirt, source.minutes, source.starts, source.goals].every(count)) {
+          fail(`${where} source must name the player, his team's Elo, his place in the XI and his record`);
+        }
+        if (source.url !== undefined && !/^https:\/\/en\.wikipedia\.org\/wiki\/\S+$/.test(source.url)) fail(`${where} source url must be his Wikipedia article`);
+        if (source.dateOfBirth !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(source.dateOfBirth)) fail(`${where} date of birth ${JSON.stringify(source.dateOfBirth)} is not YYYY-MM-DD`);
       }
-      if (source.url !== undefined && !/^https:\/\/en\.wikipedia\.org\/wiki\/\S+$/.test(source.url)) fail(`${where} source url must be his Wikipedia article`);
-      if (source.dateOfBirth !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(source.dateOfBirth)) fail(`${where} date of birth ${JSON.stringify(source.dateOfBirth)} is not YYYY-MM-DD`);
       if (ids.has(source.id)) fail(`${where} repeats player ${source.id}`);
       ids.add(source.id);
     });
@@ -1225,17 +1250,48 @@ const NATIONAL_TEAM_POSITION = /^(GK|DF|MF|FW)(?:\/(GK|DF|MF|FW))*$/;
 // His link: his English Wikipedia article, else his Wikidata item.
 const NATIONAL_TEAM_URL = /^https:\/\/(?:en\.wikipedia\.org\/wiki\/\S+|www\.wikidata\.org\/wiki\/Q[1-9]\d*)$/;
 
+/** A computed national-team player's listed position: 'GK', 'DF', 'MF' or 'FW', then any other positions of his ('MF/FW'). */
+function validateNationalTeamPosition(position, where, fail) {
+  const roles = typeof position === 'string' && NATIONAL_TEAM_POSITION.test(position) ? position.split('/') : [];
+  if (!roles.length || new Set(roles).size !== roles.length) fail(`${where} position ${JSON.stringify(position)} must be GK, DF, MF or FW, then any others once`);
+}
+
+/**
+ * A computed national-team player's `source` (`j` his place in the side), in a national-team season or among a World Cup
+ * season's other nations: naming the player (`wd:<Wikidata item>`), his team, its Elo, his place in the side and the
+ * stint that covers the season (from, to, and his caps and goals where Wikidata gives them), his link, and his Ballon
+ * d'Or points of the season's two years.
+ */
+function validateNationalTeamSource(source, j, where, data, fail) {
+  const isObject = v => v != null && typeof v === 'object' && !Array.isArray(v);
+  const text = v => typeof v === 'string' && v.trim().length > 0;
+  const count = v => Number.isInteger(v) && v >= 0;
+  if (!isObject(source) || source.source !== 'wikidata' || typeof source.id !== 'string' || !WIKIDATA_PLAYER_ID.test(source.id)
+    || !text(source.edition) || source.snapshotDate !== data.source.snapshotDate || !text(source.team) || typeof source.teamElo !== 'number'
+    || source.xiRank !== j + 1 || !Number.isInteger(source.from) || !Number.isInteger(source.to) || source.from > source.to
+    || source.from > data.year || source.to < data.year - 1) {
+    fail(`${where} source must name the player, his team, its Elo, his place in the XI and a stint covering the season`);
+  }
+  if ([source.caps, source.goals].some(value => value !== undefined && !count(value))) fail(`${where} caps and goals must be counts`);
+  if (source.toEstimated !== undefined && source.toEstimated !== true) fail(`${where} toEstimated must be true or absent`);
+  if (typeof source.url !== 'string' || !NATIONAL_TEAM_URL.test(source.url)) fail(`${where} source url must be his Wikipedia article or Wikidata item`);
+  if (source.ballonDor !== undefined && (!isObject(source.ballonDor) || !Object.entries(source.ballonDor)
+    .every(([year, points]) => [data.year - 1, data.year].includes(Number(year)) && typeof points === 'number' && points > 0))) {
+    fail(`${where} Ballon d'Or points must be the season's two years'`);
+  }
+  if (source.dateOfBirth !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(source.dateOfBirth)) fail(`${where} date of birth ${JSON.stringify(source.dateOfBirth)} is not YYYY-MM-DD`);
+}
+
 /**
  * A computed national-team season: the nations whose Wikidata records field a team, each with its eleven strongest
- * first, as `[name, position, rating, source]` (the position 'GK', 'DF', 'MF' or 'FW', then any other positions of his,
- * 'MF/FW'), `source` naming the player (`wd:<Wikidata item>`), his team, its Elo, his place in the XI and the stint
- * that covers the season (from, to, and his caps and goals where Wikidata gives them); no clubs; and its territory,
- * whose holders field teams. Every nation it does not list fields no team.
+ * first, or the one to ten players Wikidata names for it, or an eleven's outfield where it names no keeper (generated
+ * players take the other places, src/engine/footballNorms.js), as `[name, position, rating, source]`, each player's
+ * position and record as validateNationalTeamPosition and validateNationalTeamSource hold them; no clubs; and its
+ * territory, whose holders field teams. Every nation it does not list fields no team.
  */
 function validateNationalTeamSeason(data, id, fail) {
   const isObject = v => v != null && typeof v === 'object' && !Array.isArray(v);
   const text = v => typeof v === 'string' && v.trim().length > 0;
-  const count = v => Number.isInteger(v) && v >= 0;
   const nations = data.nations;
   if (!isObject(nations)) fail('nations is missing');
   if (!Array.isArray(data.clubs) || data.clubs.length) fail('a national-team season has nations only');
@@ -1247,7 +1303,7 @@ function validateNationalTeamSeason(data, id, fail) {
     if (!Array.isArray(entry) || entry.length !== 3) fail(`${at} must be [strength, squad size, eleven]`);
     const [str, size, eleven] = entry;
     if (typeof str !== 'number' || !(str >= 1 && str <= 99)) fail(`${at} strength must be a rating 1-99`);
-    if (!Array.isArray(eleven) || eleven.length !== 11) fail(`${at} must name its eleven`);
+    if (!Array.isArray(eleven) || eleven.length < 1 || eleven.length > 11) fail(`${at} must name one to eleven players`);
     if (!Number.isInteger(size) || size < eleven.length) fail(`${at} squad of ${size} cannot hold its ${eleven.length}`);
     // A nation the map has only in earlier years (East Germany) plays only in a season of its years.
     if (HISTORIC_NATIONS.includes(key) && !(data.year <= HISTORIC_THROUGH[key])) fail(`${at} has players, but ${NATIONS[key][0]} is on the map only up to ${HISTORIC_THROUGH[key]}`);
@@ -1258,24 +1314,10 @@ function validateNationalTeamSeason(data, id, fail) {
       const [name, position, rating, source] = player;
       if (!text(name) || name !== name.trim() || names.has(name)) fail(`${where} has no name, or repeats one`);
       names.add(name);
-      const roles = typeof position === 'string' && NATIONAL_TEAM_POSITION.test(position) ? position.split('/') : [];
-      if (!roles.length || new Set(roles).size !== roles.length) fail(`${where} position ${JSON.stringify(position)} must be GK, DF, MF or FW, then any others once`);
+      validateNationalTeamPosition(position, where, fail);
       if (!Number.isInteger(rating) || rating < 1 || rating > 99) fail(`${where} rating must be a whole number 1-99`);
       if (j && rating > eleven[j - 1][2]) fail(`${at} must run strongest first`);
-      if (!isObject(source) || source.source !== 'wikidata' || typeof source.id !== 'string' || !WIKIDATA_PLAYER_ID.test(source.id)
-        || !text(source.edition) || source.snapshotDate !== data.source.snapshotDate || !text(source.team) || typeof source.teamElo !== 'number'
-        || source.xiRank !== j + 1 || !Number.isInteger(source.from) || !Number.isInteger(source.to) || source.from > source.to
-        || source.from > data.year || source.to < data.year - 1) {
-        fail(`${where} source must name the player, his team, its Elo, his place in the XI and a stint covering the season`);
-      }
-      if ([source.caps, source.goals].some(value => value !== undefined && !count(value))) fail(`${where} caps and goals must be counts`);
-      if (source.toEstimated !== undefined && source.toEstimated !== true) fail(`${where} toEstimated must be true or absent`);
-      if (typeof source.url !== 'string' || !NATIONAL_TEAM_URL.test(source.url)) fail(`${where} source url must be his Wikipedia article or Wikidata item`);
-      if (source.ballonDor !== undefined && (!isObject(source.ballonDor) || !Object.entries(source.ballonDor)
-        .every(([year, points]) => [data.year - 1, data.year].includes(Number(year)) && typeof points === 'number' && points > 0))) {
-        fail(`${where} Ballon d'Or points must be the season's two years'`);
-      }
-      if (source.dateOfBirth !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(source.dateOfBirth)) fail(`${where} date of birth ${JSON.stringify(source.dateOfBirth)} is not YYYY-MM-DD`);
+      validateNationalTeamSource(source, j, where, data, fail);
       if (ids.has(source.id)) fail(`${where} repeats player ${source.id}`);
       ids.add(source.id);
     });

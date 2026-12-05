@@ -8,7 +8,9 @@
 //
 // Each season is built from its committed facts (scripts/data/world-cup-seasons/<id>.json, written by npm run
 // sync:world-cup-seasons from the pinned sources) and the manifest's constants alone (scripts/lib/world-cup-seasons.mjs),
-// so it rebuilds byte for byte offline. The listing also names the seasons the other two builders write (npm run
+// so it rebuilds byte for byte offline. Its other nations come from the computed national-team seasons' facts and manifest
+// (scripts/data/national-team-seasons/, npm run sync:national-team-seasons) and the day's Elo of every team that played
+// (scripts/data/football-norms/elo.json, npm run sync:football-norms). The listing also names the seasons the other two builders write (npm run
 // build:ea-seasons and build:retro-seasons), read from their committed files.
 import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -35,14 +37,17 @@ async function main() {
   const ea = await read('scripts/data/ea-seasons.json');
   const retro = await read('scripts/data/retro-seasons.json');
   const nationalTeams = await read('scripts/data/national-team-seasons.json');
+  const wikidata = await read('scripts/data/national-team-seasons/wikidata.json');
+  const { years: votes } = await read('scripts/data/national-team-seasons/ballon-dor.json');
+  const { seasons: elo } = await read('scripts/data/football-norms/elo.json');
   const results = [];
   for (const season of manifest.seasons) {
     const facts = await read(`scripts/data/world-cup-seasons/${season.id}.json`);
-    const result = buildWorldCupSeason(facts, manifest);
+    const result = buildWorldCupSeason(facts, manifest, { others: { manifest: nationalTeams, wikidata, votes, elo: elo[season.id] } });
     results.push(result);
     const { doc, audit } = result;
     const top = audit.nations.slice(0, 3).map(nation => `${nation.name} ${nation.T}`).join(', ');
-    console.log(`${doc.id} ${doc.season} ${doc.label}: ${doc.coverage.nations} nations (${doc.coverage.completeXIs} natural XIs), `
+    console.log(`${doc.id} ${doc.season} ${doc.label}: ${doc.coverage.nations} nations (${audit.nations.length} finalists, ${doc.coverage.completeXIs} natural XIs), `
       + `${Object.keys(doc.identities || {}).length} identities, team share ${audit.teamShare}; ${top}; ${Math.round(Buffer.byteLength(result.text) / 1024)} KB`
       + `${audit.dropped.length ? `; no team: ${audit.dropped.map(entry => entry.team).join(', ')}` : ''}`);
   }
@@ -57,7 +62,7 @@ async function main() {
   };
   const outputs = new Map([
     ...results.map(({ doc, text }) => [path.join(root, 'public/football', `${doc.id}.json`), text]),
-    [path.join(root, 'public/football/ATTRIBUTION-world-cup.txt'), attributionText(manifest, results.map(result => result.doc))],
+    [path.join(root, 'public/football/ATTRIBUTION-world-cup.txt'), attributionText(manifest, results.map(result => result.doc), nationalTeams)],
     [path.join(root, 'src/data/footballSeasons.js'), footballSeasonsModule(listed, { ea, retro, worldCup: manifest, nationalTeams })],
     [path.join(root, 'docs/design/football-world-cup-seasons-audit.json'), `${JSON.stringify(audit, null, 2)}\n`],
   ]);
