@@ -1227,6 +1227,148 @@ section.
   count beside the country. `npm run smoke`: Spain cut to 20, chosen as Spain then
   Top 20, a blitz to the champion and a duel interrupted and resumed, with the
   refused, cold and older-build restores.
+- `scripts/map-score.test.mjs` (the scorecard, "Map scorecard" below): its measures
+  on made-up maps and on the frozen Top 124 of 2026-11-21; every map in play and every
+  cut of today's maps has its line in `docs/design/map-score.json`, of its version, and
+  none is worse there in clubs under a quarter of their fair share, its smallest land,
+  grounds out, specks or (cuts) clubs on one section.
+
+## Map scorecard
+
+Status: added 2026-12-05. Every shipped map, and every cut the browser makes of today's
+country maps, is scored one way (`scripts/map-score.mjs`, definitions in
+`scripts/lib/map-score.mjs`) against a committed baseline, `docs/design/map-score.json`,
+so a rebuild's shapes are measured in the repo, not by numbers recomputed in each
+session.
+
+- `npm run map:score` scores the 2,167 maps in play: today's 128 country maps, the
+  1,718 earlier seasons', the 99 Europe maps in play (not the frozen ones, with
+  `replacedBy`) and the 222 league maps. It also scores today's maps cut to 10, 20 and
+  40 clubs and to each big league's size (England, Spain and Italy 20, Germany and
+  France 18): 228 cuts, made by `splitDomestic` as the browser makes them. It takes
+  about 40 s on 16 workers.
+- `-- --base` prints what changed against the baseline, map by map, the maps worse in
+  more ways first.
+- `-- --write` records the lines and rewrites the review page.
+- `-- --only=826,380y` scores only maps whose id starts so, with their cuts.
+
+The review page, `docs/design/map-score-review.html`, draws the worst club lands of each
+measure: 48 a list, at most 3 a country, each club once. Each card draws the club
+(outlined dark) among its neighbours in their kick-off colours, with its ground as a
+dot, and marks for its list: the wrapper and its hull, its own hull, the speck, the
+ground. Look at it before shipping a rebuild.
+
+**Measures**, per club, summed into each map's line (`SCORE`):
+
+- **Land per fair share.** The fair share is:
+  - on a country map, the map's land by the club's sections;
+  - on a Europe map, its country's land over its country's clubs;
+  - on a cut or a league's map, an even share. A league's franchises hold their own
+    states, so their shares are uneven by design.
+
+  The line gives `spread` (the sd of log(land/fair)), `quarter` and `over` (clubs under
+  a quarter or over three fair shares), and `minShare`, `minKm2` and `smallest` (the
+  smallest land as a share of the mean, in km², and its club). A kind's line counts the
+  maps it starves, with the smallest land under 5% of the mean.
+- **Thin land.** The share of a club's land an opening of half its own radius
+  (√(land/π)) removes: its parts narrower than that. It is measured on a grid of about
+  a million cells per map, in Lambert's equal-area projection about the map's centre. A
+  club whose opening radius is under a cell is not measured. The line gives `thin` (%
+  of the map's land) and `thinClubs` (clubs over 20%).
+- **Pinched land.** The same opening, with the sea and land no other club of the
+  country holds counted as the club's own, so only neighbours' land narrows it:
+  corridors and wedges between clubs, not a coast's fjords. Chile is 42% thin and 3%
+  pinched, Norway 41% and 5%. Pinched land lies within thin land. The line gives
+  `pinched` and `pinchedClubs`.
+- **Hooked land.** A main piece over 500 km² holding under half of its country's land
+  in its convex hull. The sea and other countries' land are left out, so neither a
+  coast's bays nor a border's bends count.
+- **Wrapped land.** A club's middle (its point farthest from its edges) lies in a
+  bordering club's hull. The page ranks these by depth × curl: depth is the share of
+  the club's land in that hull, curl the share of the hull the neighbour leaves to
+  others.
+- **Specks.** Pieces of 1–300 km² that are neither a club's largest nor the one at its
+  ground, lying along at least half their outline against one other club of their
+  country.
+- **Grounds.** Grounds more than 0.5 km outside their club's land; `groundMax` is the
+  farthest out.
+- **One section.** On a cut, the clubs left on a single section (`single`).
+- **Look-alike colours.** Bordering pairs whose kick-off political fills come within
+  `CLOSE` (in the nearer of the two themes) or whose Flags colours come within
+  `FLAGS_CLOSE`; `closest` is the nearest pair.
+
+**The test** (`scripts/map-score.test.mjs`, about 13 s) checks:
+
+- each measure on made-up maps;
+- the Top 124 the user was shown on 2026-11-21, kept frozen as `eu124`: Atlético
+  Madrid's land hooked (0.46 of the land in its hull), Nice's ground 30.4 km out;
+- that every map in play and every cut has its line in the baseline, of the map's
+  version. A rebuilt map fails until `--write` records it, so the baseline's diff in
+  the same commit shows what the rebuild changed;
+- that against its line, no map has:
+  - more clubs under a quarter of their fair share;
+  - a smaller smallest land;
+  - more grounds out, or one farther out;
+  - more specks;
+  - on a cut, more clubs on one section.
+
+Thin, pinched, hooked and wrapped land and the colours are on the page and in
+`--base`, not in the test: they need the grid (about 0.1 s a map) or the palette.
+
+**The baseline of 2026-12-05:**
+
+| | maps | clubs | spread (median) | under ¼ | over 3 | starved maps | grounds out | specks | thin % | over 20% thin | pinched % | over 20% pinched | hooked | wrapped | one section | look-alike |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Today's country maps | 128 | 4,184 | 1.27 | 1,245 | 151 | 82 | 26 | 0 | 17.0 | 751 | 8.5 | 279 | 40 | 648 | | 0 |
+| Earlier seasons' | 1,718 | 41,076 | 1.01 | 9,412 | 1,394 | 799 | 192 | 0 | 18.3 | 8,175 | 8.4 | 2,406 | 315 | 5,033 | | 0 |
+| Europe maps in play | 99 | 5,976 | 0.66 | 335 | 50 | 67 | 182 | 0 | 19.0 | 1,329 | 3.4 | 124 | 17 | 458 | | 0 |
+| League maps | 222 | 7,086 | 1.40 | 1,256 | 385 | 145 | 71 | 234 | 12.2 | 995 | 3.4 | 252 | 37 | 581 | | 0 |
+| Today's maps cut | 228 | 3,676 | 0.96 | 800 | 150 | 97 | 25 | 0 | 22.2 | 1,415 | 11.2 | 599 | 72 | 747 | 102 | 0 |
+
+**What it found:**
+
+1. **Cuts starve crowded cities.** 97 of the 228 cuts leave a club under 5% of the mean
+   land: 42 of 124 at 10 clubs, 44 of 84 at 20, 10 of 18 at 40, and France at 18
+   (Monaco). These are the full map's city wedges, kept whole ("What a cut cannot
+   fix"). The smallest:
+   - Paraguay at 20: Tacuary FBC, 1.1 km² of a fair share of 20,031 km².
+   - Chile at 20: Santiago Wanderers, 2.0 km².
+   - Argentina at 40: Racing 4.7 km², Independiente 9.2 km², Barracas Central 12 km².
+   - Egypt at 20: Haras El Hodoud, 6.2 km² in two pieces.
+   - Saudi Arabia at 10: Al-Qadsiah, 17 km².
+   - New Zealand at 20: Miramar Rangers, 2.6 km².
+   - Brazil at 10: Flamengo 164 km² and Vasco da Gama 222 km², of 852,841 km².
+   - Canada at 20: FC Laval 84 km², CF Montréal 120 km².
+   - England at 20: Chelsea 21 km² and Arsenal 46 km², each on one section, against a
+     mean of 6,501 km². At 40, Fulham has 23 km².
+
+   Spain, Italy and Germany at their league sizes keep every club over 8% of the mean.
+2. **The built maps are crowded too.** On 82 of today's 128 maps and 799 of the 1,718
+   earlier seasons', the smallest club holds under 5% of the mean. These are city clubs
+   on their home sections, as the fair rules give a crowd less.
+3. **Pinched land is mostly those wedges.** Poland's Silesian clubs (Ruch Chorzów 89%,
+   Zagłębie Sosnowiec 87%), Melbourne City 70%, Wolverhampton 54%, and Logroñés,
+   Yeclano and Getafe on Spain's map (34–51%).
+4. **The league maps' 234 specks are geography.** A franchise holds only its own state
+   or province, so its land across a state line or border lies against the next
+   franchise: the Kentucky Bend, Point Roberts. All but one cross a state or national
+   line; the exception is Toronto's 3 km² against Ottawa's land, both in Ontario.
+5. **No look-alike colours** on any map or cut. The nearest bordering pairs stand at
+   the palette's `APART`, 0.067.
+6. **Open rings.** Seven of Bosnia and Herzegovina's season maps (2012/13–2020/21) have
+   a section whose arcs stop 320 m short of where they began, as do four frozen Europe
+   maps (`eu124s2010`, `s2011`, `s2014` and `s2024`, by 258 m to 2.4 km). The game draws
+   such rings closed, as `polysOf` and the scorer read them. Read open, the grid's fill
+   leaked, and FK Olimpic Sarajevo measured 100% thin.
+
+**Against the ad hoc measures of November** ("Balanced land on the Europe maps"):
+
+- `hooked` counts only its country's land in a hull. The Europe maps' 111 hooked lands,
+  counted against the whole hull, are 17.
+- `wrapped` takes a club's middle, not its centroid, which can fall outside a crescent:
+  458 against 463.
+- `thin` is 19.0% of the Europe maps' land, where the strips measure gave 21.2%.
+- The counts under a quarter of a fair share (335) and of grounds out (182) agree.
 
 ## The NBA map
 

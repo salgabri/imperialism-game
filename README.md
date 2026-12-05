@@ -141,6 +141,7 @@ npm run sync:club-logos -- --pages # only the crests club-logos.json "pages" and
 npm run build:club-colours # re-read each club's colour from its crest after a crest or correction changes (--check to verify)
 npm run build:domestic   # rebuild country maps from snapshots and boundaries (about 3 minutes)
 npm run test:domestic    # country maps, sections and seeded country campaigns
+npm run map:score        # score every club map and cut against docs/design/map-score.json (--base: what changed; --write: record it, with the review page)
 npm run build:ea-seasons # rebuild the built-in earlier seasons from the pinned EA export in data-src/ea-leone/
 npm run sync:early-nationalities # ask Wikidata (via QLever) for the FIFA 05 and FIFA 06 nationalities no later edition has (network, cached)
 npm run sync:world-cup-seasons # read the pinned World Cup, results and Wikipedia sources in data-src/ into scripts/data/world-cup-seasons/
@@ -1521,6 +1522,7 @@ npm run build:domestic -- --only=826       # boundaries + snapshot → public/do
 npm run build:domestic                     # every country: 4.5–6.5 minutes, nearly all of it Canada
 npm run build:domestic -- --check          # offline rebuild must match the committed files byte for byte (as long)
 npm run test:domestic                      # shipped data, section geometry, seeded country campaigns (about 40 s)
+npm run map:score -- --base                # the maps' shapes against the committed scorecard (about 40 s); --write records a rebuild
 ```
 
 Both stages cache downloads under the ignored `data-src/`, so reruns work offline;
