@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { topology } from 'topojson-server';
 import { EUROPE_MAPS } from '../src/data/europeMaps.js';
-import { SCORE, cutCounts, groupSummary, mapDoc, scoreMap } from './lib/map-score.mjs';
+import { SCORE, cutCounts, groupSummary, mapDoc, scoreMap, scoredAsFile } from './lib/map-score.mjs';
 
 const dir = new URL('../public/domestic/', import.meta.url);
 const read = id => JSON.parse(readFileSync(new URL(`${id}.json`, dir), 'utf8'));
@@ -122,7 +122,9 @@ test('the Top 124 the user was shown on 2026-11-21 scores as it looked: Atlétic
 // ---- Every map in play against the baseline ----
 
 const frozen = new Set(EUROPE_MAPS.filter(entry => entry.replacedBy).map(entry => entry.id));
-const files = readdirSync(dir).filter(name => name.endsWith('.json')).map(name => name.slice(0, -5)).filter(id => !frozen.has(id)).sort();
+// The maps of top clubs ('826c20.json') are their countries' cuts, checked with them.
+const files = readdirSync(dir).filter(name => name.endsWith('.json')).map(name => name.slice(0, -5))
+  .filter(id => !frozen.has(id) && scoredAsFile(id)).sort();
 
 // Each measure a rebuild must not lose: whether the map's value `now` holds against the baseline's `was`.
 const HOLDS = {
@@ -150,7 +152,8 @@ test('the baseline has a line for every map in play and every cut of today\'s ma
   for (const id of files) {
     const doc = read(id);
     check(id, doc);
-    for (const count of cutCounts(doc)) check(`${id}c${count}`, mapDoc(`${id}c${count}`, () => doc));
+    // Each cut as the game plays it: the map of the country's top clubs, as it is or cut, where the build made one.
+    for (const count of cutCounts(doc)) check(`${id}c${count}`, mapDoc(`${id}c${count}`, fileId => (fileId === id ? doc : read(fileId))));
   }
   const extra = Object.keys(base.maps).filter(id => !seen.has(id));
   assert.deepEqual({ missing, extra, stale }, { missing: [], extra: [], stale: [] }, `the baseline is out of date: ${HOW}`);

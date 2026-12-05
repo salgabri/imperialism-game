@@ -11,7 +11,7 @@ import { requestMaps, takeMapRequests } from './mapRequests.js';
 import { clearDomesticCache, domesticLands, domesticSurroundings, getLoadedDomestic, isDomesticScope, loadDomestic,
   retainDomestic } from './engine/domestic.js';
 import { domesticEntry, domesticLabel, hasTheatreMaps, isCountryScope } from './data/domesticScope.js';
-import { mapFileId } from './engine/clubSplit.js';
+import { mapFileId, parseSplitId } from './engine/clubSplit.js';
 import { BUILT_IN_SETS, clearFootballSetCache, fieldedNations, getLoadedFootballSet, heldShapes, loadFootballSet,
   loadFootballSetIndex, retainFootballSets, seasonSport, setHasClubs, setHasLayer, setSportOf, sportOf } from './engine/footballSets.js';
 import { FLAG_REGION_GAP_KM } from './engine/flagRegions.js';
@@ -1149,7 +1149,9 @@ export default class App extends React.Component {
    * first clubs the new map holds. Known from the map on show (its clubs are its full map's first, in order).
    */
   keepsClub(before, after) {
-    const shown = getLoadedDomestic(domesticIdOf(before) ?? '') || getLoadedDomestic(mapFileId(domesticIdOf(before) ?? ''));
+    // Any map that holds them will do: the map asked for, the one it is read from (a map of the top clubs), its full map.
+    const id = domesticIdOf(before) ?? '', base = parseSplitId(id)?.base;
+    const shown = getLoadedDomestic(id) || getLoadedDomestic(mapFileId(id)) || (base ? getLoadedDomestic(base) : null);
     const at = shown ? shown.clubs.findIndex(club => club.id === before.managedTeamId) : -1;
     const count = domesticEntry(after.clubScope)?.clubs ?? Infinity;
     return at >= 0 && at < count;

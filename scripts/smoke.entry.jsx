@@ -16,7 +16,7 @@ import { domesticEntry, domesticLabel } from '../src/data/domesticScope.js';
 import { domesticIdOf, mapYearOf } from '../src/app/shared.js';
 // Same module instance as the bundled App, so clearing it really empties the app's cache.
 import { clearDomesticCache, decodeDomestic, domesticLands, domesticScope, domesticScopeId } from '../src/engine/domestic.js';
-import { parseSplitId, splitDomestic } from '../src/engine/clubSplit.js';
+import { mapFileId, parseSplitId, splitDomestic } from '../src/engine/clubSplit.js';
 import { cardOf, getSport } from '../src/sports/index.js';
 import { fieldedNations, sportOf } from '../src/engine/footballSets.js';
 import { EMPIRE_PASTELS } from '../src/theme.js';
@@ -58,16 +58,17 @@ let domesticReference = null;
 
 async function loadReference(id) {
   if (domesticReference?.id === id) return domesticReference;
-  // A country map cut to fewer clubs (src/engine/clubSplit.js): its full map's file, cut here as the app cuts it.
-  const split = parseSplitId(id);
-  const response = await fetch(`/domestic/${split ? split.base : id}.json`);
+  // A country map cut to fewer clubs (src/engine/clubSplit.js): the file the app reads for it (its full map's, or that of
+  // the map of its country's top clubs, or its own), cut here as the app cuts it.
+  const split = parseSplitId(id), fileId = mapFileId(id);
+  const response = await fetch(`/domestic/${fileId}.json`);
   if (!response.ok) throw new Error(`reference map ${id}: HTTP ${response.status}`);
   const file = await response.json();
-  const decoded = decodeDomestic(split ? splitDomestic(file, split.clubs, id) : file, id);
+  const decoded = decodeDomestic(fileId !== id ? splitDomestic(file, split.clubs, id) : file, id);
   const byId = new Map(decoded.clubs.map(club => [club.id, club]));
   domesticReference = {
-    // `file`: the map file the app fetches for it (a cut map's full map's).
-    id, file: `domestic/${split ? split.base : id}.json`, entry: domesticEntry(domesticScope(id)), scope: domesticScope(id), label: domesticLabel(domesticScope(id)),
+    // `file`: the map file the app fetches for it.
+    id, file: `domestic/${fileId}.json`, entry: domesticEntry(domesticScope(id)), scope: domesticScope(id), label: domesticLabel(domesticScope(id)),
     meta: decoded.meta, sectionNames: decoded.sectionNames, sectionIds: new Set(Object.keys(decoded.sectionNames)),
     // Every section names the club starting on it: one per club on a 100-club map, a group each otherwise.
     clubs: decoded.clubs, startOwners: decoded.startOwners,
@@ -905,7 +906,8 @@ function theatreSnapshot(sport) {
 async function chooseDomestic(app, id, { setupChecks = false } = {}) {
   const entry = domesticEntry(domesticScope(id));
   if (!entry) throw new Error(`no shipped domestic map for ${id}`);
-  // A map cut to fewer clubs is chosen as its country, then the count beside it; its full map's file is fetched.
+  // A map cut to fewer clubs is chosen as its country, then the count beside it: the country's full map's file is fetched
+  // first (the map of its top clubs follows, where the build made one).
   const split = parseSplitId(id);
   const file = `domestic/${split ? split.base : id}.json`, plan = globalThis.__smokeFetch;
   const sectionPattern = new RegExp(`^${id}-\\d{3}$`);
@@ -986,7 +988,16 @@ async function chooseDomestic(app, id, { setupChecks = false } = {}) {
     : entry.theatre === 'all' && entry.sport !== 'football' ? `the ${entry.clubs} European clubs EA rates` : `Europe's ${entry.clubs} strongest clubs`;
   const leaders = entry.top.length ? entry.top
     : reference.clubs.slice().sort((a, b) => b.str - a.str || a.name.localeCompare(b.name)).slice(0, 3).map(club => club.name);
-  result.description = leaders.every(name => note.includes(name)) && note.endsWith(entry.cut
+  // A cut map: the map of its country's top clubs where the build drew one (`builtCut`), a cut of that for fewer clubs,
+  // else a cut of its full map.
+  result.description = leaders.every(name => note.includes(name)) && note.endsWith(entry.cut && entry.builtCut === entry.clubs
+    ? `the top ${entry.clubs} of ${entry.name}'s ${entry.baseClubs} clubs fighting over its ${sections} sections, drawn from its `
+      + `administrative divisions for those ${entry.clubs} alone${share}.`
+    : entry.cut && entry.builtCut > entry.clubs
+    ? `the top ${entry.clubs} of ${entry.name}'s ${entry.baseClubs} clubs fighting over its ${sections} sections, drawn from its `
+      + `administrative divisions for its top ${entry.builtCut}; each keeps its land there, and the land of the ${entry.builtCut - entry.clubs} left out `
+      + 'is shared among them, nearest first.'
+    : entry.cut
     ? `the top ${entry.clubs} of ${entry.name}'s ${entry.baseClubs} clubs fighting over its ${sections} sections drawn from its `
       + `administrative divisions; each keeps its own land, and the land of the ${entry.baseClubs - entry.clubs} left out is shared among them, nearest first.`
     : entry.theatre || entry.countries

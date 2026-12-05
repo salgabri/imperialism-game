@@ -14,7 +14,7 @@ import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { CUT_COUNTS, LEAGUE_SIZES, SCORE, clubName, cutCounts, groupSummary, kickoffColours, kindOf, laea, mapDoc, mapGeometry,
-  rasterOf, rasterScore, scoreMap } from './lib/map-score.mjs';
+  rasterOf, rasterScore, scoreMap, scoredAsFile } from './lib/map-score.mjs';
 import { EUROPE_MAPS } from '../src/data/europeMaps.js';
 import { APART, CLOSE } from '../src/engine/mapPalette.js';
 import { kmToPolys } from './lib/domestic-partition.mjs';
@@ -35,9 +35,11 @@ async function main() {
   const limit = Number(flag('limit')) || 60;
   const picked = id => !only || only.some(prefix => id.startsWith(prefix));
 
-  // The maps: every file but the Europe maps kept frozen for old saves (replacedBy), and the cuts of today's maps.
+  // The maps: every file but the Europe maps kept frozen for old saves (replacedBy), and the cuts of today's maps (the
+  // maps of top clubs among them: scoredAsFile).
   const frozen = new Set(EUROPE_MAPS.filter(entry => entry.replacedBy).map(entry => entry.id));
-  const ids = readdirSync(DIR).filter(name => name.endsWith('.json')).map(name => name.slice(0, -5)).filter(id => !frozen.has(id) && picked(id)).sort();
+  const ids = readdirSync(DIR).filter(name => name.endsWith('.json')).map(name => name.slice(0, -5))
+    .filter(id => !frozen.has(id) && scoredAsFile(id) && picked(id)).sort();
   const started = performance.now();
   const results = new Map();
   await runPool(ids, jobs, result => {

@@ -56,7 +56,8 @@ export function crestCensus() {
   const add = (where, country, year, club) => rows.push({ where, country: country ?? null, id: club.id, year, file: crestFile(club.id, year) });
   for (const clubs of TODAY) for (const club of clubs) add('today', club.country, null, club);
   const maps = readdirSync(new URL('public/domestic/', root)).filter(name => name.endsWith('.json')).sort()
-    .map(name => json(`public/domestic/${name}`)).filter(map => !map.replacedBy);
+    // A map of a country's top clubs (`base`, scripts/build-domestic.mjs) holds clubs of its full map, under their ids there.
+    .map(name => json(`public/domestic/${name}`)).filter(map => !map.replacedBy && !map.base);
   // The maps that remember no twins first, so none of them leans on a country map's.
   for (const map of maps.filter(map => !seasonCountry(map))) {
     const today = /^[0-9A-Z]{3}$/.test(map.id) && !map.sport; // today's country map, named by its country

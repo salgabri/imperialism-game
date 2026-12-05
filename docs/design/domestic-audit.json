@@ -1,6 +1,6 @@
 {
  "generatedBy": "scripts/build-domestic.mjs",
- "note": "Per-country section build report: boundary layer, units, dropped overseas units, splits, home placement, section sizes and file size.",
+ "note": "Per-country section build report: boundary layer, units, dropped overseas units, splits, home placement, section sizes and file size; top: the map its top 20 clubs play on (pick: the full map's cut, or the build by the country or the Europe rules) and how each scored.",
  "countries": [
   {
    "id": "008",
@@ -120,7 +120,42 @@
    },
    "arcPoints": 6337,
    "pointBudget": 14000,
-   "bytes": 104435
+   "bytes": 104435,
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "008c20-de151a66",
+    "bytes": 100470,
+    "scores": {
+     "cut": {
+      "rank": 0.847,
+      "spread": 0.639,
+      "smallest": 0.215,
+      "underTenth": 0,
+      "underQuarter": 2,
+      "thinLand": 0.207,
+      "thinClubs": 7
+     },
+     "country": {
+      "rank": 0.759,
+      "spread": 0.592,
+      "smallest": 0.288,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.166,
+      "thinClubs": 4
+     },
+     "europe": {
+      "rank": 2.139,
+      "spread": 1.487,
+      "smallest": 0.002,
+      "underTenth": 1,
+      "underQuarter": 1,
+      "thinLand": 0.152,
+      "thinClubs": 4
+     }
+    }
+   }
   },
   {
    "id": "012",
@@ -677,7 +712,42 @@
      "shape": "Mali",
      "km2": 21
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "012c20-28983068",
+    "bytes": 162431,
+    "scores": {
+     "cut": {
+      "rank": 5.319,
+      "spread": 2.677,
+      "smallest": 0.001,
+      "underTenth": 5,
+      "underQuarter": 13,
+      "thinLand": 0.141,
+      "thinClubs": 13
+     },
+     "country": {
+      "rank": 4.781,
+      "spread": 2.676,
+      "smallest": 0,
+      "underTenth": 4,
+      "underQuarter": 15,
+      "thinLand": 0.105,
+      "thinClubs": 4
+     },
+     "europe": {
+      "rank": 6.086,
+      "spread": 1.958,
+      "smallest": 0.001,
+      "underTenth": 8,
+      "underQuarter": 11,
+      "thinLand": 0.127,
+      "thinClubs": 11
+     }
+    }
+   }
   },
   {
    "id": "024",
@@ -1567,7 +1637,40 @@
      "shape": "Russia",
      "km2": 8
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 4.993,
+      "spread": 1.856,
+      "smallest": 0.007,
+      "underTenth": 6,
+      "underQuarter": 7,
+      "thinLand": 0.137,
+      "thinClubs": 4
+     },
+     "country": {
+      "rank": 5.549,
+      "spread": 1.905,
+      "smallest": 0.008,
+      "underTenth": 7,
+      "underQuarter": 7,
+      "thinLand": 0.144,
+      "thinClubs": 6
+     },
+     "europe": {
+      "rank": 6.138,
+      "spread": 1.99,
+      "smallest": 0.008,
+      "underTenth": 8,
+      "underQuarter": 8,
+      "thinLand": 0.147,
+      "thinClubs": 3
+     }
+    }
+   }
   },
   {
    "id": "032",
@@ -1868,7 +1971,42 @@
    ],
    "filled": [
     "Tierra del Fuego"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "032c20-bef20db1",
+    "bytes": 166990,
+    "scores": {
+     "cut": {
+      "rank": 8.979,
+      "spread": 3.736,
+      "smallest": 0,
+      "underTenth": 10,
+      "underQuarter": 11,
+      "thinLand": 0.243,
+      "thinClubs": 5
+     },
+     "country": {
+      "rank": 7.783,
+      "spread": 3.088,
+      "smallest": 0.001,
+      "underTenth": 9,
+      "underQuarter": 9,
+      "thinLand": 0.195,
+      "thinClubs": 6
+     },
+     "europe": {
+      "rank": 7.851,
+      "spread": 3.646,
+      "smallest": 0,
+      "underTenth": 8,
+      "underQuarter": 9,
+      "thinLand": 0.205,
+      "thinClubs": 4
+     }
+    }
+   }
   },
   {
    "id": "036",
@@ -2442,7 +2580,42 @@
      "shape": "Norfolk Island",
      "km2": 37
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "036c20-d59b51e1",
+    "bytes": 169458,
+    "scores": {
+     "cut": {
+      "rank": 6.514,
+      "spread": 2.315,
+      "smallest": 0.003,
+      "underTenth": 8,
+      "underQuarter": 11,
+      "thinLand": 0.199,
+      "thinClubs": 5
+     },
+     "country": {
+      "rank": 5.405,
+      "spread": 2.262,
+      "smallest": 0,
+      "underTenth": 6,
+      "underQuarter": 10,
+      "thinLand": 0.143,
+      "thinClubs": 6
+     },
+     "europe": {
+      "rank": 5.322,
+      "spread": 2.65,
+      "smallest": 0,
+      "underTenth": 5,
+      "underQuarter": 9,
+      "thinLand": 0.173,
+      "thinClubs": 11
+     }
+    }
+   }
   },
   {
    "id": "040",
@@ -2597,7 +2770,40 @@
    },
    "arcPoints": 14000,
    "pointBudget": 14000,
-   "bytes": 200117
+   "bytes": 200117,
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 0.812,
+      "spread": 0.592,
+      "smallest": 0.164,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.22,
+      "thinClubs": 8
+     },
+     "country": {
+      "rank": 0.861,
+      "spread": 0.686,
+      "smallest": 0.125,
+      "underTenth": 0,
+      "underQuarter": 2,
+      "thinLand": 0.176,
+      "thinClubs": 6
+     },
+     "europe": {
+      "rank": 0.83,
+      "spread": 0.684,
+      "smallest": 0.314,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.146,
+      "thinClubs": 7
+     }
+    }
+   }
   },
   {
    "id": "050",
@@ -3623,7 +3829,42 @@
    ],
    "filled": [
     "Gegharkunik"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "051c20-f2a46000",
+    "bytes": 75124,
+    "scores": {
+     "cut": {
+      "rank": 4.72,
+      "spread": 2.069,
+      "smallest": 0.002,
+      "underTenth": 5,
+      "underQuarter": 7,
+      "thinLand": 0.151,
+      "thinClubs": 3
+     },
+     "country": {
+      "rank": 4.716,
+      "spread": 2.068,
+      "smallest": 0.002,
+      "underTenth": 5,
+      "underQuarter": 7,
+      "thinLand": 0.147,
+      "thinClubs": 3
+     },
+     "europe": {
+      "rank": 3.647,
+      "spread": 1.97,
+      "smallest": 0.002,
+      "underTenth": 3,
+      "underQuarter": 5,
+      "thinLand": 0.177,
+      "thinClubs": 3
+     }
+    }
+   }
   },
   {
    "id": "056",
@@ -3769,7 +4010,40 @@
    },
    "arcPoints": 6286,
    "pointBudget": 14000,
-   "bytes": 139903
+   "bytes": 139903,
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 0.755,
+      "spread": 0.502,
+      "smallest": 0.401,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.253,
+      "thinClubs": 9
+     },
+     "country": {
+      "rank": 0.771,
+      "spread": 0.641,
+      "smallest": 0.172,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.129,
+      "thinClubs": 1
+     },
+     "europe": {
+      "rank": 0.866,
+      "spread": 0.735,
+      "smallest": 0.256,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.131,
+      "thinClubs": 4
+     }
+    }
+   }
   },
   {
    "id": "068",
@@ -4710,7 +4984,42 @@
      "shape": "Serbia",
      "km2": 5
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "070c20-a2f4f743",
+    "bytes": 95070,
+    "scores": {
+     "cut": {
+      "rank": 0.756,
+      "spread": 0.637,
+      "smallest": 0.201,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.12,
+      "thinClubs": 1
+     },
+     "country": {
+      "rank": 0.799,
+      "spread": 0.655,
+      "smallest": 0.149,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.144,
+      "thinClubs": 5
+     },
+     "europe": {
+      "rank": 0.71,
+      "spread": 0.569,
+      "smallest": 0.297,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.141,
+      "thinClubs": 4
+     }
+    }
+   }
   },
   {
    "id": "072",
@@ -5982,7 +6291,42 @@
      "shape": "Argentina",
      "km2": 23
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "076c20-9eb2d581",
+    "bytes": 175606,
+    "scores": {
+     "cut": {
+      "rank": 4.694,
+      "spread": 2.472,
+      "smallest": 0,
+      "underTenth": 4,
+      "underQuarter": 7,
+      "thinLand": 0.222,
+      "thinClubs": 6
+     },
+     "country": {
+      "rank": 4.977,
+      "spread": 2.237,
+      "smallest": 0.001,
+      "underTenth": 5,
+      "underQuarter": 7,
+      "thinLand": 0.241,
+      "thinClubs": 9
+     },
+     "europe": {
+      "rank": 3.919,
+      "spread": 1.683,
+      "smallest": 0.002,
+      "underTenth": 4,
+      "underQuarter": 8,
+      "thinLand": 0.235,
+      "thinClubs": 12
+     }
+    }
+   }
   },
   {
    "id": "096",
@@ -7162,7 +7506,40 @@
    },
    "arcPoints": 6226,
    "pointBudget": 14000,
-   "bytes": 117061
+   "bytes": 117061,
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 0.635,
+      "spread": 0.513,
+      "smallest": 0.215,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.122,
+      "thinClubs": 2
+     },
+     "country": {
+      "rank": 0.64,
+      "spread": 0.526,
+      "smallest": 0.321,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.113,
+      "thinClubs": 0
+     },
+     "europe": {
+      "rank": 0.794,
+      "spread": 0.665,
+      "smallest": 0.214,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.129,
+      "thinClubs": 2
+     }
+    }
+   }
   },
   {
    "id": "104",
@@ -7733,7 +8110,42 @@
      "shape": "Lithuania",
      "km2": 4
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "112c20-71e25e9c",
+    "bytes": 151599,
+    "scores": {
+     "cut": {
+      "rank": 1.474,
+      "spread": 0.816,
+      "smallest": 0.045,
+      "underTenth": 1,
+      "underQuarter": 1,
+      "thinLand": 0.158,
+      "thinClubs": 3
+     },
+     "country": {
+      "rank": 1.444,
+      "spread": 0.791,
+      "smallest": 0.045,
+      "underTenth": 1,
+      "underQuarter": 1,
+      "thinLand": 0.153,
+      "thinClubs": 3
+     },
+     "europe": {
+      "rank": 3.52,
+      "spread": 1.889,
+      "smallest": 0.005,
+      "underTenth": 3,
+      "underQuarter": 3,
+      "thinLand": 0.131,
+      "thinClubs": 2
+     }
+    }
+   }
   },
   {
    "id": "116",
@@ -8798,7 +9210,41 @@
    },
    "arcPoints": 14018,
    "pointBudget": 14000,
-   "bytes": 181986
+   "bytes": 181986,
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 10.273,
+      "spread": 3.402,
+      "smallest": 0,
+      "underTenth": 13,
+      "underQuarter": 14,
+      "thinLand": 0.371,
+      "thinClubs": 3
+     },
+     "country": {
+      "rank": 10.286,
+      "spread": 3.412,
+      "smallest": 0,
+      "underTenth": 13,
+      "underQuarter": 14,
+      "thinLand": 0.374,
+      "thinClubs": 3
+     },
+     "europe": {
+      "rank": 9.339,
+      "spread": 2.941,
+      "smallest": 0,
+      "underTenth": 12,
+      "underQuarter": 13,
+      "thinLand": 0.398,
+      "thinClubs": 13,
+      "setAside": "Club de Foot Montréal's land is in two pieces on one landmass"
+     }
+    }
+   }
   },
   {
    "id": "152",
@@ -9189,7 +9635,42 @@
     "Provincia de Magallanes",
     "Provincia de la Antártica Chilena",
     "Provincia de Última Esperanza"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "152c20-4e7ac1ae",
+    "bytes": 177684,
+    "scores": {
+     "cut": {
+      "rank": 5.448,
+      "spread": 2.379,
+      "smallest": 0,
+      "underTenth": 5,
+      "underQuarter": 7,
+      "thinLand": 0.569,
+      "thinClubs": 3
+     },
+     "country": {
+      "rank": 5.472,
+      "spread": 1.455,
+      "smallest": 0.045,
+      "underTenth": 7,
+      "underQuarter": 7,
+      "thinLand": 0.517,
+      "thinClubs": 2
+     },
+     "europe": {
+      "rank": 3.346,
+      "spread": 1.32,
+      "smallest": 0.047,
+      "underTenth": 3,
+      "underQuarter": 8,
+      "thinLand": 0.526,
+      "thinClubs": 7
+     }
+    }
+   }
   },
   {
    "id": "156",
@@ -9522,7 +10003,40 @@
    "filled": [
     "Shanghai Municipality",
     "Guangzhou Province"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 1.662,
+      "spread": 0.986,
+      "smallest": 0.059,
+      "underTenth": 1,
+      "underQuarter": 3,
+      "thinLand": 0.177,
+      "thinClubs": 10
+     },
+     "country": {
+      "rank": 3.575,
+      "spread": 1.895,
+      "smallest": 0.002,
+      "underTenth": 3,
+      "underQuarter": 4,
+      "thinLand": 0.18,
+      "thinClubs": 3
+     },
+     "europe": {
+      "rank": 2.357,
+      "spread": 1.198,
+      "smallest": 0.059,
+      "underTenth": 2,
+      "underQuarter": 6,
+      "thinLand": 0.16,
+      "thinClubs": 8
+     }
+    }
+   }
   },
   {
    "id": "158",
@@ -10368,7 +10882,40 @@
      "shape": "Brazil",
      "km2": 100
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 0.972,
+      "spread": 0.721,
+      "smallest": 0.159,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.251,
+      "thinClubs": 14
+     },
+     "country": {
+      "rank": 1.01,
+      "spread": 0.805,
+      "smallest": 0.17,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.205,
+      "thinClubs": 6
+     },
+     "europe": {
+      "rank": 2.033,
+      "spread": 1.291,
+      "smallest": 0.006,
+      "underTenth": 1,
+      "underQuarter": 1,
+      "thinLand": 0.242,
+      "thinClubs": 8
+     }
+    }
+   }
   },
   {
    "id": "180",
@@ -11126,7 +11673,40 @@
     "Coto Brus",
     "Puntarenas",
     "Parrita"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 1.751,
+      "spread": 1.047,
+      "smallest": 0.05,
+      "underTenth": 1,
+      "underQuarter": 3,
+      "thinLand": 0.204,
+      "thinClubs": 7
+     },
+     "country": {
+      "rank": 2.438,
+      "spread": 1.225,
+      "smallest": 0.037,
+      "underTenth": 2,
+      "underQuarter": 5,
+      "thinLand": 0.213,
+      "thinClubs": 7
+     },
+     "europe": {
+      "rank": 2.34,
+      "spread": 1.108,
+      "smallest": 0.088,
+      "underTenth": 2,
+      "underQuarter": 5,
+      "thinLand": 0.231,
+      "thinClubs": 10
+     }
+    }
+   }
   },
   {
    "id": "191",
@@ -11330,7 +11910,42 @@
      "shape": "Bosnia and Herz.",
      "km2": 57
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "191c20-54c7050c",
+    "bytes": 174625,
+    "scores": {
+     "cut": {
+      "rank": 0.875,
+      "spread": 0.609,
+      "smallest": 0.271,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.266,
+      "thinClubs": 12
+     },
+     "country": {
+      "rank": 0.765,
+      "spread": 0.538,
+      "smallest": 0.271,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.227,
+      "thinClubs": 11
+     },
+     "europe": {
+      "rank": 1.751,
+      "spread": 1.021,
+      "smallest": 0.022,
+      "underTenth": 1,
+      "underQuarter": 1,
+      "thinLand": 0.231,
+      "thinClubs": 11
+     }
+    }
+   }
   },
   {
    "id": "196",
@@ -11565,7 +12180,42 @@
      "shape": "N. Cyprus",
      "km2": 3193
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "196c20-ef24af8e",
+    "bytes": 94980,
+    "scores": {
+     "cut": {
+      "rank": 2.967,
+      "spread": 1.286,
+      "smallest": 0.027,
+      "underTenth": 3,
+      "underQuarter": 5,
+      "thinLand": 0.181,
+      "thinClubs": 5
+     },
+     "country": {
+      "rank": 2.378,
+      "spread": 1.214,
+      "smallest": 0.027,
+      "underTenth": 2,
+      "underQuarter": 4,
+      "thinLand": 0.163,
+      "thinClubs": 3
+     },
+     "europe": {
+      "rank": 4.4,
+      "spread": 2.212,
+      "smallest": 0,
+      "underTenth": 4,
+      "underQuarter": 4,
+      "thinLand": 0.188,
+      "thinClubs": 8
+     }
+    }
+   }
   },
   {
    "id": "203",
@@ -11676,7 +12326,40 @@
    "arcPoints": 14000,
    "pointBudget": 14000,
    "bytes": 194560,
-   "names": "garbled layer: every name checked against GeoNames places"
+   "names": "garbled layer: every name checked against GeoNames places",
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 0.534,
+      "spread": 0.356,
+      "smallest": 0.464,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.178,
+      "thinClubs": 6
+     },
+     "country": {
+      "rank": 0.582,
+      "spread": 0.431,
+      "smallest": 0.424,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.15,
+      "thinClubs": 4
+     },
+     "europe": {
+      "rank": 0.721,
+      "spread": 0.604,
+      "smallest": 0.352,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.117,
+      "thinClubs": 4
+     }
+    }
+   }
   },
   {
    "id": "208",
@@ -12333,7 +13016,42 @@
     "Midtjylland",
     "Sjælland",
     "Syddanmark"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "208c20-2ff69356",
+    "bytes": 97482,
+    "scores": {
+     "cut": {
+      "rank": 2.351,
+      "spread": 1.026,
+      "smallest": 0.062,
+      "underTenth": 2,
+      "underQuarter": 3,
+      "thinLand": 0.325,
+      "thinClubs": 14
+     },
+     "country": {
+      "rank": 2.403,
+      "spread": 1.101,
+      "smallest": 0.058,
+      "underTenth": 2,
+      "underQuarter": 4,
+      "thinLand": 0.302,
+      "thinClubs": 10
+     },
+     "europe": {
+      "rank": 1.849,
+      "spread": 1.039,
+      "smallest": 0.062,
+      "underTenth": 1,
+      "underQuarter": 4,
+      "thinLand": 0.31,
+      "thinClubs": 12
+     }
+    }
+   }
   },
   {
    "id": "214",
@@ -13234,7 +13952,42 @@
      "shape": "Colombia",
      "km2": 117
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "218c20-39ff7b16",
+    "bytes": 168387,
+    "scores": {
+     "cut": {
+      "rank": 1.397,
+      "spread": 0.697,
+      "smallest": 0.054,
+      "underTenth": 1,
+      "underQuarter": 1,
+      "thinLand": 0.2,
+      "thinClubs": 8
+     },
+     "country": {
+      "rank": 0.805,
+      "spread": 0.621,
+      "smallest": 0.122,
+      "underTenth": 0,
+      "underQuarter": 2,
+      "thinLand": 0.184,
+      "thinClubs": 8
+     },
+     "europe": {
+      "rank": 0.81,
+      "spread": 0.623,
+      "smallest": 0.122,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.187,
+      "thinClubs": 9
+     }
+    }
+   }
   },
   {
    "id": "222",
@@ -13780,7 +14533,40 @@
      "shape": "Somaliland",
      "km2": 14
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 0.875,
+      "spread": 0.724,
+      "smallest": 0.178,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.151,
+      "thinClubs": 8
+     },
+     "country": {
+      "rank": 1.559,
+      "spread": 0.872,
+      "smallest": 0.093,
+      "underTenth": 1,
+      "underQuarter": 2,
+      "thinLand": 0.187,
+      "thinClubs": 4
+     },
+     "europe": {
+      "rank": 1.972,
+      "spread": 1.311,
+      "smallest": 0.005,
+      "underTenth": 1,
+      "underQuarter": 1,
+      "thinLand": 0.161,
+      "thinClubs": 7
+     }
+    }
+   }
   },
   {
    "id": "233",
@@ -14628,7 +15414,40 @@
    },
    "arcPoints": 13998,
    "pointBudget": 14000,
-   "bytes": 176523
+   "bytes": 176523,
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 2.915,
+      "spread": 1.748,
+      "smallest": 0.001,
+      "underTenth": 2,
+      "underQuarter": 6,
+      "thinLand": 0.166,
+      "thinClubs": 8
+     },
+     "country": {
+      "rank": 3.42,
+      "spread": 1.767,
+      "smallest": 0.001,
+      "underTenth": 3,
+      "underQuarter": 5,
+      "thinLand": 0.153,
+      "thinClubs": 8
+     },
+     "europe": {
+      "rank": 3.937,
+      "spread": 1.77,
+      "smallest": 0.001,
+      "underTenth": 4,
+      "underQuarter": 5,
+      "thinLand": 0.168,
+      "thinClubs": 13
+     }
+    }
+   }
   },
   {
    "id": "250",
@@ -14819,7 +15638,42 @@
      "shape": "Italy",
      "km2": 3
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "250c20-4b2376b1",
+    "bytes": 175693,
+    "scores": {
+     "cut": {
+      "rank": 1.442,
+      "spread": 0.755,
+      "smallest": 0.045,
+      "underTenth": 1,
+      "underQuarter": 1,
+      "thinLand": 0.187,
+      "thinClubs": 6
+     },
+     "country": {
+      "rank": 0.829,
+      "spread": 0.646,
+      "smallest": 0.168,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.182,
+      "thinClubs": 5
+     },
+     "europe": {
+      "rank": 0.781,
+      "spread": 0.611,
+      "smallest": 0.29,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.169,
+      "thinClubs": 5
+     }
+    }
+   }
   },
   {
    "id": "268",
@@ -15542,7 +16396,40 @@
      "shape": "Azerbaijan",
      "km2": 22
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 1.017,
+      "spread": 0.845,
+      "smallest": 0.16,
+      "underTenth": 0,
+      "underQuarter": 2,
+      "thinLand": 0.172,
+      "thinClubs": 5
+     },
+     "country": {
+      "rank": 1.114,
+      "spread": 0.964,
+      "smallest": 0.132,
+      "underTenth": 0,
+      "underQuarter": 4,
+      "thinLand": 0.15,
+      "thinClubs": 2
+     },
+     "europe": {
+      "rank": 3.829,
+      "spread": 1.696,
+      "smallest": 0.011,
+      "underTenth": 4,
+      "underQuarter": 4,
+      "thinLand": 0.132,
+      "thinClubs": 3
+     }
+    }
+   }
   },
   {
    "id": "270",
@@ -17391,7 +18278,40 @@
      "shape": "Austria",
      "km2": 9
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 0.611,
+      "spread": 0.402,
+      "smallest": 0.376,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.209,
+      "thinClubs": 9
+     },
+     "country": {
+      "rank": 1.435,
+      "spread": 0.775,
+      "smallest": 0.085,
+      "underTenth": 1,
+      "underQuarter": 3,
+      "thinLand": 0.16,
+      "thinClubs": 5
+     },
+     "europe": {
+      "rank": 0.797,
+      "spread": 0.622,
+      "smallest": 0.248,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.175,
+      "thinClubs": 8
+     }
+    }
+   }
   },
   {
    "id": "288",
@@ -18000,7 +18920,42 @@
     "Peloponnisoy",
     "Attikis",
     "Notioy Aigaioy"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "300c20-32d21f55",
+    "bytes": 169361,
+    "scores": {
+     "cut": {
+      "rank": 3.737,
+      "spread": 1.398,
+      "smallest": 0.026,
+      "underTenth": 4,
+      "underQuarter": 5,
+      "thinLand": 0.339,
+      "thinClubs": 12
+     },
+     "country": {
+      "rank": 2.997,
+      "spread": 1.213,
+      "smallest": 0.039,
+      "underTenth": 3,
+      "underQuarter": 4,
+      "thinLand": 0.284,
+      "thinClubs": 11
+     },
+     "europe": {
+      "rank": 2.881,
+      "spread": 1.102,
+      "smallest": 0.059,
+      "underTenth": 3,
+      "underQuarter": 3,
+      "thinLand": 0.279,
+      "thinClubs": 10
+     }
+    }
+   }
   },
   {
    "id": "320",
@@ -18360,7 +19315,40 @@
      "shape": "Belize",
      "km2": 37
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 0.927,
+      "spread": 0.81,
+      "smallest": 0.239,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.116,
+      "thinClubs": 5
+     },
+     "country": {
+      "rank": 1.502,
+      "spread": 0.903,
+      "smallest": 0.088,
+      "underTenth": 1,
+      "underQuarter": 2,
+      "thinLand": 0.098,
+      "thinClubs": 0
+     },
+     "europe": {
+      "rank": 0.946,
+      "spread": 0.818,
+      "smallest": 0.27,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.128,
+      "thinClubs": 10
+     }
+    }
+   }
   },
   {
    "id": "340",
@@ -18898,7 +19886,42 @@
    "arcPoints": 12785,
    "pointBudget": 14000,
    "bytes": 180935,
-   "names": "garbled layer: every name checked against GeoNames places"
+   "names": "garbled layer: every name checked against GeoNames places",
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "348c20-a4892670",
+    "bytes": 163249,
+    "scores": {
+     "cut": {
+      "rank": 0.854,
+      "spread": 0.674,
+      "smallest": 0.119,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.18,
+      "thinClubs": 6
+     },
+     "country": {
+      "rank": 0.727,
+      "spread": 0.565,
+      "smallest": 0.231,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.163,
+      "thinClubs": 4
+     },
+     "europe": {
+      "rank": 0.885,
+      "spread": 0.716,
+      "smallest": 0.274,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.169,
+      "thinClubs": 6
+     }
+    }
+   }
   },
   {
    "id": "352",
@@ -19763,7 +20786,42 @@
    },
    "arcPoints": 10869,
    "pointBudget": 14000,
-   "bytes": 147492
+   "bytes": 147492,
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "352c20-d7d42daa",
+    "bytes": 148172,
+    "scores": {
+     "cut": {
+      "rank": 10.595,
+      "spread": 3.356,
+      "smallest": 0.001,
+      "underTenth": 14,
+      "underQuarter": 14,
+      "thinLand": 0.239,
+      "thinClubs": 4
+     },
+     "country": {
+      "rank": 10.61,
+      "spread": 3.388,
+      "smallest": 0.001,
+      "underTenth": 14,
+      "underQuarter": 14,
+      "thinLand": 0.222,
+      "thinClubs": 3
+     },
+     "europe": {
+      "rank": 10.579,
+      "spread": 3.355,
+      "smallest": 0.001,
+      "underTenth": 14,
+      "underQuarter": 14,
+      "thinLand": 0.224,
+      "thinClubs": 4
+     }
+    }
+   }
   },
   {
    "id": "356",
@@ -20022,7 +21080,40 @@
      "shape": "Nepal",
      "km2": 52
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 0.94,
+      "spread": 0.686,
+      "smallest": 0.224,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.254,
+      "thinClubs": 11
+     },
+     "country": {
+      "rank": 1.511,
+      "spread": 0.793,
+      "smallest": 0.087,
+      "underTenth": 1,
+      "underQuarter": 1,
+      "thinLand": 0.218,
+      "thinClubs": 5
+     },
+     "europe": {
+      "rank": 1.022,
+      "spread": 0.792,
+      "smallest": 0.295,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.23,
+      "thinClubs": 9
+     }
+    }
+   }
   },
   {
    "id": "360",
@@ -20293,7 +21384,40 @@
    "filled": [
     "South Kalimantan",
     "West Papua"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 5.517,
+      "spread": 1.633,
+      "smallest": 0.026,
+      "underTenth": 7,
+      "underQuarter": 14,
+      "thinLand": 0.384,
+      "thinClubs": 9
+     },
+     "country": {
+      "rank": 5.727,
+      "spread": 1.861,
+      "smallest": 0.008,
+      "underTenth": 7,
+      "underQuarter": 13,
+      "thinLand": 0.366,
+      "thinClubs": 5
+     },
+     "europe": {
+      "rank": 6.632,
+      "spread": 1.774,
+      "smallest": 0.011,
+      "underTenth": 9,
+      "underQuarter": 13,
+      "thinLand": 0.358,
+      "thinClubs": 5
+     }
+    }
+   }
   },
   {
    "id": "364",
@@ -20555,7 +21679,40 @@
      "shape": "Turkmenistan",
      "km2": 42
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 0.858,
+      "spread": 0.67,
+      "smallest": 0.199,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.188,
+      "thinClubs": 9
+     },
+     "country": {
+      "rank": 2.009,
+      "spread": 1.327,
+      "smallest": 0.009,
+      "underTenth": 1,
+      "underQuarter": 5,
+      "thinLand": 0.182,
+      "thinClubs": 6
+     },
+     "europe": {
+      "rank": 1.035,
+      "spread": 0.888,
+      "smallest": 0.189,
+      "underTenth": 0,
+      "underQuarter": 2,
+      "thinLand": 0.148,
+      "thinClubs": 5
+     }
+    }
+   }
   },
   {
    "id": "368",
@@ -21248,7 +22405,40 @@
      "shape": "Turkey",
      "km2": 48
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 2.77,
+      "spread": 1.142,
+      "smallest": 0.049,
+      "underTenth": 3,
+      "underQuarter": 4,
+      "thinLand": 0.129,
+      "thinClubs": 2
+     },
+     "country": {
+      "rank": 3.716,
+      "spread": 1.569,
+      "smallest": 0.014,
+      "underTenth": 4,
+      "underQuarter": 4,
+      "thinLand": 0.147,
+      "thinClubs": 4
+     },
+     "europe": {
+      "rank": 3.639,
+      "spread": 1.929,
+      "smallest": 0.004,
+      "underTenth": 3,
+      "underQuarter": 6,
+      "thinLand": 0.21,
+      "thinClubs": 5
+     }
+    }
+   }
   },
   {
    "id": "372",
@@ -21686,7 +22876,42 @@
    },
    "arcPoints": 14000,
    "pointBudget": 14000,
-   "bytes": 181038
+   "bytes": 181038,
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "372c20-b3a670fa",
+    "bytes": 177964,
+    "scores": {
+     "cut": {
+      "rank": 0.984,
+      "spread": 0.782,
+      "smallest": 0.12,
+      "underTenth": 0,
+      "underQuarter": 2,
+      "thinLand": 0.203,
+      "thinClubs": 9
+     },
+     "country": {
+      "rank": 0.98,
+      "spread": 0.788,
+      "smallest": 0.12,
+      "underTenth": 0,
+      "underQuarter": 2,
+      "thinLand": 0.193,
+      "thinClubs": 8
+     },
+     "europe": {
+      "rank": 0.83,
+      "spread": 0.636,
+      "smallest": 0.251,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.194,
+      "thinClubs": 7
+     }
+    }
+   }
   },
   {
    "id": "376",
@@ -22874,7 +24099,42 @@
      "shape": "Palestine",
      "km2": 60
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "376c20-132e96d4",
+    "bytes": 60827,
+    "scores": {
+     "cut": {
+      "rank": 3.073,
+      "spread": 1.468,
+      "smallest": 0.011,
+      "underTenth": 3,
+      "underQuarter": 6,
+      "thinLand": 0.105,
+      "thinClubs": 4
+     },
+     "country": {
+      "rank": 3.185,
+      "spread": 1.551,
+      "smallest": 0.011,
+      "underTenth": 3,
+      "underQuarter": 6,
+      "thinLand": 0.134,
+      "thinClubs": 4
+     },
+     "europe": {
+      "rank": 3.005,
+      "spread": 1.352,
+      "smallest": 0.027,
+      "underTenth": 3,
+      "underQuarter": 4,
+      "thinLand": 0.153,
+      "thinClubs": 2
+     }
+    }
+   }
   },
   {
    "id": "380",
@@ -23024,7 +24284,42 @@
    },
    "arcPoints": 14000,
    "pointBudget": 14000,
-   "bytes": 247802
+   "bytes": 247802,
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "380c20-96b24803",
+    "bytes": 170821,
+    "scores": {
+     "cut": {
+      "rank": 0.758,
+      "spread": 0.509,
+      "smallest": 0.361,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.25,
+      "thinClubs": 9
+     },
+     "country": {
+      "rank": 0.705,
+      "spread": 0.542,
+      "smallest": 0.472,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.163,
+      "thinClubs": 1
+     },
+     "europe": {
+      "rank": 0.817,
+      "spread": 0.665,
+      "smallest": 0.329,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.153,
+      "thinClubs": 3
+     }
+    }
+   }
   },
   {
    "id": "384",
@@ -23227,7 +24522,42 @@
      "shape": "Ghana",
      "km2": 89
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "384c20-b58a4cd3",
+    "bytes": 171135,
+    "scores": {
+     "cut": {
+      "rank": 2.018,
+      "spread": 1.341,
+      "smallest": 0.026,
+      "underTenth": 1,
+      "underQuarter": 8,
+      "thinLand": 0.177,
+      "thinClubs": 6
+     },
+     "country": {
+      "rank": 2.012,
+      "spread": 1.341,
+      "smallest": 0.026,
+      "underTenth": 1,
+      "underQuarter": 8,
+      "thinLand": 0.171,
+      "thinClubs": 4
+     },
+     "europe": {
+      "rank": 3.492,
+      "spread": 1.812,
+      "smallest": 0.006,
+      "underTenth": 3,
+      "underQuarter": 5,
+      "thinLand": 0.18,
+      "thinClubs": 7
+     }
+    }
+   }
   },
   {
    "id": "388",
@@ -23435,7 +24765,42 @@
    "bytes": 125687,
    "filled": [
     "Saint Catherine"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "388c20-46144989",
+    "bytes": 114206,
+    "scores": {
+     "cut": {
+      "rank": 4.491,
+      "spread": 1.827,
+      "smallest": 0.009,
+      "underTenth": 5,
+      "underQuarter": 6,
+      "thinLand": 0.163,
+      "thinClubs": 9
+     },
+     "country": {
+      "rank": 2.624,
+      "spread": 1.48,
+      "smallest": 0.027,
+      "underTenth": 2,
+      "underQuarter": 7,
+      "thinLand": 0.145,
+      "thinClubs": 7
+     },
+     "europe": {
+      "rank": 4.689,
+      "spread": 2.019,
+      "smallest": 0.002,
+      "underTenth": 5,
+      "underQuarter": 6,
+      "thinLand": 0.17,
+      "thinClubs": 9
+     }
+    }
+   }
   },
   {
    "id": "392",
@@ -23561,7 +24926,42 @@
    },
    "arcPoints": 14000,
    "pointBudget": 14000,
-   "bytes": 203901
+   "bytes": 203901,
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "392c20-df252515",
+    "bytes": 166859,
+    "scores": {
+     "cut": {
+      "rank": 3.419,
+      "spread": 1.539,
+      "smallest": 0.008,
+      "underTenth": 3,
+      "underQuarter": 4,
+      "thinLand": 0.38,
+      "thinClubs": 9
+     },
+     "country": {
+      "rank": 3.266,
+      "spread": 1.474,
+      "smallest": 0.018,
+      "underTenth": 3,
+      "underQuarter": 4,
+      "thinLand": 0.292,
+      "thinClubs": 12
+     },
+     "europe": {
+      "rank": 3.01,
+      "spread": 1.739,
+      "smallest": 0.002,
+      "underTenth": 2,
+      "underQuarter": 5,
+      "thinLand": 0.271,
+      "thinClubs": 10
+     }
+    }
+   }
   },
   {
    "id": "398",
@@ -23985,7 +25385,40 @@
      "shape": "Kyrgyzstan",
      "km2": 26
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 0.478,
+      "spread": 0.356,
+      "smallest": 0.463,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.122,
+      "thinClubs": 1
+     },
+     "country": {
+      "rank": 0.529,
+      "spread": 0.392,
+      "smallest": 0.463,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.137,
+      "thinClubs": 4
+     },
+     "europe": {
+      "rank": 0.644,
+      "spread": 0.539,
+      "smallest": 0.35,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.105,
+      "thinClubs": 3
+     }
+    }
+   }
   },
   {
    "id": "400",
@@ -25462,7 +26895,40 @@
      "shape": "Somalia",
      "km2": 26
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 5.266,
+      "spread": 2.073,
+      "smallest": 0,
+      "underTenth": 6,
+      "underQuarter": 9,
+      "thinLand": 0.192,
+      "thinClubs": 2
+     },
+     "country": {
+      "rank": 5.322,
+      "spread": 2.116,
+      "smallest": 0,
+      "underTenth": 6,
+      "underQuarter": 7,
+      "thinLand": 0.206,
+      "thinClubs": 5
+     },
+     "europe": {
+      "rank": 6.158,
+      "spread": 3.49,
+      "smallest": 0,
+      "underTenth": 5,
+      "underQuarter": 7,
+      "thinLand": 0.167,
+      "thinClubs": 6
+     }
+    }
+   }
   },
   {
    "id": "408",
@@ -26095,7 +27561,42 @@
    ],
    "filled": [
     "North Jeolla"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "410c20-8878c0bd",
+    "bytes": 147693,
+    "scores": {
+     "cut": {
+      "rank": 3.231,
+      "spread": 1.488,
+      "smallest": 0.008,
+      "underTenth": 3,
+      "underQuarter": 4,
+      "thinLand": 0.243,
+      "thinClubs": 8
+     },
+     "country": {
+      "rank": 2.007,
+      "spread": 1.319,
+      "smallest": 0.008,
+      "underTenth": 1,
+      "underQuarter": 4,
+      "thinLand": 0.189,
+      "thinClubs": 7
+     },
+     "europe": {
+      "rank": 1.948,
+      "spread": 1.229,
+      "smallest": 0.008,
+      "underTenth": 1,
+      "underQuarter": 1,
+      "thinLand": 0.218,
+      "thinClubs": 8
+     }
+    }
+   }
   },
   {
    "id": "414",
@@ -29436,7 +30937,42 @@
    },
    "arcPoints": 2249,
    "pointBudget": 14000,
-   "bytes": 61259
+   "bytes": 61259,
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "422c20-2b069f12",
+    "bytes": 61166,
+    "scores": {
+     "cut": {
+      "rank": 4.775,
+      "spread": 1.65,
+      "smallest": 0.023,
+      "underTenth": 6,
+      "underQuarter": 7,
+      "thinLand": 0.125,
+      "thinClubs": 4
+     },
+     "country": {
+      "rank": 4.758,
+      "spread": 1.651,
+      "smallest": 0.023,
+      "underTenth": 6,
+      "underQuarter": 7,
+      "thinLand": 0.108,
+      "thinClubs": 3
+     },
+     "europe": {
+      "rank": 4.269,
+      "spread": 2.171,
+      "smallest": 0.003,
+      "underTenth": 4,
+      "underQuarter": 4,
+      "thinLand": 0.098,
+      "thinClubs": 1
+     }
+    }
+   }
   },
   {
    "id": "428",
@@ -30626,7 +32162,42 @@
    },
    "arcPoints": 1913,
    "pointBudget": 14000,
-   "bytes": 58992
+   "bytes": 58992,
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "434c20-ebe9ae9a",
+    "bytes": 57616,
+    "scores": {
+     "cut": {
+      "rank": 7.835,
+      "spread": 2.137,
+      "smallest": 0.01,
+      "underTenth": 11,
+      "underQuarter": 12,
+      "thinLand": 0.198,
+      "thinClubs": 4
+     },
+     "country": {
+      "rank": 7.215,
+      "spread": 2.068,
+      "smallest": 0.01,
+      "underTenth": 10,
+      "underQuarter": 12,
+      "thinLand": 0.146,
+      "thinClubs": 4
+     },
+     "europe": {
+      "rank": 6.132,
+      "spread": 2.024,
+      "smallest": 0.008,
+      "underTenth": 8,
+      "underQuarter": 11,
+      "thinLand": 0.108,
+      "thinClubs": 0
+     }
+    }
+   }
   },
   {
    "id": "440",
@@ -31784,7 +33355,42 @@
     "Johor",
     "Sabah",
     "Kedah"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "458c20-e5c01a0f",
+    "bytes": 152413,
+    "scores": {
+     "cut": {
+      "rank": 3.579,
+      "spread": 1.381,
+      "smallest": 0.018,
+      "underTenth": 4,
+      "underQuarter": 6,
+      "thinLand": 0.198,
+      "thinClubs": 4
+     },
+     "country": {
+      "rank": 3.564,
+      "spread": 1.362,
+      "smallest": 0.018,
+      "underTenth": 4,
+      "underQuarter": 5,
+      "thinLand": 0.203,
+      "thinClubs": 2
+     },
+     "europe": {
+      "rank": 2.497,
+      "spread": 1.313,
+      "smallest": 0.013,
+      "underTenth": 2,
+      "underQuarter": 6,
+      "thinLand": 0.184,
+      "thinClubs": 2
+     }
+    }
+   }
   },
   {
    "id": "484",
@@ -31970,7 +33576,40 @@
    },
    "arcPoints": 14000,
    "pointBudget": 14000,
-   "bytes": 205716
+   "bytes": 205716,
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 1.034,
+      "spread": 0.776,
+      "smallest": 0.135,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.258,
+      "thinClubs": 11
+     },
+     "country": {
+      "rank": 1.673,
+      "spread": 0.981,
+      "smallest": 0.04,
+      "underTenth": 1,
+      "underQuarter": 2,
+      "thinLand": 0.193,
+      "thinClubs": 5
+     },
+     "europe": {
+      "rank": 2.545,
+      "spread": 1.855,
+      "smallest": 0,
+      "underTenth": 1,
+      "underQuarter": 4,
+      "thinLand": 0.19,
+      "thinClubs": 5
+     }
+    }
+   }
   },
   {
    "id": "498",
@@ -34541,7 +36180,40 @@
      "shape": "Mauritania",
      "km2": 383
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 2.876,
+      "spread": 1.249,
+      "smallest": 0.063,
+      "underTenth": 3,
+      "underQuarter": 8,
+      "thinLand": 0.127,
+      "thinClubs": 3
+     },
+     "country": {
+      "rank": 3.626,
+      "spread": 1.51,
+      "smallest": 0.008,
+      "underTenth": 4,
+      "underQuarter": 8,
+      "thinLand": 0.116,
+      "thinClubs": 2
+     },
+     "europe": {
+      "rank": 4.916,
+      "spread": 2.252,
+      "smallest": 0.001,
+      "underTenth": 5,
+      "underQuarter": 8,
+      "thinLand": 0.165,
+      "thinClubs": 3
+     }
+    }
+   }
   },
   {
    "id": "508",
@@ -36106,7 +37778,42 @@
    },
    "arcPoints": 6007,
    "pointBudget": 14000,
-   "bytes": 134936
+   "bytes": 134936,
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "528c20-3267d261",
+    "bytes": 101719,
+    "scores": {
+     "cut": {
+      "rank": 0.491,
+      "spread": 0.32,
+      "smallest": 0.554,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.17,
+      "thinClubs": 8
+     },
+     "country": {
+      "rank": 0.39,
+      "spread": 0.25,
+      "smallest": 0.687,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.14,
+      "thinClubs": 4
+     },
+     "europe": {
+      "rank": 0.55,
+      "spread": 0.432,
+      "smallest": 0.467,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.118,
+      "thinClubs": 3
+     }
+    }
+   }
   },
   {
    "id": "540",
@@ -38445,7 +40152,42 @@
    },
    "arcPoints": 14005,
    "pointBudget": 14000,
-   "bytes": 167974
+   "bytes": 167974,
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "554c20-3e885611",
+    "bytes": 164370,
+    "scores": {
+     "cut": {
+      "rank": 8.066,
+      "spread": 3.359,
+      "smallest": 0,
+      "underTenth": 9,
+      "underQuarter": 10,
+      "thinLand": 0.207,
+      "thinClubs": 5
+     },
+     "country": {
+      "rank": 7.926,
+      "spread": 3.198,
+      "smallest": 0,
+      "underTenth": 9,
+      "underQuarter": 9,
+      "thinLand": 0.228,
+      "thinClubs": 6
+     },
+     "europe": {
+      "rank": 7.923,
+      "spread": 3.259,
+      "smallest": 0.001,
+      "underTenth": 9,
+      "underQuarter": 9,
+      "thinLand": 0.164,
+      "thinClubs": 4
+     }
+    }
+   }
   },
   {
    "id": "558",
@@ -39143,7 +40885,40 @@
      "shape": "Benin",
      "km2": 24
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 0.896,
+      "spread": 0.669,
+      "smallest": 0.308,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.227,
+      "thinClubs": 12
+     },
+     "country": {
+      "rank": 0.95,
+      "spread": 0.785,
+      "smallest": 0.16,
+      "underTenth": 0,
+      "underQuarter": 2,
+      "thinLand": 0.165,
+      "thinClubs": 5
+     },
+     "europe": {
+      "rank": 0.996,
+      "spread": 0.833,
+      "smallest": 0.188,
+      "underTenth": 0,
+      "underQuarter": 2,
+      "thinLand": 0.163,
+      "thinClubs": 6
+     }
+    }
+   }
   },
   {
    "id": "578",
@@ -39359,7 +41134,42 @@
    },
    "arcPoints": 14000,
    "pointBudget": 14000,
-   "bytes": 197554
+   "bytes": 197554,
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "578c20-4ca37eea",
+    "bytes": 178359,
+    "scores": {
+     "cut": {
+      "rank": 4.561,
+      "spread": 2.019,
+      "smallest": 0.001,
+      "underTenth": 4,
+      "underQuarter": 7,
+      "thinLand": 0.542,
+      "thinClubs": 11
+     },
+     "country": {
+      "rank": 4.224,
+      "spread": 1.696,
+      "smallest": 0.006,
+      "underTenth": 4,
+      "underQuarter": 9,
+      "thinLand": 0.528,
+      "thinClubs": 10
+     },
+     "europe": {
+      "rank": 3.653,
+      "spread": 1.624,
+      "smallest": 0.006,
+      "underTenth": 3,
+      "underQuarter": 6,
+      "thinLand": 0.529,
+      "thinClubs": 15
+     }
+    }
+   }
   },
   {
    "id": "591",
@@ -40375,7 +42185,40 @@
    },
    "arcPoints": 14001,
    "pointBudget": 14000,
-   "bytes": 182748
+   "bytes": 182748,
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 10.662,
+      "spread": 3.997,
+      "smallest": 0,
+      "underTenth": 13,
+      "underQuarter": 14,
+      "thinLand": 0.165,
+      "thinClubs": 3
+     },
+     "country": {
+      "rank": 10.861,
+      "spread": 4.148,
+      "smallest": 0,
+      "underTenth": 13,
+      "underQuarter": 13,
+      "thinLand": 0.213,
+      "thinClubs": 3
+     },
+     "europe": {
+      "rank": 11.188,
+      "spread": 4.064,
+      "smallest": 0,
+      "underTenth": 14,
+      "underQuarter": 14,
+      "thinLand": 0.123,
+      "thinClubs": 2
+     }
+    }
+   }
   },
   {
    "id": "604",
@@ -40972,7 +42815,42 @@
    ],
    "filled": [
     "El Callao"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "604c20-374504ce",
+    "bytes": 169997,
+    "scores": {
+     "cut": {
+      "rank": 3.413,
+      "spread": 1.725,
+      "smallest": 0.007,
+      "underTenth": 3,
+      "underQuarter": 3,
+      "thinLand": 0.187,
+      "thinClubs": 8
+     },
+     "country": {
+      "rank": 4.258,
+      "spread": 1.598,
+      "smallest": 0.024,
+      "underTenth": 5,
+      "underQuarter": 6,
+      "thinLand": 0.16,
+      "thinClubs": 6
+     },
+     "europe": {
+      "rank": 3.382,
+      "spread": 1.723,
+      "smallest": 0.004,
+      "underTenth": 3,
+      "underQuarter": 3,
+      "thinLand": 0.159,
+      "thinClubs": 5
+     }
+    }
+   }
   },
   {
    "id": "616",
@@ -41134,7 +43012,42 @@
    },
    "arcPoints": 14000,
    "pointBudget": 14000,
-   "bytes": 214784
+   "bytes": 214784,
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "616c20-27e7e417",
+    "bytes": 177053,
+    "scores": {
+     "cut": {
+      "rank": 0.706,
+      "spread": 0.489,
+      "smallest": 0.172,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.217,
+      "thinClubs": 8
+     },
+     "country": {
+      "rank": 0.608,
+      "spread": 0.479,
+      "smallest": 0.346,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.13,
+      "thinClubs": 1
+     },
+     "europe": {
+      "rank": 0.723,
+      "spread": 0.602,
+      "smallest": 0.288,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.121,
+      "thinClubs": 2
+     }
+    }
+   }
   },
   {
    "id": "620",
@@ -41458,7 +43371,40 @@
      "shape": "Spain",
      "km2": 113
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 5.473,
+      "spread": 1.744,
+      "smallest": 0.014,
+      "underTenth": 7,
+      "underQuarter": 9,
+      "thinLand": 0.229,
+      "thinClubs": 6
+     },
+     "country": {
+      "rank": 6.423,
+      "spread": 1.745,
+      "smallest": 0.014,
+      "underTenth": 9,
+      "underQuarter": 9,
+      "thinLand": 0.177,
+      "thinClubs": 5
+     },
+     "europe": {
+      "rank": 5.542,
+      "spread": 1.871,
+      "smallest": 0.006,
+      "underTenth": 7,
+      "underQuarter": 9,
+      "thinLand": 0.172,
+      "thinClubs": 5
+     }
+    }
+   }
   },
   {
    "id": "634",
@@ -42514,7 +44460,42 @@
    ],
    "filled": [
     "TULCEA"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "642c20-159926d1",
+    "bytes": 178975,
+    "scores": {
+     "cut": {
+      "rank": 0.708,
+      "spread": 0.549,
+      "smallest": 0.134,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.159,
+      "thinClubs": 4
+     },
+     "country": {
+      "rank": 0.579,
+      "spread": 0.421,
+      "smallest": 0.291,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.158,
+      "thinClubs": 6
+     },
+     "europe": {
+      "rank": 0.754,
+      "spread": 0.632,
+      "smallest": 0.276,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.122,
+      "thinClubs": 5
+     }
+    }
+   }
   },
   {
    "id": "643",
@@ -42777,7 +44758,42 @@
    "filled": [
     "Moscow",
     "Saint Petersburg"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "643c20-23899d73",
+    "bytes": 175340,
+    "scores": {
+     "cut": {
+      "rank": 4.889,
+      "spread": 1.541,
+      "smallest": 0.013,
+      "underTenth": 6,
+      "underQuarter": 13,
+      "thinLand": 0.347,
+      "thinClubs": 13
+     },
+     "country": {
+      "rank": 5.972,
+      "spread": 1.716,
+      "smallest": 0.006,
+      "underTenth": 8,
+      "underQuarter": 15,
+      "thinLand": 0.255,
+      "thinClubs": 5
+     },
+     "europe": {
+      "rank": 4.175,
+      "spread": 1.394,
+      "smallest": 0.013,
+      "underTenth": 5,
+      "underQuarter": 14,
+      "thinLand": 0.281,
+      "thinClubs": 14
+     }
+    }
+   }
   },
   {
    "id": "646",
@@ -43874,7 +45890,40 @@
      "shape": "Kuwait",
      "km2": 52
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 3.504,
+      "spread": 2.315,
+      "smallest": 0,
+      "underTenth": 2,
+      "underQuarter": 2,
+      "thinLand": 0.189,
+      "thinClubs": 9
+     },
+     "country": {
+      "rank": 3.538,
+      "spread": 2.374,
+      "smallest": 0,
+      "underTenth": 2,
+      "underQuarter": 5,
+      "thinLand": 0.164,
+      "thinClubs": 4
+     },
+     "europe": {
+      "rank": 3.56,
+      "spread": 2.438,
+      "smallest": 0,
+      "underTenth": 2,
+      "underQuarter": 2,
+      "thinLand": 0.122,
+      "thinClubs": 4
+     }
+    }
+   }
   },
   {
    "id": "686",
@@ -44890,7 +46939,42 @@
      "shape": "Hungary",
      "km2": 4
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "688c20-ab8c9996",
+    "bytes": 132941,
+    "scores": {
+     "cut": {
+      "rank": 1.765,
+      "spread": 1.036,
+      "smallest": 0.023,
+      "underTenth": 1,
+      "underQuarter": 3,
+      "thinLand": 0.229,
+      "thinClubs": 10
+     },
+     "country": {
+      "rank": 0.823,
+      "spread": 0.663,
+      "smallest": 0.212,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.16,
+      "thinClubs": 3
+     },
+     "europe": {
+      "rank": 3.831,
+      "spread": 1.687,
+      "smallest": 0.012,
+      "underTenth": 4,
+      "underQuarter": 4,
+      "thinLand": 0.143,
+      "thinClubs": 1
+     }
+    }
+   }
   },
   {
    "id": "703",
@@ -44970,7 +47054,40 @@
    },
    "arcPoints": 13220,
    "pointBudget": 14000,
-   "bytes": 170622
+   "bytes": 170622,
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 0.585,
+      "spread": 0.419,
+      "smallest": 0.395,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.167,
+      "thinClubs": 5
+     },
+     "country": {
+      "rank": 0.588,
+      "spread": 0.459,
+      "smallest": 0.242,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.129,
+      "thinClubs": 3
+     },
+     "europe": {
+      "rank": 0.686,
+      "spread": 0.58,
+      "smallest": 0.292,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.107,
+      "thinClubs": 2
+     }
+    }
+   }
   },
   {
    "id": "704",
@@ -45095,7 +47212,40 @@
     "Khánh Hòa",
     "Kiên Giang",
     "Quảng Ninh"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 0.622,
+      "spread": 0.468,
+      "smallest": 0.281,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.155,
+      "thinClubs": 7
+     },
+     "country": {
+      "rank": 0.709,
+      "spread": 0.572,
+      "smallest": 0.235,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.137,
+      "thinClubs": 2
+     },
+     "europe": {
+      "rank": 3,
+      "spread": 1.873,
+      "smallest": 0.001,
+      "underTenth": 2,
+      "underQuarter": 2,
+      "thinLand": 0.127,
+      "thinClubs": 2
+     }
+    }
+   }
   },
   {
    "id": "705",
@@ -45404,7 +47554,42 @@
    },
    "arcPoints": 8285,
    "pointBudget": 14000,
-   "bytes": 123604
+   "bytes": 123604,
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "705c20-a28c24ff",
+    "bytes": 119818,
+    "scores": {
+     "cut": {
+      "rank": 0.552,
+      "spread": 0.384,
+      "smallest": 0.261,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.168,
+      "thinClubs": 4
+     },
+     "country": {
+      "rank": 0.497,
+      "spread": 0.347,
+      "smallest": 0.261,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.151,
+      "thinClubs": 3
+     },
+     "europe": {
+      "rank": 0.669,
+      "spread": 0.54,
+      "smallest": 0.397,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.129,
+      "thinClubs": 2
+     }
+    }
+   }
   },
   {
    "id": "710",
@@ -45916,7 +48101,40 @@
      "shape": "Lesotho",
      "km2": 4
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 0.904,
+      "spread": 0.701,
+      "smallest": 0.32,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.203,
+      "thinClubs": 9
+     },
+     "country": {
+      "rank": 1.076,
+      "spread": 0.906,
+      "smallest": 0.109,
+      "underTenth": 0,
+      "underQuarter": 2,
+      "thinLand": 0.171,
+      "thinClubs": 4
+     },
+     "europe": {
+      "rank": 1.027,
+      "spread": 0.842,
+      "smallest": 0.209,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.185,
+      "thinClubs": 10
+     }
+    }
+   }
   },
   {
    "id": "716",
@@ -46116,7 +48334,42 @@
      "shape": "South Africa",
      "km2": 14
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "716c20-12764053",
+    "bytes": 171654,
+    "scores": {
+     "cut": {
+      "rank": 1.57,
+      "spread": 0.901,
+      "smallest": 0.051,
+      "underTenth": 1,
+      "underQuarter": 3,
+      "thinLand": 0.169,
+      "thinClubs": 7
+     },
+     "country": {
+      "rank": 1.431,
+      "spread": 0.8,
+      "smallest": 0.051,
+      "underTenth": 1,
+      "underQuarter": 1,
+      "thinLand": 0.131,
+      "thinClubs": 2
+     },
+     "europe": {
+      "rank": 6.497,
+      "spread": 3.859,
+      "smallest": 0,
+      "underTenth": 5,
+      "underQuarter": 5,
+      "thinLand": 0.138,
+      "thinClubs": 3
+     }
+    }
+   }
   },
   {
    "id": "724",
@@ -46271,7 +48524,42 @@
    },
    "arcPoints": 14000,
    "pointBudget": 14000,
-   "bytes": 241865
+   "bytes": 241865,
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "724c20-0cc05cf5",
+    "bytes": 166651,
+    "scores": {
+     "cut": {
+      "rank": 1.505,
+      "spread": 0.813,
+      "smallest": 0.081,
+      "underTenth": 1,
+      "underQuarter": 3,
+      "thinLand": 0.191,
+      "thinClubs": 9
+     },
+     "country": {
+      "rank": 0.877,
+      "spread": 0.73,
+      "smallest": 0.129,
+      "underTenth": 0,
+      "underQuarter": 2,
+      "thinLand": 0.147,
+      "thinClubs": 3
+     },
+     "europe": {
+      "rank": 0.755,
+      "spread": 0.616,
+      "smallest": 0.195,
+      "underTenth": 0,
+      "underQuarter": 1,
+      "thinLand": 0.138,
+      "thinClubs": 5
+     }
+    }
+   }
   },
   {
    "id": "748",
@@ -47537,7 +49825,42 @@
     "Blekinge län",
     "Kalmar län",
     "Stockholms län"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "752c20-21b02227",
+    "bytes": 128516,
+    "scores": {
+     "cut": {
+      "rank": 3.729,
+      "spread": 1.48,
+      "smallest": 0.013,
+      "underTenth": 4,
+      "underQuarter": 10,
+      "thinLand": 0.249,
+      "thinClubs": 11
+     },
+     "country": {
+      "rank": 3.673,
+      "spread": 1.507,
+      "smallest": 0.011,
+      "underTenth": 4,
+      "underQuarter": 8,
+      "thinLand": 0.166,
+      "thinClubs": 9
+     },
+     "europe": {
+      "rank": 1.851,
+      "spread": 1.19,
+      "smallest": 0.023,
+      "underTenth": 1,
+      "underQuarter": 9,
+      "thinLand": 0.161,
+      "thinClubs": 11
+     }
+    }
+   }
   },
   {
    "id": "756",
@@ -47707,7 +50030,42 @@
      "shape": "Austria",
      "km2": 36
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "756c20-72fd8c31",
+    "bytes": 160243,
+    "scores": {
+     "cut": {
+      "rank": 1.554,
+      "spread": 0.855,
+      "smallest": 0.062,
+      "underTenth": 1,
+      "underQuarter": 1,
+      "thinLand": 0.199,
+      "thinClubs": 8
+     },
+     "country": {
+      "rank": 1.477,
+      "spread": 0.814,
+      "smallest": 0.07,
+      "underTenth": 1,
+      "underQuarter": 1,
+      "thinLand": 0.163,
+      "thinClubs": 4
+     },
+     "europe": {
+      "rank": 0.989,
+      "spread": 0.831,
+      "smallest": 0.177,
+      "underTenth": 0,
+      "underQuarter": 2,
+      "thinLand": 0.157,
+      "thinClubs": 5
+     }
+    }
+   }
   },
   {
    "id": "760",
@@ -48269,7 +50627,40 @@
      "shape": "Iraq",
      "km2": 197
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 1.212,
+      "spread": 1.067,
+      "smallest": 0.1,
+      "underTenth": 0,
+      "underQuarter": 6,
+      "thinLand": 0.144,
+      "thinClubs": 4
+     },
+     "country": {
+      "rank": 2.856,
+      "spread": 2.25,
+      "smallest": 0,
+      "underTenth": 1,
+      "underQuarter": 5,
+      "thinLand": 0.107,
+      "thinClubs": 2
+     },
+     "europe": {
+      "rank": 3.592,
+      "spread": 2.476,
+      "smallest": 0,
+      "underTenth": 2,
+      "underQuarter": 4,
+      "thinLand": 0.117,
+      "thinClubs": 3
+     }
+    }
+   }
   },
   {
    "id": "762",
@@ -49216,7 +51607,42 @@
      "shape": "Myanmar",
      "km2": 34
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "764c20-7bd746b3",
+    "bytes": 173218,
+    "scores": {
+     "cut": {
+      "rank": 1.995,
+      "spread": 1.331,
+      "smallest": 0.005,
+      "underTenth": 1,
+      "underQuarter": 3,
+      "thinLand": 0.164,
+      "thinClubs": 5
+     },
+     "country": {
+      "rank": 1.676,
+      "spread": 1.035,
+      "smallest": 0.053,
+      "underTenth": 1,
+      "underQuarter": 3,
+      "thinLand": 0.141,
+      "thinClubs": 1
+     },
+     "europe": {
+      "rank": 1.074,
+      "spread": 0.916,
+      "smallest": 0.155,
+      "underTenth": 0,
+      "underQuarter": 5,
+      "thinLand": 0.159,
+      "thinClubs": 5
+     }
+    }
+   }
   },
   {
    "id": "768",
@@ -52419,7 +54845,40 @@
      "shape": "Oman",
      "km2": 211
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 4.866,
+      "spread": 1.724,
+      "smallest": 0.011,
+      "underTenth": 6,
+      "underQuarter": 11,
+      "thinLand": 0.142,
+      "thinClubs": 5
+     },
+     "country": {
+      "rank": 5.965,
+      "spread": 1.839,
+      "smallest": 0.011,
+      "underTenth": 8,
+      "underQuarter": 12,
+      "thinLand": 0.126,
+      "thinClubs": 6
+     },
+     "europe": {
+      "rank": 4.998,
+      "spread": 1.877,
+      "smallest": 0.003,
+      "underTenth": 6,
+      "underQuarter": 12,
+      "thinLand": 0.12,
+      "thinClubs": 6
+     }
+    }
+   }
   },
   {
    "id": "788",
@@ -52877,7 +55336,42 @@
      "shape": "Libya",
      "km2": 237
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "788c20-561a4c83",
+    "bytes": 150618,
+    "scores": {
+     "cut": {
+      "rank": 2.483,
+      "spread": 1.304,
+      "smallest": 0.029,
+      "underTenth": 2,
+      "underQuarter": 7,
+      "thinLand": 0.179,
+      "thinClubs": 8
+     },
+     "country": {
+      "rank": 1.195,
+      "spread": 1.066,
+      "smallest": 0.15,
+      "underTenth": 0,
+      "underQuarter": 7,
+      "thinLand": 0.129,
+      "thinClubs": 6
+     },
+     "europe": {
+      "rank": 1.094,
+      "spread": 0.966,
+      "smallest": 0.214,
+      "underTenth": 0,
+      "underQuarter": 4,
+      "thinLand": 0.128,
+      "thinClubs": 4
+     }
+    }
+   }
   },
   {
    "id": "792",
@@ -53047,7 +55541,42 @@
    "filled": [
     "Bursa",
     "İzmir"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "792c20-fb18fccd",
+    "bytes": 174998,
+    "scores": {
+     "cut": {
+      "rank": 5.955,
+      "spread": 2.752,
+      "smallest": 0.001,
+      "underTenth": 6,
+      "underQuarter": 6,
+      "thinLand": 0.203,
+      "thinClubs": 9
+     },
+     "country": {
+      "rank": 5.464,
+      "spread": 2.281,
+      "smallest": 0.004,
+      "underTenth": 6,
+      "underQuarter": 6,
+      "thinLand": 0.183,
+      "thinClubs": 6
+     },
+     "europe": {
+      "rank": 4.166,
+      "spread": 2.022,
+      "smallest": 0.007,
+      "underTenth": 4,
+      "underQuarter": 5,
+      "thinLand": 0.144,
+      "thinClubs": 4
+     }
+    }
+   }
   },
   {
    "id": "800",
@@ -53641,7 +56170,40 @@
      "shape": "Hungary",
      "km2": 76
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 0.503,
+      "spread": 0.279,
+      "smallest": 0.399,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.224,
+      "thinClubs": 11
+     },
+     "country": {
+      "rank": 1.42,
+      "spread": 0.769,
+      "smallest": 0.034,
+      "underTenth": 1,
+      "underQuarter": 1,
+      "thinLand": 0.151,
+      "thinClubs": 2
+     },
+     "europe": {
+      "rank": 0.649,
+      "spread": 0.494,
+      "smallest": 0.378,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.155,
+      "thinClubs": 5
+     }
+    }
+   }
   },
   {
    "id": "807",
@@ -54297,7 +56859,42 @@
    },
    "arcPoints": 4251,
    "pointBudget": 14000,
-   "bytes": 84766
+   "bytes": 84766,
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "807c20-a55accdd",
+    "bytes": 79800,
+    "scores": {
+     "cut": {
+      "rank": 0.747,
+      "spread": 0.611,
+      "smallest": 0.27,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.136,
+      "thinClubs": 1
+     },
+     "country": {
+      "rank": 0.688,
+      "spread": 0.569,
+      "smallest": 0.348,
+      "underTenth": 0,
+      "underQuarter": 0,
+      "thinLand": 0.119,
+      "thinClubs": 1
+     },
+     "europe": {
+      "rank": 1.564,
+      "spread": 0.943,
+      "smallest": 0.028,
+      "underTenth": 1,
+      "underQuarter": 1,
+      "thinLand": 0.12,
+      "thinClubs": 2
+     }
+    }
+   }
   },
   {
    "id": "818",
@@ -55245,7 +57842,42 @@
    "filled": [
     "North Sinai Governorate",
     "Red Sea Governorate"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "818c20-1f9b5638",
+    "bytes": 164018,
+    "scores": {
+     "cut": {
+      "rank": 9.49,
+      "spread": 2.891,
+      "smallest": 0,
+      "underTenth": 13,
+      "underQuarter": 15,
+      "thinLand": 0.099,
+      "thinClubs": 4
+     },
+     "country": {
+      "rank": 8.41,
+      "spread": 2.334,
+      "smallest": 0.001,
+      "underTenth": 12,
+      "underQuarter": 14,
+      "thinLand": 0.076,
+      "thinClubs": 3
+     },
+     "europe": {
+      "rank": 8.978,
+      "spread": 2.87,
+      "smallest": 0,
+      "underTenth": 12,
+      "underQuarter": 13,
+      "thinLand": 0.108,
+      "thinClubs": 6
+     }
+    }
+   }
   },
   {
    "id": "826",
@@ -55495,7 +58127,42 @@
    },
    "arcPoints": 14000,
    "pointBudget": 14000,
-   "bytes": 248616
+   "bytes": 248616,
+   "top": {
+    "clubs": 20,
+    "pick": "europe",
+    "version": "826c20-5f51c16f",
+    "bytes": 173893,
+    "scores": {
+     "cut": {
+      "rank": 3.538,
+      "spread": 1.825,
+      "smallest": 0.003,
+      "underTenth": 3,
+      "underQuarter": 4,
+      "thinLand": 0.213,
+      "thinClubs": 7
+     },
+     "country": {
+      "rank": 4.096,
+      "spread": 1.901,
+      "smallest": 0.007,
+      "underTenth": 4,
+      "underQuarter": 5,
+      "thinLand": 0.194,
+      "thinClubs": 6
+     },
+     "europe": {
+      "rank": 1.643,
+      "spread": 0.928,
+      "smallest": 0.05,
+      "underTenth": 1,
+      "underQuarter": 2,
+      "thinLand": 0.216,
+      "thinClubs": 10
+     }
+    }
+   }
   },
   {
    "id": "834",
@@ -55639,7 +58306,42 @@
    "bytes": 178552,
    "filled": [
     "Mafia"
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "834c20-8ccce78a",
+    "bytes": 176012,
+    "scores": {
+     "cut": {
+      "rank": 1.521,
+      "spread": 0.866,
+      "smallest": 0.068,
+      "underTenth": 1,
+      "underQuarter": 2,
+      "thinLand": 0.155,
+      "thinClubs": 7
+     },
+     "country": {
+      "rank": 1.428,
+      "spread": 0.773,
+      "smallest": 0.068,
+      "underTenth": 1,
+      "underQuarter": 2,
+      "thinLand": 0.156,
+      "thinClubs": 5
+     },
+     "europe": {
+      "rank": 5.195,
+      "spread": 3.541,
+      "smallest": 0,
+      "underTenth": 3,
+      "underQuarter": 4,
+      "thinLand": 0.154,
+      "thinClubs": 5
+     }
+    }
+   }
   },
   {
    "id": "840",
@@ -55859,7 +58561,40 @@
      "shape": "Mexico",
      "km2": 60
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 0.962,
+      "spread": 0.791,
+      "smallest": 0.131,
+      "underTenth": 0,
+      "underQuarter": 2,
+      "thinLand": 0.171,
+      "thinClubs": 8
+     },
+     "country": {
+      "rank": 1.487,
+      "spread": 0.847,
+      "smallest": 0.076,
+      "underTenth": 1,
+      "underQuarter": 2,
+      "thinLand": 0.14,
+      "thinClubs": 4
+     },
+     "europe": {
+      "rank": 1.017,
+      "spread": 0.874,
+      "smallest": 0.134,
+      "underTenth": 0,
+      "underQuarter": 2,
+      "thinLand": 0.142,
+      "thinClubs": 7
+     }
+    }
+   }
   },
   {
    "id": "854",
@@ -57302,7 +60037,40 @@
    },
    "arcPoints": 6226,
    "pointBudget": 14000,
-   "bytes": 116353
+   "bytes": 116353,
+   "top": {
+    "clubs": 20,
+    "pick": "cut",
+    "scores": {
+     "cut": {
+      "rank": 10.988,
+      "spread": 3.339,
+      "smallest": 0,
+      "underTenth": 15,
+      "underQuarter": 16,
+      "thinLand": 0.148,
+      "thinClubs": 0
+     },
+     "country": {
+      "rank": 11.43,
+      "spread": 3.36,
+      "smallest": 0,
+      "underTenth": 16,
+      "underQuarter": 16,
+      "thinLand": 0.07,
+      "thinClubs": 0
+     },
+     "europe": {
+      "rank": 11.014,
+      "spread": 3.425,
+      "smallest": 0,
+      "underTenth": 15,
+      "underQuarter": 15,
+      "thinLand": 0.089,
+      "thinClubs": 1
+     }
+    }
+   }
   },
   {
    "id": "860",
@@ -58047,7 +60815,42 @@
      "shape": "Kyrgyzstan",
      "km2": 23
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "860c20-02a68d76",
+    "bytes": 103653,
+    "scores": {
+     "cut": {
+      "rank": 1.867,
+      "spread": 1.197,
+      "smallest": 0.036,
+      "underTenth": 1,
+      "underQuarter": 7,
+      "thinLand": 0.17,
+      "thinClubs": 5
+     },
+     "country": {
+      "rank": 1.366,
+      "spread": 1.221,
+      "smallest": 0.114,
+      "underTenth": 0,
+      "underQuarter": 9,
+      "thinLand": 0.145,
+      "thinClubs": 7
+     },
+     "europe": {
+      "rank": 3.315,
+      "spread": 1.684,
+      "smallest": 0.002,
+      "underTenth": 3,
+      "underQuarter": 7,
+      "thinLand": 0.131,
+      "thinClubs": 6
+     }
+    }
+   }
   },
   {
    "id": "862",
@@ -59089,7 +61892,42 @@
      "shape": "Guyana",
      "km2": 40
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "862c20-bf77b5e8",
+    "bytes": 163915,
+    "scores": {
+     "cut": {
+      "rank": 2.978,
+      "spread": 1.35,
+      "smallest": 0.021,
+      "underTenth": 3,
+      "underQuarter": 5,
+      "thinLand": 0.128,
+      "thinClubs": 4
+     },
+     "country": {
+      "rank": 2.344,
+      "spread": 1.212,
+      "smallest": 0.023,
+      "underTenth": 2,
+      "underQuarter": 3,
+      "thinLand": 0.132,
+      "thinClubs": 1
+     },
+     "europe": {
+      "rank": 4.378,
+      "spread": 2.23,
+      "smallest": 0.002,
+      "underTenth": 4,
+      "underQuarter": 5,
+      "thinLand": 0.147,
+      "thinClubs": 4
+     }
+    }
+   }
   },
   {
    "id": "894",
@@ -59720,7 +62558,42 @@
      "shape": "Zimbabwe",
      "km2": 11
     }
-   ]
+   ],
+   "top": {
+    "clubs": 20,
+    "pick": "country",
+    "version": "894c20-0db50aff",
+    "bytes": 165082,
+    "scores": {
+     "cut": {
+      "rank": 4.894,
+      "spread": 1.748,
+      "smallest": 0.022,
+      "underTenth": 6,
+      "underQuarter": 10,
+      "thinLand": 0.146,
+      "thinClubs": 6
+     },
+     "country": {
+      "rank": 4.465,
+      "spread": 1.822,
+      "smallest": 0.007,
+      "underTenth": 5,
+      "underQuarter": 10,
+      "thinLand": 0.143,
+      "thinClubs": 3
+     },
+     "europe": {
+      "rank": 5.116,
+      "spread": 1.982,
+      "smallest": 0.003,
+      "underTenth": 6,
+      "underQuarter": 9,
+      "thinLand": 0.134,
+      "thinClubs": 3
+     }
+    }
+   }
   },
   {
    "id": "KOS",

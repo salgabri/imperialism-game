@@ -143,7 +143,8 @@ function mapFile(fileId, key, baseUrl, fetchImpl) {
  * sectionNames, focus, startOwners }` (see decodeDomestic); concurrent and
  * repeated calls share one request per id, and a failed load is not cached. The
  * cache is bounded (see retainDomestic), so an unretained country may load again later.
- * A country map cut to fewer clubs ('724c20', engine/clubSplit.js) loads its full map's file and is cut here.
+ * A country map cut to fewer clubs ('724c20', engine/clubSplit.js) loads its full map's file and is cut here, or its
+ * own file where the build made one ('826c20'), or is cut from that file ('826c16'): mapFileId says which.
  */
 export function loadDomestic(id, { baseUrl = '/', fetch: fetchImpl = globalThis.fetch } = {}) {
   const key = String(id);
@@ -157,13 +158,14 @@ export function loadDomestic(id, { baseUrl = '/', fetch: fetchImpl = globalThis.
     if (!ID_PATTERN.test(key)) throw new Error(`Unknown domestic country id "${key}"`);
     if (typeof fetchImpl !== 'function') throw new Error('No fetch available to load domestic maps');
     const split = parseSplitId(key);
-    const file = await mapFile(split ? split.base : key, key, baseUrl, fetchImpl);
+    const fileId = mapFileId(key);
+    const file = await mapFile(fileId, key, baseUrl, fetchImpl);
     let data = file;
-    if (split) {
-      // The full map first, so a broken file says what is wrong with it; only a country's map is cut.
-      validateDomestic(file, split.base);
+    if (fileId !== key) {
+      // The file first, so a broken one says what is wrong with it; only a country's map is cut.
+      validateDomestic(file, fileId);
       if (file.format !== 2 || file.sport != null || file.theatre != null || file.countries != null) {
-        throw new Error(`Domestic map ${key}: ${split.base} is not a country map, so it cannot be cut to ${split.clubs} clubs`);
+        throw new Error(`Domestic map ${key}: ${fileId} is not a country map, so it cannot be cut to ${split.clubs} clubs`);
       }
       data = splitDomestic(file, split.clubs, key);
     }

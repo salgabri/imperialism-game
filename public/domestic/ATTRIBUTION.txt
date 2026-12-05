@@ -15,6 +15,8 @@ Club home towns: Wikidata (CC0 1.0), GeoNames cities1000 (https://www.geonames.o
 A country with fewer than 100 clubs cuts each club's land into its share of the 100 sections, built
   around GeoNames places (cities1000, plus the country file's populated places where cities1000 has
   few) or admin units, and named after them or their most populous place.
+A country with more than 20 clubs may also have a map of its top 20 alone (<id>c20.json, "Top 20"
+  below), built the same way from the same sources.
 Section names: the boundary layers' unit names; broken or cut-off ones are replaced from GeoNames (https://www.geonames.org), CC BY 4.0
   (cities1000, or the country file for a garbled layer) or by the Natural Earth admin-1 region.
 Land the game's world map (public/countries-50m.json: world-atlas 2.0.2, ISC; Natural Earth 1:50m,
@@ -26,11 +28,13 @@ Clubs, squads and player abilities: Football Manager 26 database 26.3.0 (release
 Per country:
 
 Albania (008), 008-b83374ce: geoBoundaries ALB ADM3, 373 units
+  Top 20: 008c20-de151a66
   Source: OpenStreetMap, Wambacher (2013)
   Licence: Open Data Commons Open Database License 1.0 - Open Data Commons Open Database License 1.0
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/ALB/ADM3/geoBoundaries-ALB-ADM3_simplified.geojson
 
 Algeria (012), 012-6cad54e9: geoBoundaries DZA ADM3, 1539 units
+  Top 20: 012c20-28983068
   Source: Open Street Map (2021)
   Licence: Creative Commons Attribution-ShareAlike 2.0
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/DZA/ADM3/geoBoundaries-DZA-ADM3_simplified.geojson
@@ -43,6 +47,7 @@ Angola (024), 024-a90b2932: geoBoundaries AGO ADM3, 558 units
   Cut (the world map's Zambia 304 km², Dem. Rep. Congo 282 km², Congo 11 km²)
 
 Argentina (032), 032-2f8907aa: geoBoundaries ARG ADM2, 526 units
+  Top 20: 032c20-bef20db1
   Source: Instituto Geografico Nacional and UNHCR, OCHA ROLAC (2020)
   Licence: Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/ARG/ADM2/geoBoundaries-ARG-ADM2_simplified.geojson
@@ -50,6 +55,7 @@ Argentina (032), 032-2f8907aa: geoBoundaries ARG ADM2, 526 units
   Cut (the world map's Chile 637 km², Brazil 63 km², Paraguay 15 km²)
 
 Armenia (051), 051-90659668: geoBoundaries ARM ADM2, 40 units
+  Top 20: 051c20-f2a46000
   Source: Government of Armenia, OCHA ROCCA (2020)
   Licence: Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/ARM/ADM2/geoBoundaries-ARM-ADM2_simplified.geojson
@@ -57,6 +63,7 @@ Armenia (051), 051-90659668: geoBoundaries ARM ADM2, 40 units
   Cut (the world map's Azerbaijan 61 km²)
 
 Australia (036), 036-be18bebb: geoBoundaries AUS ADM2, 545 units
+  Top 20: 036c20-d59b51e1
   Source: Australian Bureau of Statistics (2022)
   Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/AUS/ADM2/geoBoundaries-AUS-ADM2_simplified.geojson
@@ -80,6 +87,7 @@ Bangladesh (050), 050-973c7bda: geoBoundaries BGD ADM3, 544 units
   Cut (the world map's India 543 km², Myanmar 23 km²)
 
 Belarus (112), 112-096bafb1: geoBoundaries BLR ADM2, 118 units
+  Top 20: 112c20-71e25e9c
   Source: geoBoundaries, CIESIN (2005)
   Licence: Creative Commons Attribution 3.0 License
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/BLR/ADM2/geoBoundaries-BLR-ADM2_simplified.geojson
@@ -97,6 +105,7 @@ Bolivia (068), 068-feec60ea: geoBoundaries BOL ADM3, 339 units
   Cut (the world map's Paraguay 281 km², Brazil 212 km²)
 
 Bosnia & Herz. (070), 070-4541351e: geoBoundaries BIH ADM3, 142 units
+  Top 20: 070c20-a2f4f743
   Source: Wikimedia Commons (2013)
   Licence: Public Domain
   File: https://github.com/wmgeolab/geoBoundaries/raw/f549eab/releaseData/gbOpen/BIH/ADM3/geoBoundaries-BIH-ADM3_simplified.geojson
@@ -109,6 +118,7 @@ Botswana (072), 072-409d36ad: geoBoundaries BWA ADM2, 25 units
   Cut (the world map's South Africa 47 km²)
 
 Brazil (076), 076-063967f5: geoBoundaries BRA ADM2, 5570 units
+  Top 20: 076c20-9eb2d581
   Source: Instituto Brasileiro de Geografia e Estatística (IBGE), OCHA ROLAC (2020)
   Licence: Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/BRA/ADM2/geoBoundaries-BRA-ADM2_simplified.geojson
@@ -150,6 +160,7 @@ Canada (124), 124-08fa0a78: geoBoundaries CAN ADM3, 5162 units
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/CAN/ADM3/geoBoundaries-CAN-ADM3_simplified.geojson
 
 Chile (152), 152-ed312c31: geoBoundaries CHL ADM3, 347 units
+  Top 20: 152c20-4e7ac1ae
   Source: La Biblioteca del Congreso Nacional de Chile (BCN), OCHA ROLAC (2020)
   Licence: Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/CHL/ADM3/geoBoundaries-CHL-ADM3_simplified.geojson
@@ -182,18 +193,21 @@ Costa Rica (188), 188-7c0dbfcc: geoBoundaries CRI ADM3, 476 units
   Filled from ADM2 (Coto Brus, Puntarenas, Parrita): geoBoundaries, Wikimedia Commons, CC0 1.0 Universal (CC0 1.0) Public Domain Dedication, https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/CRI/ADM2/geoBoundaries-CRI-ADM2_simplified.geojson
 
 Côte d'Ivoire (384), 384-68e6f484: geoBoundaries CIV ADM3, 510 units
+  Top 20: 384c20-b58a4cd3
   Source: Comité National de Télédétection et d'Information Géographique (CNTIG), OCHA ROWCA (2021)
   Licence: Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/CIV/ADM3/geoBoundaries-CIV-ADM3_simplified.geojson
   Cut (the world map's Ghana 89 km²)
 
 Croatia (191), 191-baf03dc9: geoBoundaries HRV ADM2, 560 units
+  Top 20: 191c20-54c7050c
   Source: Open Street Map, geoBoundaries (2021)
   Licence: Creative Commons Attribution-ShareAlike 2.0
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/HRV/ADM2/geoBoundaries-HRV-ADM2_simplified.geojson
   Cut (the world map's Bosnia and Herz. 57 km²)
 
 Cyprus (196), 196-7405a8e3: geoBoundaries CYP ADM2, 423 units
+  Top 20: 196c20-ef24af8e
   Source: Wikipedia, Cyprus Department of Land Registry and Geometry (2009)
   Licence: Creative Commons Attribution-ShareAlike 3.0 Unported
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/CYP/ADM2/geoBoundaries-CYP-ADM2_simplified.geojson
@@ -205,6 +219,7 @@ Czechia (203), 203-a7a83d63: geoBoundaries CZE ADM3, 6257 units
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/CZE/ADM3/geoBoundaries-CZE-ADM3_simplified.geojson
 
 Denmark (208), 208-1326607e: geoBoundaries DNK ADM2, 101 units
+  Top 20: 208c20-2ff69356
   Source: geoBoundaries, Wikimedia Commons (2018)
   Licence: Public Domain
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/DNK/ADM2/geoBoundaries-DNK-ADM2_simplified.geojson
@@ -222,12 +237,14 @@ DR Congo (180), 180-96ff4419: geoBoundaries COD ADM2, 189 units
   Cut (the world map's Zambia 1,011 km², Tanzania 706 km², Central African Rep. 413 km², S. Sudan 292 km², Uganda 291 km², Angola 266 km², Congo 174 km², Rwanda 38 km²)
 
 Ecuador (218), 218-855cd81c: geoBoundaries ECU ADM2, 224 units
+  Top 20: 218c20-39ff7b16
   Source: INEC - Instituto Nacional de Estadística y Censos, OCHA ROLAC (2019)
   Licence: Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/ECU/ADM2/geoBoundaries-ECU-ADM2_simplified.geojson
   Cut (the world map's Peru 134 km², Colombia 117 km²)
 
 Egypt (818), 818-6176355d: geoBoundaries EGY ADM2, 367 units
+  Top 20: 818c20-1f9b5638
   Source: OCHA ROMENA/HDX, Central Agency for Public Mobilization and Statistics (CAPMAS) (2020)
   Licence: Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/EGY/ADM2/geoBoundaries-EGY-ADM2_simplified.geojson
@@ -241,6 +258,7 @@ El Salvador (222), 222-f84b0087: geoBoundaries SLV ADM2, 273 units
   Cut (the world map's Honduras 28 km²)
 
 England (826), 826-c9704111: ONS GBR LAD 2019, 317 units
+  Top 20: 826c20-5f51c16f
   Source: Office for National Statistics, Local Authority Districts (December 2019) Boundaries UK GCB (2019)
   Licence: Open Government Licence v3.0 (Source: Office for National Statistics licensed under the Open Government Licence v.3.0; contains OS data © Crown copyright and database right 2019)
   File: https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_December_2019_GCB_UK_2022/FeatureServer/0/query?where=1%3D1&outFields=lad19cd,lad19nm&outSR=4326&f=geojson
@@ -274,6 +292,7 @@ Finland (246), 246-14efa5a6: geoBoundaries FIN ADM3, 312 units
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/FIN/ADM3/geoBoundaries-FIN-ADM3_simplified.geojson
 
 France (250), 250-14fa0734: geoBoundaries FRA ADM3, 320 units
+  Top 20: 250c20-4b2376b1
   Source: Institut national de l'information géographique et forestière (IGN-F) (2022)
   Licence: Etalab Open License 2.0
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/FRA/ADM3/geoBoundaries-FRA-ADM3_simplified.geojson
@@ -304,6 +323,7 @@ Ghana (288), 288-e4d63c88: geoBoundaries GHA ADM2, 260 units
   Cut (the world map's Togo 88 km²)
 
 Greece (300), 300-1ab88014: geoBoundaries GRC ADM3, 331 units
+  Top 20: 300c20-32d21f55
   Source: geoBoundaries, Wikimedia Commons (2010)
   Licence: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication - source 2 and 3-Creative Commons Attribution 3.0 License
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/GRC/ADM3/geoBoundaries-GRC-ADM3_simplified.geojson
@@ -322,11 +342,13 @@ Honduras (340), 340-9c49bf10: geoBoundaries HND ADM2, 299 units
   Filled from ADM1 (Valle): OpenStreetMap, Wambacher, Open Data Commons Open Database License 1.0, https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/HND/ADM1/geoBoundaries-HND-ADM1_simplified.geojson
 
 Hungary (348), 348-3b7d6ab8: geoBoundaries HUN ADM3, 3357 units
+  Top 20: 348c20-a4892670
   Source: OpenStreetMap, Wambacher (2017)
   Licence: Open Data Commons Open Database License 1.0 - Open Data Commons Open Database License 1.0
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/HUN/ADM3/geoBoundaries-HUN-ADM3_simplified.geojson
 
 Iceland (352), 352-0a35b023: geoBoundaries ISL ADM2, 74 units
+  Top 20: 352c20-d7d42daa
   Source: National Land Survey of Iceland (2016)
   Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/ISL/ADM2/geoBoundaries-ISL-ADM2_simplified.geojson
@@ -357,28 +379,33 @@ Iraq (368), 368-fe8fa508: geoBoundaries IRQ ADM2, 101 units
   Cut (the world map's Iran 313 km², Turkey 48 km²)
 
 Ireland (372), 372-34f2927e: geoBoundaries IRL ADM2, 166 units
+  Top 20: 372c20-b3a670fa
   Source: Ordce Survey Ireland (2015)
   Licence: Creative Commons Attribution 4.0 (CC BY 4.0)
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/IRL/ADM2/geoBoundaries-IRL-ADM2_simplified.geojson
 
 Israel (376), 376-35156ec4: geoBoundaries ISR ADM2, 15 units
+  Top 20: 376c20-132e96d4
   Source: geoBoundaries, Wikimedia Commons (2021)
   Licence: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/ISR/ADM2/geoBoundaries-ISR-ADM2_simplified.geojson
   Cut (the world map's Palestine 60 km²)
 
 Italy (380), 380-6446f640: geoBoundaries ITA ADM4, 7901 units
+  Top 20: 380c20-96b24803
   Source: ISTAT, National Institute of Statistics (2023)
   Licence: Creative Commons Attribution 3.0 License
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/ITA/ADM4/geoBoundaries-ITA-ADM4_simplified.geojson
 
 Jamaica (388), 388-d65ce88d: geoBoundaries JAM ADM2, 828 units
+  Top 20: 388c20-46144989
   Source: Justin Meyers, Planning Office of Jamaica (2017)
   Licence: Open Data Commons Open Database License 1.0 - Open Data Commons
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/JAM/ADM2/geoBoundaries-JAM-ADM2_simplified.geojson
   Filled from ADM1 (Saint Catherine): OpenStreetMap, Wambacher, Creative Commons Attribution-ShareAlike 2.0, https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/JAM/ADM1/geoBoundaries-JAM-ADM1_simplified.geojson
 
 Japan (392), 392-bd75ce99: geoBoundaries JPN ADM2, 1742 units
+  Top 20: 392c20-df252515
   Source: OpenStreetMap, Wambacher (2017)
   Licence: Creative Commons Attribution-ShareAlike 2.0
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/JPN/ADM2/geoBoundaries-JPN-ADM2_simplified.geojson
@@ -430,11 +457,13 @@ Latvia (428), 428-67248732: geoBoundaries LVA ADM2, 589 units
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/LVA/ADM2/geoBoundaries-LVA-ADM2_simplified.geojson
 
 Lebanon (422), 422-55d3778b: geoBoundaries LBN ADM2, 26 units
+  Top 20: 422c20-2b069f12
   Source: geoBoundaries, Wikipedia (2021)
   Licence: Public Domain - We also attribute credit to Wikimedia Commons user Rarelibra
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/LBN/ADM2/geoBoundaries-LBN-ADM2_simplified.geojson
 
 Libya (434), 434-fd91ef3f: geoBoundaries LBY ADM1, 22 units
+  Top 20: 434c20-ebe9ae9a
   Source: Natural Earth (2021)
   Licence: Public Domain
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/LBY/ADM1/geoBoundaries-LBY-ADM1_simplified.geojson
@@ -450,6 +479,7 @@ Luxembourg (442), 442-5dbeabc5: geoBoundaries LUX ADM2, 105 units
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/LUX/ADM2/geoBoundaries-LUX-ADM2_simplified.geojson
 
 Malaysia (458), 458-efca2281: geoBoundaries MYS ADM2, 162 units
+  Top 20: 458c20-e5c01a0f
   Source: geoBoundaries, citypopulation.de (2020)
   Licence: Creative Commons Attribution 3.0 License
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/MYS/ADM2/geoBoundaries-MYS-ADM2_simplified.geojson
@@ -492,11 +522,13 @@ Myanmar (104), 104-854f893b: geoBoundaries MMR ADM3, 330 units
   Cut (the world map's China 220 km², Thailand 186 km², Bangladesh 24 km², India 16 km²)
 
 N. Macedonia (807), 807-305e63e5: geoBoundaries MKD ADM2, 84 units
+  Top 20: 807c20-a55accdd
   Source: EuroGeographics, Regional IM Working Group - Europe (2016)
   Licence: Creative Commons Attribution 4.0 International (CC BY 4.0) - Noted in metadata tab
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/MKD/ADM2/geoBoundaries-MKD-ADM2_simplified.geojson
 
 Netherlands (528), 528-255f7711: geoBoundaries NLD ADM2, 344 units
+  Top 20: 528c20-3267d261
   Source: National Georegister (2022)
   Licence: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/NLD/ADM2/geoBoundaries-NLD-ADM2_simplified.geojson
@@ -507,6 +539,7 @@ New Caledonia (540), 540-8e6d51dd: Natural Earth NCL admin-1, 3 units
   File: https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_1_states_provinces.geojson
 
 New Zealand (554), 554-345ddaa0: geoBoundaries NZL ADM3, 245 units
+  Top 20: 554c20-3e885611
   Source: NZ Stats (2017)
   Licence: Creative Commons Attribution 4.0 International (CC BY 4.0) - Creative Commons Attribution 4.0
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/NZL/ADM3/geoBoundaries-NZL-ADM3_simplified.geojson
@@ -528,6 +561,7 @@ North Korea (408), 408-e26cce4f: geoBoundaries PRK ADM2, 179 units
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/PRK/ADM2/geoBoundaries-PRK-ADM2_simplified.geojson
 
 Norway (578), 578-d76223d7: geoBoundaries NOR ADM2, 431 units
+  Top 20: 578c20-4ca37eea
   Source: Geonorge, Mapping Authority of Norway (2013)
   Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/NOR/ADM2/geoBoundaries-NOR-ADM2_simplified.geojson
@@ -555,6 +589,7 @@ Paraguay (600), 600-29ec1bf7: geoBoundaries PRY ADM2, 247 units
   File: https://github.com/wmgeolab/geoBoundaries/raw/f549eab/releaseData/gbOpen/PRY/ADM2/geoBoundaries-PRY-ADM2_simplified.geojson
 
 Peru (604), 604-fca464bc: geoBoundaries PER ADM2, 197 units
+  Top 20: 604c20-374504ce
   Source: Instituto Geográfico Nacional - IGN, OCHA ROLAC (2020)
   Licence: Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/PER/ADM2/geoBoundaries-PER-ADM2_simplified.geojson
@@ -562,6 +597,7 @@ Peru (604), 604-fca464bc: geoBoundaries PER ADM2, 197 units
   Cut (the world map's Bolivia 1,045 km², Brazil 149 km², Colombia 148 km², Chile 45 km², Ecuador 40 km²)
 
 Poland (616), 616-45ef38d7: geoBoundaries POL ADM2, 380 units
+  Top 20: 616c20-27e7e417
   Source: Geoboundaries, OpenStreetMap (2017)
   Licence: Open Data Commons Open Database License 1.0 - Open Data Commons Open Database License 1.0
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/POL/ADM2/geoBoundaries-POL-ADM2_simplified.geojson
@@ -579,6 +615,7 @@ Qatar (634), 634-d3d1c792: geoBoundaries QAT ADM2, 79 units
   Cut (the world map's Saudi Arabia 241 km²)
 
 Romania (642), 642-a77b0fad: geoBoundaries ROU ADM2, 3236 units
+  Top 20: 642c20-159926d1
   Source: Agentia Nationala de Cadastru si Publicitate Imobiliara (2016)
   Licence: Creative Commons Attribution 4.0 International (CC BY 4.0) - License on source page. Additional information in linked PDF.
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/ROU/ADM2/geoBoundaries-ROU-ADM2_simplified.geojson
@@ -586,6 +623,7 @@ Romania (642), 642-a77b0fad: geoBoundaries ROU ADM2, 3236 units
   Cut (the world map's Bulgaria 414 km², Serbia 41 km²)
 
 Russia (643), 643-c483e534: geoBoundaries RUS ADM2, 2330 units
+  Top 20: 643c20-23899d73
   Source: OpenStreetMap, Wambacher (2017)
   Licence: Open Data Commons Open Database License 1.0
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/RUS/ADM2/geoBoundaries-RUS-ADM2_simplified.geojson
@@ -611,6 +649,7 @@ Senegal (686), 686-d6baa981: geoBoundaries SEN ADM3, 121 units
   Cut (the world map's Gambia 25 km², Mali 21 km², Guinea-Bissau 12 km²)
 
 Serbia (688), 688-20ec0620: geoBoundaries SRB ADM2, 145 units
+  Top 20: 688c20-ab8c9996
   Source: OpenStreetMap, Wambacher (2017)
   Licence: Open Data Commons Open Database License 1.0 - Open Data Commons Open Database License 1.0
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/SRB/ADM2/geoBoundaries-SRB-ADM2_simplified.geojson
@@ -622,6 +661,7 @@ Slovakia (703), 703-0a3ba972: geoBoundaries SVK ADM3, 2927 units
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/SVK/ADM3/geoBoundaries-SVK-ADM3_simplified.geojson
 
 Slovenia (705), 705-a785ff41: geoBoundaries SVN ADM2, 212 units
+  Top 20: 705c20-a28c24ff
   Source: OpenStreetMap, Wambacher (2017)
   Licence: Open Data Commons Open Database License 1.0 - Open Data Commons Open Database License 1.0
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/SVN/ADM2/geoBoundaries-SVN-ADM2_simplified.geojson
@@ -633,6 +673,7 @@ South Africa (710), 710-12276cdb: geoBoundaries ZAF ADM3, 213 units
   Cut (the world map's Mozambique 52 km², Namibia 16 km², Lesotho 4 km²)
 
 South Korea (410), 410-7d1c59f6: geoBoundaries KOR ADM2, 229 units
+  Top 20: 410c20-8878c0bd
   Source: geoBoundaries, citypopulation.de (2020)
   Licence: Creative Commons Attribution 3.0 License
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/KOR/ADM2/geoBoundaries-KOR-ADM2_simplified.geojson
@@ -640,11 +681,13 @@ South Korea (410), 410-7d1c59f6: geoBoundaries KOR ADM2, 229 units
   Cut (the world map's North Korea 89 km²)
 
 Spain (724), 724-0a313038: geoBoundaries ESP ADM3, 8205 units
+  Top 20: 724c20-0cc05cf5
   Source: Open Data ESRI, IGN Central Registry of Cartography Area (2018)
   Licence: Creative Commons Attribution 4.0 International (CC BY 4.0) - Found on the Instituto Geográfico Nacional website from ESRI
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/ESP/ADM3/geoBoundaries-ESP-ADM3_simplified.geojson
 
 Sweden (752), 752-43cec526: geoBoundaries SWE ADM2, 296 units
+  Top 20: 752c20-21b02227
   Source: geoBoundaries, Wikimedia Commons (2017)
   Licence: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication - license of second source is Public Domain
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/SWE/ADM2/geoBoundaries-SWE-ADM2_simplified.geojson
@@ -652,6 +695,7 @@ Sweden (752), 752-43cec526: geoBoundaries SWE ADM2, 296 units
   Cut (the world map's Norway 29 km²)
 
 Switzerland (756), 756-f0e563e1: geoBoundaries CHE ADM3, 2262 units
+  Top 20: 756c20-72fd8c31
   Source: Federal Office of Topography swisstopo (2022)
   Licence: Federal Office of Topography swisstopo License
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/CHE/ADM3/geoBoundaries-CHE-ADM3_simplified.geojson
@@ -670,12 +714,14 @@ Tajikistan (762), 762-445329e0: geoBoundaries TJK ADM2, 58 units
   Cut (the world map's Kyrgyzstan 93 km², Uzbekistan 79 km²)
 
 Tanzania (834), 834-1bab80e7: geoBoundaries TZA ADM3, 3645 units
+  Top 20: 834c20-8ccce78a
   Source: OpenStreetMap (2015)
   Licence: Open Data Commons Open Database License 1.0
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/TZA/ADM3/geoBoundaries-TZA-ADM3_simplified.geojson
   Filled from ADM2 (Mafia): Tanzania National Bureau of Statistics / UN OCHA ROSA, OCHA ROSA, Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO), https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/TZA/ADM2/geoBoundaries-TZA-ADM2_simplified.geojson
 
 Thailand (764), 764-14434c96: geoBoundaries THA ADM2, 928 units
+  Top 20: 764c20-7bd746b3
   Source: Royal Thai Survey Department, OCHA ROAP (2019)
   Licence: Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/THA/ADM2/geoBoundaries-THA-ADM2_simplified.geojson
@@ -693,12 +739,14 @@ Trinidad & Tobago (780), 780-9e6b45f7: geoBoundaries TTO ADM1, 14 units
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/TTO/ADM1/geoBoundaries-TTO-ADM1_simplified.geojson
 
 Tunisia (788), 788-4c5fb556: geoBoundaries TUN ADM2, 264 units
+  Top 20: 788c20-561a4c83
   Source: OpenStreetMap, Wambacher (2017)
   Licence: Open Data Commons Open Database License 1.0 - Open Data Commons Open Database License 1.0
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/TUN/ADM2/geoBoundaries-TUN-ADM2_simplified.geojson
   Cut (the world map's Libya 237 km²)
 
 Turkey (792), 792-972c3a23: geoBoundaries TUR ADM2, 975 units
+  Top 20: 792c20-fb18fccd
   Source: OpenStreetMap, OSM Boundaries (2021)
   Licence: Open Data Commons Open Database License 1.0
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/TUR/ADM2/geoBoundaries-TUR-ADM2_simplified.geojson
@@ -735,6 +783,7 @@ Uruguay (858), 858-36e26cbd: geoBoundaries URY ADM1, 19 units
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/URY/ADM1/geoBoundaries-URY-ADM1_simplified.geojson
 
 Uzbekistan (860), 860-75f17361: geoBoundaries UZB ADM2, 199 units
+  Top 20: 860c20-02a68d76
   Source: OCHA ROCCA (2020)
   Licence: Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/UZB/ADM2/geoBoundaries-UZB-ADM2_simplified.geojson
@@ -747,6 +796,7 @@ Vanuatu (548), 548-004ed871: geoBoundaries VUT ADM2, 67 units
   Filled from ADM1 (Sanma, Torba): OpenStreetMap, Wambacher, Open Data Commons Open Database License 1.0, https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/VUT/ADM1/geoBoundaries-VUT-ADM1_simplified.geojson
 
 Venezuela (862), 862-16c28e46: geoBoundaries VEN ADM1, 25 units
+  Top 20: 862c20-bf77b5e8
   Source: OCHA Venezuela, Instituto Nacional de Estadística (2020)
   Licence: Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/VEN/ADM1/geoBoundaries-VEN-ADM1_simplified.geojson
@@ -760,12 +810,14 @@ Vietnam (704), 704-4da3e9a3: geoBoundaries VNM ADM2, 713 units
   Cut (the world map's China 266 km², Laos 69 km²)
 
 Zambia (894), 894-8534ef8a: geoBoundaries ZMB ADM2, 116 units
+  Top 20: 894c20-0db50aff
   Source: GRID3, Office of the Surveyor General (2020)
   Licence: Creative Commons Attribution 4.0 (CC BY 4.0)
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/ZMB/ADM2/geoBoundaries-ZMB-ADM2_simplified.geojson
   Cut (the world map's Dem. Rep. Congo 63 km², Malawi 34 km², Tanzania 19 km², Zimbabwe 11 km²)
 
 Zimbabwe (716), 716-ffe13a37: geoBoundaries ZWE ADM3, 1958 units
+  Top 20: 716c20-12764053
   Source: OCHA ROSEA, Zimbabwe National Statistics Agency (2020)
   Licence: Creative Commons Attribution 3.0 Intergovernmental Organisations (CC BY 3.0 IGO)
   File: https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/ZWE/ADM3/geoBoundaries-ZWE-ADM3_simplified.geojson

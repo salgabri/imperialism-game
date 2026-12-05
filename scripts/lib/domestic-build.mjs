@@ -7,6 +7,7 @@ import { feature, neighbors } from 'topojson-client';
 import { buildClub, selectLineup } from '../../src/data/teams.js';
 import { expandFmTuple, FM_CONVERSION, FM_ORIGIN } from '../../src/data/fmPlayers.js';
 import { decodeDomestic, DOMESTIC_FORMAT, DOMESTIC_SECTIONS } from '../../src/engine/domestic.js';
+import { splitMapId } from '../../src/engine/clubSplit.js';
 import { colourSections, contentHash, serialize } from './domestic-output.mjs';
 import { createNamer, sameName } from './domestic-boundaries.mjs';
 import {
@@ -214,16 +215,24 @@ const fixed = (v, digits = 1) => Number(v.toFixed(digits));
  * year, player kind and source block, and its expandSetPlayer) has an id of its own (`id`, "826y2011") over its country's
  * boundaries (`snapshot.nation.id`), and its clubs carry the season's ids, leagues and squads (`id`, `league`, the
  * season's tuples) and, where today's map has the same club, `twin`, its id there.
+ *
+ * A map of today's top clubs (`top`: `{ clubs, fan }`, scripts/build-domestic.mjs) holds the first `clubs` of the
+ * snapshot's, built again for them alone under the id of the country map cut to that many ("826c20",
+ * src/engine/clubSplit.js): it names its full map (`base`) and that map's number of clubs (`baseClubs`), and its clubs
+ * keep their ids there. `fan` is how clubs crowded into one city share it (partitionCountry: 'cut', wedges about the
+ * city, as on every full country map, or 'units', its units shared out whole, as on the Europe maps).
  */
-export async function buildCountry(id, snapshot, source, season = null) {
+export async function buildCountry(id, snapshot, source, season = null, top = null) {
   const t0 = Date.now();
-  const clubs = snapshot.clubs;
+  const clubs = top ? snapshot.clubs.slice(0, top.clubs) : snapshot.clubs;
   const n = clubs.length;
   const S = DOMESTIC_SECTIONS;
-  if (n < 2 || n > S) throw new Error(`${id}: ${n} clubs; a map needs 2 to ${S}`);
+  const mapId = top ? splitMapId(id, top.clubs) : id;
+  if (n < 2 || n > S) throw new Error(`${mapId}: ${n} clubs; a map needs 2 to ${S}`);
+  if (top && (season || n !== top.clubs || n >= snapshot.clubs.length)) throw new Error(`${mapId}: a map of top clubs is today's, of fewer clubs than its full map`);
   // On the world map of the season's year: an earlier season's Ukraine holds Crimea (src/engine/historicMap.js).
   const picked = await source.unitsFor(snapshot.nation.id ?? id, S, season?.year ?? null);
-  log(`${id} ${snapshot.nation.name}: ${n} clubs, ${picked.provider} ${picked.iso3} ${picked.level} (${picked.units.length} units)`);
+  log(`${mapId} ${snapshot.nation.name}: ${n} clubs, ${picked.provider} ${picked.iso3} ${picked.level} (${picked.units.length} units)`);
 
   // GeoNames places: names for broken unit names, and homes for clubs without one.
   const { country: a2, admin1 } = snapshot.nation.geonames || {};
@@ -244,12 +253,13 @@ export async function buildCountry(id, snapshot, source, season = null) {
     const known = new Set(extraPlaces.map(p => p.id));
     // An earlier season's map has fewer clubs than today's of the same country, so more sections no club starts on: where
     // the GeoNames country file was never cached (download.geonames.org's robots.txt forbids fetching it), they grow
-    // around cities1000's places, admin-unit centres and land samples instead. Today's maps need the file.
+    // around cities1000's places, admin-unit centres and land samples instead. Today's full maps need the file; a map of
+    // today's top clubs does without it, as a season's does (Saudi Arabia's and Uzbekistan's top 20).
     let full = null;
     try {
       full = await source.places(a2, { full: true });
     } catch (error) {
-      if (!season) throw error;
+      if (!season && !top) throw error;
       log(`  no GeoNames country file ${a2}: extra sections at cities1000 places, unit centres and land samples`);
     }
     if (full) extraPlaces = [...extraPlaces, ...inScope(full).filter(p => VILLAGE_CODES.test(p.code) && !known.has(p.id))];
@@ -264,7 +274,7 @@ export async function buildCountry(id, snapshot, source, season = null) {
   const {
     shift, units, adjacency, topo: unitTopo, homes, homeOf, located, placed, extras, moved, fans, dropped, splits, sourceUnits, sourceAreaKm2,
     maxGapKm, owner: seedOf, seedUnit, seedPoint, junctions,
-  } = partitionCountry(sourceList, rawHomes, { places: inScope(cities), extraPlaces, sections: S, log, balance: BALANCE });
+  } = partitionCountry(sourceList, rawHomes, { places: inScope(cities), extraPlaces, sections: S, log, balance: BALANCE, ...(top ? { fan: top.fan } : {}) });
   const isLocated = i => Boolean(homeOf[i] && !placed[i]);
 
   // Club groups: seed k < n is club k's home section, an extra seed's section joins the
@@ -298,7 +308,7 @@ export async function buildCountry(id, snapshot, source, season = null) {
   const lat0 = fixed(round((mainBox[1] + mainBox[3]) / 2));
   const projection = { lon0: Object.is(lon0, -0) ? 0 : lon0, lat0: Object.is(lat0, -0) ? 0 : lat0 };
 
-  const ids = order.map((_, p) => `${id}-${String(p + 1).padStart(3, '0')}`);
+  const ids = order.map((_, p) => `${mapId}-${String(p + 1).padStart(3, '0')}`);
   // The places in each section built around an admin unit (most populous, then nearest its
   // start first), to name it after one.
   const towns = [];
@@ -342,7 +352,7 @@ export async function buildCountry(id, snapshot, source, season = null) {
   // the season file credits them.
   const meta = {
     format: DOMESTIC_FORMAT,
-    id,
+    id: mapId,
     name: snapshot.nation.name,
     ...(season ? { country: snapshot.nation.id, season: season.id, year: season.year, kind: season.kind } : {}),
     version: '',
@@ -353,6 +363,7 @@ export async function buildCountry(id, snapshot, source, season = null) {
       provider: 'EFEM.club', game: 'Football Manager 26', edition: 'FM 26', version: snapshot.source.version,
       snapshotDate: DATABASE_DATE, rawScale: 100, conversion: FM_CONVERSION, origin: FM_ORIGIN,
     },
+    ...(top ? { base: id, baseClubs: snapshot.clubs.length } : {}),
   };
   const taken = new Set();
   const rows = clubs.map((c, i) => {
@@ -392,7 +403,7 @@ export async function buildCountry(id, snapshot, source, season = null) {
       const colours = colourSections(clubAdj.map(s => [...s].sort((a, b) => a - b)), { crowdedFirst: true });
       rows.forEach((row, i) => { row.col = colours[i]; });
       doc = { ...meta, topology: qtopo, clubs: rows };
-      doc.version = `${id}-${contentHash(doc)}`;
+      doc.version = `${mapId}-${contentHash(doc)}`;
       text = serialize(doc);
       if (Buffer.byteLength(text) <= MAX_BYTES || target < 4000) break;
       target = Math.floor(target * 0.85);
@@ -407,23 +418,23 @@ export async function buildCountry(id, snapshot, source, season = null) {
     if (!astray.length || round === GUARD_ROUNDS) break;
     for (const { i } of astray) guarded.set(i, (guarded.get(i) ?? GUARD_KM / 2.5) * 2.5);
   }
-  if (astray.length) throw new Error(`${id}: grounds outside their club's land: ${astray.map(a => a.text).join('; ')}`);
+  if (astray.length) throw new Error(`${mapId}: grounds outside their club's land: ${astray.map(a => a.text).join('; ')}`);
 
   // Verify with the game's own loader and gather the audit numbers.
-  const decoded = decodeDomestic(JSON.parse(text), id);
+  const decoded = decodeDomestic(JSON.parse(text), mapId);
   const sectionPolys = qtopo.objects.sections.geometries.map(g => geomPolys(qtopo, g));
   const sectionAreas = sectionPolys.map(polysAreaKm2);
   const totalArea = sectionAreas.reduce((s, a) => s + a, 0);
   for (const g of qtopo.objects.sections.geometries) {
     const p = decoded.geo.paths[g.id];
-    if (!p || !Number.isFinite(p.cx) || !Number.isFinite(p.cy) || !(p.area > 0)) throw new Error(`${id}: section ${g.id} does not decode to a finite, non-empty shape`);
+    if (!p || !Number.isFinite(p.cx) || !Number.isFinite(p.cy) || !(p.area > 0)) throw new Error(`${mapId}: section ${g.id} does not decode to a finite, non-empty shape`);
   }
   // The game routes a section's attacks from a point inside the land it paints, rounded to a tenth at the opening fit
   // (src/engine/geo.js; scripts/domestic-routing.test.mjs holds today's maps to it): a crumb the rounding loses has none.
   const unanchored = qtopo.objects.sections.geometries.map(g => g.id).filter(sid => !insidePainted(decoded.geo.paths[sid]));
   if (unanchored.length) log(`  sections with no point inside their painted land: ${unanchored.join(', ')}`);
   const areaDiff = (totalArea - sourceAreaKm2) / sourceAreaKm2;
-  if (Math.abs(areaDiff) > 0.02) throw new Error(`${id}: section area ${Math.round(totalArea)} km² differs from the source ${Math.round(sourceAreaKm2)} km² by ${(areaDiff * 100).toFixed(2)}%`);
+  if (Math.abs(areaDiff) > 0.02) throw new Error(`${mapId}: section area ${Math.round(totalArea)} km² differs from the source ${Math.round(sourceAreaKm2)} km² by ${(areaDiff * 100).toFixed(2)}%`);
   const inSection = [], displacement = [], displaced = [];
   clubs.forEach((c, i) => {
     if (!isLocated(i)) return;
@@ -436,7 +447,7 @@ export async function buildCountry(id, snapshot, source, season = null) {
   const groupAreas = groupOf.map(list => list.reduce((s, p) => s + sectionAreas[p], 0));
   const landSplit = splitOnLand(qtopo.objects.sections.geometries, clubAt).map(c => clubs[c].name);
   const audit = {
-    id, name: snapshot.nation.name, provider: picked.provider, iso3: picked.iso3, level: picked.level,
+    id: mapId, name: snapshot.nation.name, provider: picked.provider, iso3: picked.iso3, level: picked.level,
     units: sourceUnits, parts: units.length, droppedUnits: dropped, maxGapKm: fixed(maxGapKm),
     splits: splits.map(({ source, ...split }) => ({ ...split, unit: namer.name(sourceList.find(u => String(u.id) === source) ?? { id: source, name: split.unit, polys: [] }) })),
     clubs: n, located: clubs.filter((_, i) => isLocated(i)).length, snapped: located.filter(l => l.status === 'snapped').length,
@@ -479,7 +490,12 @@ export async function buildCountry(id, snapshot, source, season = null) {
     text, audit,
     index: season
       ? { id, country: snapshot.nation.id, season: season.id, clubs: n, version: doc.version }
+      : top ? { id: mapId, base: id, clubs: n, version: doc.version }
       : { id, name: doc.name, clubs: n, sections: S, version: doc.version, level: picked.level, top: strongest },
+    // What the build logs but lets through, as the tests hold every shipped map to it: a club's land in two pieces on one
+    // landmass, a section with no point inside the land it paints.
+    problems: [...landSplit.map(name => `${name}'s land is in two pieces on one landmass`),
+      ...unanchored.map(sid => `section ${sid} has no point inside its painted land`)],
   };
 }
 

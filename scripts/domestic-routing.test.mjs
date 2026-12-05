@@ -16,10 +16,14 @@ import { pickTarget, FOREIGN_TRANSIT_LABEL } from '../src/engine/campaign.js';
 import { createDuelDraw } from '../src/engine/duelDraw.js';
 import { createAttackRouteIndex, firstForeignLand, OBSTACLE_PREFIX } from '../src/engine/attackRoutes.js';
 import { FM_CONVERSION } from '../src/data/fmPlayers.js';
+import { splitMapId } from '../src/engine/clubSplit.js';
 
 const read = file => JSON.parse(readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8'));
 const load = id => decodeDomestic(read(`domestic/${id}.json`), id);
 const atlas = read('countries-50m.json');
+// Today's maps, and the maps of their top clubs where the build made one (scripts/build-domestic.mjs).
+const SHIPPED = [...DOMESTIC, ...DOMESTIC.filter(item => item.builtCut)
+  .map(item => ({ ...item, id: splitMapId(item.id, item.builtCut), name: `${item.name} top ${item.builtCut}`, clubs: item.builtCut }))];
 
 /** Independent even-odd oracle over painted rings. */
 function inside([px, py], rings) {
@@ -47,7 +51,7 @@ const routeLength = points => points.slice(1).reduce((sum, point, i) => sum + Ma
 
 test('every shipped section routes from an anchor well inside its own painted land', () => {
   let anchors = 0, atHome = 0, pulled = 0;
-  for (const item of DOMESTIC) {
+  for (const item of SHIPPED) {
     const { geo, clubs } = load(item.id);
     const entries = Object.entries(geo.paths);
     const homeOf = new Map(clubs.map(club => [club.homeSection, club]));
@@ -71,13 +75,13 @@ test('every shipped section routes from an anchor well inside its own painted la
       else if (club.homePoint && geo.capitals[id]?.[0] === club.homePoint[0] && geo.capitals[id]?.[1] === club.homePoint[1]) atHome++;
     }
   }
-  assert.equal(anchors, DOMESTIC.reduce((n, item) => n + (item.sections ?? item.clubs), 0), 'every indexed section is checked');
+  assert.equal(anchors, SHIPPED.reduce((n, item) => n + (item.sections ?? item.clubs), 0), 'every indexed section is checked');
   // Many clubs still attack from their home town; the rest moved inward.
   assert.ok(atHome > (atHome + pulled) * 0.4 && pulled > 0, `${atHome} at home, ${pulled} pulled inward`);
 });
 
 test('at kickoff no club with land neighbours is left with only sea routes, and arrows clear the attacker\'s land', () => {
-  for (const item of DOMESTIC) {
+  for (const item of SHIPPED) {
     const country = load(item.id), { geo } = country;
     const own = kickoff(country);
     const routeIndex = createAttackRouteIndex(geo.paths);

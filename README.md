@@ -1400,11 +1400,17 @@ the map's own order. The game works that map out when it loads, from the same fi
 (`src/engine/clubSplit.js`): each club keeps the land it starts on in the full map
 and takes a share of the land of the clubs left out, nearest first, balanced by land
 as the build balances it, each club's land in one piece. The 100 sections are only
-regrouped, so a club starts on as many as its land takes (Spain at 20: Sevilla 11,
-Atlético 3), and a club the full map squeezed into a city wedge can stay small. The
-number stays when the country or the season changes, each map taking as many clubs as
-it has; a save or challenge link names the cut map, such as `domestic:724c20` (Spain,
-20 clubs). Design notes: [Choosing the number of clubs](docs/design/domestic-campaigns.md#choosing-the-number-of-clubs).
+regrouped, so a club starts on as many as its land takes, and a club the full map
+squeezed into a city wedge can stay small. So where it shares the land better, a
+country's top 20 have a map drawn for them alone (`public/domestic/<id>c20.json`,
+50 of the 84 countries with more than 20 clubs): a game of 20 of its clubs plays on
+that map, and a game of fewer on a cut of it. England at 20, for one: Chelsea starts
+with about 2,700 km² instead of 21.
+The number stays when the country or the season changes, each map taking as many
+clubs as it has; a save or challenge link names the cut map, such as
+`domestic:724c20` (Spain, 20 clubs). Design notes: [Choosing the number of
+clubs](docs/design/domestic-campaigns.md#choosing-the-number-of-clubs) and [Maps of
+the top 20](docs/design/domestic-campaigns.md#maps-of-the-top-20).
 
 In the v4 interface, choosing **Clubs** in setup step 1 adds the **One country ·
 top clubs** dropdown below Europe's two theatres (football only). Picking a country shows a

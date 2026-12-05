@@ -541,13 +541,24 @@ export function domesticDescription(entry) {
     return `${leaders} the ${leagueClubs} fighting over ${land}, each starting with only its ${entry.venue || 'arena'}'s ${place}. `
       + `A state with several ${noun} is divided between them; one with none stays empty.`;
   }
-  // A country map cut to fewer clubs (src/engine/clubSplit.js): its land shared out again, so the sections per club vary.
+  const fewer = Math.floor(sections / clubs), more = Math.ceil(sections / clubs);
+  const share = sections === clubs ? '' : `; each club starts with ${fewer === more ? fewer : `${fewer} or ${more}`} of them`;
+  // A country map cut to fewer clubs (src/engine/clubSplit.js): its land shared out again, so the sections per club
+  // vary. Where the build drew a map for the country's top clubs alone (`builtCut`, scripts/build-domestic.mjs), that
+  // many play on it, sharing the sections as on a full map, and fewer on a cut of it.
+  if (entry.cut && entry.builtCut === clubs) {
+    return `${leaders} the top ${clubs} of ${entry.name}'s ${entry.baseClubs} clubs fighting over its ${sections} sections, drawn from its `
+      + `administrative divisions for those ${clubs} alone${share}.`;
+  }
+  if (entry.cut && entry.builtCut > clubs) {
+    return `${leaders} the top ${clubs} of ${entry.name}'s ${entry.baseClubs} clubs fighting over its ${sections} sections, drawn from its `
+      + `administrative divisions for its top ${entry.builtCut}; each keeps its land there, and the land of the ${entry.builtCut - clubs} left out `
+      + 'is shared among them, nearest first.';
+  }
   if (entry.cut) {
     return `${leaders} the top ${clubs} of ${entry.name}'s ${entry.baseClubs} clubs fighting over its ${sections} sections drawn from its `
       + `administrative divisions; each keeps its own land, and the land of the ${entry.baseClubs - clubs} left out is shared among them, nearest first.`;
   }
-  const fewer = Math.floor(sections / clubs), more = Math.ceil(sections / clubs);
-  const share = sections === clubs ? '' : `; each club starts with ${fewer === more ? fewer : `${fewer} or ${more}`} of them`;
   return `${leaders} ${clubs} clubs fighting over ${entry.name}, split into ${sections} sections drawn from its administrative divisions${share}.`;
 }
 

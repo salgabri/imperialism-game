@@ -13,9 +13,12 @@ import { DOMESTIC } from '../src/data/domestic.js';
 import { DEFAULT_SETUP, setClubScope } from '../src/app/shared.js';
 import { buildSetupModel } from '../src/screens/setup/setupModel.js';
 import { challengeQuery, readChallenge } from '../src/screens/setup/challenge.js';
+import { landRank, landScore } from './lib/land-score.mjs';
 import { europeMapOf } from '../src/data/domesticScope.js';
 // Today's Europe maps, by the index: the built-in season's field by results (eu124b2027).
 const TODAY_TOP = europeMapOf('all').id, TODAY_ELITE = europeMapOf('elite').id;
+// A country of 100 clubs whose top 20 play on the cut of its full map: the build made them no map of their own.
+const PLAIN = DOMESTIC.find(entry => entry.clubs === 100 && !entry.builtCut);
 
 const ROOT = new URL('../public/domestic/', import.meta.url);
 const files = new Map();
@@ -54,11 +57,13 @@ function landmasses(doc, next = landBorders(doc)) {
  * full map's sections (renumbered) and in one piece on each landmass; ids and order as the build writes them.
  */
 function checkCut(full, doc, clubs) {
-  const id = splitMapId(full.id, clubs);
+  // A cut of the map of a country's top clubs names the country's full map, as that map does.
+  const base = full.base ?? full.id, id = splitMapId(base, clubs);
   assert.equal(doc.id, id);
   assert.match(doc.version, new RegExp(`^${id}-[0-9a-f]{8}$`));
-  assert.equal(doc.base, full.id);
+  assert.equal(doc.base, base);
   assert.equal(doc.baseVersion, full.version);
+  assert.equal(doc.baseClubs, full.baseClubs ?? full.clubs.length);
   assert.equal(doc.clubs.length, clubs);
   const ids = sectionsOf(doc).map(g => g.id);
   assert.deepEqual(ids, ids.map((_, i) => `${id}-${String(i + 1).padStart(3, '0')}`), `${id}: sections numbered in order`);
@@ -99,6 +104,11 @@ test('a cut map id names its full map and its number of clubs', () => {
   assert.equal(splitMapId('724', 20), '724c20');
   assert.equal(mapFileId('724y2016c20'), '724y2016');
   assert.equal(mapFileId('nba'), 'nba');
+  // Spain's top 20 have a map of their own: 20 clubs read it, fewer are cut from it, more from the full map.
+  assert.equal(mapFileId('724c20'), '724c20');
+  assert.equal(mapFileId('724c2'), '724c20');
+  assert.equal(mapFileId('724c21'), '724');
+  assert.equal(mapFileId(splitMapId(PLAIN.id, 20)), PLAIN.id);
 });
 
 test('England, Spain of 2015/16 and Indonesia cut to several counts keep every rule and decode', () => {
@@ -155,6 +165,16 @@ test('every country map of today cuts quickly to two, a quarter and all but one 
       checkCut(full, doc, clubs);
     }
   }
+  // And every map of a country's top clubs, the same way.
+  for (const entry of DOMESTIC.filter(item => item.builtCut)) {
+    const top = raw(splitMapId(entry.id, entry.builtCut));
+    for (const clubs of [SPLIT_MIN_CLUBS, Math.round(entry.builtCut / 4), entry.builtCut - 1]) {
+      const start = performance.now();
+      const doc = splitDomestic(top, clubs);
+      slowest = Math.max(slowest, performance.now() - start);
+      checkCut(top, doc, clubs);
+    }
+  }
   assert.ok(slowest < 400, `the slowest cut took ${slowest.toFixed(0)} ms`);
 });
 
@@ -184,36 +204,91 @@ test('the count must leave a campaign and cut something', () => {
   assert.throws(() => decodeDomestic({ ...doc, id: '242', version: full.version }, '242'), /base is only for a map cut to fewer clubs/);
 });
 
-test('the loader cuts a map from its full map\'s file, fetched once, and drops the file when a campaign takes over', async () => {
-  clearDomesticCache();
+/** A fetch of the shipped files that records what it was asked for. */
+function recordingFetch() {
   const fetched = [];
   const fetch = async url => {
     fetched.push(String(url));
     const id = String(url).match(/([^/]+)\.json$/)[1];
     return { ok: true, status: 200, json: async () => raw(id) };
   };
-  const twenty = await loadDomestic('724c20', { baseUrl: '/', fetch });
+  return { fetched, fetch };
+}
+
+test('the loader cuts a map from its full map\'s file, fetched once, and drops the file when a campaign takes over', async () => {
+  clearDomesticCache();
+  const { fetched, fetch } = recordingFetch();
+  const id = PLAIN.id, twentyId = splitMapId(id, 20);
+  const twenty = await loadDomestic(twentyId, { baseUrl: '/', fetch });
   // The map on show stays decoded while others are browsed.
-  retainDomestic(['724c20']);
-  assert.equal(twenty.meta.id, '724c20');
+  retainDomestic([twentyId]);
+  assert.equal(twenty.meta.id, twentyId);
   assert.equal(twenty.clubs.length, 20);
-  assert.deepEqual(twenty.clubs.map(club => club.id), raw('724').clubs.slice(0, 20).map(club => club.id));
+  assert.deepEqual(twenty.clubs.map(club => club.id), raw(id).clubs.slice(0, 20).map(club => club.id));
   assert.equal(Object.values(twenty.startOwners).length, 100);
-  const ten = await loadDomestic('724c10', { baseUrl: '/', fetch });
+  const ten = await loadDomestic(splitMapId(id, 10), { baseUrl: '/', fetch });
   assert.equal(ten.clubs.length, 10);
-  const full = await loadDomestic('724', { baseUrl: '/', fetch });
+  const full = await loadDomestic(id, { baseUrl: '/', fetch });
   assert.equal(full.clubs.length, 100);
-  assert.deepEqual(fetched, ['/domestic/724.json'], 'one fetch for the file');
+  assert.deepEqual(fetched, [`/domestic/${id}.json`], 'one fetch for the file');
   // A campaign keeps its own map decoded, and no file.
-  retainDomestic(['724c20'], 0);
-  assert.ok(getLoadedDomestic('724c20'));
-  assert.equal(getLoadedDomestic('724c10'), null);
-  await loadDomestic('724c12', { baseUrl: '/', fetch });
+  retainDomestic([twentyId], 0);
+  assert.ok(getLoadedDomestic(twentyId));
+  assert.equal(getLoadedDomestic(splitMapId(id, 10)), null);
+  await loadDomestic(splitMapId(id, 12), { baseUrl: '/', fetch });
   assert.equal(fetched.length, 2, 'the file fetched again');
   // A count the map cannot be cut to fails with the map named; an id that names no country map is no cut, only a file.
   await assert.rejects(loadDomestic('242c20', { baseUrl: '/', fetch }), /Domestic map 242c20: Fiji has 16 clubs, so it cannot be cut to 20/);
   await assert.rejects(loadDomestic('nbac2', { baseUrl: '/', fetch: async () => ({ ok: false, status: 404 }) }), /Domestic map nbac2 failed to load \(HTTP 404\)/);
   clearDomesticCache();
+});
+
+test('Spain\'s top 20 play on the map built for them, fewer on a cut of it, and more on a cut of the full map', async () => {
+  clearDomesticCache();
+  const { fetched, fetch } = recordingFetch();
+  const file = raw('724c20');
+  const twenty = await loadDomestic('724c20', { baseUrl: '/', fetch });
+  assert.equal(twenty.meta.version, file.version, 'the file as it is');
+  assert.deepEqual(Object.keys(twenty.sectionNames), sectionsOf(file).map(g => g.id));
+  assert.deepEqual(twenty.clubs.map(club => club.id), raw('724').clubs.slice(0, 20).map(club => club.id));
+  const twelve = await loadDomestic('724c12', { baseUrl: '/', fetch });
+  assert.equal(twelve.meta.version, splitDomestic(file, 12).version, 'cut from the map of the top 20');
+  assert.deepEqual(twelve.clubs.map(club => club.id), raw('724').clubs.slice(0, 12).map(club => club.id));
+  const forty = await loadDomestic('724c40', { baseUrl: '/', fetch });
+  assert.equal(forty.meta.version, splitDomestic(raw('724'), 40).version, 'cut from the full map');
+  assert.deepEqual(fetched, ['/domestic/724c20.json', '/domestic/724.json'], 'each file once');
+  // Browsing keeps the file a map is read from.
+  retainDomestic(['724c12']);
+  await loadDomestic('724c5', { baseUrl: '/', fetch });
+  assert.equal(fetched.length, 2);
+  clearDomesticCache();
+});
+
+test('every map of a country\'s top clubs is its full map\'s first 20 clubs, and shares the land better than their cut', () => {
+  const built = DOMESTIC.filter(entry => entry.builtCut);
+  // England and Spain: their capitals' clubs no longer cut into slivers (docs/design/domestic-campaigns.md).
+  assert.ok(['826', '724'].every(id => built.some(entry => entry.id === id)), 'England and Spain');
+  assert.ok(PLAIN, 'some country of 100 clubs keeps the cut');
+  const files = readdirSync(ROOT).filter(name => /^(\d{3}|KOS)c\d+\.json$/.test(name)).map(name => name.slice(0, -5)).sort();
+  assert.deepEqual(files, built.map(entry => splitMapId(entry.id, entry.builtCut)).sort(), 'a file for each country the index marks, and no other');
+  const audit = new Map(JSON.parse(readFileSync(new URL('../docs/design/domestic-audit.json', import.meta.url), 'utf8')).countries.map(row => [row.id, row]));
+  for (const entry of DOMESTIC) {
+    const top = audit.get(entry.id).top;
+    if (entry.clubs <= 20) {
+      assert.equal(top, undefined, `${entry.name}: no map of top clubs`);
+      continue;
+    }
+    assert.equal(top.pick !== 'cut', Boolean(entry.builtCut), `${entry.name}: the audit's pick`);
+    if (!entry.builtCut) continue;
+    assert.equal(entry.builtCut, 20);
+    const full = raw(entry.id), file = raw(splitMapId(entry.id, 20));
+    assert.equal(top.version, file.version);
+    const same = club => [club.id, club.fm, club.name, club.code, club.rep, club.league, club.str, JSON.stringify(club.squad)];
+    assert.deepEqual(file.clubs.map(same), full.clubs.slice(0, 20).map(same), `${entry.name}: its full map's first 20 clubs`);
+    decodeDomestic(file, file.id);
+    const ownRank = landRank(landScore(file)), cutRank = landRank(landScore(splitDomestic(full, 20)));
+    assert.ok(ownRank < cutRank, `${entry.name}: ${ownRank.toFixed(2)} against the cut's ${cutRank.toFixed(2)}`);
+  }
 });
 
 test('index entries, labels and the season checks see a cut map as its country\'s', () => {
@@ -272,7 +347,15 @@ test('setup offers the number of clubs beside the country, and describes the cut
   assert.equal(model.countryScopeId, 'domestic:724');
   assert.equal(model.scopeName, 'Spain · top 20 clubs');
   assert.equal(model.count, 20);
-  assert.match(model.countryNote, /^Real Madrid, FC Barcelona and Atlético de Madrid lead the top 20 of Spain's 100 clubs fighting over its 100 sections/);
+  assert.equal(model.countryNote, "Real Madrid, FC Barcelona and Atlético de Madrid lead the top 20 of Spain's 100 clubs fighting over its "
+    + '100 sections, drawn from its administrative divisions for those 20 alone; each club starts with 5 of them.');
+  // Fewer are cut from that map; a country whose top 20 have none cuts its full map.
+  const twelve = buildSetupModel({ ...DEFAULT_SETUP, sport: 'football', layer: 'clubs', clubScope: 'domestic:724c12', clubCount: 12 },
+    { domestic: { state: 'ready', top: ['Real Madrid', 'FC Barcelona', 'Atlético de Madrid'] } });
+  assert.ok(twelve.countryNote.endsWith("lead the top 12 of Spain's 100 clubs fighting over its 100 sections, drawn from its administrative "
+    + 'divisions for its top 20; each keeps its land there, and the land of the 8 left out is shared among them, nearest first.'), twelve.countryNote);
+  const plain = buildSetupModel({ ...DEFAULT_SETUP, sport: 'football', layer: 'clubs', clubScope: `domestic:${PLAIN.id}c20`, clubCount: 20 }, {});
+  assert.match(plain.countryNote, /each keeps its own land, and the land of the 80 left out is shared among them, nearest first\.$/);
   const full = buildSetupModel({ ...DEFAULT_SETUP, sport: 'football', layer: 'clubs', clubScope: 'domestic:724' }, {});
   assert.deepEqual(full.clubCount, { value: 100, min: SPLIT_MIN_CLUBS, max: 100, cut: false });
   // Europe's maps have no such choice.
@@ -295,4 +378,27 @@ test('a campaign saved on a cut map fits it again, and moves club by club when t
   const moved = fitDomesticCampaign({ ...campaign, settings: { ...campaign.settings, domesticVersion: '724c20-00000000' } }, map);
   assert.ok(!moved.error, moved.error);
   assert.deepEqual(moved.campaign.own, own);
+});
+
+test('a campaign saved on the cut of a country whose top 20 now have a map of their own moves onto it club by club', () => {
+  for (const clubs of [20, 12]) {
+    const id = splitMapId('724', clubs);
+    // As the game cut Spain before the map of its top 20 shipped, mid-campaign: Real Madrid has taken Getafe's land
+    // (Valencia's at 12).
+    const before = decodeDomestic(splitDomestic(raw('724'), clubs), id);
+    const now = decodeDomestic(clubs === 20 ? raw(id) : splitDomestic(raw('724c20'), clubs), id);
+    assert.notEqual(now.meta.version, before.meta.version);
+    const loser = before.clubs.find(club => club.name === (clubs === 20 ? 'Getafe' : 'Valencia'));
+    const madrid = before.clubs.find(club => club.name === 'Real Madrid');
+    const own = { ...before.startOwners };
+    for (const s of loser.startSections) own[s] = madrid.id;
+    const teams = Object.fromEntries(before.clubs.map(club => [club.id, { id: club.id, name: club.name, home: club.homeSection }]));
+    const campaign = { teams, own, settings: { clubScope: `domestic:${id}`, domesticVersion: before.meta.version } };
+    const moved = fitDomesticCampaign(campaign, now);
+    assert.ok(!moved.error, moved.error);
+    // Every club's new land goes to whoever held its old land; each keeps its new home.
+    const holderOf = Object.fromEntries(before.clubs.map(club => [club.id, own[club.homeSection]]));
+    assert.deepEqual(moved.campaign.own, Object.fromEntries(now.clubs.flatMap(club => club.startSections.map(s => [s, holderOf[club.id]]))));
+    for (const club of now.clubs) assert.equal(moved.campaign.teams[club.id].home, club.homeSection);
+  }
 });

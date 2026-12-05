@@ -8,7 +8,7 @@
 // nearest colour any bordering club wears at kick-off. Per map: those summed up (scoreMap's `map`).
 import { mergeArcs } from 'topojson-client';
 import { WorldGeometry, topologyArcs } from '../../src/engine/geo.js';
-import { SPLIT_MIN_CLUBS, splitDomestic } from '../../src/engine/clubSplit.js';
+import { SPLIT_MIN_CLUBS, mapFileId, parseSplitId, splitDomestic } from '../../src/engine/clubSplit.js';
 import { CLOSE, FLAGS_CLOSE, clubRanks, empireNeighbours, empirePalette } from '../../src/engine/mapPalette.js';
 import { toOklch } from '../../src/engine/colour.js';
 import { darkFill } from '../../src/theme.js';
@@ -52,12 +52,23 @@ export function cutCounts(doc) {
   return [...new Set([...CUT_COUNTS, LEAGUE_SIZES[doc.id]])].filter(c => c && c >= SPLIT_MIN_CLUBS && c < n).sort((a, b) => a - b);
 }
 
-/** The map a cut id ('826c20') or a file's id names, from `read(id)` (a file id → its parsed document). */
+/**
+ * The map a cut id ('826c20') or a file's id names, from `read(id)` (a file id → its parsed document). A cut is the map
+ * the game plays for it (src/engine/clubSplit.js mapFileId): the map of its country's top clubs as it is ('826c20'), or
+ * cut to fewer ('826c10'), else its full map cut ('276c20').
+ */
 export function mapDoc(id, read) {
-  const match = /^(.+)c(\d+)$/.exec(id);
-  if (match && /^[0-9A-Z]{3}(?:y\d{4})?$/.test(match[1])) return splitDomestic(read(match[1]), Number(match[2]));
-  return read(id);
+  const split = parseSplitId(id);
+  if (!split) return read(id);
+  const fileId = mapFileId(id);
+  return fileId === id ? read(id) : splitDomestic(read(fileId), split.clubs, id);
 }
+
+/**
+ * Whether a file under public/domestic/ is scored as a map of its own: not the map of a country's top clubs
+ * ('826c20.json', scripts/build-domestic.mjs), which is scored as that country's cut, under the same id.
+ */
+export const scoredAsFile = id => !parseSplitId(id);
 
 /** A club's name: its own, else its id without the sport's prefix ('f-real-madrid' → 'Real Madrid'). */
 export function clubName(club) {

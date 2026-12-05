@@ -5,9 +5,13 @@
 // the land allows. The result is a map file like the build's (format 2, its own id, version, section ids and colours),
 // so the loader, the campaign and saves treat it as any other. Pure and deterministic: the same file and count give the
 // same map in every browser.
+//
+// Where the build gave a country's top 20 clubs a map of their own (public/domestic/<id>c20.json, the index's
+// `builtCut`), a game of 20 plays on that file as it is, and a game of fewer is cut from it the same way.
 
 import { EARTH_RADIUS_KM, arcBorders, topologyArcs } from './geo.js';
 import { colourSections } from './colour.js';
+import { DOMESTIC } from '../data/domestic.js';
 
 /** The fewest clubs a map may be cut to: a campaign needs two. */
 export const SPLIT_MIN_CLUBS = 2;
@@ -27,8 +31,19 @@ export function parseSplitId(id) {
 /** The id of a country map (`base`) cut to `clubs` clubs. */
 export const splitMapId = (base, clubs) => `${base}c${clubs}`;
 
-/** The map file a map id reads: a cut map's base ('724c20' → '724'), else the id itself. */
-export const mapFileId = id => parseSplitId(id)?.base ?? id;
+// Today's country maps whose top clubs have a map of their own, and how many clubs it holds, by country (src/data/domestic.js).
+const BUILT_CUTS = new Map(DOMESTIC.filter(entry => entry.builtCut).map(entry => [entry.id, entry.builtCut]));
+
+/**
+ * The map file a map id reads: a cut map's own where the build made one ('826c20'), that file for fewer of the
+ * country's clubs ('826c16' → '826c20'), else its full map's ('724y2016c20' → '724y2016'); any other id is a file of its own.
+ */
+export function mapFileId(id) {
+  const split = parseSplitId(id);
+  if (!split) return id;
+  const built = BUILT_CUTS.get(split.base);
+  return built && split.clubs <= built ? splitMapId(split.base, built) : split.base;
+}
 
 const KM_PER_DEGREE = EARTH_RADIUS_KM * Math.PI / 180;
 const wrap = lon => ((lon + 180) % 360 + 360) % 360 - 180;
@@ -40,11 +55,12 @@ const COAST_SAMPLES = 48;
 const metre = v => Math.round(v * 1000) / 1000;
 
 /**
- * Cut a country map's file (`raw`, format 2) to its first `clubs` clubs, as the map `id` ('724c20'). → a new file of the
- * same shape: the kept clubs, their groups renumbered `<id>-001` … in club order (each club's home section first, then
- * the others outward from its home), new colours and a version of its own. Throws when the count is out of range.
+ * Cut a country map's file (`raw`, format 2: its full map, or the map of its top clubs) to its first `clubs` clubs, as
+ * the map `id` ('724c20'). → a new file of the same shape: the kept clubs, their groups renumbered `<id>-001` … in club
+ * order (each club's home section first, then the others outward from its home), new colours and a version of its own.
+ * Throws when the count is out of range.
  */
-export function splitDomestic(raw, clubs, id = splitMapId(raw?.id, clubs)) {
+export function splitDomestic(raw, clubs, id = splitMapId(raw?.base ?? raw?.id, clubs)) {
   const total = raw?.clubs?.length ?? 0;
   if (!Number.isInteger(clubs) || clubs < SPLIT_MIN_CLUBS || clubs >= total) {
     throw new Error(`Domestic map ${id}: ${raw?.name ?? raw?.id} has ${total} clubs, so it cannot be cut to ${clubs}`);
@@ -66,8 +82,9 @@ export function splitDomestic(raw, clubs, id = splitMapId(raw?.id, clubs)) {
   const geometries = topology.objects.sections.geometries;
   const doc = {
     ...meta, id, version: '',
-    // The file the map is cut from, its build and how many clubs it holds.
-    base: raw.id, baseVersion, baseClubs: total,
+    // The country map it is cut from and how many clubs that holds, and the build of the file it was cut from: the full
+    // map's, or that of the map of its top clubs (whose `base` and `baseClubs` are the full map's already).
+    base: raw.base ?? raw.id, baseVersion, baseClubs: raw.baseClubs ?? total,
     topology: { ...topology, objects: { ...topology.objects, sections: { ...topology.objects.sections,
       geometries: order.map(section => ({ ...geometries[section], id: newId.get(section) })) } } },
     clubs: kept.map((club, c) => ({ ...club, col: colours[c], section: newId.get(ordered[c][0]),

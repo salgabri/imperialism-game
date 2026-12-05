@@ -12,6 +12,7 @@ import { DOMESTIC, DOMESTIC_FORMAT } from '../src/data/domestic.js';
 import { DOMESTIC_TIERS, domesticCap } from '../src/data/domesticTiers.js';
 import { HISTORIC_NATIONS, NATIONS } from '../src/data/teams.js';
 import { decodeDomestic, DOMESTIC_SECTIONS } from '../src/engine/domestic.js';
+import { splitMapId } from '../src/engine/clubSplit.js';
 import { expandFmTuple, FM_ROLES } from '../src/data/fmPlayers.js';
 import { FOREIGN_DEPTH_KM, hostShapes, loadWorldMap } from './lib/domestic-boundaries.mjs';
 import { bboxOf, facingKm, facingSections, GROUND_SLACK_KM, groundProblem, kmBetween, pointInPolys, polysAreaKm2, SAME_GROUND_KM, SHARED_SLACK_KM, splitOnLand } from './lib/domestic-partition.mjs';
@@ -74,34 +75,44 @@ const polysOf = (topo, g) => {
   return geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
 };
 
-for (const entry of DOMESTIC) {
-  test(`${entry.id} ${entry.name}: shipped map`, () => {
-    const file = path.join(shippedDir, `${entry.id}.json`);
+// Today's maps, then the maps of their top clubs where the build made one (`builtCut`, scripts/build-domestic.mjs): the
+// snapshot's first clubs alone, under the id of the map cut to that many, held to the same rules.
+const MAPS = [...DOMESTIC.map(entry => ({ entry, top: null })), ...DOMESTIC.filter(entry => entry.builtCut).map(entry => ({ entry, top: entry.builtCut }))];
+for (const { entry, top } of MAPS) {
+  const id = top ? splitMapId(entry.id, top) : entry.id, country = entry.id;
+  test(`${id} ${entry.name}: shipped map`, () => {
+    const file = path.join(shippedDir, `${id}.json`);
     assert.ok(statSync(file).size <= MAX_BYTES, `${statSync(file).size} bytes > ${MAX_BYTES}`);
     const doc = JSON.parse(readFileSync(file, 'utf8'));
-    const snapshot = JSON.parse(readFileSync(path.join(snapshotDir, `${entry.id}.json`), 'utf8'));
-    const { id } = entry;
-    const n = snapshot.clubs.length;
+    const snapshot = JSON.parse(readFileSync(path.join(snapshotDir, `${country}.json`), 'utf8'));
+    const n = top ?? snapshot.clubs.length;
 
-    // Header, version hash and index entry.
+    // Header, version hash and index entry (a map of top clubs: its country's, and the full map it is a cut of).
     assert.equal(doc.format, DOMESTIC_FORMAT);
     assert.equal(doc.id, id);
     assert.equal(doc.name, entry.name);
-    assert.equal(doc.version, entry.version);
     const { version, ...rest } = doc;
     assert.equal(version, `${id}-${createHash('sha256').update(JSON.stringify(rest)).digest('hex').slice(0, 8)}`, 'version is not the content hash');
-    assert.equal(entry.clubs, n);
+    if (top) {
+      assert.deepEqual([doc.base, doc.baseClubs], [country, snapshot.clubs.length]);
+      assert.ok(top < snapshot.clubs.length);
+      assert.ok(attribution.includes(`  Top ${top}: ${doc.version}`), `ATTRIBUTION.txt lacks ${id} ${doc.version}`);
+    } else {
+      assert.equal(doc.version, entry.version);
+      assert.equal(doc.base, undefined);
+      assert.equal(entry.clubs, n);
+      assert.equal(entry.level, doc.boundaries.level);
+      const strongest = doc.clubs.map((c, i) => [c.str, i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, 3).map(([, i]) => doc.clubs[i].name);
+      assert.deepEqual(entry.top, strongest);
+    }
     assert.equal(entry.sections, DOMESTIC_SECTIONS);
-    assert.equal(entry.level, doc.boundaries.level);
-    const strongest = doc.clubs.map((c, i) => [c.str, i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, 3).map(([, i]) => doc.clubs[i].name);
-    assert.deepEqual(entry.top, strongest);
     assert.equal(doc.source.version, snapshot.source.version);
     assert.equal(doc.source.snapshotDate, DATABASE_DATE, 'FM ratings are dated by the database release, not the fetch');
 
     // 100 sections <id>-001..100 shared out as N club groups: home first, ids in club rank
     // order, sizes floor or ceil(100 / N) with exactly 100 mod N larger groups.
     const S = DOMESTIC_SECTIONS;
-    assert.ok(n >= MIN_CLUBS && n <= domesticCap(id), `N = ${n}, tier ${domesticCap(id)}`);
+    assert.ok(n >= MIN_CLUBS && n <= domesticCap(country), `N = ${n}, tier ${domesticCap(country)}`);
     const geoms = doc.topology.objects.sections.geometries;
     assert.equal(geoms.length, S, 'sections');
     assert.equal(doc.clubs.length, n, 'clubs');
@@ -123,7 +134,7 @@ for (const entry of DOMESTIC) {
       const s = snapshot.clubs[i];
       const label = `${id} ${club.name}`;
       assert.equal(club.fm, s.fm, `${label}: rank ${i + 1} is not the snapshot's club`);
-      assert.equal(club.id, `d${id}-${s.fm}`);
+      assert.equal(club.id, `d${country}-${s.fm}`);
       assert.equal(club.name, s.name);
       assert.equal(club.rep, s.rep);
       assert.equal(club.league, s.competition || 'Regional football');
@@ -249,7 +260,7 @@ for (const entry of DOMESTIC) {
     });
 
     // No land the game's world map draws for another country, beyond its coarse borders.
-    const host = hostShapes(world, id);
+    const host = hostShapes(world, country);
     let land = 0, foreign = 0;
     const grid = 100;
     for (let iy = 0; iy < grid; iy++) for (let ix = 0; ix < grid; ix++) {
