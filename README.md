@@ -355,8 +355,8 @@ committed. `src/data/markPacks.js` says which pack holds each file, and
   with their separated emblems: Europe, Africa, Asia with Oceania, North and
   Central America, and South America. Each region's flags of another day sit in
   a pack of their own, so a season of today never loads them. The packs are
-  JSON, which the host compresses: with brotli, Europe's is 105–125 KB and the
-  five of today 310–360 KB together, depending on the level.
+  JSON, which the host compresses: as served on 5 December 2026, Europe's was
+  133 KB and the five of today 379 KB together.
 - **One crest pack per club map, about 2,220.** Each holds the crest every club
   on that map wears in every season played on it. A country's top 20 have their
   own pack where the build drew them a map (`builtCut`), and a game of fewer is
