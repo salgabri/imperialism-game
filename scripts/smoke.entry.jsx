@@ -988,12 +988,13 @@ async function chooseDomestic(app, id, { setupChecks = false } = {}) {
     : entry.theatre === 'all' && entry.sport !== 'football' ? `the ${entry.clubs} European clubs EA rates` : `Europe's ${entry.clubs} strongest clubs`;
   const leaders = entry.top.length ? entry.top
     : reference.clubs.slice().sort((a, b) => b.str - a.str || a.name.localeCompare(b.name)).slice(0, 3).map(club => club.name);
-  // A cut map: the map of its country's top clubs where the build drew one (`builtCut`), a cut of that for fewer clubs,
-  // else a cut of its full map.
-  result.description = leaders.every(name => note.includes(name)) && note.endsWith(entry.cut && entry.builtCut === entry.clubs
+  // A cut map: the map of its country's top clubs where the build drew one (`builtCut`), a cut of that for a smaller
+  // count read from it (mapFileId), else a cut of its full map.
+  const cutFile = entry.cut ? mapFileId(entry.id) : null;
+  result.description = leaders.every(name => note.includes(name)) && note.endsWith(entry.cut && cutFile === entry.id
     ? `the top ${entry.clubs} of ${entry.name}'s ${entry.baseClubs} clubs fighting over its ${sections} sections, drawn from its `
       + `administrative divisions for those ${entry.clubs} alone${share}.`
-    : entry.cut && entry.builtCut > entry.clubs
+    : entry.cut && cutFile !== entry.base
     ? `the top ${entry.clubs} of ${entry.name}'s ${entry.baseClubs} clubs fighting over its ${sections} sections, drawn from its `
       + `administrative divisions for its top ${entry.builtCut}; each keeps its land there, and the land of the ${entry.builtCut - entry.clubs} left out `
       + 'is shared among them, nearest first.'

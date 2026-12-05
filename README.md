@@ -1441,7 +1441,8 @@ regrouped, so a club starts on as many as its land takes, and a club the full ma
 squeezed into a city wedge can stay small. So where it shares the land better, a
 country's top 20 have a map drawn for them alone (`public/domestic/<id>c20.json`,
 50 of the 84 countries with more than 20 clubs): a game of 20 of its clubs plays on
-that map, and a game of fewer on a cut of it. England at 20, for one: Chelsea starts
+that map, and a game of fewer on a cut of it or of the full map, whichever shares
+that many clubs' land better. England at 20, for one: Chelsea starts
 with about 2,700 km² instead of 21.
 The number stays when the country or the season changes, each map taking as many
 clubs as it has; a save or challenge link names the cut map, such as

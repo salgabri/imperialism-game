@@ -7,7 +7,7 @@ import { NATIONS, SCOPES, isTennisSport, nationIdentity } from '../../data/teams
 import { CLUB_SCOPES, TOP_CLUBS, nationTheatre, nationTheatres, strongerClub, strongestClubs as topClubs } from '../../data/scopes.js';
 import { nationPriority } from '../../data/domesticTiers.js';
 import { clubMapOf, countryMapsOf, countryOfEntry, domesticEntry, domesticLabel, fullMapOf, isDomesticScope, isTheatreMap, theatreMapsOf } from '../../data/domesticScope.js';
-import { SPLIT_MIN_CLUBS } from '../../engine/clubSplit.js';
+import { SPLIT_MIN_CLUBS, mapFileId } from '../../engine/clubSplit.js';
 import { CARD_LIST, cardOf, cardSports, getSport, matchSport } from '../../sports/index.js';
 import { builtInSeasonOf, fieldedNations, onePerSeason, setHasLayer, setHasNations, setSportOf } from '../../engine/footballSets.js';
 import { domesticLands } from '../../engine/domestic.js';
@@ -545,12 +545,14 @@ export function domesticDescription(entry) {
   const share = sections === clubs ? '' : `; each club starts with ${fewer === more ? fewer : `${fewer} or ${more}`} of them`;
   // A country map cut to fewer clubs (src/engine/clubSplit.js): its land shared out again, so the sections per club
   // vary. Where the build drew a map for the country's top clubs alone (`builtCut`, scripts/build-domestic.mjs), that
-  // many play on it, sharing the sections as on a full map, and fewer on a cut of it.
-  if (entry.cut && entry.builtCut === clubs) {
+  // many play on it, sharing the sections as on a full map, and a smaller count on a cut of it where that shares the
+  // land better than a cut of the full map (mapFileId).
+  const file = entry.cut ? mapFileId(entry.id) : null;
+  if (entry.cut && file === entry.id) {
     return `${leaders} the top ${clubs} of ${entry.name}'s ${entry.baseClubs} clubs fighting over its ${sections} sections, drawn from its `
       + `administrative divisions for those ${clubs} alone${share}.`;
   }
-  if (entry.cut && entry.builtCut > clubs) {
+  if (entry.cut && file !== entry.base) {
     return `${leaders} the top ${clubs} of ${entry.name}'s ${entry.baseClubs} clubs fighting over its ${sections} sections, drawn from its `
       + `administrative divisions for its top ${entry.builtCut}; each keeps its land there, and the land of the ${entry.builtCut - clubs} left out `
       + 'is shared among them, nearest first.';

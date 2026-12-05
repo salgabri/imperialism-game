@@ -7,7 +7,8 @@
 // same map in every browser.
 //
 // Where the build gave a country's top 20 clubs a map of their own (public/domestic/<id>c20.json, the index's
-// `builtCut`), a game of 20 plays on that file as it is, and a game of fewer is cut from it the same way.
+// `builtCut`), a game of 20 plays on that file as it is, and a game of fewer is cut the same way from whichever of that
+// file and the full map shares the land better at its count (`cutsFromBuilt`, mapFileId).
 
 import { EARTH_RADIUS_KM, arcBorders, topologyArcs } from './geo.js';
 import { colourSections } from './colour.js';
@@ -31,18 +32,21 @@ export function parseSplitId(id) {
 /** The id of a country map (`base`) cut to `clubs` clubs. */
 export const splitMapId = (base, clubs) => `${base}c${clubs}`;
 
-// Today's country maps whose top clubs have a map of their own, and how many clubs it holds, by country (src/data/domestic.js).
-const BUILT_CUTS = new Map(DOMESTIC.filter(entry => entry.builtCut).map(entry => [entry.id, entry.builtCut]));
+// Today's country maps whose top clubs have a map of their own, by country (src/data/domestic.js): how many clubs it
+// holds, and the smaller counts cut from it, where its cut shares the land better than the full map's.
+const BUILT_CUTS = new Map(DOMESTIC.filter(entry => entry.builtCut)
+  .map(entry => [entry.id, { clubs: entry.builtCut, fewer: new Set(entry.cutsFromBuilt ?? []) }]));
 
 /**
- * The map file a map id reads: a cut map's own where the build made one ('826c20'), that file for fewer of the
- * country's clubs ('826c16' → '826c20'), else its full map's ('724y2016c20' → '724y2016'); any other id is a file of its own.
+ * The map file a map id reads: a cut map's own where the build made one ('826c20'), that file for a smaller count it is
+ * cut from ('826c16' → '826c20', the index's `cutsFromBuilt`), else its full map's ('826c7' → '826', '724y2016c20' →
+ * '724y2016'); any other id is a file of its own.
  */
 export function mapFileId(id) {
   const split = parseSplitId(id);
   if (!split) return id;
   const built = BUILT_CUTS.get(split.base);
-  return built && split.clubs <= built ? splitMapId(split.base, built) : split.base;
+  return built && (split.clubs === built.clubs || built.fewer.has(split.clubs)) ? splitMapId(split.base, built.clubs) : split.base;
 }
 
 const KM_PER_DEGREE = EARTH_RADIUS_KM * Math.PI / 180;

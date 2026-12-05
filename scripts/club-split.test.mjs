@@ -19,6 +19,12 @@ import { europeMapOf } from '../src/data/domesticScope.js';
 const TODAY_TOP = europeMapOf('all').id, TODAY_ELITE = europeMapOf('elite').id;
 // A country of 100 clubs whose top 20 play on the cut of its full map: the build made them no map of their own.
 const PLAIN = DOMESTIC.find(entry => entry.clubs === 100 && !entry.builtCut);
+// The counts below 20; Spain's top 20 have a map of their own, and of those counts holding Valencia (its 9th club), the
+// first cut from that map and the first cut from the full map (the index's cutsFromBuilt: 9 and 12 today).
+const FEWER = Array.from({ length: 20 - SPLIT_MIN_CLUBS }, (_, i) => SPLIT_MIN_CLUBS + i);
+const SPAIN = DOMESTIC.find(entry => entry.id === '724');
+const SPAIN_BUILT = FEWER.find(clubs => clubs >= 9 && SPAIN.cutsFromBuilt?.includes(clubs));
+const SPAIN_FULL = FEWER.find(clubs => clubs >= 9 && !SPAIN.cutsFromBuilt?.includes(clubs));
 
 const ROOT = new URL('../public/domestic/', import.meta.url);
 const files = new Map();
@@ -104,11 +110,14 @@ test('a cut map id names its full map and its number of clubs', () => {
   assert.equal(splitMapId('724', 20), '724c20');
   assert.equal(mapFileId('724y2016c20'), '724y2016');
   assert.equal(mapFileId('nba'), 'nba');
-  // Spain's top 20 have a map of their own: 20 clubs read it, fewer are cut from it, more from the full map.
+  // Spain's top 20 have a map of their own: 20 clubs read it, a smaller count is cut from it where its cut shares the
+  // land better than the full map's (cutsFromBuilt), any other from the full map, and so is every count over 20.
+  assert.ok(SPAIN_BUILT && SPAIN_FULL, `Spain cuts each map at some count: ${SPAIN.cutsFromBuilt}`);
   assert.equal(mapFileId('724c20'), '724c20');
-  assert.equal(mapFileId('724c2'), '724c20');
+  for (const clubs of FEWER) assert.equal(mapFileId(splitMapId('724', clubs)), SPAIN.cutsFromBuilt.includes(clubs) ? '724c20' : '724', `Spain at ${clubs}`);
   assert.equal(mapFileId('724c21'), '724');
   assert.equal(mapFileId(splitMapId(PLAIN.id, 20)), PLAIN.id);
+  assert.equal(mapFileId(splitMapId(PLAIN.id, 10)), PLAIN.id);
 });
 
 test('England, Spain of 2015/16 and Indonesia cut to several counts keep every rule and decode', () => {
@@ -243,7 +252,7 @@ test('the loader cuts a map from its full map\'s file, fetched once, and drops t
   clearDomesticCache();
 });
 
-test('Spain\'s top 20 play on the map built for them, fewer on a cut of it, and more on a cut of the full map', async () => {
+test('Spain\'s top 20 play on the map built for them, a smaller count on a cut of whichever map shares its land better, and more on a cut of the full map', async () => {
   clearDomesticCache();
   const { fetched, fetch } = recordingFetch();
   const file = raw('724c20');
@@ -251,15 +260,18 @@ test('Spain\'s top 20 play on the map built for them, fewer on a cut of it, and 
   assert.equal(twenty.meta.version, file.version, 'the file as it is');
   assert.deepEqual(Object.keys(twenty.sectionNames), sectionsOf(file).map(g => g.id));
   assert.deepEqual(twenty.clubs.map(club => club.id), raw('724').clubs.slice(0, 20).map(club => club.id));
-  const twelve = await loadDomestic('724c12', { baseUrl: '/', fetch });
-  assert.equal(twelve.meta.version, splitDomestic(file, 12).version, 'cut from the map of the top 20');
-  assert.deepEqual(twelve.clubs.map(club => club.id), raw('724').clubs.slice(0, 12).map(club => club.id));
+  const viaBuilt = await loadDomestic(splitMapId('724', SPAIN_BUILT), { baseUrl: '/', fetch });
+  assert.equal(viaBuilt.meta.version, splitDomestic(file, SPAIN_BUILT).version, 'cut from the map of the top 20');
+  assert.deepEqual(viaBuilt.clubs.map(club => club.id), raw('724').clubs.slice(0, SPAIN_BUILT).map(club => club.id));
+  const viaFull = await loadDomestic(splitMapId('724', SPAIN_FULL), { baseUrl: '/', fetch });
+  assert.equal(viaFull.meta.version, splitDomestic(raw('724'), SPAIN_FULL).version, 'cut from the full map');
+  assert.deepEqual(viaFull.clubs.map(club => club.id), raw('724').clubs.slice(0, SPAIN_FULL).map(club => club.id));
   const forty = await loadDomestic('724c40', { baseUrl: '/', fetch });
   assert.equal(forty.meta.version, splitDomestic(raw('724'), 40).version, 'cut from the full map');
   assert.deepEqual(fetched, ['/domestic/724c20.json', '/domestic/724.json'], 'each file once');
   // Browsing keeps the file a map is read from.
-  retainDomestic(['724c12']);
-  await loadDomestic('724c5', { baseUrl: '/', fetch });
+  retainDomestic([splitMapId('724', SPAIN_BUILT)]);
+  await loadDomestic(splitMapId('724', SPAIN.cutsFromBuilt.find(clubs => clubs !== SPAIN_BUILT)), { baseUrl: '/', fetch });
   assert.equal(fetched.length, 2);
   clearDomesticCache();
 });
@@ -288,6 +300,14 @@ test('every map of a country\'s top clubs is its full map\'s first 20 clubs, and
     decodeDomestic(file, file.id);
     const ownRank = landRank(landScore(file)), cutRank = landRank(landScore(splitDomestic(full, 20)));
     assert.ok(ownRank < cutRank, `${entry.name}: ${ownRank.toFixed(2)} against the cut's ${cutRank.toFixed(2)}`);
+    // A smaller count is cut from it where its cut ranks better than the full map's, as the audit gives both (a tie
+    // goes to the full map); Spain's and Italy's ranks recomputed.
+    assert.deepEqual(entry.cutsFromBuilt, top.cutsFromBuilt, `${entry.name}: the index's counts are the audit's`);
+    assert.deepEqual(top.cutsFromBuilt, FEWER.filter((_, i) => top.cutRanks.built[i] < top.cutRanks.full[i]), `${entry.name}: the better cuts`);
+    if (entry.id === '724' || entry.id === '380') {
+      const ranks = doc => FEWER.map(clubs => Math.round(landRank(landScore(splitDomestic(doc, clubs))) * 1000) / 1000);
+      assert.deepEqual({ full: ranks(full), built: ranks(file) }, top.cutRanks, `${entry.name}: the audit's ranks`);
+    }
   }
 });
 
@@ -349,11 +369,14 @@ test('setup offers the number of clubs beside the country, and describes the cut
   assert.equal(model.count, 20);
   assert.equal(model.countryNote, "Real Madrid, FC Barcelona and Atlético de Madrid lead the top 20 of Spain's 100 clubs fighting over its "
     + '100 sections, drawn from its administrative divisions for those 20 alone; each club starts with 5 of them.');
-  // Fewer are cut from that map; a country whose top 20 have none cuts its full map.
-  const twelve = buildSetupModel({ ...DEFAULT_SETUP, sport: 'football', layer: 'clubs', clubScope: 'domestic:724c12', clubCount: 12 },
-    { domestic: { state: 'ready', top: ['Real Madrid', 'FC Barcelona', 'Atlético de Madrid'] } });
-  assert.ok(twelve.countryNote.endsWith("lead the top 12 of Spain's 100 clubs fighting over its 100 sections, drawn from its administrative "
-    + 'divisions for its top 20; each keeps its land there, and the land of the 8 left out is shared among them, nearest first.'), twelve.countryNote);
+  // A smaller count is cut from that map where that shares the land better, else from the full map; a country whose
+  // top 20 have no map of their own cuts its full map.
+  const note = clubs => buildSetupModel({ ...DEFAULT_SETUP, sport: 'football', layer: 'clubs', clubScope: `domestic:724c${clubs}`, clubCount: clubs },
+    { domestic: { state: 'ready', top: ['Real Madrid', 'FC Barcelona', 'Atlético de Madrid'] } }).countryNote;
+  assert.ok(note(SPAIN_BUILT).endsWith(`lead the top ${SPAIN_BUILT} of Spain's 100 clubs fighting over its 100 sections, drawn from its administrative `
+    + `divisions for its top 20; each keeps its land there, and the land of the ${20 - SPAIN_BUILT} left out is shared among them, nearest first.`), note(SPAIN_BUILT));
+  assert.ok(note(SPAIN_FULL).endsWith(`lead the top ${SPAIN_FULL} of Spain's 100 clubs fighting over its 100 sections drawn from its administrative `
+    + `divisions; each keeps its own land, and the land of the ${100 - SPAIN_FULL} left out is shared among them, nearest first.`), note(SPAIN_FULL));
   const plain = buildSetupModel({ ...DEFAULT_SETUP, sport: 'football', layer: 'clubs', clubScope: `domestic:${PLAIN.id}c20`, clubCount: 20 }, {});
   assert.match(plain.countryNote, /each keeps its own land, and the land of the 80 left out is shared among them, nearest first\.$/);
   const full = buildSetupModel({ ...DEFAULT_SETUP, sport: 'football', layer: 'clubs', clubScope: 'domestic:724' }, {});
@@ -380,13 +403,15 @@ test('a campaign saved on a cut map fits it again, and moves club by club when t
   assert.deepEqual(moved.campaign.own, own);
 });
 
-test('a campaign saved on the cut of a country whose top 20 now have a map of their own moves onto it club by club', () => {
-  for (const clubs of [20, 12]) {
+test('a campaign saved on a cut of one of Spain\'s maps moves club by club onto the map the game reads for its count', () => {
+  // Mid-campaign, Real Madrid has taken Getafe's land (Valencia's at fewer clubs). Saved as the game cut Spain before the
+  // map of its top 20 shipped (the full map's cut, at 20 and at a count now cut from the top 20's map), and as it cut
+  // Spain before each count was cut from the better of the two (the top 20's map cut to a count now cut from the full map).
+  for (const [clubs, was, is] of [[20, '724', '724c20'], [SPAIN_BUILT, '724', '724c20'], [SPAIN_FULL, '724c20', '724']]) {
     const id = splitMapId('724', clubs);
-    // As the game cut Spain before the map of its top 20 shipped, mid-campaign: Real Madrid has taken Getafe's land
-    // (Valencia's at 12).
-    const before = decodeDomestic(splitDomestic(raw('724'), clubs), id);
-    const now = decodeDomestic(clubs === 20 ? raw(id) : splitDomestic(raw('724c20'), clubs), id);
+    assert.equal(mapFileId(id), is, `the game reads ${is} for ${id}`);
+    const cut = file => (file === id ? raw(file) : splitDomestic(raw(file), clubs, id));
+    const before = decodeDomestic(cut(was), id), now = decodeDomestic(cut(is), id);
     assert.notEqual(now.meta.version, before.meta.version);
     const loser = before.clubs.find(club => club.name === (clubs === 20 ? 'Getafe' : 'Valencia'));
     const madrid = before.clubs.find(club => club.name === 'Real Madrid');

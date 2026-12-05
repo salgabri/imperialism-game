@@ -26,7 +26,7 @@ import { format } from 'node:util';
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
 import path from 'node:path';
 import { DOMESTIC_FORMAT } from '../src/engine/domestic.js';
-import { splitDomestic, splitMapId } from '../src/engine/clubSplit.js';
+import { SPLIT_MIN_CLUBS, splitDomestic, splitMapId } from '../src/engine/clubSplit.js';
 import { createBoundarySource, createDownloader, GB_CITATION, GN_CITATION, ONS_LAD_LICENSE, ONS_LAD_SOURCE } from './lib/domestic-boundaries.mjs';
 import { buildCountry, logging } from './lib/domestic-build.mjs';
 import { DATABASE_DATE, VERSION } from './lib/domestic-sync.mjs';
@@ -44,8 +44,9 @@ const SNAPSHOT = /^(\d{3}|KOS)\.json$/;
 // A country of more than TOP_CLUBS clubs is built again for its top TOP_CLUBS alone, twice: with the city rules of every
 // country map (clubs crowded into a city fan out in wedges about it) and with the Europe maps' (the city's units shared
 // out whole). Whichever of those two and the full map cut to TOP_CLUBS in the browser (src/engine/clubSplit.js) shares
-// the land most evenly (landRank) is the map a game of TOP_CLUBS clubs plays on, and every smaller count is cut from it.
-// A build that wins ships as public/domestic/<id>c20.json, the cut map's own id; where the cut wins, nothing ships.
+// the land most evenly (landRank) is the map a game of TOP_CLUBS clubs plays on. A build that wins ships as
+// public/domestic/<id>c20.json, the cut map's own id; where the cut wins, nothing ships. Each smaller count is then cut
+// from whichever of that map and the full map shares the land better at that count (fewerCuts).
 const TOP_CLUBS = 20;
 const TOP_RULES = Object.freeze([['country', 'cut'], ['europe', 'units']]);
 const TOP_FILE = new RegExp(`^(\\d{3}|KOS)c${TOP_CLUBS}\\.json$`);
@@ -62,7 +63,7 @@ function indexModule(entries) {
 // screen lists these and the loader fetches public/domestic/<id>.json on demand.
 // { id, name, clubs: N, sections: 100, version, level: boundary layer, top: three strongest clubs,
 //   builtCut: ${TOP_CLUBS} where its top ${TOP_CLUBS} clubs have a map of their own, public/domestic/<id>c${TOP_CLUBS}.json, which a
-//   game of ${TOP_CLUBS} of its clubs plays on and a game of fewer is cut from }
+//   game of ${TOP_CLUBS} of its clubs plays on, and cutsFromBuilt: the smaller counts cut from that map (any other from the full map) }
 
 export const DOMESTIC_FORMAT = ${DOMESTIC_FORMAT};
 
@@ -72,7 +73,7 @@ ${rows}
 `;
 }
 
-/** The attribution of every country's maps; `tops`: the version of each country's map of its top clubs, where shipped. */
+/** The attribution of every country's maps; `tops`: each country's map of its top clubs (its `version`), where shipped. */
 function attributionText(docs, tops) {
   const lines = [
     'Domestic campaign maps (public/domestic/<id>.json)',
@@ -107,7 +108,7 @@ function attributionText(docs, tops) {
   for (const d of docs) {
     const b = d.boundaries;
     lines.push('', `${d.name} (${d.id}), ${d.version}: ${b.provider} ${b.iso3} ${b.level}, ${b.units} units`);
-    if (tops.has(d.id)) lines.push(`  Top ${TOP_CLUBS}: ${tops.get(d.id)}`);
+    if (tops.has(d.id)) lines.push(`  Top ${TOP_CLUBS}: ${tops.get(d.id).version}`);
     lines.push(`  Source: ${b.source}${b.year ? ` (${b.year})` : ''}`);
     lines.push(`  Licence: ${b.license}${b.licenseDetail ? ` - ${b.licenseDetail}` : ''}`);
     lines.push(`  File: ${b.url}`);
@@ -139,12 +140,13 @@ async function buildOne(id, source) {
  * A country's map of its top TOP_CLUBS clubs, or null for a country of TOP_CLUBS or fewer: `pick`, which of the full
  * map's cut ('cut') and the builds by each of TOP_RULES ('country', 'europe') shares the land best, and how each scored
  * (`scores`, landScore with its landRank, `rank`; a build that failed gives its error, and one set aside for breaking a
- * rule every shipped map keeps, why); and where a build wins, its `text` and `version`. The cut wins a tie, as it
- * needs no file.
+ * rule every shipped map keeps, why); and where a build wins, its `text` and `version`, and which smaller counts are cut
+ * from it (fewerCuts). The cut wins a tie, as it needs no file.
  */
 async function buildTop(id, snapshot, source, fullText) {
   if (snapshot.clubs.length <= TOP_CLUBS) return null;
-  const candidates = [{ rules: 'cut', doc: splitDomestic(JSON.parse(fullText), TOP_CLUBS) }];
+  const fullDoc = JSON.parse(fullText);
+  const candidates = [{ rules: 'cut', doc: splitDomestic(fullDoc, TOP_CLUBS) }];
   const failed = {};
   for (const [rules, fan] of TOP_RULES) {
     try {
@@ -167,11 +169,25 @@ async function buildTop(id, snapshot, source, fullText) {
   log(`  top ${TOP_CLUBS}: ${candidates.map(c => `${c.rules} ${c.rank.toFixed(2)}`).join(', ')}; plays on the ${best.rules === 'cut' ? 'cut' : `${best.rules} rules' map`}`);
   return {
     pick: best.rules,
-    ...(best.text ? { version: best.doc.version, text: best.text } : {}),
+    ...(best.text ? { version: best.doc.version, text: best.text, ...fewerCuts(fullDoc, best.doc) } : {}),
     scores: { ...Object.fromEntries(candidates.map(c => [c.rules, c.score])), ...failed },
   };
 }
 const round3 = v => Math.round(v * 1000) / 1000;
+
+/**
+ * Each count below TOP_CLUBS is cut from whichever of the full map (`full`) and the map of the top clubs (`built`) shares
+ * its land better at that count: `cutRanks`, each cut's landRank as the audit gives it (counts SPLIT_MIN_CLUBS up), and
+ * `cutsFromBuilt`, the counts cut from `built`. The full map wins a tie: a game that shows the country has fetched it.
+ */
+function fewerCuts(full, built) {
+  const counts = Array.from({ length: TOP_CLUBS - SPLIT_MIN_CLUBS }, (_, i) => SPLIT_MIN_CLUBS + i);
+  const ranks = doc => counts.map(clubs => round3(landRank(landScore(splitDomestic(doc, clubs)))));
+  const cutRanks = { full: ranks(full), built: ranks(built) };
+  const cutsFromBuilt = counts.filter((_, i) => cutRanks.built[i] < cutRanks.full[i]);
+  log(`  fewer than ${TOP_CLUBS}: cut from the map of the top ${TOP_CLUBS} at ${cutsFromBuilt.join(', ') || 'no count'}, from the full map at the rest`);
+  return { cutsFromBuilt, cutRanks };
+}
 
 /** Worker thread: builds the countries it is sent one at a time; cache misses go to the main thread. */
 function runWorker() {
@@ -291,13 +307,18 @@ async function main() {
   const stale = args.only ? [] : present.filter(id => !snapshotIds.includes(id));
   const shipped = present.filter(id => !stale.includes(id));
   const allIds = [...new Set([...shipped, ...built.keys()])].sort();
-  // Maps of top clubs, by country: a rebuilt country's if a build won, else the one on disk. One whose country's cut
-  // won, or whose country has no map, goes.
+  // Maps of top clubs, by country, with the smaller counts cut from them: a rebuilt country's if a build won, else the
+  // one on disk with the counts the audit gives. One whose country's cut won, or whose country has no map, goes.
   const tops = new Map();
   for (const id of allIds) {
     if (built.has(id)) {
-      if (built.get(id).top?.text) tops.set(id, built.get(id).top.version);
-    } else if (existsSync(topFile(id))) tops.set(id, JSON.parse(await readFile(topFile(id), 'utf8')).version);
+      const top = built.get(id).top;
+      if (top?.text) tops.set(id, { version: top.version, cutsFromBuilt: top.cutsFromBuilt });
+    } else if (existsSync(topFile(id))) {
+      const cutsFromBuilt = previousAudit.countries.find(a => a.id === id)?.top?.cutsFromBuilt;
+      if (!cutsFromBuilt) throw new Error(`${id}: the audit gives no counts cut from ${path.relative(root, topFile(id))}; rebuild it (--only=${id})`);
+      tops.set(id, { version: JSON.parse(await readFile(topFile(id), 'utf8')).version, cutsFromBuilt });
+    }
   }
   const staleTops = onDisk.filter(f => TOP_FILE.test(f)).map(f => TOP_FILE.exec(f)[1]).filter(id => !tops.has(id));
   const docs = [];
@@ -311,20 +332,24 @@ async function main() {
         id, name: doc.name, clubs: doc.clubs.length, sections: doc.topology.objects.sections.geometries.length, version: doc.version, level: doc.boundaries.level,
         top: doc.clubs.map((c, i) => [c.str, i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).slice(0, 3).map(([, i]) => doc.clubs[i].name),
       },
-      ...(tops.has(id) ? { builtCut: TOP_CLUBS } : {}),
+      ...(tops.has(id) ? { builtCut: TOP_CLUBS, cutsFromBuilt: tops.get(id).cutsFromBuilt } : {}),
     });
   }
   indexEntries.sort((a, b) => a.name.localeCompare(b.name, 'en') || a.id.localeCompare(b.id));
   docs.sort((a, b) => a.name.localeCompare(b.name, 'en') || a.id.localeCompare(b.id));
   const auditById = new Map(previousAudit.countries.filter(a => allIds.includes(a.id)).map(a => [a.id, a]));
   for (const [id, b] of built) {
-    const top = b.top && { clubs: TOP_CLUBS, pick: b.top.pick, ...(b.top.version ? { version: b.top.version, bytes: Buffer.byteLength(b.top.text) } : {}), scores: b.top.scores };
+    const top = b.top && { clubs: TOP_CLUBS, pick: b.top.pick,
+      ...(b.top.version ? { version: b.top.version, bytes: Buffer.byteLength(b.top.text), cutsFromBuilt: b.top.cutsFromBuilt, cutRanks: b.top.cutRanks } : {}),
+      scores: b.top.scores };
     auditById.set(id, top ? { ...b.audit, top } : b.audit);
   }
   const audit = {
     generatedBy: 'scripts/build-domestic.mjs',
     note: 'Per-country section build report: boundary layer, units, dropped overseas units, splits, home placement, section sizes and file size; '
-      + `top: the map its top ${TOP_CLUBS} clubs play on (pick: the full map's cut, or the build by the country or the Europe rules) and how each scored.`,
+      + `top: the map its top ${TOP_CLUBS} clubs play on (pick: the full map's cut, or the build by the country or the Europe rules) and how each scored; `
+      + `where a build won, cutsFromBuilt: the smaller counts cut from it, where its cut ranks better than the full map's (cutRanks: each cut's landRank, `
+      + `from ${SPLIT_MIN_CLUBS} clubs up).`,
     countries: [...auditById.values()].sort((a, b) => a.id.localeCompare(b.id)),
   };
 

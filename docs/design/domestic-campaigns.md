@@ -1098,8 +1098,9 @@ after it, a country with fewer clubs playing all of them: Top 20 on Spain, then 
 
 **Loader.** `loadDomestic('276c20')` fetches `domestic/276.json` (`mapFileId`),
 validates it as the full map, cuts it (`splitDomestic`) and decodes the result like
-any file; where the country's top 20 have a map of their own, a count up to 20 reads
-that file instead (`724c20` reads `domestic/724c20.json`, `724c12` cuts it). The
+any file; where the country's top 20 have a map of their own, 20 and each smaller
+count the index lists reads that file instead (`724c20` reads `domestic/724c20.json`,
+`724c9` cuts it, `724c12` cuts the full map: "Maps of the top 20" below). The
 last three parsed files are kept (`FILE_CACHE_LIMIT`), so trying other counts on the
 setup screen fetches and parses the file once; a campaign taking over
 (`retainDomestic(ids, 0)`) drops them all, as it drops the decoded maps it does not use.
@@ -1209,18 +1210,32 @@ Uzbekistan's are not cached, and download.geonames.org's robots.txt refuses them
 cut has (`826c20`): sections `826c20-001` … numbered club by club, home first, as
 every map is; its clubs the full map's first 20 under their ids there (`d826-…`,
 codes, ratings and squads alike); `base` (the full map's id) and `baseClubs` (its
-number of clubs). The index marks the country (`builtCut: 20`), and `mapFileId`
-sends every count up to 20 to that file: 20 clubs play on it as it is, fewer on a
-cut of it (`splitDomestic` keeps its `base` and `baseClubs`, and its `baseVersion`
-is the top map's version). Counts above 20 still cut the full map, unchanged.
-The audit gives each country's `top`: the pick, the three scores and the shipped
-version; ATTRIBUTION.txt lists each top map's version under its country ("Top 20").
-Season maps are unchanged.
+number of clubs). The index marks the country (`builtCut: 20`) and lists the smaller
+counts cut from that file (`cutsFromBuilt`, below), and `mapFileId` sends 20 and
+those counts to it: 20 clubs play on it as it is, a listed count on a cut of it
+(`splitDomestic` keeps its `base` and `baseClubs`, and its `baseVersion` is the top
+map's version). Every other count cuts the full map, as before. The audit gives each
+country's `top`: the pick, the three scores, the shipped version and the smaller
+counts' ranks; ATTRIBUTION.txt lists each top map's version under its country ("Top
+20"). Season maps are unchanged.
+
+**Smaller counts** (added the same day, after the scorecard below showed that at 10
+clubs a cut of the top map was only about even with a cut of the full map). For
+each count from 2 to 19, the build (`fewerCuts`) cuts both maps to it and ranks each
+cut as the pick at 20 does (`landRank`, rounded to three places as the audit's
+`cutRanks` gives them); the count is cut from the top map only where its cut ranks
+lower (`cutsFromBuilt`). The full map wins a tie: a game that shows the country has
+fetched it already. The winner follows no threshold: of the 50 countries' 900
+counts, 551 are cut from the top map (at 10, 30 of the 50). Italy reads the top map
+at 2, 3 and 12–19, the full map at 4–11; Spain the full map only at 3, 4 and 12;
+Denmark the top map only at 16–19; Switzerland only at 3.
 
 **Saves.** A campaign saved on the cut of a country that now has a top map loads a
 map of another version, numbered club by club as the build numbers a map, so
 `fitDomesticCampaign` moves it onto the new map club by club, as for a rebuilt map:
-each club's new land goes to whoever held its old land.
+each club's new land goes to whoever held its old land. So does one saved on a cut
+of the top map at a count now cut from the full map (saved between the two
+releases).
 
 **Numbers** (2026-12-05 build). 84 countries have more than 20 clubs; 50 ship a top
 map, 27 by the Europe rules and 23 by the country rules, and 34 keep the cut (7.30
@@ -1244,13 +1259,27 @@ On the scorecard ("Map scorecard" below), against the cuts they replaced: at 20
 clubs the 50 top maps are better on spread on 42 maps and worse on 7, on thin land
 44 and 6, on the smallest land 34 and 11, on clubs under a quarter of their share 25
 and 10; France at 18 is better in every measure. At 10 clubs, a cut of the top map
-against a cut of the full map is about even: spread 26 better and 24 worse, smallest
-land 29 and 19, clubs under a quarter 15 and 13; Denmark, Italy, Romania and
-Switzerland at 10 lose the most (Italy's smallest land 0.54 → 0.22 of an even
-share). Three top maps hold a shared ground 1.4–1.7 km outside its club's land,
-within the 2 km a shared ground may be ("Grounds"): Arnett Gardens (Jamaica, with
-three clubs on its ground), Al-Madina (Libya, with Al-Ahli Tripoli) and Melaka
-(Malaysia, with PDRM).
+against a cut of the full map was about even: spread 26 better and 24 worse,
+smallest land 29 and 19, clubs under a quarter 15 and 13; Denmark, Italy, Romania
+and Switzerland lost the most (Italy's smallest land 0.54 → 0.22 of an even share).
+Hence the choice per count ("Smaller counts"). At 10 it cuts the top map for 30 of
+the 50 and the full map again for the other 20, those four among them; against the
+full map's cuts, the 30 are better on spread on 24 and worse on 6, on the smallest
+land 25 and 4, on clubs under a quarter 12 and 4. Thin land is the price of the
+evenness: the 30 are thinner than the full map's cuts on 16 and less thin on 14,
+and the 20 that went back are thinner than the top map's cuts they replace on 14;
+`landRank` adds a map's thin share (0 to 1) to its spread, so a gain in evenness
+outweighs a few points of thin land. Over all 228 cuts on the scorecard, against
+the first release of the top maps (every smaller count cut from them): median
+spread 0.94 → 0.93, clubs under a quarter 766 → 760, grounds out 27 → 25, thin land
+21.2% → 21.4%, clubs over a fifth thin 1,329 → 1,357.
+
+Three top maps hold a shared ground 1.4–1.7 km outside its club's land, within the
+2 km a shared ground may be ("Grounds"): Arnett Gardens (Jamaica, with three clubs
+on its ground), Al-Madina (Libya, with Al-Ahli Tripoli) and Melaka (Malaysia, with
+PDRM). Jamaica's and Libya's cuts of their top maps at 10 each held a ground 1.4–1.5
+km out; their cuts at 10 are now the full map's, with every ground inside (the two
+fewer grounds out above).
 
 **Dead ends** (don't retry): the Europe maps' rules on every country map, at 20 or
 in full (at 20 worse on 52 of 82 maps; on Spain's full map clubs over a fifth thin
@@ -1321,13 +1350,15 @@ a club that is starved too).
   the same cut every time; colours of neighbours apart; the refusals; the loader
   (one fetch per file, dropped when a campaign takes over); entries, labels and
   season checks; the count across countries, seasons and challenge links; the setup
-  model; a save moved onto a rebuilt cut. The top maps: `mapFileId` (counts up to
-  20 read `<id>c20`, more read the full map); Spain's 20 play on their file, 12 on
-  a cut of it and 40 on a cut of the full map, each file fetched once; every top
-  map is its full map's first 20 clubs,
-  matches the audit's pick and ranks better than the cut; every top map cut to 2,
-  5 and 19; a campaign saved on Spain's old cut at 20 and at 12 moved onto the new
-  maps club by club. `scripts/setup-wizard.test.mjs`: the
+  model; a save moved onto a rebuilt cut. The top maps: `mapFileId` (20 and the
+  index's `cutsFromBuilt` read `<id>c20`, every other count the full map); Spain's
+  20 play on their file, 9 on a cut of it, 12 and 40 on cuts of the full map, each
+  file fetched once; every top map is its full map's first 20 clubs, matches the
+  audit's pick and ranks better than the cut, and its `cutsFromBuilt` are the audit's,
+  the counts where its cut ranks lower (Spain's and Italy's ranks recomputed); every
+  top map cut to 2, 5 and 19; campaigns saved on Spain's old cuts at 20 and 9 moved
+  onto the new maps club by club, and one saved on the top map's cut at 12 onto the
+  full map's. `scripts/setup-wizard.test.mjs`: the
   count beside the country. `npm run smoke`: Spain cut to 20, chosen as Spain then
   Top 20, a blitz to the champion and a duel interrupted and resumed, with the
   refused, cold and older-build restores.
@@ -1353,7 +1384,8 @@ session.
   France 18): 228 cuts, made by `splitDomestic` as the browser makes them. A cut is
   the map the game plays (`mapFileId`): where a country's top 20 have a map of their
   own ("Maps of the top 20"), its 20 are that file, scored under the cut's id
-  (`826c20`), and its 10 or 18 a cut of it. It takes about 40 s on 16 workers.
+  (`826c20`), and its 10 or 18 a cut of whichever map the game reads for that count.
+  It takes about 40 s on 16 workers.
 - `-- --base` prints what changed against the baseline, map by map, the maps worse in
   more ways first.
 - `-- --write` records the lines and rewrites the review page.
@@ -1430,11 +1462,12 @@ Thin, pinched, hooked and wrapped land and the colours are on the page and in
 | Earlier seasons' | 1,718 | 41,076 | 1.01 | 9,412 | 1,394 | 799 | 192 | 0 | 18.3 | 8,172 | 8.4 | 2,404 | 315 | 5,031 | | 0 |
 | Europe maps in play | 99 | 5,976 | 0.66 | 335 | 50 | 67 | 182 | 0 | 19.0 | 1,329 | 3.4 | 124 | 17 | 458 | | 0 |
 | League maps | 222 | 7,086 | 1.40 | 1,256 | 385 | 145 | 71 | 234 | 12.2 | 995 | 3.4 | 252 | 37 | 581 | | 0 |
-| Today's maps cut | 228 | 3,676 | 0.94 | 766 | 146 | 85 | 27 | 0 | 21.2 | 1,329 | 10.5 | 551 | 80 | 686 | 82 | 0 |
+| Today's maps cut | 228 | 3,676 | 0.93 | 760 | 146 | 85 | 25 | 0 | 21.4 | 1,357 | 10.7 | 557 | 77 | 684 | 82 | 0 |
 | (cut, before the top-20 maps) | 228 | 3,676 | 0.96 | 800 | 150 | 97 | 25 | 0 | 22.2 | 1,415 | 11.2 | 599 | 72 | 747 | 102 | 0 |
 
-The cuts' first row is since the maps of the top 20, the same day ("Maps of the top
-20"); the findings below are those of the cuts before them.
+The cuts' first row is since the maps of the top 20 and the choice of map for each
+smaller count, the same day ("Maps of the top 20"); the findings below are those of
+the cuts before them.
 
 **What it found:**
 

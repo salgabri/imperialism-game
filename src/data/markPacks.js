@@ -90,7 +90,8 @@ export const flagPackPath = name => `${MARKS_DIR}/flags-${name}.json`;
 
 /**
  * Today's country maps: each country's (domestic.js), and the map of its top clubs alone where the build drew one
- * (`builtCut`, public/domestic/<id>c20.json), which a game of that many clubs or fewer plays on (clubSplit.js mapFileId).
+ * (`builtCut`, public/domestic/<id>c20.json), which a game of that many clubs, or of a smaller count its index entry lists
+ * (`cutsFromBuilt`), plays on (clubSplit.js mapFileId).
  */
 export const todaysCountryMaps = () => DOMESTIC.flatMap(entry => (entry.builtCut
   ? [entry.id, splitMapId(entry.id, entry.builtCut)] : [entry.id]));
