@@ -286,14 +286,16 @@ function fitBorder(pieces, line, log) {
   const kmPerDeg = EARTH_KM * Math.PI / 180;
   const fixedPieces = pieces.filter(p => p.realm === line);
   // The line's edges in a grid of about BORDER_KM cells, for distances from the other side.
-  const cell = BORDER_KM / kmPerDeg, grid = new Map();
+  const cell = BORDER_KM / kmPerDeg, grid = new Map(); // column -> row -> edges
   for (const p of fixedPieces) for (const poly of p.polys) for (const ring of poly) for (let i = 0; i < ring.length - 1; i++) {
     const a = ring[i], b = ring[i + 1];
     for (let x = Math.floor(Math.min(a[0], b[0]) / cell); x <= Math.floor(Math.max(a[0], b[0]) / cell); x++) {
+      let col = grid.get(x);
+      if (!col) grid.set(x, col = new Map());
       for (let y = Math.floor(Math.min(a[1], b[1]) / cell); y <= Math.floor(Math.max(a[1], b[1]) / cell); y++) {
-        const k = `${x},${y}`;
-        if (!grid.has(k)) grid.set(k, []);
-        grid.get(k).push([a, b]);
+        const edges = col.get(y);
+        if (edges) edges.push([a, b]);
+        else col.set(y, [[a, b]]);
       }
     }
   }
@@ -301,7 +303,7 @@ function fitBorder(pieces, line, log) {
     const kx = Math.cos(p[1] * Math.PI / 180) * kmPerDeg, x0 = Math.floor(p[0] / cell), y0 = Math.floor(p[1] / cell);
     // A cell is narrower in longitude than BORDER_KM: look as many cells either way as it takes.
     const dx = Math.ceil(kmPerDeg / kx);
-    for (let x = x0 - dx; x <= x0 + dx; x++) for (let y = y0 - 1; y <= y0 + 1; y++) for (const [a, b] of grid.get(`${x},${y}`) || []) {
+    for (let x = x0 - dx; x <= x0 + dx; x++) for (let y = y0 - 1, col = grid.get(x); col && y <= y0 + 1; y++) for (const [a, b] of col.get(y) || []) {
       const ax = (a[0] - p[0]) * kx, ay = (a[1] - p[1]) * kmPerDeg, ex = (b[0] - a[0]) * kx, ey = (b[1] - a[1]) * kmPerDeg, len = ex * ex + ey * ey;
       const t = len ? Math.max(0, Math.min(1, -(ax * ex + ay * ey) / len)) : 0;
       if (Math.hypot(ax + t * ex, ay + t * ey) <= BORDER_KM) return true;

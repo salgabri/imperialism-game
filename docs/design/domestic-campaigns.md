@@ -155,10 +155,15 @@ disallows every path for every agent (read 2026-11-10); a missing file stops the
 or the build, and `--refresh=all` keeps them. Boundary downloads: one at a time
 (worker threads ask the main thread), 0.5 s apart, four tries. Nominatim is never
 used. From a warm cache the sync of every nation takes about 30 s. A full build
-takes about 2.5 minutes with 12 jobs (the default: up to 8, one fewer than the CPU's
-threads): nearly all of it is Canada, whose partition is redone for clubs boxed in
-(see Partition), about 150 s; Russia and Chile take about 60 s, no other country
-more than about 40 s. `--check` takes as long, so run both in the background.
+takes about 3 minutes with 12 jobs (the default: up to 8, one fewer than the CPU's
+threads), the top-20 builds (`buildTop`) included, and `--check` as long, so run
+both in the background. Since 2026-12-05 the partition's searches are indexed (island
+joins, growth across water, point and distance tests; every map byte for byte the
+same): side by side that day, with other jobs running, `--check` took 189 s against
+the old code's 651 s (154 s against 316 s before the top-20 builds). India takes longest
+now, about 45 s, nearly all of it sharing out its crowded cities (`splitShared`);
+Canada, whose partition is redone for clubs boxed in (see Partition), takes about
+25 s (150 s before), Russia about 15 s and Chile about 12 s (about 60 s each before).
 
 ## Stage 1: clubs, squads, home towns
 
@@ -503,7 +508,8 @@ The causes, all in step 9's growth:
 2. **Big units halved once**, before the starts are settled: every unit larger than a
    section's share of the land, so no club's land is one whole county or desert
    district. Halving does not depend on the starts, so each redone partition only cuts
-   units for its clubs (this keeps Canada's build at about 7 minutes).
+   units for its clubs (this kept Canada's build at about 7 minutes; about 25 s since
+   the partition's searches were indexed, 2026-12-05).
 3. **Nearest start** (`balanceSections`): every unit goes to the club whose start
    is nearest its centre, measured from a point of the unit the club starts on (its
    home, or when a stronger club holds the home's unit a point inside its own). Land a
@@ -1487,7 +1493,8 @@ first build split every county of both countries.) It reuses this whole runtime
 (loader, country chart, backdrop, routing, saves) as a format-1 map whose clubs are
 the game's own.
 
-**Build** (`npm run build:nba-map`, `scripts/build-club-maps.mjs --league=nba`, 43 minutes with the 42 era maps on 2026-11-09;
+**Build** (`npm run build:nba-map`, `scripts/build-club-maps.mjs --league=nba`, 43 minutes with the 42 era maps on 2026-11-09,
+about 12 minutes since the partition's searches were indexed on 2026-12-05;
 `--check` rebuilds offline and compares, `--dry-run` writes nothing):
 
 - **Units**: geoBoundaries gbOpen USA ADM2 (counties, public domain) and CAN ADM2
@@ -2074,11 +2081,13 @@ replaced by the maps by results (`eu124r2018`, `replacedBy`). FIFA 06,
 FIFA 05 and Simon Treanor's fan-made 1989/90 (2005/06, 2004/05, 1989/90) and the computed
 seasons (1960/61 to 1993/94) have nations only, so they have no maps.
 
-**Build** (`npm run build:europe-maps`, `scripts/build-europe-maps.mjs`, two to three hours in one run since the
-fields by results, most of it the earlier seasons' maps with Russian clubs, whose 1,557 districts the partition grows
-over; `--only=eu124,eu32`, `--check`, `--dry-run`, `--boundaries=<dir>` for another boundary cache). Runs of disjoint
-`--only` sets go side by side (seven took about an hour for the 62 earlier seasons' maps), then `--index` builds no
-map and writes the index and attribution from the maps on disk.
+**Build** (`npm run build:europe-maps`, `scripts/build-europe-maps.mjs`; `--only=eu124,eu32`, `--check`, `--dry-run`,
+`--boundaries=<dir>` for another boundary cache). Runs of disjoint `--only` sets go side by side, then `--index` builds
+no map and writes the index and attribution from the maps on disk. Since the partition's searches were indexed
+(2026-12-05), eight sets side by side check all 99 maps in about 5 minutes, their times adding up to about 40 minutes.
+Before, one run took two to three hours since the fields by results, most of it the earlier seasons' maps with
+Russian clubs, whose 1,557 districts the partition grows over, and seven sets took about an hour for the 62 earlier
+seasons' maps.
 The maps follow the clubs, so they are rebuilt after `npm run build-clubs`,
 `npm run build:ea-seasons` or `npm run build:retro-seasons`; the build stops on a club with
 no row in the table below, and the test on a field that has changed. For each of the 32
@@ -2635,7 +2644,7 @@ rebuild would give every club of the shipped maps the id it has, two clubs of on
 
 ```bash
 node scripts/build-season-countries.mjs --homes --data=<EA sources> --retro-data=<CM and SWOS sources>
-node scripts/build-season-countries.mjs --data=<EA sources> --retro-data=<CM and SWOS sources> --jobs=12   # about 32 minutes
+node scripts/build-season-countries.mjs --data=<EA sources> --retro-data=<CM and SWOS sources> --jobs=12   # about 17 minutes
 node scripts/build-season-countries.mjs --seasons=ea-fifa-11 --only=826y2011 ...                          # one season, one map
 node scripts/build-season-countries.mjs --check ...                                                        # as long
 ```
@@ -2656,8 +2665,10 @@ node scripts/build-season-countries.mjs --check ...                             
   the home and crest of the club it stands for. A few of SWOS's shortened names stay
   as SWOS wrote them where the club is not certain (Paraguay's "G Coronel Oviedo",
   Uruguay's "Central Esp").
-- Size: 1,718 maps, 205.5 MB, so a full build takes about 32 minutes with 12 worker
-  threads (balanced land, 2026-11-20) and holds about 18 GB of memory.
+- Size: 1,718 maps, 205.5 MB, so a full build takes about 17 minutes with 12 worker
+  threads (2026-12-05, since the partition's searches were indexed; about 32 minutes
+  on 2026-11-20, balanced land) and holds about 18 GB of memory (`--check` peaked at
+  15 GB). The slowest maps take about a minute, most of it sharing out crowded cities.
 - Crests: a club with neither a crest of its own nor a twin keeps its monogram (most of
   Scotland's, Wales's and Northern Ireland's, and the lower divisions of the 1990s).
 - EA FIFA 07 – FIFA 14's league names are as the scrape found them later, so a club's
@@ -2722,8 +2733,9 @@ node scripts/build-season-countries.mjs --check ...                             
   times.
 - **Size and time.** 18.8 MB of maps ship in `dist/`, though a session fetches
   only the country chosen (46–250 KB). A decoded country holds several MB, hence
-  the cache bound. A full build or `--check` takes about 2.5 minutes with 12 jobs,
-  nearly all of it Canada.
+  the cache bound. A full build or `--check` takes about 3 minutes with 12 jobs, the
+  top-20 builds included (189 s on 2026-12-05 against 651 s before that day's indexed
+  searches); India's crowded cities take longest now, about 45 s, no longer Canada.
 - **Borders.** The 3 km tolerance against the coarse 1:50m world map leaves thin
   strips of land it gives to neighbours (East Jerusalem's core on Israel's map,
   along Cyprus's Green Line). Where a 1:50m outline overlaps sections (N. Cyprus,

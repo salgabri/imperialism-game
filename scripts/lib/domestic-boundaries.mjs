@@ -17,7 +17,7 @@ import { unzipSync } from 'fflate';
 import polygonClipping from 'polygon-clipping';
 import { feature } from 'topojson-client';
 import {
-  bboxOf, centroidOf, kmBetween, kmToPolys, nodeRings, pointInPolys, polyAreaKm2, polysAreaKm2, polysOf,
+  bboxOf, boxHolders, centroidOf, gridInside, kmBetween, kmToPolys, nodeRings, oddEast, pointInPolys, polyAreaKm2, polysAreaKm2, polysOf,
 } from './domestic-partition.mjs';
 import { fetchFile, rawGithubUrl } from './polite-fetch.mjs';
 import { atlasOfYear, mapEraOf } from '../../src/engine/historicMap.js';
@@ -111,10 +111,28 @@ function shapeIndex(polys) {
       bands.get(b).push(e);
     }
   }
+  // The row last asked about: from its second point on (polySamples asks row by row), its crossings are worked out
+  // once, by the same sums, sorted, and a point is inside when an odd number of them lie east of it.
+  let rowY = NaN, rowXs = null;
   return {
     box,
     contains([x, y]) {
       if (x < box[0] || x > box[2] || y < box[1] || y > box[3]) return false;
+      if (y === rowY) {
+        if (!rowXs) {
+          const xs = [];
+          for (const [x1, y1, x2, y2] of bands.get(Math.floor(y / BAND)) || []) {
+            if ((y1 > y) !== (y2 > y)) {
+              const cross = (x2 - x1) * (y - y1) / (y2 - y1) + x1;
+              if (cross === cross) xs.push(cross); // no point lies west of NaN
+            }
+          }
+          rowXs = Float64Array.from(xs).sort();
+        }
+        return oddEast(rowXs, x);
+      }
+      rowY = y;
+      rowXs = null;
       let hit = false;
       for (const [x1, y1, x2, y2] of bands.get(Math.floor(y / BAND)) || []) {
         if ((y1 > y) !== (y2 > y) && x < (x2 - x1) * (y - y1) / (y2 - y1) + x1) hit = !hit;
@@ -189,8 +207,7 @@ function borderStrip(host, [w, s, e, n], km) {
 function polySamples(poly, target) {
   const [w, s, e, n] = bboxOf([poly]);
   const step = Math.sqrt(((e - w) * (n - s)) / target) || 1e-3;
-  const samples = [];
-  for (let y = s + step / 2; y < n; y += step) for (let x = w + step / 2; x < e; x += step) if (pointInPolys([x, y], [poly])) samples.push([x, y]);
+  const samples = gridInside([poly], w + step / 2, step, e, s + step / 2, step, n);
   return samples.length >= 8 ? samples : poly[0].slice(0, -1);
 }
 
@@ -871,7 +888,8 @@ export function createBoundarySource({ cacheDir, worldFile, offline = false, log
     const hits = (b, q) => !(b[0] > q[2] || b[2] < q[0] || b[1] > q[3] || b[3] < q[1]);
     const indexes = new Map(); // a unit's edge index, built when a sample first falls in its box
     const indexOf = i => indexes.get(i) ?? indexes.set(i, shapeIndex(units[i].polys)).get(i);
-    const covered = p => boxes.some((b, i) => p[0] >= b[0] && p[0] <= b[2] && p[1] >= b[1] && p[1] <= b[3] && indexOf(i).contains(p));
+    const holders = boxHolders(boxes); // the units whose boxes may hold a point, in order
+    const covered = p => holders(p).some(i => p[0] >= boxes[i][0] && p[0] <= boxes[i][2] && p[1] >= boxes[i][1] && p[1] <= boxes[i][3] && indexOf(i).contains(p));
     const minKm2 = Math.max(5, FILL_MIN_SHARE * units.reduce((t, u) => t + polysAreaKm2(u.polys), 0));
     const filled = [];
     for (const parent of parents) {

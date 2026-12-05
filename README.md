@@ -166,10 +166,10 @@ npm run build-mlb        # rebuild the MLB clubs and the baseball nations from t
 npm run import:mlb-war   # rebuild the 1960–2017 baseball snapshots from the pinned WAR and Baseball Databank files in data-src/mlb-war/ (--check compares byte for byte)
 npm run sync:mlb-league-runs # each club's runs and shutouts from MLB's Stats API for the seasons after the Databank's (network; writes scripts/data/mlb-league-runs.json)
 npm run sync:mlb-interleague # the AL's and NL's interleague records of 1997–2017 from the pinned Wikipedia article in data-src/mlb-interleague/ (--fetch reads it once; --check compares byte for byte)
-npm run build:mlb-map    # rebuild MLB's maps of the USA and Canada, today's and the 43 of earlier seasons (1–2 minutes a map; --check compares byte for byte)
+npm run build:mlb-map    # rebuild MLB's maps of the USA and Canada, today's and the 43 of earlier seasons (about 12 minutes; --check compares byte for byte)
 npm run sync:nhl         # snapshot EA's NHL 27 ratings and the NHL's rosters and statistics into scripts/data/nhl-27.json (the NHL's from the cache only; no --refresh)
 npm run build-hockey     # rebuild the NHL clubs and the hockey nations from that snapshot (--check compares byte for byte)
-npm run build:nhl-map    # rebuild the NHL's map of the USA and Canada (about 2 minutes; --check compares byte for byte)
+npm run build:nhl-map    # rebuild the NHL's maps of the USA and Canada, today's and the earlier seasons' (about 10 minutes; --check compares byte for byte)
 npm run build:nhl-league # each earlier NHL season's goals and scoring factor, and the playoff overtimes (--fetch saves missing NHL.com pages; --check compares byte for byte)
 npm run sync:rugby-union # snapshot RugbyPass's games of 2023/24–2025/26 (the Premiership, Top 14, URC, both European cups, Super Rugby Pacific, League One and every Test) into scripts/data/rugby-union-2025-26.json (--fetch downloads what data-src/rugby-union/ lacks; network, cached)
 npm run build-rugby-union # compute rugby union's clubs, nations and audit from that snapshot (--check compares byte for byte)
@@ -1562,7 +1562,7 @@ To refresh or rebuild:
 ```bash
 npm run sync:domestic-clubs -- --only=826  # EFEM, Wikidata and GeoNames → scripts/data/domestic/826.json
 npm run build:domestic -- --only=826       # boundaries + snapshot → public/domestic/, index, ATTRIBUTION.txt
-npm run build:domestic                     # every country: 4.5–6.5 minutes, nearly all of it Canada
+npm run build:domestic                     # every country and the top-20 builds: about 3 minutes with --jobs=12
 npm run build:domestic -- --check          # offline rebuild must match the committed files byte for byte (as long)
 npm run test:domestic                      # shipped data, section geometry, seeded country campaigns (about 40 s)
 npm run map:score -- --base                # the maps' shapes against the committed scorecard (about 40 s); --write records a rebuild
@@ -1607,7 +1607,7 @@ sources in `scripts/data/season-club-homes.json`. Each map is
 
 ```bash
 node scripts/build-season-countries.mjs --homes --data=<EA sources> --retro-data=<CM and SWOS sources>
-node scripts/build-season-countries.mjs --data=<EA sources> --retro-data=<CM and SWOS sources>   # every map, about 50 minutes
+node scripts/build-season-countries.mjs --data=<EA sources> --retro-data=<CM and SWOS sources>   # every map, about 17 minutes with --jobs=12
 node scripts/build-season-countries.mjs --check --data=... --retro-data=...                     # offline, byte for byte
 ```
 
@@ -1639,7 +1639,7 @@ Nationals share New York with the Knicks. 42 era maps
 later seasons have today's franchises and play on this map.
 
 ```bash
-npm run build:nba-map                      # boundaries + arenas → public/domestic/nba*.json, src/data/clubMaps.js (about 45 minutes)
+npm run build:nba-map                      # boundaries + arenas → public/domestic/nba*.json, src/data/clubMaps.js (about 12 minutes)
 npm run build:nba-map -- --check           # offline rebuild must match the committed files byte for byte
 npm run build:club-maps                    # the NBA's and the NFL's maps together
 ```
@@ -1758,7 +1758,7 @@ November 2026). They follow the clubs, so rebuild them after
 `npm run build-womens-football` or `npm run build:womens-seasons`:
 
 ```bash
-npm run build:europe-maps                  # two to three hours, most of it the maps with Russian clubs; --only=eu124,eu32 builds just those
+npm run build:europe-maps                  # eight --only sets side by side take about 5 minutes; --only=eu124,eu32 builds just those
 npm run build:europe-maps -- --index       # after runs of disjoint --only sets side by side: the index and attribution from the maps on disk
 npm run build:europe-maps -- --check       # offline rebuild must match the committed files byte for byte
 ```
@@ -1837,7 +1837,7 @@ empty. The map is `public/domestic/mlb.json` (162 KB); ballparks are in
 `scripts/data/mlb-teams.json`, their coordinates Wikidata's.
 
 ```bash
-npm run build:mlb-map                      # boundaries + ballparks → public/domestic/mlb.json and its index entry (about 2 minutes)
+npm run build:mlb-map                      # boundaries + ballparks → public/domestic/mlb*.json and their index entries (about 12 minutes)
 npm run build:mlb-map -- --check           # offline rebuild must match the committed files byte for byte
 ```
 
@@ -1852,7 +1852,7 @@ New Jersey, stays with its own state's nearest club. The map is `public/domestic
 (157 KB); arenas are in `scripts/data/nhl-teams.json`.
 
 ```bash
-npm run build:nhl-map                      # boundaries + arenas → public/domestic/nhl.json and its index entry (about 2 minutes)
+npm run build:nhl-map                      # boundaries + arenas → public/domestic/nhl*.json and their index entries (about 10 minutes)
 npm run build:nhl-map -- --check           # offline rebuild must match the committed files byte for byte
 ```
 

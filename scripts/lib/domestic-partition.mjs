@@ -66,8 +66,63 @@ function pointInRing([px, py], ring) {
   return hit;
 }
 
+/**
+ * pointInRing for many points against one ring. A point outside the ring's box is outside the ring: above or below it
+ * no edge crosses its row, and east or west of it (by more than any rounding of a crossing) the crossings east of it
+ * are none or all of them, an even number round a closed ring. A ring with a coordinate not finite is tested in full.
+ */
+function ringTest(ring) {
+  let w = Infinity, s = Infinity, e = -Infinity, n = -Infinity, finite = true;
+  for (const [x, y] of ring) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) finite = false;
+    if (x < w) w = x; if (x > e) e = x; if (y < s) s = y; if (y > n) n = y;
+  }
+  if (!finite) return p => pointInRing(p, ring);
+  return p => !(p[1] < s || p[1] > n || p[0] < w - 1e-9 || p[0] > e + 1e-9) && pointInRing(p, ring);
+}
+
 export const pointInPoly = (p, poly) => pointInRing(p, poly[0]) && !poly.slice(1).some(h => pointInRing(p, h));
 export const pointInPolys = (p, polys) => polys.some(poly => pointInPoly(p, poly));
+
+/**
+ * The points of a grid that pointInPolys puts inside `polys`: rows from y0 by dy while y < y1, each from x0 by dx while
+ * x < x1. A ring's crossings of a row are worked out once, by pointInRing's own sums, and a point lies inside the ring
+ * when an odd number of them lie east of it: pointInRing's test, made edge by edge for every point.
+ */
+export function gridInside(polys, x0, dx, x1, y0, dy, y1) {
+  const out = [];
+  for (let y = y0; y < y1; y += dy) {
+    const rows = polys.map(poly => poly.map(ring => ringCrossings(ring, y)));
+    for (let x = x0; x < x1; x += dx) {
+      if (rows.some(rings => oddEast(rings[0], x) && !rings.slice(1).some(r => oddEast(r, x)))) out.push([x, y]);
+    }
+  }
+  return out;
+}
+
+/** Where a ring's edges cross the row at latitude py, as pointInRing reckons them, sorted. */
+function ringCrossings(ring, py) {
+  const xs = [];
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if (yi > py !== yj > py) {
+      const x = (xj - xi) * (py - yi) / (yj - yi) + xi;
+      if (x === x) xs.push(x); // no point lies west of NaN
+    }
+  }
+  return Float64Array.from(xs).sort();
+}
+
+/** Whether an odd number of the sorted crossings `xs` lie east of px (px < x). */
+export function oddEast(xs, px) {
+  let lo = 0, hi = xs.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (px < xs[mid]) hi = mid;
+    else lo = mid + 1;
+  }
+  return ((xs.length - lo) & 1) === 1;
+}
 
 export function bboxOf(polys) {
   const b = [Infinity, Infinity, -Infinity, -Infinity];
@@ -107,17 +162,112 @@ export function kmToPolys(p, polys) {
   if (pointInPolys(p, polys)) return 0;
   const kx = Math.cos(p[1] * RAD) * EARTH_KM * RAD, ky = EARTH_KM * RAD;
   let best = Infinity;
-  for (const poly of polys) for (const ring of poly) {
-    for (let i = 0; i < ring.length - 1; i++) {
-      const ax = (ring[i][0] - p[0]) * kx, ay = (ring[i][1] - p[1]) * ky;
-      const bx = (ring[i + 1][0] - p[0]) * kx, by = (ring[i + 1][1] - p[1]) * ky;
-      const dx = bx - ax, dy = by - ay, len = dx * dx + dy * dy;
-      const t = len ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len)) : 0;
-      const d = (ax + t * dx) ** 2 + (ay + t * dy) ** 2;
-      if (d < best) best = d;
+  for (const poly of polys) for (const ring of poly) best = ringKm2(ring, p, kx, ky, best);
+  return Math.sqrt(best);
+}
+
+/** The least of `best` and the squared km (kx, ky: km a degree) from p to the edges of a ring, for kmToPolys. */
+function ringKm2(ring, p, kx, ky, best) {
+  for (let i = 0; i < ring.length - 1; i++) {
+    const ax = (ring[i][0] - p[0]) * kx, ay = (ring[i][1] - p[1]) * ky;
+    const bx = (ring[i + 1][0] - p[0]) * kx, by = (ring[i + 1][1] - p[1]) * ky;
+    const dx = bx - ax, dy = by - ay, len = dx * dx + dy * dy;
+    const t = len ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len)) : 0;
+    const d = (ax + t * dx) ** 2 + (ay + t * dy) ** 2;
+    if (d < best) best = d;
+  }
+  return best;
+}
+
+// Room for rounding (km) between a box's distance from a point and the distance kmToPolys measures to an edge in it.
+const BOX_SLACK_KM = 1e-6;
+
+/**
+ * pointInPolys and kmToPolys against one set of polygons for many points, answering exactly as they do: `inside(p)`,
+ * `km(p)`, and `lowKm(p)`, a bound under km(p) from the polygons' box. A ring's edges are filed by bands of latitude,
+ * and a point counts the crossings of its own band's edges (an edge crossing the point's row lies in its band, so the
+ * crossings and their parity are pointInRing's); the distance leaves out each polygon whose box lies farther off than
+ * the nearest edge found so far, by more than any rounding of the two. Polygons with a coordinate not finite, or a
+ * polygon without rings, are measured by the functions themselves. The polygons must not change while it is used.
+ */
+export function polysIndex(polys) {
+  let plain = false;
+  for (const poly of polys) {
+    if (!poly.length) plain = true;
+    for (const ring of poly) for (const q of ring) if (!Number.isFinite(q[0]) || !Number.isFinite(q[1])) plain = true;
+  }
+  if (plain) return { inside: p => pointInPolys(p, polys), km: p => kmToPolys(p, polys), lowKm: () => 0 };
+  const whole = bounds(polys.flat());
+  const lowKm = p => {
+    const kx = Math.cos(p[1] * RAD) * EARTH_KM * RAD, ky = EARTH_KM * RAD;
+    return Math.max(0, boxKmFrom(p, whole, kx, ky) - BOX_SLACK_KM);
+  };
+  const parts = polys.map(poly => ({ box: bounds(poly), rings: poly.map(bandRing) }));
+  const inside = p => parts.some(({ rings }) => inBand(rings[0], p) && !rings.slice(1).some(r => inBand(r, p)));
+  return {
+    inside,
+    lowKm,
+    km(p) {
+      if (inside(p)) return 0;
+      const kx = Math.cos(p[1] * RAD) * EARTH_KM * RAD, ky = EARTH_KM * RAD;
+      const order = parts.map((part, k) => {
+        const km = boxKmFrom(p, part.box, kx, ky);
+        return [km > BOX_SLACK_KM ? (km - BOX_SLACK_KM) ** 2 : 0, k];
+      }).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      let best = Infinity;
+      for (const [low, k] of order) {
+        if (low > best) break;
+        for (const ring of polys[k]) best = ringKm2(ring, p, kx, ky, best);
+      }
+      return Math.sqrt(best);
+    },
+  };
+}
+
+/** [w, s, e, n] of every vertex of some rings. */
+function bounds(rings) {
+  const b = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const ring of rings) for (const [x, y] of ring) {
+    if (x < b[0]) b[0] = x; if (y < b[1]) b[1] = y; if (x > b[2]) b[2] = x; if (y > b[3]) b[3] = y;
+  }
+  return b;
+}
+
+/** Km from p to a box on kmToPolys' plane (kx, ky: km a degree). */
+const boxKmFrom = (p, b, kx, ky) => {
+  const dx = Math.max(0, b[0] - p[0], p[0] - b[2]) * kx, dy = Math.max(0, b[1] - p[1], p[1] - b[3]) * ky;
+  return Math.sqrt(dx * dx + dy * dy);
+};
+
+/** A ring (finite coordinates) with its box and its edges (by the index of their end, as pointInRing walks them) by band. */
+function bandRing(ring) {
+  const box = bounds([ring]);
+  const band = Math.max((box[3] - box[1]) / Math.max(1, Math.ceil(ring.length / 8)), 1e-9);
+  const bands = new Map();
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const yi = ring[i][1], yj = ring[j][1];
+    for (let b = Math.floor((Math.min(yi, yj) - box[1]) / band); b <= Math.floor((Math.max(yi, yj) - box[1]) / band); b++) {
+      const list = bands.get(b);
+      if (list === undefined) bands.set(b, [i]);
+      else list.push(i);
     }
   }
-  return Math.sqrt(best);
+  return { ring, box, band, bands };
+}
+
+/** pointInRing(p, r.ring) over the edges of p's band. Beyond the box east or west the crossings east of p are none or all. */
+function inBand(r, [px, py]) {
+  const { ring, box, band, bands } = r;
+  if (!(px >= box[0] - 1e-9 && px <= box[2] + 1e-9)) return false;
+  const list = bands.get(Math.floor((py - box[1]) / band));
+  if (list === undefined) return false;
+  let hit = false;
+  for (const i of list) {
+    const j = i === 0 ? ring.length - 1 : i - 1;
+    const xi = ring[i][0], yi = ring[i][1], xj = ring[j][0], yj = ring[j][1];
+    if (yi > py !== yj > py && px < (xj - xi) * (py - yi) / (yj - yi) + xi) hit = !hit;
+  }
+  return hit;
 }
 
 const median = xs => { const s = [...xs].sort((a, b) => a - b); return s.length ? (s.length % 2 ? s[s.length >> 1] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; };
@@ -144,6 +294,20 @@ export function prepareUnits(units) {
   return units.map((u, index) => {
     const polys = u.polys;
     return { ...u, index, polys, bbox: bboxOf(polys), area: polysAreaKm2(polys), centroid: centroidOf(polys), samples: samplePoints(polys) };
+  });
+}
+
+/**
+ * prepareUnits for a list prepared again after every cut (splitUnits, fanSectors): a unit whose polys are an array
+ * measured before keeps those measures. Polys are never changed in place there (nodeRings and the cuts make new arrays).
+ */
+function preparer() {
+  const known = new WeakMap();
+  return units => units.map((u, index) => {
+    const polys = u.polys;
+    let m = known.get(polys);
+    if (!m) known.set(polys, m = { bbox: bboxOf(polys), area: polysAreaKm2(polys), centroid: centroidOf(polys), samples: samplePoints(polys) });
+    return { ...u, index, polys, bbox: m.bbox, area: m.area, centroid: m.centroid, samples: m.samples };
   });
 }
 
@@ -313,9 +477,15 @@ export function dropOverseas(units, adjacency, homes) {
   for (let grown = true; grown;) {
     grown = false;
     const kept = units.filter((_, i) => near[comp[i]]);
+    // The kept units on a grid of degrees: a group measures only those whose boxes overlap its window (boxWindow).
+    const grid = unitGrid(kept, 1), loose = [];
+    kept.forEach((v, k) => (finiteBox(v.bbox) ? grid.add(k) : loose.push(k)));
     for (let c = 0; c < count; c++) {
       if (near[c]) continue;
-      const close = kept.filter(v => boxKm(boxes[c], v.bbox) <= HOP_KM);
+      const window = boxWindow(boxes[c], HOP_KM);
+      const look = window ? [...grid.within(Math.floor(window[0]), Math.floor(window[2]), Math.floor(window[1]), Math.floor(window[3])), ...loose].sort((a, b) => a - b)
+        : kept.map((_, k) => k);
+      const close = look.map(k => kept[k]).filter(v => boxKm(boxes[c], v.bbox) <= HOP_KM);
       if (members[c].some(u => close.some(v => boxKm(u.bbox, v.bbox) <= HOP_KM && unitDistance(u, v) <= HOP_KM))) { near[c] = true; grown = true; }
     }
   }
@@ -1161,6 +1331,7 @@ export function fanSectors(units, homeOf, { linkKm, grain, force = new Set(), wh
     fans.push({ zoneCentre: centre, spread: Math.max(spread, SAME_GROUND_KM), members, zoneKm });
   }
   let list = units;
+  const prepare = preparer();
   fans.forEach((fan, f) => {
     const { zoneCentre: Z, zoneKm } = fan;
     const zone = list.filter(u => kmToPolys(Z, u.polys) <= zoneKm);
@@ -1234,10 +1405,11 @@ export function fanSectors(units, homeOf, { linkKm, grain, force = new Set(), wh
     if (cut.length) {
       const boxes = cut.map(v => bboxOf(v.polys));
       const hits = (a, b) => !(a[0] > b[2] + 1e-6 || a[2] < b[0] - 1e-6 || a[1] > b[3] + 1e-6 || a[3] < b[1] - 1e-6);
-      nodeRings(next.filter(v => cut.includes(v) || boxes.some(b => hits(bboxOf(v.polys), b))));
+      const isCut = new Set(cut);
+      nodeRings(next.filter(v => { if (isCut.has(v)) return true; const box = bboxOf(v.polys); return boxes.some(b => hits(box, b)); }));
     }
     const before = list;
-    list = prepareUnits(next);
+    list = prepare(next);
     const map = unitMapper(before, list);
     homeOf.forEach((h, c) => { if (h) homeOf[c] = { ...h, unit: map(h.unit, h.point) }; });
     // Each club starts on its own ground: the unit holding it (or, for a ground snapped from just outside, nearest it),
@@ -1533,10 +1705,7 @@ function interiorSamples(unit, target = 900) {
   const [w, s, e, n] = unit.bbox;
   const scale = Math.cos(((s + n) / 2) * RAD);
   const step = Math.sqrt(((e - w) * scale * (n - s)) / target) || 1e-3;
-  const pts = [];
-  for (let y = s + step / 2; y < n; y += step) for (let x = w + step / scale / 2; x < e; x += step / scale) {
-    if (pointInPolys([x, y], unit.polys)) pts.push([x, y]);
-  }
+  const pts = gridInside(unit.polys, w + step / scale / 2, step / scale, e, s + step / 2, step, n);
   return pts.length >= 8 ? pts : unit.polys.flatMap(poly => poly[0]);
 }
 
@@ -1577,21 +1746,74 @@ function cutUnit(unit, sites) {
  */
 export function nodeRings(units, eps = 1e-9) {
   const cell = 1e-3;
-  const grid = new Map();
-  const key = (ix, iy) => `${ix},${iy}`;
+  // Vertices by cell, column (ix) then row (iy); `cells` lists the cells in the order first used.
+  const cols = new Map(), cells = [];
   const canonical = p => {
     const ix = Math.floor(p[0] / cell), iy = Math.floor(p[1] / cell);
-    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
-      for (const q of grid.get(key(ix + dx, iy + dy)) || []) {
-        if (Math.abs(q[0] - p[0]) <= eps && Math.abs(q[1] - p[1]) <= eps) return q;
+    for (let dx = -1; dx <= 1; dx++) {
+      const col = cols.get(ix + dx);
+      if (col === undefined) continue;
+      for (let dy = -1; dy <= 1; dy++) {
+        const list = col.get(iy + dy);
+        if (list !== undefined) for (const q of list) if (Math.abs(q[0] - p[0]) <= eps && Math.abs(q[1] - p[1]) <= eps) return q;
       }
     }
-    const k = key(ix, iy);
-    if (!grid.has(k)) grid.set(k, []);
-    grid.get(k).push(p);
+    let col = cols.get(ix);
+    if (col === undefined) cols.set(ix, col = new Map());
+    const list = col.get(iy);
+    if (list !== undefined) list.push(p);
+    else {
+      const made = [p];
+      col.set(iy, made);
+      cells.push(made);
+    }
     return p;
   };
   for (const u of units) u.polys = u.polys.map(poly => poly.map(ring => ring.map(p => canonical([p[0], p[1]]))));
+  // The vertices within `eps` of the inside of segment a-b, as [t, vertex].
+  const meet = (list, a, b, dx, dy, len2, hits) => {
+    for (const q of list) {
+      if (q === a || q === b) continue;
+      const t = ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / len2;
+      if (t <= 0 || t >= 1) continue;
+      const cross = Math.abs((q[0] - a[0]) * dy - (q[1] - a[1]) * dx) / Math.sqrt(len2);
+      if (cross <= eps) hits.push([t, q]);
+    }
+  };
+  // The rows [lo, hi] of column c (cells of `size`) where segment a-b passes within `eps`, `margin` cells more either
+  // side so rounding never loses one, kept within [r0, r1]; every row while the segment spans under three columns
+  // (`span`), where its slope cannot be trusted.
+  let lo = 0, hi = 0;
+  const rows = (a, b, size, c, span, r0, r1, margin) => {
+    if (span < 2) { lo = r0; hi = r1; return; }
+    const minX = Math.min(a[0], b[0]), maxX = Math.max(a[0], b[0]), slope = (b[1] - a[1]) / (b[0] - a[0]);
+    const xa = Math.min(maxX, Math.max(minX, c * size - eps)), xb = Math.min(maxX, Math.max(minX, (c + 1) * size + eps));
+    const ya = a[1] + (xa - a[0]) * slope, yb = a[1] + (xb - a[0]) * slope;
+    lo = Math.max(r0, Math.floor((Math.min(ya, yb) - eps) / size) - margin);
+    hi = Math.min(r1, Math.floor((Math.max(ya, yb) + eps) / size) + margin);
+  };
+  // A segment over more than 4096 cells could meet any vertex: it looks in a coarse grid (COARSE cells a side) along its
+  // way, and hits on one spot keep the order of a scan of every cell in the order first used (`placeOf`).
+  const COARSE = 64;
+  let coarse = null, rank = null;
+  const coarseGrid = () => {
+    coarse = new Map();
+    rank = new Map(cells.map((list, k) => [list, k]));
+    for (const [ix, col] of cols) for (const [iy, list] of col) {
+      const cx = Math.floor(ix / COARSE), cy = Math.floor(iy / COARSE);
+      let to = coarse.get(cx);
+      if (to === undefined) coarse.set(cx, to = new Map());
+      const into = to.get(cy);
+      if (into === undefined) to.set(cy, list.slice());
+      else for (const q of list) into.push(q);
+    }
+  };
+  const placeOf = q => {
+    const list = cols.get(Math.floor(q[0] / cell)).get(Math.floor(q[1] / cell));
+    return rank.get(list) * 67108864 + list.indexOf(q);
+  };
+  const byT = (h, k) => h[0] - k[0];
+  const byPlace = (h, k) => h[0] - k[0] || placeOf(h[1]) - placeOf(k[1]);
   for (const u of units) {
     u.polys = u.polys.map(poly => poly.map(ring => {
       const out = [ring[0]];
@@ -1599,31 +1821,38 @@ export function nodeRings(units, eps = 1e-9) {
         const a = ring[i], b = ring[i + 1];
         const dx = b[0] - a[0], dy = b[1] - a[1], len2 = dx * dx + dy * dy;
         const hits = [];
+        let long = false;
         if (len2 > 0) {
           const x0 = Math.floor((Math.min(a[0], b[0]) - eps) / cell), x1 = Math.floor((Math.max(a[0], b[0]) + eps) / cell);
           const y0 = Math.floor((Math.min(a[1], b[1]) - eps) / cell), y1 = Math.floor((Math.max(a[1], b[1]) + eps) / cell);
           // Long Voronoi edges cross many cells; walking every cell would be slow.
           if ((x1 - x0 + 1) * (y1 - y0 + 1) <= 4096) {
-            for (let ix = x0; ix <= x1; ix++) for (let iy = y0; iy <= y1; iy++) {
-              for (const q of grid.get(key(ix, iy)) || []) {
-                if (q === a || q === b) continue;
-                const t = ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / len2;
-                if (t <= 0 || t >= 1) continue;
-                const cross = Math.abs((q[0] - a[0]) * dy - (q[1] - a[1]) * dx) / Math.sqrt(len2);
-                if (cross <= eps) hits.push([t, q]);
+            // The cells of the segment's box it can pass within `eps` of, column by column as a scan of the box finds them.
+            for (let ix = x0; ix <= x1; ix++) {
+              const col = cols.get(ix);
+              if (col === undefined) continue;
+              rows(a, b, cell, ix, x1 - x0, y0, y1, 1);
+              for (let iy = lo; iy <= hi; iy++) {
+                const list = col.get(iy);
+                if (list !== undefined) meet(list, a, b, dx, dy, len2, hits);
               }
             }
           } else {
-            for (const list of grid.values()) for (const q of list) {
-              if (q === a || q === b) continue;
-              const t = ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / len2;
-              if (t <= 0 || t >= 1) continue;
-              const cross = Math.abs((q[0] - a[0]) * dy - (q[1] - a[1]) * dx) / Math.sqrt(len2);
-              if (cross <= eps) hits.push([t, q]);
+            if (coarse === null) coarseGrid();
+            long = true;
+            const c0 = Math.floor(x0 / COARSE), c1 = Math.floor(x1 / COARSE), r0 = Math.floor(y0 / COARSE) - 1, r1 = Math.floor(y1 / COARSE) + 1;
+            for (let cx = c0 - 1; cx <= c1 + 1; cx++) {
+              const col = coarse.get(cx);
+              if (col === undefined) continue;
+              rows(a, b, cell * COARSE, cx, c1 - c0, r0, r1, 2);
+              for (let cy = lo; cy <= hi; cy++) {
+                const list = col.get(cy);
+                if (list !== undefined) meet(list, a, b, dx, dy, len2, hits);
+              }
             }
           }
         }
-        hits.sort((h, k) => h[0] - k[0]);
+        if (hits.length > 1) hits.sort(long ? byPlace : byT);
         for (const [, q] of hits) if (out[out.length - 1] !== q) out.push(q);
         if (out[out.length - 1] !== b) out.push(b);
       }
@@ -1787,6 +2016,7 @@ const clubsByUnit = homeOf => {
  */
 export function splitUnits(units, homeOf, n, { maxGapKm = Infinity, minKm2 = 0, crowdAll = false, maxUnitKm2 = Infinity, ownHomes = false, sliverKm = 0, log = () => {} } = {}) {
   let list = units.map(u => ({ ...u })); // nodeRings rewrites rings of the units it touches
+  const prepare = preparer();
   const splits = [];
   const crowdCut = new Set(); // pieces of a unit cut for its clubs: never cut for clubs again
   const failed = new Set(); // units the cutter could not split
@@ -1910,7 +2140,7 @@ export function splitUnits(units, homeOf, n, { maxGapKm = Infinity, minKm2 = 0, 
     const touched = list.filter(v => newUnits.includes(v)
       || !(v.bbox[0] > box[2] + 1e-6 || v.bbox[2] < box[0] - 1e-6 || v.bbox[1] > box[3] + 1e-6 || v.bbox[3] < box[1] - 1e-6));
     nodeRings(touched);
-    list = prepareUnits(list);
+    list = prepare(list);
     // The cut unit's clubs take the piece of their own site (crowd cuts), else the
     // piece holding or nearest to their home. In a crowd cut the piece holding a home
     // goes to the strongest club whose home it holds: clubs on one town point take the
@@ -1954,10 +2184,34 @@ function nearestUnit(units, p) {
 
 // ---- Seed and grow ----
 
+// Each samples list's points as unit vectors (x, y, z), made once.
+const sampleVectors = new WeakMap();
+function vectorsOf(samples) {
+  let v = sampleVectors.get(samples);
+  if (!v) {
+    v = new Float64Array(samples.length * 3);
+    samples.forEach(([lon, lat], i) => { const cl = Math.cos(lat * RAD); v[3 * i] = cl * Math.cos(lon * RAD); v[3 * i + 1] = cl * Math.sin(lon * RAD); v[3 * i + 2] = Math.sin(lat * RAD); });
+    sampleVectors.set(samples, v);
+  }
+  return v;
+}
+
+/**
+ * The km between the nearest samples of two units. The nearest pair has the largest dot product of their unit vectors,
+ * so only the pairs within 1e-12 of it (a thousand times any rounding in either measure) are measured by haversine: the
+ * same minimum as measuring every pair.
+ */
 function unitDistance(a, b) {
+  const va = vectorsOf(a.samples), vb = vectorsOf(b.samples);
+  let top = -Infinity;
+  for (let i = 0; i < va.length; i += 3) for (let j = 0; j < vb.length; j += 3) {
+    const d = va[i] * vb[j] + va[i + 1] * vb[j + 1] + va[i + 2] * vb[j + 2];
+    if (d > top) top = d;
+  }
   let best = Infinity;
-  for (const p of a.samples) for (const q of b.samples) {
-    const d = kmBetween(p, q);
+  for (let i = 0; i < va.length; i += 3) for (let j = 0; j < vb.length; j += 3) {
+    if (va[i] * vb[j] + va[i + 1] * vb[j + 1] + va[i + 2] * vb[j + 2] < top - 1e-12) continue;
+    const d = kmBetween(a.samples[i / 3], b.samples[j / 3]);
     if (d < best) best = d;
   }
   return best;
@@ -1969,6 +2223,207 @@ const boxKm = (a, b) => {
   const dy = Math.max(0, a[1] - b[3], b[1] - a[3]) * EARTH_KM * RAD;
   return Math.hypot(dx, dy) * 0.98; // a lower bound up to the local scale approximation
 };
+
+// boxScanner: lists up to BOX_DIRECT units are sorted whole; longer ones are looked up in a grid of BOX_GRID-degree
+// cells, first within BOX_START_KM, the window doubled until it holds a unit.
+const BOX_DIRECT = 48;
+const BOX_GRID = 1;
+const BOX_START_KM = 32;
+const finiteBox = b => Number.isFinite(b[0]) && Number.isFinite(b[1]) && Number.isFinite(b[2]) && Number.isFinite(b[3]);
+
+/**
+ * The degrees [w, s, e, n] that every box within `r` km of `box` by boxKm overlaps: mLat degrees of latitude either
+ * side, and of longitude at the cosine of the farthest latitude boxKm can measure there, with a little to spare for
+ * rounding. Null when there is no such bound (an unbounded distance, a box with no extent).
+ */
+function boxWindow(box, r) {
+  if (!(r < Infinity) || !finiteBox(box)) return null;
+  const mLat = r / (0.98 * EARTH_KM * RAD) * (1 + 1e-6) + 1e-9;
+  const far = Math.min(85, Math.max(Math.abs(box[1] - mLat), Math.abs(box[3] + mLat)));
+  const mLon = mLat / Math.cos(far * RAD) * (1 + 1e-6) + 1e-9;
+  return [box[0] - mLon, box[1] - mLat, box[2] + mLon, box[3] + mLat];
+}
+
+/**
+ * The units `list` (indices into `units`) in order of boxKm from a box, then index, as growSections and joinIslands
+ * look among them for an island's nearest land: `scan(box, limit, visit)` calls `visit(boxKm, unit)` on each in that
+ * order and stops at the first whose box distance exceeds `limit`, which each call returns anew. It visits exactly what
+ * walking the whole list sorted would; a long list is looked up in a grid, only as far out as it has to.
+ */
+function boxScanner(units, list) {
+  const N = list.length;
+  const boxes = new Float64Array(N);
+  const byBox = (i, j) => boxes[i] - boxes[j] || list[i] - list[j];
+  const whole = (box0, limit, visit) => {
+    const order = new Array(N);
+    for (let i = 0; i < N; i++) { boxes[i] = boxKm(box0, units[list[i]].bbox); order[i] = i; }
+    order.sort(byBox);
+    for (const i of order) {
+      if (boxes[i] > limit) return;
+      limit = visit(boxes[i], list[i]);
+    }
+  };
+  if (N <= BOX_DIRECT || !list.every(v => finiteBox(units[v].bbox))) return whole;
+  // Each unit (by its place in `list`) in every cell its box overlaps.
+  const cols = new Map();
+  let gx0 = Infinity, gx1 = -Infinity, gy0 = Infinity, gy1 = -Infinity;
+  list.forEach((v, i) => {
+    const [w, s, e, n] = units[v].bbox;
+    const x0 = Math.floor(w / BOX_GRID), x1 = Math.floor(e / BOX_GRID), y0 = Math.floor(s / BOX_GRID), y1 = Math.floor(n / BOX_GRID);
+    gx0 = Math.min(gx0, x0); gx1 = Math.max(gx1, x1); gy0 = Math.min(gy0, y0); gy1 = Math.max(gy1, y1);
+    for (let x = x0; x <= x1; x++) {
+      let col = cols.get(x);
+      if (col === undefined) cols.set(x, col = new Map());
+      for (let y = y0; y <= y1; y++) {
+        const cell = col.get(y);
+        if (cell === undefined) col.set(y, [i]);
+        else cell.push(i);
+      }
+    }
+  });
+  const seen = new Int32Array(N);
+  let query = 0;
+  return (box0, limit, visit) => {
+    if (!finiteBox(box0)) return whole(box0, limit, visit);
+    // Rounds over the units whose box distance lies in (done, r], each round's in order, until the limit falls within r.
+    let done = -Infinity, r = limit < Infinity ? limit : BOX_START_KM;
+    for (;;) {
+      const found = [];
+      const take = i => {
+        const box = boxKm(box0, units[list[i]].bbox);
+        if (box > done && box <= r) { boxes[i] = box; found.push(i); }
+      };
+      const window = boxWindow(box0, r);
+      let covered = !window;
+      if (covered) for (let i = 0; i < N; i++) take(i);
+      else {
+        const x0 = Math.max(gx0, Math.floor(window[0] / BOX_GRID)), x1 = Math.min(gx1, Math.floor(window[2] / BOX_GRID));
+        const y0 = Math.max(gy0, Math.floor(window[1] / BOX_GRID)), y1 = Math.min(gy1, Math.floor(window[3] / BOX_GRID));
+        covered = x0 === gx0 && x1 === gx1 && y0 === gy0 && y1 === gy1;
+        if (covered || (x1 - x0 + 1) * (y1 - y0 + 1) > N) for (let i = 0; i < N; i++) take(i);
+        else if (x0 <= x1 && y0 <= y1) {
+          query++;
+          for (let x = x0; x <= x1; x++) {
+            const col = cols.get(x);
+            if (col === undefined) continue;
+            for (let y = y0; y <= y1; y++) {
+              const cell = col.get(y);
+              if (cell !== undefined) for (const i of cell) if (seen[i] !== query) { seen[i] = query; take(i); }
+            }
+          }
+        }
+      }
+      found.sort(byBox);
+      for (const i of found) {
+        if (boxes[i] > limit) return;
+        limit = visit(boxes[i], list[i]);
+      }
+      // Every unit within r is visited: the next lies beyond r, so beyond the limit once the limit is within r.
+      if (limit <= r || r === Infinity) return;
+      done = r;
+      r = limit < Infinity ? limit : covered ? Infinity : 2 * r;
+    }
+  };
+}
+
+// listenIndex: a unit listens on the cells of the first of these grids (degrees a side) where its window takes at most
+// LISTEN_CELLS cells, else everywhere.
+const LISTEN_GRIDS = [1, 4, 16, 64];
+const LISTEN_CELLS = 64;
+
+/**
+ * Free units listening for land joined near them: `add(u, km)` makes unit u hear of any box that boxKm puts within `km`
+ * of its own (its window, boxWindow), and `near(list)` gives the units that hear of some unit of `list` (each once,
+ * in no particular order; a unit may hear of land farther off), or null when a box of `list` has no extent to place.
+ */
+function listenIndex(units) {
+  const grids = LISTEN_GRIDS.map(() => new Map());
+  const always = [];
+  const stamp = new Int32Array(units.length);
+  let round = 0;
+  return {
+    add(u, km) {
+      const window = boxWindow(units[u].bbox, km);
+      if (window) {
+        for (let k = 0; k < LISTEN_GRIDS.length; k++) {
+          const g = LISTEN_GRIDS[k];
+          const x0 = Math.floor(window[0] / g), x1 = Math.floor(window[2] / g), y0 = Math.floor(window[1] / g), y1 = Math.floor(window[3] / g);
+          if ((x1 - x0 + 1) * (y1 - y0 + 1) > LISTEN_CELLS) continue;
+          for (let x = x0; x <= x1; x++) {
+            let col = grids[k].get(x);
+            if (col === undefined) grids[k].set(x, col = new Map());
+            for (let y = y0; y <= y1; y++) {
+              const cell = col.get(y);
+              if (cell === undefined) col.set(y, [u]);
+              else cell.push(u);
+            }
+          }
+          return;
+        }
+      }
+      always.push(u);
+    },
+    near(list) {
+      round++;
+      const out = [];
+      const hear = u => { if (stamp[u] !== round) { stamp[u] = round; out.push(u); } };
+      for (const u of always) hear(u);
+      for (const v of list) {
+        const box = units[v].bbox;
+        if (!finiteBox(box)) return null;
+        LISTEN_GRIDS.forEach((g, k) => {
+          for (let x = Math.floor(box[0] / g); x <= Math.floor(box[2] / g); x++) {
+            const col = grids[k].get(x);
+            if (col === undefined) continue;
+            for (let y = Math.floor(box[1] / g); y <= Math.floor(box[3] / g); y++) {
+              const cell = col.get(y);
+              if (cell !== undefined) for (const u of cell) hear(u);
+            }
+          }
+        });
+      }
+      return out;
+    },
+  };
+}
+
+/** Units by the GRID-degree cells their boxes overlap, for the search around an island (islandClub, joinIslands). */
+function unitGrid(units, GRID) {
+  const cols = new Map();
+  return {
+    add(u) {
+      const [w, s, e, n] = units[u].bbox;
+      for (let x = Math.floor(w / GRID); x <= Math.floor(e / GRID); x++) {
+        let col = cols.get(x);
+        if (col === undefined) cols.set(x, col = new Map());
+        for (let y = Math.floor(s / GRID); y <= Math.floor(n / GRID); y++) {
+          const cell = col.get(y);
+          if (cell === undefined) col.set(y, [u]);
+          else cell.push(u);
+        }
+      }
+    },
+    /** The units in the cells from x0 to x1 and y0 to y1 (cell numbers), in no particular order. */
+    within(x0, x1, y0, y1) {
+      const near = new Set();
+      const rowsOf = col => {
+        if (y1 - y0 + 1 <= col.size) {
+          for (let y = y0; y <= y1; y++) {
+            const cell = col.get(y);
+            if (cell !== undefined) for (const v of cell) near.add(v);
+          }
+        } else for (const [y, cell] of col) if (y >= y0 && y <= y1) for (const v of cell) near.add(v);
+      };
+      if (x1 - x0 + 1 <= cols.size) {
+        for (let x = x0; x <= x1; x++) {
+          const col = cols.get(x);
+          if (col !== undefined) rowsOf(col);
+        }
+      } else for (const [x, col] of cols) if (x >= x0 && x <= x1) rowsOf(col);
+      return near;
+    },
+  };
+}
 
 const pickBy = (list, cost) => list.reduce((best, u) => (best < 0 || cost(u) < cost(best) || (cost(u) === cost(best) && u < best) ? u : best), -1);
 
@@ -2059,11 +2514,15 @@ export function growSections(units, adjacency, homes, { reach = REACH, padKm = g
   };
   const lastWayOut = (club, u) => frontier.some((f, c) => c !== club && f.size === 1 && f.has(u) && near(u, seedPoint[c]) < near(u, seedPoint[club]));
   // Island attachment bookkeeping: nearest assigned unit per free unit, updated incrementally.
-  const bestLink = new Map();
+  const linkKm = new Float64Array(units.length).fill(Infinity), linkTo = new Int32Array(units.length).fill(-1);
   const listed = new Uint8Array(units.length);
-  const grid = new Map();
   const GRID = 1;
+  const grid = unitGrid(units, GRID);
   const seaStep = Math.max(SEA_STEP_KM, 3 * pad);
+  // The free units by nearest km, then index, each hearing only of land assigned within its nearest km (joinIslands).
+  const queue = claimHeap();
+  const listen = listenIndex(units);
+  let free = null;
   while (left > 0) {
     const order = [];
     for (let c = 0; c < n; c++) {
@@ -2103,27 +2562,30 @@ export function growSections(units, adjacency, homes, { reach = REACH, padKm = g
       listed[u] = 1;
       fresh.push(u);
       // Assigned units on a grid of GRID degrees, for islandClub's search around an island.
-      const [w, s, e, n] = units[u].bbox;
-      for (let x = Math.floor(w / GRID); x <= Math.floor(e / GRID); x++) {
-        for (let y = Math.floor(s / GRID); y <= Math.floor(n / GRID); y++) {
-          if (!grid.has(`${x},${y}`)) grid.set(`${x},${y}`, []);
-          grid.get(`${x},${y}`).push(u);
-        }
-      }
+      grid.add(u);
     });
-    let pick = null;
-    owner.forEach((o, u) => {
-      if (o >= 0) return;
-      let link = bestLink.get(u) || { km: Infinity, to: -1 };
-      const byBox = fresh.map(v => [boxKm(units[u].bbox, units[v].bbox), v]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-      for (const [box, v] of byBox) {
-        if (box > link.km) break;
+    // Each free unit's nearest assigned unit so far, checked against the units assigned since, nearest box first.
+    const first = !free;
+    if (first) free = units.map((_, u) => u).filter(u => owner[u] < 0);
+    const heard = first ? free : (listen.near(fresh) ?? free).filter(u => owner[u] < 0);
+    const scan = heard.length ? boxScanner(units, fresh) : null;
+    for (const u of heard) {
+      const was = linkKm[u];
+      scan(units[u].bbox, linkKm[u], (box, v) => {
         const km = unitDistance(units[u], units[v]);
-        if (km < link.km || (km === link.km && v < link.to)) link = { km, to: v };
-      }
-      bestLink.set(u, link);
-      if (!pick || link.km < pick.km || (link.km === pick.km && u < pick.u)) pick = { u, km: link.km, to: link.to };
-    });
+        if (km < linkKm[u] || (km === linkKm[u] && v < linkTo[u])) { linkKm[u] = km; linkTo[u] = v; }
+        return linkKm[u];
+      });
+      if (first) listen.add(u, linkKm[u]);
+      if (first || linkKm[u] !== was) queue.push(linkKm[u], u, u);
+    }
+    // The free unit nearest any assigned unit, the lowest index of equals.
+    let pick = null;
+    while (!pick) {
+      if (!queue.size) throw new Error('No free unit left to attach');
+      const [km, , u] = queue.pop();
+      if (owner[u] < 0 && km === linkKm[u]) pick = { u, km, to: linkTo[u] };
+    }
     take(islandClub(pick), pick.u);
   }
   return { owner, seedUnit, seedPoint };
@@ -2141,10 +2603,7 @@ export function growSections(units, adjacency, homes, { reach = REACH, padKm = g
     const hop = new Map([[owner[to], nearestKm]]);
     const [w, s, e, n] = units[u].bbox;
     const dy = window / (EARTH_KM * RAD), dx = dy / Math.max(0.05, Math.cos(Math.min(85, Math.max(Math.abs(s), Math.abs(n))) * RAD));
-    const near = new Set();
-    for (let x = Math.floor((w - dx) / GRID); x <= Math.floor((e + dx) / GRID); x++) {
-      for (let y = Math.floor((s - dy) / GRID); y <= Math.floor((n + dy) / GRID); y++) for (const v of grid.get(`${x},${y}`) || []) near.add(v);
-    }
+    const near = grid.within(Math.floor((w - dx) / GRID), Math.floor((e + dx) / GRID), Math.floor((s - dy) / GRID), Math.floor((n + dy) / GRID));
     const byBox = [...near].map(v => [boxKm(units[u].bbox, units[v].bbox), v]).filter(([box]) => box <= window)
       .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     for (const [box, v] of byBox) {
@@ -2244,46 +2703,44 @@ function joinIslands(units, adjacency, owner, seaStep, choose) {
   const { comp, count } = components(adjacency);
   const members = Array.from({ length: count }, () => []);
   units.forEach((_, u) => members[comp[u]].push(u));
-  let free = units.map((_, u) => u).filter(u => owner[u] < 0);
+  const free = units.map((_, u) => u).filter(u => owner[u] < 0);
   if (!free.length) return;
   const GRID = 1;
-  const grid = new Map();
-  const index = u => {
-    const [w, s, e, n] = units[u].bbox;
-    for (let x = Math.floor(w / GRID); x <= Math.floor(e / GRID); x++) {
-      for (let y = Math.floor(s / GRID); y <= Math.floor(n / GRID); y++) {
-        if (!grid.has(`${x},${y}`)) grid.set(`${x},${y}`, []);
-        grid.get(`${x},${y}`).push(u);
-      }
-    }
-  };
+  const grid = unitGrid(units, GRID);
   const linkKm = new Float64Array(units.length).fill(Infinity), linkTo = new Int32Array(units.length).fill(-1);
+  // The free units by nearest km, then index (each unit's entries but the latest go stale, and so do joined units').
+  const queue = claimHeap();
+  // Each free unit hears of land joined within its nearest km so far: no other land can come nearer, or even be looked at.
+  const listen = listenIndex(units);
   let fresh = units.map((_, u) => u).filter(u => owner[u] >= 0);
-  while (free.length) {
-    for (const v of fresh) index(v);
-    let pick = null;
-    for (const u of free) {
-      const box0 = units[u].bbox;
-      // A big batch (the land shared out first) is scanned nearest box first, so the scan stops early.
-      const list = fresh.length > 16
-        ? fresh.map(v => [boxKm(box0, units[v].bbox), v]).sort((a, b) => a[0] - b[0] || a[1] - b[1])
-        : null;
-      for (let i = 0; i < (list ? list.length : fresh.length); i++) {
-        const v = list ? list[i][1] : fresh[i];
-        const box = list ? list[i][0] : boxKm(box0, units[v].bbox);
-        if (box > linkKm[u]) { if (list) break; continue; }
+  let left = free.length, heard = free;
+  while (left > 0) {
+    for (const v of fresh) grid.add(v);
+    // A big batch (the land shared out first) is scanned nearest box first, so the scan stops early.
+    const scan = fresh.length > 16 ? boxScanner(units, fresh) : null;
+    for (const u of heard) {
+      const box0 = units[u].bbox, was = linkKm[u];
+      const visit = (box, v) => {
         const km = unitDistance(units[u], units[v]);
         if (km < linkKm[u] || (km === linkKm[u] && v < linkTo[u])) { linkKm[u] = km; linkTo[u] = v; }
-      }
-      if (!pick || linkKm[u] < pick.km || (linkKm[u] === pick.km && u < pick.u)) pick = { u, km: linkKm[u] };
+        return linkKm[u];
+      };
+      if (scan) scan(box0, linkKm[u], visit);
+      else for (const v of fresh) if (!(boxKm(box0, units[v].bbox) > linkKm[u])) visit(0, v);
+      if (heard === free) listen.add(u, linkKm[u]);
+      if (heard === free || linkKm[u] !== was) queue.push(linkKm[u], u, u);
+    }
+    // The free unit nearest any owned unit, the lowest index of equals.
+    let pick = null;
+    while (!pick) {
+      if (!queue.size) throw new Error('No free unit left to join');
+      const [km, , u] = queue.pop();
+      if (owner[u] < 0 && km === linkKm[u]) pick = { u, km };
     }
     const window = Math.max(2 * pick.km, pick.km + seaStep);
     const [w, s, e, n] = units[pick.u].bbox;
     const dy = window / (EARTH_KM * RAD), dx = dy / Math.max(0.05, Math.cos(Math.min(85, Math.max(Math.abs(s), Math.abs(n))) * RAD));
-    const seen = new Set();
-    for (let x = Math.floor((w - dx) / GRID); x <= Math.floor((e + dx) / GRID); x++) {
-      for (let y = Math.floor((s - dy) / GRID); y <= Math.floor((n + dy) / GRID); y++) for (const v of grid.get(`${x},${y}`) || []) seen.add(v);
-    }
+    const seen = grid.within(Math.floor((w - dx) / GRID), Math.floor((e + dx) / GRID), Math.floor((s - dy) / GRID), Math.floor((n + dy) / GRID));
     const hop = new Map();
     const byBox = [...seen].map(v => [boxKm(units[pick.u].bbox, units[v].bbox), v]).filter(([box]) => box <= window).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     for (const [box, v] of byBox) {
@@ -2294,9 +2751,12 @@ function joinIslands(units, adjacency, owner, seaStep, choose) {
     }
     const club = choose(pick.u, pick.km, hop);
     const joined = members[comp[pick.u]];
-    for (const u of joined) owner[u] = club;
+    for (const u of joined) {
+      if (owner[u] < 0) left--;
+      owner[u] = club;
+    }
     fresh = joined;
-    free = free.filter(u => owner[u] < 0);
+    heard = (listen.near(fresh) ?? free).filter(u => owner[u] < 0);
   }
 }
 
@@ -4214,7 +4674,10 @@ export function dissolve(topo, owner, count, units = null) {
   return bySection.map((list, k) => {
     const merged = feature(topo, mergeArcs(topo, list)).geometry;
     const fixed = untangle(merged);
-    if (fixed === merged || !units || members[k].every(u => pointInPolys(interiorPoint(units[u].polys), polysOf(fixed)))) return fixed;
+    if (fixed === merged || !units) return fixed;
+    // Each member's inside point tested against the untangled outline, indexed once (polysIndex answers as pointInPolys).
+    const outline = polysIndex(polysOf(fixed));
+    if (members[k].every(u => outline.inside(interiorPoint(units[u].polys)))) return fixed;
     // Units that overlap (two walk one border the same way: Livornio over Beekhuizen in Suriname's resorts) leave the
     // merge no outline to stitch; their union instead.
     return { type: 'MultiPolygon', coordinates: polygonClipping.union(...members[k].map(u => units[u].polys)) };
@@ -4265,10 +4728,10 @@ function untangle(geometry) {
   }
   const largest = loops.reduce((x, loop) => (Math.abs(area(loop)) > Math.abs(area(x)) ? loop : x), loops[0]);
   const sign = Math.sign(area(largest));
-  const lands = loops.filter(loop => area(loop) * sign > 0).map(ring => ({ ring, a: Math.abs(area(ring)), holes: [] }));
+  const lands = loops.filter(loop => area(loop) * sign > 0).map(ring => ({ ring, a: Math.abs(area(ring)), holes: [], holds: ringTest(ring) }));
   for (const hole of loops.filter(loop => area(loop) * sign < 0)) {
     const p = interiorPoint([[hole]]);
-    const home = lands.filter(land => pointInRing(p, land.ring)).sort((x, y) => x.a - y.a)[0];
+    const home = lands.filter(land => land.holds(p)).sort((x, y) => x.a - y.a)[0];
     if (home) home.holes.push(hole);
   }
   return { type: 'MultiPolygon', coordinates: lands.map(land => [land.ring, ...land.holes]) };
@@ -4324,7 +4787,7 @@ export function sectionTopology(sectionGeoms, { ids, names, unitCounts, minAreaK
     const kept = [];
     polys.forEach((poly, i) => {
       const outer = ringCoords(topo, poly[0]);
-      const holdsHome = keepPoints.some(p => pointInRing(p, outer));
+      const holdsHome = keepPoints.some(ringTest(outer));
       if (i !== largest && areas[i] < minAreaKm2 && !holdsHome && poly.every(exclusive)) {
         droppedPolys++; droppedKm2 += areas[i];
         return;
@@ -4332,7 +4795,7 @@ export function sectionTopology(sectionGeoms, { ids, names, unitCounts, minAreaK
       kept.push([poly[0], ...poly.slice(1).filter(hole => {
         const coords = ringCoords(topo, hole);
         const a = Math.abs(ringAreaKm2(coords));
-        if (a < minAreaKm2 && exclusive(hole) && !keepPoints.some(p => pointInRing(p, coords))) { droppedHoles++; droppedKm2 -= a; return false; }
+        if (a < minAreaKm2 && exclusive(hole) && !keepPoints.some(ringTest(coords))) { droppedHoles++; droppedKm2 -= a; return false; }
         return true;
       })]);
     });
@@ -4342,6 +4805,41 @@ export function sectionTopology(sectionGeoms, { ids, names, unitCounts, minAreaK
 }
 
 const arcPoints = topo => topo.arcs.reduce((s, a) => s + a.length, 0);
+
+/**
+ * The boxes ([w, s, e, n]) that may hold a point: `holding(p)` lists, in index order, every box that holds p (inBox) and
+ * maybe others. Each box is filed under the cells of the first of a few grids where it takes at most four, and a point
+ * looks in its own cell of each grid: a box holding the point overlaps that cell. A box not finite is listed for every point.
+ */
+export function boxHolders(boxes) {
+  let span = 0;
+  for (const b of boxes) if (finiteBox(b)) span = Math.max(span, b[2] - b[0], b[3] - b[1]);
+  const sizes = [];
+  for (let g = Math.max(span, 1e-9); sizes.length < 12; g /= 4) sizes.unshift(g);
+  const grids = sizes.map(() => new Map()), always = [];
+  boxes.forEach((b, k) => {
+    if (!finiteBox(b)) { always.push(k); return; }
+    const level = sizes.findIndex(g => (Math.floor(b[2] / g) - Math.floor(b[0] / g) + 1) * (Math.floor(b[3] / g) - Math.floor(b[1] / g) + 1) <= 4);
+    const g = sizes[level], grid = grids[level];
+    for (let x = Math.floor(b[0] / g); x <= Math.floor(b[2] / g); x++) {
+      let col = grid.get(x);
+      if (col === undefined) grid.set(x, col = new Map());
+      for (let y = Math.floor(b[1] / g); y <= Math.floor(b[3] / g); y++) {
+        const list = col.get(y);
+        if (list === undefined) col.set(y, [k]);
+        else list.push(k);
+      }
+    }
+  });
+  return ([x, y]) => {
+    const found = [...always];
+    sizes.forEach((g, level) => {
+      const list = grids[level].get(Math.floor(x / g))?.get(Math.floor(y / g));
+      if (list !== undefined) for (const k of list) found.push(k);
+    });
+    return found.sort((a, b) => a - b);
+  };
+}
 
 /** Distance across water that still reads as touching: three pixels at the opening fit (960 × 540). */
 export function facingKm([w, s, e, n]) {
@@ -4361,39 +4859,59 @@ export function facingSections(sectionPolys, km) {
   const all = sectionPolys.flatMap(polys => polys.flatMap(poly => poly[0]));
   const kx = ky * Math.cos((all.reduce((s, p) => s + p[1], 0) / Math.max(1, all.length)) * RAD);
   const cx = km / kx, cy = km / ky;
+  // Each section's border segments by the cells they cross, column then row.
   const cells = new Map();
-  const key = (x, y) => `${x},${y}`;
   sectionPolys.forEach((polys, i) => polys.forEach(poly => poly.forEach(ring => {
     for (let k = 0; k < ring.length - 1; k++) {
       const a = ring[k], b = ring[k + 1];
       for (let x = Math.floor(Math.min(a[0], b[0]) / cx); x <= Math.floor(Math.max(a[0], b[0]) / cx); x++) {
+        let col = cells.get(x);
+        if (col === undefined) cells.set(x, col = new Map());
         for (let y = Math.floor(Math.min(a[1], b[1]) / cy); y <= Math.floor(Math.max(a[1], b[1]) / cy); y++) {
-          if (!cells.has(key(x, y))) cells.set(key(x, y), []);
-          cells.get(key(x, y)).push([i, a, b]);
+          const list = col.get(y);
+          if (list === undefined) col.set(y, [[i, a, b]]);
+          else list.push([i, a, b]);
         }
       }
     }
   })));
-  const best = new Map();
+  const best = new Map(), reach2 = km * km * (1 + 1e-9);
   sectionPolys.forEach((polys, i) => polys.forEach(poly => poly.forEach(ring => ring.forEach(p => {
     const x0 = Math.floor(p[0] / cx), y0 = Math.floor(p[1] / cy);
-    for (let x = x0 - 1; x <= x0 + 1; x++) for (let y = y0 - 1; y <= y0 + 1; y++) {
-      for (const [j, a, b] of cells.get(key(x, y)) || []) {
-        if (j === i) continue;
-        const ax = (a[0] - p[0]) * kx, ay = (a[1] - p[1]) * ky, ex = (b[0] - a[0]) * kx, ey = (b[1] - a[1]) * ky, len = ex * ex + ey * ey;
-        const t = len ? Math.max(0, Math.min(1, -(ax * ex + ay * ey) / len)) : 0;
-        const d = Math.hypot(ax + t * ex, ay + t * ey);
-        const pair = i < j ? `${i},${j}` : `${j},${i}`;
-        if (d <= km && (!best.has(pair) || d < best.get(pair).d)) best.set(pair, { d, p, q: [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])] });
+    for (let x = x0 - 1; x <= x0 + 1; x++) {
+      const col = cells.get(x);
+      if (col === undefined) continue;
+      for (let y = y0 - 1; y <= y0 + 1; y++) {
+        const list = col.get(y);
+        if (list === undefined) continue;
+        for (const [j, a, b] of list) {
+          if (j === i) continue;
+          const ax = (a[0] - p[0]) * kx, ay = (a[1] - p[1]) * ky, ex = (b[0] - a[0]) * kx, ey = (b[1] - a[1]) * ky;
+          // The nearest point's offsets (ax + t * ex, ay + t * ey) lie between the ends' (t in [0, 1]), and its distance is
+          // at least either offset: a segment wholly more than km off to one side is out of reach.
+          const bx = ax + ex, by = ay + ey;
+          if ((ax > km && bx > km) || (ax < -km && bx < -km) || (ay > km && by > km) || (ay < -km && by < -km)) continue;
+          const len = ex * ex + ey * ey;
+          const t = len ? Math.max(0, Math.min(1, -(ax * ex + ay * ey) / len)) : 0;
+          const vx = ax + t * ex, vy = ay + t * ey;
+          // Well past km squared (room for rounding), the distance is past km too.
+          if (vx * vx + vy * vy > reach2) continue;
+          const d = Math.hypot(vx, vy);
+          if (!(d <= km)) continue;
+          const pair = i < j ? `${i},${j}` : `${j},${i}`;
+          const was = best.get(pair);
+          if (!was || d < was.d) best.set(pair, { d, p, q: [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])] });
+        }
       }
     }
   }))));
   const boxes = sectionPolys.map(bboxOf);
+  const holding = boxHolders(boxes);
   const out = sectionPolys.map(() => []);
   for (const [pair, { p, q }] of [...best].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
     const [i, j] = pair.split(',').map(Number);
     const mid = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
-    if (sectionPolys.some((polys, k) => k !== i && k !== j && inBox(mid, boxes[k]) && pointInPolys(mid, polys))) continue;
+    if (holding(mid).some(k => k !== i && k !== j && inBox(mid, boxes[k]) && pointInPolys(mid, sectionPolys[k]))) continue;
     out[i].push(j);
     out[j].push(i);
   }

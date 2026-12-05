@@ -60,7 +60,7 @@ import { createBoundarySource, GB_CITATION, NE_URL, ONS_LAD_LICENSE, ONS_LAD_SOU
 import { colourSections, contentHash, serialize } from './lib/domestic-output.mjs';
 import {
   arcPoints, bboxOf, centroidOf, CITY_LINK_KM, components, dissolve, EARTH_KM, facingKm, facingSections, GROUND_SLACK_KM, groundProblem, interiorPoint, kmBetween, kmToPolys,
-  nodeRings, OVERSEAS_KM, partitionCountry, pointInPolys, polyAreaKm2, polysAreaKm2, polysOf, quantize, SAME_GROUND_KM, sectionTopology,
+  nodeRings, OVERSEAS_KM, partitionCountry, pointInPolys, polyAreaKm2, polysAreaKm2, polysIndex, polysOf, quantize, SAME_GROUND_KM, sectionTopology,
   SHARED_SLACK_KM, simplifyTopology, splitOnLand, withinKmOf,
 } from './lib/domestic-partition.mjs';
 
@@ -188,15 +188,34 @@ function rewound(polys) {
   return polys.map(poly => poly.map((ring, k) => ((signed(ring) > 0) === (k === 0) ? ring : [...ring].reverse())));
 }
 
-/** The index of the item of `list` (each `{ polys, bbox }`) holding a point, else of the nearest. */
-function memberIndex(list, point) {
-  const hit = list.findIndex(item => point[0] >= item.bbox[0] && point[0] <= item.bbox[2] && point[1] >= item.bbox[1] && point[1] <= item.bbox[3] && pointInPolys(point, item.polys));
-  if (hit >= 0) return hit;
+/**
+ * The index of the item of `list` (each `{ polys, bbox }`) holding a point, else of the nearest (the first of equals):
+ * `memberIndex(list)` gives the function, each item's polygons indexed once (polysIndex) for the points it is asked about.
+ */
+function memberIndex(list) {
+  const indexed = list.map(() => null);
+  const at = i => (indexed[i] ??= polysIndex(list[i].polys));
+  return point => {
+    const hit = list.findIndex((item, i) => point[0] >= item.bbox[0] && point[0] <= item.bbox[2] && point[1] >= item.bbox[1] && point[1] <= item.bbox[3] && at(i).inside(point));
+    if (hit >= 0) return hit;
+    return nearestOf(list.map((_, i) => i), at, point);
+  };
+}
+const memberOf = list => { const find = memberIndex(list); return point => list[find(point)]; };
+
+/**
+ * Of the indices `among`, the one whose polygons (`at(i)`: polysIndex) lie nearest a point, the lowest of equals, -1 for
+ * none: as kmToPolys over them in order finds it, the ones whose boxes lie beyond the nearest found so far never measured.
+ */
+function nearestOf(among, at, point) {
   let best = -1, bestKm = Infinity;
-  list.forEach((item, i) => { const km = kmToPolys(point, item.polys); if (km < bestKm) { bestKm = km; best = i; } });
+  for (const [low, i] of among.map(i => [at(i).lowKm(point), i]).sort((a, b) => a[0] - b[0] || a[1] - b[1])) {
+    if (low > bestKm) break;
+    const km = at(i).km(point);
+    if (km < bestKm || (km === bestKm && i < best)) { bestKm = km; best = i; }
+  }
   return best;
 }
-const memberOf = (list, point) => list[memberIndex(list, point)];
 
 /**
  * A country's admin units on one topology, with the tree of its regions above them: `{ spec, units, geoms, topo,
@@ -251,7 +270,8 @@ async function loadCountry(source, shapeId, outline, log) {
   if (spec.part) {
     const parts = await shapes('ADM1');
     if (!parts.some(p => p.iso === spec.part)) throw new Error(`No ${spec.part} in ${spec.iso3} ADM1`);
-    units = units.filter(u => memberOf(parts, interiorPoint(u.polys)).iso === spec.part);
+    const partOf = memberOf(parts);
+    units = units.filter(u => partOf(interiorPoint(u.polys)).iso === spec.part);
     layers.push({ ...layerOf(rowAt('ADM1')), use: 'grouping' });
   }
   // Only the regions `within` names; the others are kept apart, so the land beyond them stays off the map (fitToOutline).
@@ -260,13 +280,15 @@ async function loadCountry(source, shapeId, outline, log) {
     const parts = await shapes('ADM1'), kept = new Set(WITHIN[spec.within]);
     const unknown = [...kept].filter(iso => !parts.some(p => p.iso === iso));
     if (unknown.length) throw new Error(`No ${unknown.join(', ')} in ${spec.iso3} ADM1`);
-    units = units.filter(u => kept.has(memberOf(parts, interiorPoint(u.polys)).iso));
+    const partOf = memberOf(parts);
+    units = units.filter(u => kept.has(partOf(interiorPoint(u.polys)).iso));
     outside = parts.filter(p => !kept.has(p.iso)).flatMap(p => p.polys);
     layers.push({ ...layerOf(rowAt('ADM1')), use: 'grouping' });
   }
+  const shore = polysIndex(outline);
   const onOutline = poly => {
     const point = interiorPoint([poly]);
-    return pointInPolys(point, outline) || kmToPolys(point, outline) <= OUTLINE_KM;
+    return shore.inside(point) || shore.km(point) <= OUTLINE_KM;
   };
   // Fragments under MIN_PART_KM2 of a unit with a larger part go: slivers where a unit's coast or estuary is drawn finer
   // than the world outline (the ONS's Ribble and Thames), which would stand as specks in a neighbour's land. The world
@@ -299,7 +321,7 @@ async function loadCountry(source, shapeId, outline, log) {
   const geoms = topo.objects.units.geometries;
   const adjacency = neighbors(geoms);
   const points = units.map(u => interiorPoint(u.polys)), areas = units.map(u => polysAreaKm2(u.polys));
-  const assign = levels.map(list => points.map(point => memberIndex(list, point)));
+  const assign = levels.map(list => points.map(memberIndex(list)));
   // A region's units facing each other across a strait (at most CITY_LINK_KM of water between two landmasses) count as
   // joined while the levels are made to nest, so a city on two shores stays one region: Istanbul's Asian districts
   // otherwise went to Kocaeli, whose one club then started on all of it, Kadıköy and Üsküdar with it.
@@ -641,16 +663,18 @@ function fitToOutline(territories, all, outline, name, outside = null, homes = n
   const land = territories.map(polys => clipAgainst(polygonClipping.intersection, polys, outline));
   const missed = clipAgainst(polygonClipping.difference, all, outline, 'outline');
   const extra = land.map(() => []);
+  // Each club's land and the regions outside indexed once for the distances from every missed piece (polysIndex).
+  const indexed = land.map(() => null), at = i => (indexed[i] ??= polysIndex(land[i]));
+  const beyond = outside && polysIndex(outside);
+  const held = land.flatMap((polys, i) => (polys.length ? [i] : []));
   for (const piece of missed) {
-    const at = interiorPoint([piece]);
+    const point = interiorPoint([piece]);
     const grounds = homes ? homes.flatMap((home, i) => (pointInPolys(home, [piece]) ? [i] : [])) : [];
-    if (!grounds.length && outside && kmToPolys(at, outside) < Math.min(...land.filter(polys => polys.length).map(polys => kmToPolys(at, polys)))) continue;
-    let best = -1, bestKm = Infinity;
-    land.forEach((polys, i) => {
-      if (!polys.length || (grounds.length && !grounds.includes(i))) return;
-      const km = kmToPolys(at, polys);
-      if (km < bestKm) { bestKm = km; best = i; }
-    });
+    if (!grounds.length && outside) {
+      const nearest = nearestOf(held, at, point), nearestKm = nearest < 0 ? Infinity : at(nearest).km(point);
+      if (beyond.lowKm(point) < nearestKm && beyond.km(point) < nearestKm) continue;
+    }
+    const best = nearestOf(held.filter(i => !grounds.length || grounds.includes(i)), at, point);
     if (best < 0) throw new Error(`${name}: nothing to join a missed piece to`);
     extra[best].push(piece);
   }
