@@ -66,6 +66,10 @@
 //     committed, so the cut needs no Wikipedia answer, and --pages draws it too.
 //   - --pages also gives a club that wears its twin's file (an all-leagues or women's club) its twin's crest, new or
 //     committed, when it has none, as the full sync would.
+//   - scripts/data/club-logos.json "files" names the file a club's crest is (club id -> file name), or null for a club
+//     whose article shows no crest of its own: the full sync then finds none for it, and --pages takes away the crest
+//     it drew before, from the club and from every club sharing its file (Deportiva Venados wore Venados FC's, another
+//     club of Mérida, whose item its map's Wikidata match was).
 //
 // Writes:
 //   public/club-logos/<club id>.webp   one per club with a crest (an all-leagues club with a
@@ -551,6 +555,15 @@ if (!pagesOnly) for (const club of clubs.filter(entry => entry.twin && crests.ha
 // Adeje Tenerife's women wear CD Tenerife's, named in "twins").
 if (pagesOnly) for (const club of clubs.filter(entry => entry.twin && !crests.has(entry.id) && crests.has(entry.twin))) {
   crests.set(club.id, { ...crests.get(club.twin), label: undefined });
+}
+// A club "files" names with null has no crest: --pages takes away the one it had, and its file, from every club sharing
+// it (the full sync looks for none: candidatesOf).
+for (const [id, file] of Object.entries(fileOverrides).filter(([, file]) => file === null)) {
+  if (!clubs.some(entry => entry.id === id)) throw new Error(`club-logos.json "files" names unknown club ${id}`);
+  if (pageOverrides[id] || cutOverrides[id]) throw new Error(`club-logos.json "files" ${id}: no crest, yet "pages" or "cuts" draws one`);
+  if (!pagesOnly) continue;
+  for (const [other, entry] of [...crests]) if (other === id || entry.file === id) crests.delete(other);
+  await rm(path.join(outDir, `${id}.webp`), { force: true });
 }
 
 // Files of clubs that no longer have a crest go (--pages leaves every other club's as it is). A period crest

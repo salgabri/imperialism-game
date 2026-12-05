@@ -36,8 +36,12 @@ const NO_PICTURE = {
 // their twin's crest (KS Erzeni Shijak Tiranë, Veria NPS: -11), 1,367; clubs twinned to another club through a word of
 // their name lost its crest, all for their own but Železničar Belgrade of 2001/02, which had worn Železničar Pančevo's
 // (+1), and Latvia's FK Daugava Riga, JFK Olimps and Dinamo Riga of 2011/12 to 2020/21, which had worn Riga FC's (+6),
-// 1,374. A crest found for one lowers it.
-const FOOTBALL_WITHOUT_CREST = 1374;
+// 1,374 (1,373 counted). On 5 December 2026 (round 5, period-marks.md) 238 season clubs were cut from a twin that was
+// another club, and Deportiva Venados lost Venados FC's file. Those with no picture of their own now show their monogram:
+// Jakarta FC (Persijatim), Mladost Univerzal Lux, Dublin City University, Profesor Miyazaki, Anyang LG Cheetahs, Selena
+// Bacău and others, +55. Xiamen Hongshi took the Blue Lions crest by the nearest-picture rule (-8), 1,420. A crest found
+// for one lowers it.
+const FOOTBALL_WITHOUT_CREST = 1420;
 const isFootball = id => /^(f-|d[0-9A-Z]+-)/.test(id);
 
 const excused = (id, year) => (CARICATURES[id] && year != null && CARICATURES[id][0] <= year && year <= CARICATURES[id][1]) || id in NO_PICTURE;
@@ -98,6 +102,26 @@ test('no club wears a namesake\'s crest: none of another country\'s club, none w
   assert.equal(wears('862y1997', 'f-valencia'), 'd862-5300226', 'Valencia FC, Carabobo FC since February 1997');
   assert.equal(wears('710y2013', 'f-vasco-da-gama'), 'f-vasco-da-gama.2011', 'Cape Town\'s Vasco da Gama, its own logo');
   assert.equal(wears('076y2016', 'f-vasco-da-gama'), 'd076-339', 'Brazil\'s keeps its own');
+});
+
+test('no two clubs of a country\'s map of today wear one crest', () => {
+  // Each crest of today is its own club's (public/club-logos/SOURCES.tsv). On 5 December 2026 four clubs of today's maps
+  // wore another club's file, which their Wikidata match had given them: CSA Steaua FCSB's logo, FCV Farul Viitorul's
+  // 2017 badge, Kedah's state side (Kedah FA) Kedah Darul Aman FC's crest and Deportiva Venados Venados FC's (it has none
+  // of its own). FM 26 lists Delhi FC twice, its I-League side and a lower-division one that may be its own second side.
+  const allowed = new Set(['356|Delhi FC logo.png']);
+  const rows = readFileSync(new URL('public/club-logos/SOURCES.tsv', root), 'utf8').split(/\r?\n/).filter(line => line && !line.startsWith('#')).slice(1).map(line => line.split('\t'));
+  const byFile = new Map();
+  for (const [club, , image, file] of rows) {
+    const country = /^d([0-9A-Z]+)-\d+$/.exec(club)?.[1];
+    if (!country || image !== `${club}.webp`) continue;
+    const key = `${country}|${file}`;
+    if (!byFile.has(key)) byFile.set(key, []);
+    byFile.get(key).push(club);
+  }
+  const shared = [...byFile].filter(([key, clubs]) => clubs.length > 1 && !allowed.has(key)).map(([key, clubs]) => `${key}: ${clubs.join(', ')}`);
+  assert.deepEqual(shared, [], 'every club of today wears a file of its own');
+  assert.ok(byFile.size > 3500, `${byFile.size} crests of today checked`);
 });
 
 test('a namesake\'s crest eras each name a country, and cover none of another country\'s seasons', () => {

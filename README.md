@@ -3222,7 +3222,10 @@ Braves' primary logo (the script and tomahawk, not the cap's A), Rosenborg's of 
 OB's of 2025, and sixteen clubs of the country maps that have added a star or
 redrawn their crest since the crests were first drawn. Round 4 (16 November 2026)
 renewed seven more: Benfica's, Sassuolo's of 2025, Braga's and Athletic's, and the
-women's sides of FC Zürich, Fleury 91 and Montpellier under their own logos. Where
+women's sides of FC Zürich, Fleury 91 and Montpellier under their own logos. Round 5 (5 December
+2026) renewed five: Fortuna Köln's crest of 2013-2019, worn again since July 2026; PFC Kuban's
+of 2023 (`wiki: ru`); Dobrudzha's without its centenary ring; SFC Etar's, not that of PFC Etar
+1924, dissolved in 2013; and FC Košice's, which had shown FC VSS Košice's. Where
 only another language's Wikipedia has a club's crest of today, the record names it
 (`wiki`: `it` for Sassuolo's and Athletic's, `fr` for Braga's and Fleury's) and the
 sync reads that Wikipedia's file page and its own upload; `SOURCES.tsv` then links
@@ -3284,8 +3287,19 @@ undecided settled 27. That left 2.5% (765 clubs). A fourth pass on 23 November t
 Wayback search through every club still without a crest, and 46 more passed; a fifth found 14
 clubs the same as another id that wears a crest, or at the home of a club item never read. 2.3%
 are left (710 clubs by country and id, mostly lower divisions whose articles show no crest or another
-club's). `scripts/club-crests.test.mjs` checks it all. The worker's
-image cache now holds 10,000 files, for the 7,700 flags and crests.
+club's). `scripts/club-crests.test.mjs` checks it all. On 5 December 2026 the user asked for every club's logo
+to be checked for accuracy and coverage, historical ones included (period-marks.md, "Round 5"). Four
+clubs of today's maps wore another club's file (CSA Steaua, FCV Farul, Kedah FA, and Deportiva
+Venados, which now shows its monogram). 865 links of the earlier seasons' clubs to today's clubs
+were read and 231 cut or moved to the right club, and the researchers cut 7 more; their maps were
+rebuilt, and those clubs with no picture of their own show their monogram (2.4% of football's club
+appearances, 734 clubs, are now without a crest). 389 period crests
+were drawn for football clubs that had worn a crest from after their time or another club's, and 98
+logos for college football's seasons of 2004-2025, which now show each school's logo of its day.
+Clubs that play some seasons under another spelling of their name now wear, in those seasons, the
+crest their other id's research dated (112 club-seasons). About 4,600 clubs of the earlier seasons' maps still
+wear today's crest in seasons no research has read (Brentford's before 2017 among them). The worker's
+image cache now holds 10,000 files, for the 8,200 flags and crests.
 
 A club's land on the political map takes its crest's colour, so a crest added, redrawn
 or removed also needs `npm run build:club-colours`, as does a change to the colour
@@ -3347,7 +3361,7 @@ design) or a point in each; and `fence`, lines that shut an area whose outline i
 is filled shows as on white paper. The 132 crests the reviewers listed as half white, half
 see-through were looked at again on 26 November 2026, and 41 are filled.
 
-A crest's address names the drawing it asks for (`?v=3`, `CREST_DRAWING` in
+A crest's address names the drawing it asks for (`?v=4`, `CREST_DRAWING` in
 `src/data/crests.js`), so returning players see the redrawn crests at once rather than
 after their browser's month-old copy expires. `scripts/crest-cutout.test.mjs` checks the
 cut, the fill and every record.

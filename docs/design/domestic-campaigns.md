@@ -1459,7 +1459,7 @@ Thin, pinched, hooked and wrapped land and the colours are on the page and in
 | | maps | clubs | spread (median) | under ¼ | over 3 | starved maps | grounds out | specks | thin % | over 20% thin | pinched % | over 20% pinched | hooked | wrapped | one section | look-alike |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Today's country maps | 128 | 4,184 | 1.27 | 1,245 | 151 | 82 | 26 | 0 | 17.0 | 751 | 8.5 | 279 | 40 | 648 | | 0 |
-| Earlier seasons' | 1,718 | 41,076 | 1.01 | 9,412 | 1,394 | 799 | 192 | 0 | 18.3 | 8,172 | 8.4 | 2,404 | 315 | 5,031 | | 0 |
+| Earlier seasons' | 1,718 | 41,076 | 1.02 | 9,454 | 1,403 | 801 | 221 | 0 | 18.3 | 8,071 | 8.5 | 2,353 | 272 | 4,936 | | 0 |
 | Europe maps in play | 99 | 5,976 | 0.66 | 335 | 50 | 67 | 182 | 0 | 19.0 | 1,329 | 3.4 | 124 | 17 | 458 | | 0 |
 | League maps | 222 | 7,086 | 1.40 | 1,256 | 385 | 145 | 71 | 234 | 12.2 | 995 | 3.4 | 252 | 37 | 581 | | 0 |
 | Today's maps cut | 228 | 3,676 | 0.93 | 760 | 146 | 85 | 25 | 0 | 21.4 | 1,357 | 10.7 | 557 | 77 | 684 | 82 | 0 |

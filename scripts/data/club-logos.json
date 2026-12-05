@@ -52,7 +52,8 @@
   },
   "files": {
     "d250-826": "LogoASMonacoFC2021.svg",
-    "d528-1011": "FC Volendam logoo.svg"
+    "d528-1011": "FC Volendam logoo.svg",
+    "d484-51054102": null
   },
   "pages": {
     "el-asvel": {
@@ -1257,8 +1258,8 @@
       "thumb": 330
     },
     "d100-22019542": {
-      "file": "FC Dobrudzha Dobrich 2018 emblem.png",
-      "sha256": "824d48c4c6abd552d7e13aea07ae8ce2ef1c7cad365110eba92b39cddbcf4424"
+      "file": "Pfcdobrudzha1919-logo-1.png",
+      "sha256": "8c2919395f25d7296b821c69c9cf1a08965de118ab5629f612be61a561ea1303"
     },
     "d100-22033716": {
       "file": "OFC Spartak.png",
@@ -1852,6 +1853,10 @@
       "file": "TSG Balingen crest.svg",
       "sha256": "e9dee0a7dcd82a759b086b023ef4a8361df37a564b11e1354e93ebf15cc2c62f",
       "thumb": 330
+    },
+    "d276-922": {
+      "file": "SC Fortuna Koeln Logo 2013–2019, 2026–.svg",
+      "sha256": "10ba2d41fd4de4c4b9b8775ef2d047f486422c22ab7dcba811261f5c929ad96f"
     },
     "d288-13175360": {
       "file": "Vision F.C. logo.png",
@@ -3218,6 +3223,11 @@
       "file": "FC Dynamo Vladivostok logo.png",
       "sha256": "2bda495924430b1aeb13a33e20e73dd55b42136d5021f3fddf966057db0d0b04"
     },
+    "d643-58148224": {
+      "file": "FC Kuban (2018) Logo 2023.svg",
+      "sha256": "909483234ca5ab7a473efeef9359ec38964f7f32db85fc6354f305006f421f96",
+      "wiki": "ru"
+    },
     "d646-1012120": {
       "file": "SC Kiyovu Sport.jpg",
       "sha256": "007081189bfc3face2606dec3fc5b488f3ca03a64a2350cce70189b65a77d8b9",
@@ -3419,6 +3429,10 @@
       "file": "Dynamo Malzenice.jpg",
       "sha256": "6bffd931b764e9f04c5b12a4ca55ee92d1866c9aecf59157983458a64510bfa9",
       "background": "#ffffff"
+    },
+    "d703-63035357": {
+      "file": "FC Košice logo.svg",
+      "sha256": "05906f8fa5cc318f9b0f5fbe839cd1318d509dcb833731b030bc561b107f6717"
     },
     "d704-135394": {
       "file": "CAHCMC logo (2025).svg",
@@ -4766,6 +4780,10 @@
       "sha256": "3a869b3b05c6b82b162bf7912c38ac2601a98fe22cc0a1a33dc53e69742ca677",
       "thumb": 250
     },
+    "d458-23502529": {
+      "file": "Kedah Football Association.png",
+      "sha256": "fb3691732046e4f014fd93828fa6bb46bfbfe00483330402ee1d59efa49fa072"
+    },
     "d484-2000288156": {
       "file": "Racing de veracruz logo.png",
       "sha256": "d52986dc32f0fa43ba5a72e8adf7bbc7d5c0eae1e64ddb20d09f4373ed4c0f8a",
@@ -4787,6 +4805,14 @@
       "sha256": "7888d576e5b14718c2827a3f26ef281c83090decb8a93e267e38a7e6f41bc96d",
       "thumb": 330,
       "wiki": "ro"
+    },
+    "d642-57141891": {
+      "file": "Steaua București.svg",
+      "sha256": "3c31e0743bdd6c059bb82ac9fea9bdebfa51fedc157e07cd8ca0cc2f2e29b4bc"
+    },
+    "d642-2000104441": {
+      "file": "FC Farul Constanta.svg",
+      "sha256": "8e452780cf2feb66f99ccb453321ac7b6455def437753400130f4c1b191a957a"
     },
     "d646-13229239": {
       "file": "Gasogi United FC.svg",
@@ -5484,6 +5510,10 @@
       "licence": "not recorded: no copy of its file page was found; the club's article showed it as its crest (archived capture 20251228)",
       "nonFree": true,
       "background": "#ffffff"
+    },
+    "d100-7501927": {
+      "file": "Ofc etar logo.png",
+      "sha256": "2c3ced4f5789fc3626f00e47eeee660e9ccb8ada1605b084fb9ac5868fe70706"
     },
     "d104-23348857": {
       "file": "Sagaing United FC logo.jpg",
@@ -6863,12 +6893,6 @@
       "image": "https://upload.wikimedia.org/wikipedia/en/thumb/9/98/FKVozdovac.png/250px-FKVozdovac.png",
       "sha256": "6fb7e441c6d53cac6504e628239af1bd839a591ce0f70b9da891a2479b11198f",
       "clear": "155,223 114,226"
-    },
-    "d703-63035357": {
-      "image": "https://upload.wikimedia.org/wikipedia/en/thumb/c/c1/Fcvsskosice.png/250px-Fcvsskosice.png",
-      "sha256": "6e5f15f7c7d5c2a755505c851dec07f31afdfd7ded1bef7e86e565e71b2fa87b",
-      "background": "#ffffff",
-      "tolerance": 110
     },
     "d704-5622890": {
       "image": "https://upload.wikimedia.org/wikipedia/en/thumb/f/f5/Quy_Nhon_United_FC_logo.jpg/250px-Quy_Nhon_United_FC_logo.jpg",

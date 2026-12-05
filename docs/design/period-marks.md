@@ -329,6 +329,10 @@ Barcelona's basketball section wore the club's crest, and its F.C.B. crest of
 from 1993/94 to 2001/02 instead of its monogram: eight club-seasons of the table and
 1996/97, too few to move its rounded figures.
 
+The table is as of round 4. Seasons added since then are not in it: football's earlier
+seasons on the country maps, and college football's of 2004-2025, whose logos round 5
+dated (below).
+
 ### Round 3
 
 On 15 November 2026 the user asked: "for clubs and countries, all of them, in all
@@ -569,7 +573,9 @@ seasons' maps (Italy's of 1999/2000 keeps two of its eleven), mostly lower-divis
 clubs whose article has no crest (Brescello), whose article is now another club's (Alzano
 Virescit's is its merged successor's, Germinal Ekeren's Beerschot's), or which have no article
 or free logo at all. They keep the monogram; `scripts/club-crests.test.mjs` holds their number
-as a ceiling. Every one of them has now been through the Wayback search, its current articles
+as a ceiling. Round 5 (below) raised it to 1,420 of 60,385 (734 clubs). The clubs it cut from a
+twin that was another club, and that have no picture of their own, now show their monogram
+rather than another club's crest. Every one of them has now been through the Wayback search, its current articles
 read again, its matches reviewed and its other ids compared: another pass needs another
 source. The crests of today
 standing for earlier seasons are undated: a club renamed or moved since shows its later
@@ -700,17 +706,223 @@ light blue F and C).
 
 A crest redrawn under its old name would show its old look for up to a month to a returning
 player (README "Caching"), so a crest's address names the drawing it asks for
-(`CREST_DRAWING` in `src/data/crests.js`: `?v=2` since the cut, `?v=3` since the fill), and the
+(`CREST_DRAWING` in `src/data/crests.js`: `?v=2` since the cut, `?v=3` since the fill, `?v=4` since round 5), and the
 worker caches either.
+
+### Round 5
+
+On 5 December 2026 the user asked to "run through all the clubs logos and check for accuracy
+and coverage (no missing logos including historical ones)". The census above had every club
+under a crest the game ships, except the caricatures and 1,374 football club appearances. This
+round looked for crests that are there but wrong: another club's, or one from after the club's
+seasons.
+
+**Crests of today worn by two clubs.** Each crest of today names the file it was drawn from
+(`public/club-logos/SOURCES.tsv`). Four files were each worn by two clubs of one country. In
+each case the second club's Wikidata match had given it the first club's crest:
+
+- CSA Steaua București wore FCSB's logo.
+- FCV Farul Constanța wore Viitorul's badge of 2017.
+- Kedah's state side (Kedah FA) wore Kedah Darul Aman FC's crest.
+- Deportiva Venados wore the crest of Venados FC, another club of Mérida, whose item its home
+  came from.
+
+The first three now wear their own crests (`pages` in `scripts/data/club-logos.json`).
+Deportiva Venados has no crest of its own on any Wikipedia. `files` names `null` for it, so
+`--pages` takes away the crest it had drawn, and the club shows its monogram. FM 26 lists Delhi
+FC twice: its I-League side and a lower-division side that may be its own second team. Both wear
+Delhi FC's logo.
+
+Viitorul's seasons wear Viitorul's own crests: its badge of 2014 in 2013/14-2016/17, from an
+archived copy of English Wikipedia's deleted file, and its badge of 2018 in 2019/20-2020/21.
+Atlético Yucatán of 1994/95-1996/97 had worn Deportiva Venados' crest through its twin. It now
+wears its own.
+
+**Season clubs linked to another club.** A club of the earlier seasons that has no crest of its
+own wears its twin's crest and stands at its twin's home. Its twin is the club of today's map
+that its name was matched to. The matching was by name, and for some clubs a place word alone
+made the match, so they were linked to another club of their town:
+
+- Sony Sendai to Vegalta Sendai;
+- Central Córdoba de Rosario to Rosario Central;
+- Grêmio Esportivo Brasil to Grêmio;
+- the Xiamen works sides to Xiamen 1026.
+
+Three reviewers read 865 season clubs against today's map of their country
+(`data-src/crest-eras/work/round5/twins/`): the clubs that shared a twin with another club on
+one map, and those whose names had words their twin's names lack. They found:
+
+- 631 the same club as their twin.
+- 228 another club. 32 of these are a club of today's map, which is now their twin: AA
+  Portuguesa of 2025 and 2026 is Rio's, not São Paulo's.
+- 3 their twin, playing in another town then: Rukh Vynnyky, PK-35 Vantaa and BK Maxline
+  Rogachev.
+- 2 their twin's reserve side: Sevilla Atlético and Spartak-2.
+- 1 id that stands for two clubs: Universitatea Craiova is FC U Craiova to 2011, and today's CS
+  U Craiova from 2020.
+
+231 overrides in `scripts/data/season-club-locations.json` cut those links or moved them to the
+right club (`as`). A club cut from its twin stands at its own town (GeoNames, or its ground where
+it has its own article). 420 season maps were rebuilt.
+
+A club that moved to another city under a new identity is not linked to its successor (above).
+Jakarta Football Club is Championship Manager's name for Persijatim, which became Sriwijaya. It
+is not Sriwijaya's twin, and the 2011 map has Sriwijaya too.
+
+On the rebuilt maps, twins shared by two clubs went from 341 to 8:
+
+- a reserve side beside its first team (Spartak-2, Rodina-2);
+- one club listed twice: NTT Kumamoto beside Roasso Kumamoto, 2009-2011.
+
+The maps' scorecard moved both ways over the 420 maps (`docs/design/domestic-campaigns.md`, "Map
+scorecard"):
+
+- Better: hooked land 114 to 71, wrapped land 1,584 to 1,486.
+- Worse: spread 1.051 to 1.105, grounds out 89 to 118.
+
+Clubs now at their own grounds crowd some cities:
+
+- Radnički Obrenovac now stands in Obrenovac, and Radnički Beograd in New Belgrade; before, both
+  stood at Radnički Niš's ground. Partizan holds 23 to 31 km² of Serbia in six of the seven
+  seasons of 2001/02-2010/11 that have a map, where before it held 348 to 1,320 km².
+- Zagreb's HASK and Vrapče hold 2 km² each in 2012/13, where before they held 380.
+- Seven Xiamen works sides share Xiamen's point, so some of their grounds lie 1 to 2 km outside
+  their land.
+
+The researchers below cut seven more links:
+
+- Anyang LG Cheetahs moved to Seoul in 2004 as FC Seoul, a new identity; today's FC Anyang is a
+  club of 2013. No allowed source pictures the Cheetahs' crest, so their seasons show the monogram.
+- Agrokomplekt Ryazan is FC Ryazan of 1995-2010, not today's FC Ryazan (the former Zvezda).
+- "Politehnica" of 1994/95 and 1995/96 is Politehnica Timișoara, whose players it fields, not
+  Politehnica Iași.
+- Ho Chi Minh City FC of 2016-2025 is today's Công An TP.HCM (`as`), not the new Ho Chi Minh City
+  FC of 2025.
+- FK Mariupol (Illichivets until 2017) is not FSC Mariupol, the former Yarud.
+- Wimbledon FC is not AFC Wimbledon, the club its supporters founded in 2002.
+- 1. FC Košice of 1994/95-1996/97 is not FC Košice of 2018, just as its other spelling's seasons
+  already were not.
+
+Their 29 maps were rebuilt. Most moved little or not at all: Romania's maps of 1994/95 and
+1995/96 are slightly less even, and Slovakia's of 1994/95-1996/97 slightly more.
+
+**Crests of today out of date.** Five crests of today were an older crest or another club's
+(`pages`):
+
+- SC Fortuna Köln has worn its crest of 2013-2019 again since July 2026.
+- PFC Kuban (the former Urozhay) has its own crest of 2023 (Russian Wikipedia), not Urozhay's of
+  2018-2020.
+- Dobrudzha Dobrich's emblem no longer has the ring of its centenary (1919-2019).
+- Etar Veliko Tarnovo wears SFC Etar's crest, not that of PFC Etar 1924, dissolved in 2013.
+- FC Košice (founded 2018) wears its own crest, not that of FC VSS Košice, dissolved in 2017.
+
+`CREST_DRAWING` went to 4.
+
+**Crests from after a club's seasons.** No earlier round had dated the seasons added since
+round 4. Three researchers (`data-src/crest-eras/ROUND5-FOOTBALL.md`) took 310 ids:
+
+- those whose crest of today is named with a later year (Sparta Prague's 1995-1997 sides under
+  `AC-Sparta-LOGO2021.svg`, Levski Sofia's under `Levski Sofia crest (2026).svg`);
+- those wearing a crest in a season before the year its file or research says it was first worn.
+
+A year in a file's name dates nothing on its own: a redraw of an older crest is the same crest at
+64 px. So each researcher wrote out the club's crest history. Two more lists (`ROUND5-GAPS.md`)
+took 47 ids whose research had covered only the seasons the game had then (Stoke City, Sheffield
+Wednesday, Marseille, Napoli, Modena, Kuban, Košice, Dobrudzha, Etar). They read only the added
+seasons, and the shipped eras of the other seasons stayed. Levski Sofia's seasons now show four
+crests before today's (from 1994, 1998, 2007 and 2015), Dinamo Bucharest's two, Wolfsburg's three.
+
+The two gap lists also found shipped eras of other seasons that were wrong. These were set by hand:
+
+- OB's seasons to 2007/08 show its crest in outlined letters. The solid-letter roundel starts in
+  2008/09; before, it had been taken back to 1994/95 for want of another picture.
+- Each of these seasons had shown the crest of the season after. FC Zürich's 2009/10 now shows
+  its lions disc of 2007, Palermo's 2018/19 its crest of 2000-2019, Alemannia Aachen's 2009/10
+  its crest of 2007, and Bournemouth's 2012/13 its crest of 2009.
+- Sparta Prague's seasons to 2020/21 show its crest of 1993-2021, not the logo of June 2021.
+- Osasuna's to 2018/19 show its letters in gold. White letters were first seen in December 2019.
+- Stoke City's 2025/26 shows its crest of 2009. Its new crest is from 2026/27.
+
+Seven new pictures were saved on white paper, and their records clear it (`background`). Croatia
+Zagreb's logo of 1993-1996 keeps its white panel. It is a JPG whose lettering and checkerboard reach
+the white, so a cut eats into both. `WHITE_CORNERS` in `scripts/crest-cutout.test.mjs` lists it.
+
+**The same club under another name.** Some clubs play under a second id in some seasons, from another
+spelling of their name (CA Osasuna beside Osasuna, Nurnberg beside 1. FC Nürnberg). Both ids have the
+same twin, and they never share a map. In 112 club-seasons of 32 such clubs, one id's research dated
+the crest of a year the other id played, while the other id wore today's crest. Each of those
+seasons now wears the dated crest (`work/round5/tools/sibling-fill.mjs`, run after the merge):
+
+- CA Osasuna's of 2006/07-2013/14 show Osasuna's gold letters.
+- Spartak Moscow's of 2018/19-2021/22 show its crest of 2014.
+- Olympiacos's of 2011/12-2021/22 show its crests of 2004 and 2014.
+
+The contact sheets of every new picture, on dark and on light land, found one more fault.
+Estudiantes de La Plata's commemorative crest of 1988-1994 had only a photograph of a badge on
+cloth, which showed as a square on the map. Its 1993/94 now shows the pennant, which came back in
+1994. Two seasons were dated by hand:
+
+- MK Dons' 2024/25 shows the crest of 2007-2025. Today's crest came on 3 July 2025.
+- UAB's 2024 shows the dragon. The green and gold letters were first seen in July 2025; only their
+  file's name says 2024.
+
+**In all.** Round 5 added 487 period crests: 389 football crests and 98 college football logos. It
+dropped 7 that no season wears any longer, giving 3,653. 4,310 clubs now have eras, from 3,850.
+
+Football club appearances without a crest went from 1,373 to 1,420. 55 club-seasons had worn
+another club's crest and now show their monogram: Jakarta FC, Mladost Univerzal Lux, Dublin City
+University, Profesor Miyazaki, the Anyang LG Cheetahs, Deportiva Venados and others. 8 of Xiamen
+Hongshi's seasons gained the Blue Lions crest by the nearest-picture rule.
+
+**Clubs cut from their twin.** The 217 clubs the twin review cut or moved had no crest of their
+own (`ROUND5-OWN.md`, two researchers). Each one's article was read in its own language first,
+then Commons and archived infoboxes.
+
+**College football.** Every school had shown its logo of today in each of its seasons since 2004.
+Two researchers read the logo histories of the 139 FBS schools (`ROUND5-CFB.md`). Some kept one
+logo throughout: Clemson's Tiger Paw of 1970, West Virginia's Flying WV. The rest wore others in
+some seasons: Florida State's Seminole head to 2013, Arizona State's Sparky to 2010, Texas A&M's
+block ATM to 2020, Notre Dame's navy ND to 2014.
+
+**Pictures replaced.** 36 period crests got a new picture under their key. The old one had been
+another club's (Northern Fury's on North Queensland Fury, Police Tero's on BEC Tero Sasana, ASA
+2013's on FCM Târgu Mureș) or a later crest of the same club (Caroline Springs George Cross's on
+Sunshine George Cross, CF Benidorm's on Benidorm CF, Sologne's on SO Romorantin). Three pictures
+moved to a new key because a club wears them in later seasons:
+
+- Tambov's wolf head of 2020/21 is `f-pfk-tambov.2021`.
+- Dundee's white DFC shield of about 2008-2016 is `f-dundee.2013`.
+- CSKA Pamir's crest of 2026 is `f-zska-dushanbe.2026`.
+
+**Left as they are.** Five crests of today were left as they are:
+
+- São Paulo's crest of today has no stars. The badge it has worn since 2006, with five stars,
+  is what its seasons of 2005/06-2025/26 show.
+- Dinamo Zagreb's has three stars. The club's own file (Croatian Wikipedia, 2025) has none, and
+  its seasons since 2012/13 show that one.
+- Tala'ea El Gaish's Arabic article shows a round badge. English, Lithuanian and Persian Wikipedia
+  show the shield the game has.
+- Energetik-BGU has been SKA-1938 since 2026, under a new logo. Today's map still names it
+  Energetik-BGU.
+- Fidelis Andria's logo of 2025 looks the same as its 2018 logo at 64 px.
+
+The first two make a club's crest change between 2025/26 and 2026/27.
+
+**Not yet researched.** About 4,600 football club ids of the earlier seasons' country maps (23,000
+club-seasons) still wear their crest of today, or a monogram, in seasons no research has read
+(`data-src/crest-eras/work/round5/never-scan.mjs`). They are shown by the undated rule. 309 of
+them were researched for other seasons: Brentford's seasons of 1993/94-2015/16 show its crest of
+2017, Portsmouth's of the 1990s today's.
 
 ## Checks
 
 `scripts/club-crests.test.mjs`, on the census (`scripts/lib/crest-census.mjs`): every club
 of every map, season and sport resolves to a crest the game ships, but the caricatures and
-`NO_PICTURE` outside football and at most 1,374 football club appearances; no monogram era
+`NO_PICTURE` outside football and at most 1,420 football club appearances; no monogram era
 outside the caricatures and `NO_PICTURE`; no club-season wears the crest of another country's
 club of today (`d<country>-…`) or a crest that clubs of two countries wear, but Serbia's
-Montenegrin clubs; an id names one country's club in a season year, and a namesake's eras
+Montenegrin clubs; no two clubs of a country's map of today drawn from one file, but FM 26's two
+Delhi FCs (round 5); an id names one country's club in a season year, and a namesake's eras
 each name a country and cover none of another country's seasons; the five clubs above by name;
 twins remembered by season (Uruguay's and Portugal's Nacional).
 

@@ -313,6 +313,7 @@ test('every cut in the manifests is sound, and a "cuts" record is of a crest of 
 // Crests whose picture fills its corners with white by design.
 const WHITE_CORNERS = {
   'd191-129887': 'NK Mladost Ždralovi: a rectangle of its own, its white panels running to the corners',
+  'f-croatia-zagreb.1995': 'Croatia Zagreb\'s logo of 1993-1996, a JPG: its lettering and checkerboard reach the white round them, so a cut eats into both (round 5)',
 };
 
 test('no crest the game ships stands on a white box: its corners are see-through or its own', async () => {

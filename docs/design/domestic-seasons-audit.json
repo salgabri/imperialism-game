@@ -199,20 +199,20 @@
   },
   {
    "id": "076y2026",
-   "version": "076y2026-ec22e7bf",
+   "version": "076y2026-96a4f274",
    "name": "Brazil",
    "level": "ADM2",
    "clubs": 100,
    "located": 100,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 87,
+   "homeInSection": 92,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.5
+    "max": 0.4
    },
-   "bytes": 240092
+   "bytes": 240010
   },
   {
    "id": "100y2026",
@@ -233,20 +233,20 @@
   },
   {
    "id": "112y2026",
-   "version": "112y2026-61a83758",
+   "version": "112y2026-7032e301",
    "name": "Belarus",
    "level": "ADM2",
    "clubs": 24,
    "located": 24,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 20,
+   "homeInSection": 22,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 0.2
    },
-   "bytes": 125248
+   "bytes": 125458
   },
   {
    "id": "124y2026",
@@ -381,20 +381,20 @@
   },
   {
    "id": "203y2026",
-   "version": "203y2026-e2c82032",
+   "version": "203y2026-d6621cbc",
    "name": "Czechia",
    "level": "ADM3",
    "clubs": 28,
    "located": 28,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 27,
+   "homeInSection": 28,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 133973
+   "bytes": 134222
   },
   {
    "id": "208y2026",
@@ -591,7 +591,7 @@
   },
   {
    "id": "300y2026",
-   "version": "300y2026-8dcbfacb",
+   "version": "300y2026-64e22dc0",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 39,
@@ -607,13 +607,13 @@
     "AO Giouchtas",
     "Tilykratis Lefkadas"
    ],
-   "homeInSection": 27,
+   "homeInSection": 28,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.9
    },
-   "bytes": 145307
+   "bytes": 145546
   },
   {
    "id": "320y2026",
@@ -811,7 +811,7 @@
   },
   {
    "id": "392y2026",
-   "version": "392y2026-6001b829",
+   "version": "392y2026-afc580ee",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 54,
@@ -824,7 +824,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 158226
+   "bytes": 158196
   },
   {
    "id": "398y2026",
@@ -862,20 +862,20 @@
   },
   {
    "id": "417y2026",
-   "version": "417y2026-dc0111ae",
+   "version": "417y2026-f4c5b835",
    "name": "Kyrgyzstan",
    "level": "ADM2",
    "clubs": 14,
    "located": 14,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 10,
+   "homeInSection": 11,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 99353
+   "bytes": 99547
   },
   {
    "id": "422y2026",
@@ -1106,20 +1106,20 @@
   },
   {
    "id": "604y2026",
-   "version": "604y2026-7d3fb0ce",
+   "version": "604y2026-4569f754",
    "name": "Peru",
    "level": "ADM2",
    "clubs": 34,
    "located": 34,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 29,
+   "homeInSection": 30,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.1
+    "max": 0.2
    },
-   "bytes": 137352
+   "bytes": 137321
   },
   {
    "id": "608y2026",
@@ -1213,20 +1213,20 @@
   },
   {
    "id": "643y2026",
-   "version": "643y2026-3b8cafae",
+   "version": "643y2026-ab95fee0",
    "name": "Russia",
    "level": "ADM2",
    "clubs": 60,
    "located": 60,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 53,
+   "homeInSection": 55,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 2.1
    },
-   "bytes": 168945
+   "bytes": 169011
   },
   {
    "id": "682y2026",
@@ -1247,20 +1247,20 @@
   },
   {
    "id": "688y2026",
-   "version": "688y2026-8c564a7b",
+   "version": "688y2026-3895df05",
    "name": "Serbia",
    "level": "ADM2",
    "clubs": 33,
    "located": 33,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 30,
+   "homeInSection": 31,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 136655
+   "bytes": 136582
   },
   {
    "id": "703y2026",
@@ -1281,7 +1281,7 @@
   },
   {
    "id": "704y2026",
-   "version": "704y2026-d5a0cbcf",
+   "version": "704y2026-a27302f9",
    "name": "Vietnam",
    "level": "ADM2",
    "clubs": 16,
@@ -1296,7 +1296,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 117388
+   "bytes": 117371
   },
   {
    "id": "705y2026",
@@ -1385,7 +1385,7 @@
   },
   {
    "id": "762y2026",
-   "version": "762y2026-9ab73b1e",
+   "version": "762y2026-7e6277aa",
    "name": "Tajikistan",
    "level": "ADM2",
    "clubs": 12,
@@ -1398,7 +1398,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 89972
+   "bytes": 89957
   },
   {
    "id": "764y2026",
@@ -1701,20 +1701,20 @@
   },
   {
    "id": "036y2025",
-   "version": "036y2025-59599e96",
+   "version": "036y2025-548f130c",
    "name": "Australia",
    "level": "ADM2",
    "clubs": 11,
    "located": 11,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 9,
+   "homeInSection": 10,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 113054
+   "bytes": 113066
   },
   {
    "id": "040y2025",
@@ -1769,20 +1769,20 @@
   },
   {
    "id": "076y2025",
-   "version": "076y2025-a482954b",
+   "version": "076y2025-598a2850",
    "name": "Brazil",
    "level": "ADM2",
    "clubs": 100,
    "located": 100,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 89,
+   "homeInSection": 95,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.5
+    "max": 0.1
    },
-   "bytes": 240844
+   "bytes": 240673
   },
   {
    "id": "100y2025",
@@ -2034,7 +2034,7 @@
   },
   {
    "id": "300y2025",
-   "version": "300y2025-ecc6b669",
+   "version": "300y2025-0bf14f5e",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 38,
@@ -2049,13 +2049,13 @@
     "AO Giouchtas",
     "Tilykratis Lefkadas"
    ],
-   "homeInSection": 28,
+   "homeInSection": 30,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 144514
+   "bytes": 144366
   },
   {
    "id": "348y2025",
@@ -2403,20 +2403,20 @@
   },
   {
    "id": "643y2025",
-   "version": "643y2025-5028a869",
+   "version": "643y2025-8013f64a",
    "name": "Russia",
    "level": "ADM2",
    "clubs": 60,
    "located": 60,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 52,
+   "homeInSection": 55,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 2.1
    },
-   "bytes": 169358
+   "bytes": 169281
   },
   {
    "id": "682y2025",
@@ -2437,20 +2437,20 @@
   },
   {
    "id": "688y2025",
-   "version": "688y2025-45a75057",
+   "version": "688y2025-b96c8695",
    "name": "Serbia",
    "level": "ADM2",
    "clubs": 21,
    "located": 21,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 19,
+   "homeInSection": 20,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 123060
+   "bytes": 123027
   },
   {
    "id": "703y2025",
@@ -2750,20 +2750,20 @@
   },
   {
    "id": "036y2024",
-   "version": "036y2024-e486f0a5",
+   "version": "036y2024-fe0cfe35",
    "name": "Australia",
    "level": "ADM2",
    "clubs": 11,
    "located": 11,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 9,
+   "homeInSection": 10,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 113311
+   "bytes": 113446
   },
   {
    "id": "040y2024",
@@ -2903,7 +2903,7 @@
   },
   {
    "id": "170y2024",
-   "version": "170y2024-8d4974c4",
+   "version": "170y2024-4903461c",
    "name": "Colombia",
    "level": "ADM2",
    "clubs": 16,
@@ -2914,9 +2914,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.2
+    "max": 0
    },
-   "bytes": 117429
+   "bytes": 117756
   },
   {
    "id": "191y2024",
@@ -3061,7 +3061,7 @@
   },
   {
    "id": "300y2024",
-   "version": "300y2024-9dcfdff9",
+   "version": "300y2024-db1254d2",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 38,
@@ -3076,13 +3076,13 @@
     "Diagoras Rodou",
     "Tilykratis Lefkadas"
    ],
-   "homeInSection": 29,
+   "homeInSection": 30,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 144718
+   "bytes": 144734
   },
   {
    "id": "348y2024",
@@ -3205,20 +3205,20 @@
   },
   {
    "id": "410y2024",
-   "version": "410y2024-fdac4da6",
+   "version": "410y2024-c06b262f",
    "name": "South Korea",
    "level": "ADM2",
    "clubs": 12,
    "located": 12,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 11,
+   "homeInSection": 12,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 119749
+   "bytes": 119925
   },
   {
    "id": "442y2024",
@@ -3358,20 +3358,20 @@
   },
   {
    "id": "642y2024",
-   "version": "642y2024-eb7cb249",
+   "version": "642y2024-093f842a",
    "name": "Romania",
    "level": "ADM2",
    "clubs": 16,
    "located": 16,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 14,
+   "homeInSection": 15,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 125229
+   "bytes": 125172
   },
   {
    "id": "643y2024",
@@ -3392,7 +3392,7 @@
   },
   {
    "id": "682y2024",
-   "version": "682y2024-620dd034",
+   "version": "682y2024-a366580a",
    "name": "Saudi Arabia",
    "level": "ADM2",
    "clubs": 18,
@@ -3405,7 +3405,7 @@
     "p90": 0,
     "max": 0.5
    },
-   "bytes": 123846
+   "bytes": 123842
   },
   {
    "id": "688y2024",
@@ -3772,20 +3772,20 @@
   },
   {
    "id": "036y2023",
-   "version": "036y2023-45398b97",
+   "version": "036y2023-d5bbe787",
    "name": "Australia",
    "level": "ADM2",
    "clubs": 11,
    "located": 11,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 9,
+   "homeInSection": 10,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 113509
+   "bytes": 113649
   },
   {
    "id": "040y2023",
@@ -3929,20 +3929,20 @@
   },
   {
    "id": "112y2023",
-   "version": "112y2023-260c1a9f",
+   "version": "112y2023-5d203699",
    "name": "Belarus",
    "level": "ADM2",
    "clubs": 24,
    "located": 24,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 21,
+   "homeInSection": 22,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.1
+    "max": 0
    },
-   "bytes": 126194
+   "bytes": 126054
   },
   {
    "id": "124y2023",
@@ -3999,7 +3999,7 @@
   },
   {
    "id": "158y2023",
-   "version": "158y2023-a77bafd5",
+   "version": "158y2023-b490e20f",
    "name": "Chinese Taipei",
    "level": "ADM2",
    "clubs": 14,
@@ -4013,27 +4013,27 @@
    "homeInSection": 7,
    "displacementKm": {
     "median": 0,
-    "p90": 0.1,
-    "max": 0.1
+    "p90": 0,
+    "max": 0
    },
-   "bytes": 109621
+   "bytes": 109369
   },
   {
    "id": "170y2023",
-   "version": "170y2023-f315cdac",
+   "version": "170y2023-7d60b369",
    "name": "Colombia",
    "level": "ADM2",
    "clubs": 35,
    "located": 35,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 24,
+   "homeInSection": 25,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.2
+    "max": 0
    },
-   "bytes": 138445
+   "bytes": 138380
   },
   {
    "id": "188y2023",
@@ -4287,7 +4287,7 @@
   },
   {
    "id": "300y2023",
-   "version": "300y2023-fad3fda8",
+   "version": "300y2023-73300535",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 40,
@@ -4308,7 +4308,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 146685
+   "bytes": 146663
   },
   {
    "id": "320y2023",
@@ -4417,7 +4417,7 @@
   },
   {
    "id": "364y2023",
-   "version": "364y2023-af607d06",
+   "version": "364y2023-7437f781",
    "name": "Iran",
    "level": "ADM2",
    "clubs": 35,
@@ -4429,13 +4429,13 @@
     "Omid Vahdat Khorasan",
     "Khalij Fars Mahshahr"
    ],
-   "homeInSection": 27,
+   "homeInSection": 28,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 137415
+   "bytes": 137538
   },
   {
    "id": "372y2023",
@@ -4456,20 +4456,20 @@
   },
   {
    "id": "376y2023",
-   "version": "376y2023-809518cf",
+   "version": "376y2023-cec29e7b",
    "name": "Israel",
    "level": "ADM2",
    "clubs": 30,
    "located": 30,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 25,
+   "homeInSection": 26,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 74609
+   "bytes": 74107
   },
   {
    "id": "380y2023",
@@ -4545,24 +4545,24 @@
   },
   {
    "id": "410y2023",
-   "version": "410y2023-58677408",
+   "version": "410y2023-9b47fa57",
    "name": "South Korea",
    "level": "ADM2",
    "clubs": 12,
    "located": 12,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 10,
+   "homeInSection": 12,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 119764
+   "bytes": 119909
   },
   {
    "id": "417y2023",
-   "version": "417y2023-a82e988f",
+   "version": "417y2023-2c4e1557",
    "name": "Kyrgyzstan",
    "level": "ADM2",
    "clubs": 10,
@@ -4571,13 +4571,13 @@
    "placed": [
     "FK Kaganat"
    ],
-   "homeInSection": 8,
+   "homeInSection": 7,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 95532
+   "bytes": 95447
   },
   {
    "id": "428y2023",
@@ -4702,20 +4702,20 @@
   },
   {
    "id": "508y2023",
-   "version": "508y2023-70c7273c",
+   "version": "508y2023-6105c874",
    "name": "Mozambique",
    "level": "ADM3",
    "clubs": 13,
    "located": 13,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 12,
+   "homeInSection": 13,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 116143
+   "bytes": 116074
   },
   {
    "id": "528y2023",
@@ -4874,37 +4874,37 @@
   },
   {
    "id": "642y2023",
-   "version": "642y2023-4bad9b53",
+   "version": "642y2023-a864ccd6",
    "name": "Romania",
    "level": "ADM2",
    "clubs": 16,
    "located": 16,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 15,
+   "homeInSection": 16,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 124585
+   "bytes": 124428
   },
   {
    "id": "643y2023",
-   "version": "643y2023-f72b6cc3",
+   "version": "643y2023-17e79ef6",
    "name": "Russia",
    "level": "ADM2",
    "clubs": 60,
    "located": 60,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 54,
+   "homeInSection": 56,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 2.1
    },
-   "bytes": 168036
+   "bytes": 167962
   },
   {
    "id": "682y2023",
@@ -4925,20 +4925,20 @@
   },
   {
    "id": "688y2023",
-   "version": "688y2023-a4b89b12",
+   "version": "688y2023-08dd4bf0",
    "name": "Serbia",
    "level": "ADM2",
    "clubs": 32,
    "located": 32,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 29,
+   "homeInSection": 31,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 135200
+   "bytes": 135262
   },
   {
    "id": "703y2023",
@@ -4959,7 +4959,7 @@
   },
   {
    "id": "704y2023",
-   "version": "704y2023-f2968233",
+   "version": "704y2023-2c6a6870",
    "name": "Vietnam",
    "level": "ADM2",
    "clubs": 13,
@@ -4972,7 +4972,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 112904
+   "bytes": 112864
   },
   {
    "id": "705y2023",
@@ -5064,7 +5064,7 @@
   },
   {
    "id": "762y2023",
-   "version": "762y2023-9339c120",
+   "version": "762y2023-f166089c",
    "name": "Tajikistan",
    "level": "ADM2",
    "clubs": 10,
@@ -5077,7 +5077,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 88586
+   "bytes": 88688
   },
   {
    "id": "764y2023",
@@ -5098,20 +5098,20 @@
   },
   {
    "id": "784y2023",
-   "version": "784y2023-2a6f5b67",
+   "version": "784y2023-0a56d397",
    "name": "United Arab Emirates",
    "level": "ADM1",
    "clubs": 14,
    "located": 14,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 13,
+   "homeInSection": 14,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 108423
+   "bytes": 108564
   },
   {
    "id": "788y2023",
@@ -5429,20 +5429,20 @@
   },
   {
    "id": "036y2022",
-   "version": "036y2022-f9b6b791",
+   "version": "036y2022-4a2103fe",
    "name": "Australia",
    "level": "ADM2",
    "clubs": 11,
    "located": 11,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 9,
+   "homeInSection": 10,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 113326
+   "bytes": 113509
   },
   {
    "id": "040y2022",
@@ -5548,20 +5548,20 @@
   },
   {
    "id": "100y2022",
-   "version": "100y2022-16bd4525",
+   "version": "100y2022-7119e305",
    "name": "Bulgaria",
    "level": "ADM2",
    "clubs": 31,
    "located": 31,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 27,
+   "homeInSection": 28,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 110383
+   "bytes": 112233
   },
   {
    "id": "112y2022",
@@ -5635,7 +5635,7 @@
   },
   {
    "id": "170y2022",
-   "version": "170y2022-7a225df9",
+   "version": "170y2022-cd3d17f5",
    "name": "Colombia",
    "level": "ADM2",
    "clubs": 20,
@@ -5646,9 +5646,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 0.3
    },
-   "bytes": 121451
+   "bytes": 122054
   },
   {
    "id": "188y2022",
@@ -5739,7 +5739,7 @@
   },
   {
    "id": "218y2022",
-   "version": "218y2022-32bcd97a",
+   "version": "218y2022-5f4d12a1",
    "name": "Ecuador",
    "level": "ADM2",
    "clubs": 21,
@@ -5748,13 +5748,13 @@
    "placed": [
     "Chacaritas FC"
    ],
-   "homeInSection": 14,
+   "homeInSection": 16,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.1
+    "max": 0.2
    },
-   "bytes": 120658
+   "bytes": 120285
   },
   {
    "id": "222y2022",
@@ -5882,7 +5882,7 @@
   },
   {
    "id": "300y2022",
-   "version": "300y2022-3e90b0f9",
+   "version": "300y2022-701f9d12",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 40,
@@ -5904,7 +5904,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 146416
+   "bytes": 146394
   },
   {
    "id": "348y2022",
@@ -5976,7 +5976,7 @@
   },
   {
    "id": "364y2022",
-   "version": "364y2022-bd083a76",
+   "version": "364y2022-c656fd66",
    "name": "Iran",
    "level": "ADM2",
    "clubs": 32,
@@ -5985,13 +5985,13 @@
    "placed": [
     "Shahr Khodrou FC"
    ],
-   "homeInSection": 26,
+   "homeInSection": 27,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 0.1
    },
-   "bytes": 133582
+   "bytes": 133935
   },
   {
    "id": "372y2022",
@@ -6099,20 +6099,20 @@
   },
   {
    "id": "410y2022",
-   "version": "410y2022-7347a47c",
+   "version": "410y2022-e33c092d",
    "name": "South Korea",
    "level": "ADM2",
    "clubs": 12,
    "located": 12,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 10,
+   "homeInSection": 12,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 119727
+   "bytes": 119646
   },
   {
    "id": "440y2022",
@@ -6375,24 +6375,24 @@
   },
   {
    "id": "642y2022",
-   "version": "642y2022-48473397",
+   "version": "642y2022-9a793e1b",
    "name": "Romania",
    "level": "ADM2",
    "clubs": 16,
    "located": 16,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 14,
+   "homeInSection": 15,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 124826
+   "bytes": 124741
   },
   {
    "id": "643y2022",
-   "version": "643y2022-5664ddf9",
+   "version": "643y2022-0a6ab07d",
    "name": "Russia",
    "level": "ADM2",
    "clubs": 60,
@@ -6401,17 +6401,17 @@
    "placed": [
     "FK Krasava"
    ],
-   "homeInSection": 51,
+   "homeInSection": 52,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 2.1
    },
-   "bytes": 167834
+   "bytes": 167780
   },
   {
    "id": "682y2022",
-   "version": "682y2022-e4f75ac8",
+   "version": "682y2022-ea0dfc5c",
    "name": "Saudi Arabia",
    "level": "ADM2",
    "clubs": 16,
@@ -6424,7 +6424,7 @@
     "p90": 0,
     "max": 0.7
    },
-   "bytes": 120624
+   "bytes": 120620
   },
   {
    "id": "688y2022",
@@ -6462,7 +6462,7 @@
   },
   {
    "id": "704y2022",
-   "version": "704y2022-1fed053d",
+   "version": "704y2022-a079b6ca",
    "name": "Vietnam",
    "level": "ADM2",
    "clubs": 14,
@@ -6475,7 +6475,7 @@
     "p90": 0,
     "max": 0.3
    },
-   "bytes": 113888
+   "bytes": 113847
   },
   {
    "id": "710y2022",
@@ -6567,20 +6567,20 @@
   },
   {
    "id": "784y2022",
-   "version": "784y2022-25c3442c",
+   "version": "784y2022-4289d309",
    "name": "United Arab Emirates",
    "level": "ADM1",
    "clubs": 14,
    "located": 14,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 13,
+   "homeInSection": 14,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 108597
+   "bytes": 108682
   },
   {
    "id": "788y2022",
@@ -6618,7 +6618,7 @@
   },
   {
    "id": "804y2022",
-   "version": "804y2022-3d9cf479",
+   "version": "804y2022-01cb46a6",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 33,
@@ -6633,7 +6633,7 @@
     "p90": 0,
     "max": 2.3
    },
-   "bytes": 102467
+   "bytes": 102431
   },
   {
    "id": "807y2022",
@@ -6741,7 +6741,7 @@
   },
   {
    "id": "862y2022",
-   "version": "862y2022-cb14a38d",
+   "version": "862y2022-cf30b08a",
    "name": "Venezuela",
    "level": "ADM1",
    "clubs": 20,
@@ -6751,13 +6751,13 @@
     "CD Hermanos Colmenarez",
     "LALA Fútbol Club"
    ],
-   "homeInSection": 15,
+   "homeInSection": 16,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.6
+    "max": 0
    },
-   "bytes": 117126
+   "bytes": 117210
   },
   {
    "id": "KOSy2022",
@@ -6883,20 +6883,20 @@
   },
   {
    "id": "036y2021",
-   "version": "036y2021-8b521f2f",
+   "version": "036y2021-084de78c",
    "name": "Australia",
    "level": "ADM2",
    "clubs": 11,
    "located": 11,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 9,
+   "homeInSection": 10,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 113308
+   "bytes": 113563
   },
   {
    "id": "040y2021",
@@ -6970,7 +6970,7 @@
   },
   {
    "id": "070y2021",
-   "version": "070y2021-7c3b9a00",
+   "version": "070y2021-8f34975b",
    "name": "Bosnia & Herz.",
    "level": "ADM3",
    "clubs": 24,
@@ -6979,13 +6979,13 @@
    "placed": [
     "NK Vis Simm-Bau Kosova"
    ],
-   "homeInSection": 19,
+   "homeInSection": 22,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.1
+    "max": 0
    },
-   "bytes": 107855
+   "bytes": 103654
   },
   {
    "id": "076y2021",
@@ -7025,7 +7025,7 @@
   },
   {
    "id": "112y2021",
-   "version": "112y2021-b271b601",
+   "version": "112y2021-8af9c2d3",
    "name": "Belarus",
    "level": "ADM2",
    "clubs": 24,
@@ -7034,13 +7034,13 @@
    "placed": [
     "Krumkachi"
    ],
-   "homeInSection": 19,
+   "homeInSection": 20,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 125209
+   "bytes": 125406
   },
   {
    "id": "124y2021",
@@ -7095,7 +7095,7 @@
   },
   {
    "id": "158y2021",
-   "version": "158y2021-301cdecd",
+   "version": "158y2021-e470242f",
    "name": "Chinese Taipei",
    "level": "ADM2",
    "clubs": 10,
@@ -7104,17 +7104,17 @@
    "placed": [
     "National Taiwan University of PE & Sports"
    ],
-   "homeInSection": 6,
+   "homeInSection": 7,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 105115
+   "bytes": 105553
   },
   {
    "id": "170y2021",
-   "version": "170y2021-7d20d82b",
+   "version": "170y2021-30341852",
    "name": "Colombia",
    "level": "ADM2",
    "clubs": 32,
@@ -7123,13 +7123,13 @@
    "placed": [
     "Atlético FC"
    ],
-   "homeInSection": 25,
+   "homeInSection": 24,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 1.1
+    "max": 0
    },
-   "bytes": 134988
+   "bytes": 134721
   },
   {
    "id": "188y2021",
@@ -7220,20 +7220,20 @@
   },
   {
    "id": "218y2021",
-   "version": "218y2021-38a69e4a",
+   "version": "218y2021-244d726a",
    "name": "Ecuador",
    "level": "ADM2",
    "clubs": 16,
    "located": 16,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 11,
+   "homeInSection": 12,
    "displacementKm": {
     "median": 0,
-    "p90": 0.1,
+    "p90": 0,
     "max": 0.1
    },
-   "bytes": 114802
+   "bytes": 114955
   },
   {
    "id": "233y2021",
@@ -7339,7 +7339,7 @@
   },
   {
    "id": "300y2021",
-   "version": "300y2021-a51b8c18",
+   "version": "300y2021-fab7c654",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 40,
@@ -7363,7 +7363,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 145993
+   "bytes": 145971
   },
   {
    "id": "348y2021",
@@ -7386,20 +7386,20 @@
   },
   {
    "id": "352y2021",
-   "version": "352y2021-e187d0cb",
+   "version": "352y2021-c8b3a7bd",
    "name": "Iceland",
    "level": "ADM2",
    "clubs": 24,
    "located": 24,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 18,
+   "homeInSection": 20,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 126512
+   "bytes": 126943
   },
   {
    "id": "356y2021",
@@ -7655,7 +7655,7 @@
   },
   {
    "id": "499y2021",
-   "version": "499y2021-6e36265f",
+   "version": "499y2021-f9aaa3ac",
    "name": "Montenegro",
    "level": "ADM1",
    "clubs": 16,
@@ -7664,13 +7664,13 @@
    "placed": [
     "FK Zeta Golubovac"
    ],
-   "homeInSection": 13,
+   "homeInSection": 15,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 60398
+   "bytes": 60078
   },
   {
    "id": "504y2021",
@@ -7848,24 +7848,24 @@
   },
   {
    "id": "643y2021",
-   "version": "643y2021-5c509c37",
+   "version": "643y2021-b47a52e4",
    "name": "Russia",
    "level": "ADM2",
    "clubs": 60,
    "located": 60,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 52,
+   "homeInSection": 54,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 2.1
    },
-   "bytes": 168191
+   "bytes": 168038
   },
   {
    "id": "682y2021",
-   "version": "682y2021-9a4b1edf",
+   "version": "682y2021-e8002e32",
    "name": "Saudi Arabia",
    "level": "ADM2",
    "clubs": 16,
@@ -7878,24 +7878,24 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 120280
+   "bytes": 120276
   },
   {
    "id": "688y2021",
-   "version": "688y2021-1425fd2f",
+   "version": "688y2021-cd48d2e6",
    "name": "Serbia",
    "level": "ADM2",
    "clubs": 37,
    "located": 37,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 35,
+   "homeInSection": 36,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.1
+    "max": 0
    },
-   "bytes": 140321
+   "bytes": 140896
   },
   {
    "id": "703y2021",
@@ -7916,7 +7916,7 @@
   },
   {
    "id": "704y2021",
-   "version": "704y2021-b2756266",
+   "version": "704y2021-ce0d1b73",
    "name": "Vietnam",
    "level": "ADM2",
    "clubs": 14,
@@ -7929,7 +7929,7 @@
     "p90": 0,
     "max": 0.3
    },
-   "bytes": 113758
+   "bytes": 113723
   },
   {
    "id": "705y2021",
@@ -8021,20 +8021,20 @@
   },
   {
    "id": "762y2021",
-   "version": "762y2021-30bcac75",
+   "version": "762y2021-24973110",
    "name": "Tajikistan",
    "level": "ADM2",
    "clubs": 10,
    "located": 10,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 8,
+   "homeInSection": 9,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 88668
+   "bytes": 86884
   },
   {
    "id": "764y2021",
@@ -8055,20 +8055,20 @@
   },
   {
    "id": "784y2021",
-   "version": "784y2021-8e65ea49",
+   "version": "784y2021-4e40488d",
    "name": "United Arab Emirates",
    "level": "ADM1",
    "clubs": 14,
    "located": 14,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 13,
+   "homeInSection": 14,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 108512
+   "bytes": 108589
   },
   {
    "id": "788y2021",
@@ -8108,7 +8108,7 @@
   },
   {
    "id": "804y2021",
-   "version": "804y2021-5794624a",
+   "version": "804y2021-79c1f082",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 32,
@@ -8123,7 +8123,7 @@
     "p90": 0,
     "max": 0.3
    },
-   "bytes": 101702
+   "bytes": 101666
   },
   {
    "id": "807y2021",
@@ -8233,20 +8233,20 @@
   },
   {
    "id": "862y2021",
-   "version": "862y2021-32618de7",
+   "version": "862y2021-68929c6e",
    "name": "Venezuela",
    "level": "ADM1",
    "clubs": 23,
    "located": 23,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 17,
+   "homeInSection": 18,
    "displacementKm": {
     "median": 0,
-    "p90": 0,
-    "max": 0.3
+    "p90": 0.1,
+    "max": 0.2
    },
-   "bytes": 119929
+   "bytes": 120814
   },
   {
    "id": "KOSy2021",
@@ -8372,20 +8372,20 @@
   },
   {
    "id": "036y2020",
-   "version": "036y2020-dbe836da",
+   "version": "036y2020-84687bcd",
    "name": "Australia",
    "level": "ADM2",
    "clubs": 10,
    "located": 10,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 8,
+   "homeInSection": 9,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 111541
+   "bytes": 112306
   },
   {
    "id": "040y2020",
@@ -8459,20 +8459,20 @@
   },
   {
    "id": "070y2020",
-   "version": "070y2020-41f14f47",
+   "version": "070y2020-bf434dce",
    "name": "Bosnia & Herz.",
    "level": "ADM3",
    "clubs": 24,
    "located": 24,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 20,
+   "homeInSection": 22,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 104157
+   "bytes": 102669
   },
   {
    "id": "076y2020",
@@ -8563,24 +8563,24 @@
   },
   {
    "id": "156y2020",
-   "version": "156y2020-102ffd30",
+   "version": "156y2020-3598faaf",
    "name": "China",
    "level": "ADM2",
    "clubs": 16,
    "located": 16,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 14,
+   "homeInSection": 16,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 123167
+   "bytes": 123301
   },
   {
    "id": "170y2020",
-   "version": "170y2020-c013d818",
+   "version": "170y2020-90ce608c",
    "name": "Colombia",
    "level": "ADM2",
    "clubs": 20,
@@ -8593,7 +8593,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 130817
+   "bytes": 130787
   },
   {
    "id": "188y2020",
@@ -8686,7 +8686,7 @@
   },
   {
    "id": "218y2020",
-   "version": "218y2020-66c68fa7",
+   "version": "218y2020-7f297ef7",
    "name": "Ecuador",
    "level": "ADM2",
    "clubs": 16,
@@ -8695,13 +8695,13 @@
    "placed": [
     "CD River Plate Ecuador"
    ],
-   "homeInSection": 10,
+   "homeInSection": 12,
    "displacementKm": {
     "median": 0,
     "p90": 0.1,
-    "max": 0.1
+    "max": 0.3
    },
-   "bytes": 115317
+   "bytes": 115389
   },
   {
    "id": "233y2020",
@@ -8810,7 +8810,7 @@
   },
   {
    "id": "300y2020",
-   "version": "300y2020-c8d769b9",
+   "version": "300y2020-a3aec37b",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 40,
@@ -8833,7 +8833,7 @@
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 145934
+   "bytes": 145912
   },
   {
    "id": "348y2020",
@@ -8946,20 +8946,20 @@
   },
   {
    "id": "376y2020",
-   "version": "376y2020-be57d224",
+   "version": "376y2020-65d6b5e9",
    "name": "Israel",
    "level": "ADM2",
    "clubs": 30,
    "located": 30,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 25,
+   "homeInSection": 26,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 74090
+   "bytes": 74232
   },
   {
    "id": "380y2020",
@@ -9101,7 +9101,7 @@
   },
   {
    "id": "499y2020",
-   "version": "499y2020-ca85feb0",
+   "version": "499y2020-fe4b81e7",
    "name": "Montenegro",
    "level": "ADM1",
    "clubs": 15,
@@ -9110,13 +9110,13 @@
    "placed": [
     "FK Zeta Golubovac"
    ],
-   "homeInSection": 12,
+   "homeInSection": 14,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 59180
+   "bytes": 59434
   },
   {
    "id": "504y2020",
@@ -9277,24 +9277,24 @@
   },
   {
    "id": "643y2020",
-   "version": "643y2020-a7ddfe0a",
+   "version": "643y2020-0ec28657",
    "name": "Russia",
    "level": "ADM2",
    "clubs": 60,
    "located": 60,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 52,
+   "homeInSection": 53,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 2.1
    },
-   "bytes": 167898
+   "bytes": 167830
   },
   {
    "id": "682y2020",
-   "version": "682y2020-cf2baf9e",
+   "version": "682y2020-76af3142",
    "name": "Saudi Arabia",
    "level": "ADM2",
    "clubs": 16,
@@ -9307,7 +9307,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 120806
+   "bytes": 120802
   },
   {
    "id": "688y2020",
@@ -9347,7 +9347,7 @@
   },
   {
    "id": "704y2020",
-   "version": "704y2020-6a0310c1",
+   "version": "704y2020-db340bbc",
    "name": "Vietnam",
    "level": "ADM2",
    "clubs": 14,
@@ -9360,7 +9360,7 @@
     "p90": 0,
     "max": 0.3
    },
-   "bytes": 113978
+   "bytes": 113895
   },
   {
    "id": "705y2020",
@@ -9451,7 +9451,7 @@
   },
   {
    "id": "764y2020",
-   "version": "764y2020-ae05a0b5",
+   "version": "764y2020-bc5d3f24",
    "name": "Thailand",
    "level": "ADM2",
    "clubs": 17,
@@ -9464,24 +9464,24 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 119287
+   "bytes": 119236
   },
   {
    "id": "784y2020",
-   "version": "784y2020-79615706",
+   "version": "784y2020-35559a9e",
    "name": "United Arab Emirates",
    "level": "ADM1",
    "clubs": 15,
    "located": 15,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 14,
+   "homeInSection": 15,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 110045
+   "bytes": 110056
   },
   {
    "id": "788y2020",
@@ -9521,7 +9521,7 @@
   },
   {
    "id": "804y2020",
-   "version": "804y2020-dcfdee32",
+   "version": "804y2020-24d044c7",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 28,
@@ -9536,7 +9536,7 @@
     "p90": 0,
     "max": 0.3
    },
-   "bytes": 96096
+   "bytes": 96060
   },
   {
    "id": "807y2020",
@@ -9557,7 +9557,7 @@
   },
   {
    "id": "818y2020",
-   "version": "818y2020-8544e848",
+   "version": "818y2020-81a7589d",
    "name": "Egypt",
    "level": "ADM2",
    "clubs": 22,
@@ -9567,13 +9567,13 @@
     "Harras El Hodoud",
     "El Dakhlia SC"
    ],
-   "homeInSection": 16,
+   "homeInSection": 15,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 118560
+   "bytes": 118713
   },
   {
    "id": "826y2020",
@@ -9645,7 +9645,7 @@
   },
   {
    "id": "862y2020",
-   "version": "862y2020-1783ac62",
+   "version": "862y2020-dd084fb7",
    "name": "Venezuela",
    "level": "ADM1",
    "clubs": 20,
@@ -9655,10 +9655,10 @@
    "homeInSection": 16,
    "displacementKm": {
     "median": 0,
-    "p90": 0.2,
-    "max": 0.4
+    "p90": 0,
+    "max": 0.1
    },
-   "bytes": 117453
+   "bytes": 117474
   },
   {
    "id": "KOSy2020",
@@ -9852,7 +9852,7 @@
   },
   {
    "id": "070y2019",
-   "version": "070y2019-606c0c5f",
+   "version": "070y2019-d53375bc",
    "name": "Bosnia & Herz.",
    "level": "ADM3",
    "clubs": 24,
@@ -9862,13 +9862,13 @@
     "OFK Sloga Gornje Crnjelovo",
     "FK Napredak Donji Sepak"
    ],
-   "homeInSection": 18,
+   "homeInSection": 20,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 104181
+   "bytes": 102684
   },
   {
    "id": "076y2019",
@@ -9909,7 +9909,7 @@
   },
   {
    "id": "112y2019",
-   "version": "112y2019-4dd937f4",
+   "version": "112y2019-ebac2f54",
    "name": "Belarus",
    "level": "ADM2",
    "clubs": 19,
@@ -9922,7 +9922,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 120294
+   "bytes": 120163
   },
   {
    "id": "152y2019",
@@ -9943,24 +9943,24 @@
   },
   {
    "id": "156y2019",
-   "version": "156y2019-32ce2158",
+   "version": "156y2019-619c9846",
    "name": "China",
    "level": "ADM2",
    "clubs": 16,
    "located": 16,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 14,
+   "homeInSection": 16,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.8
+    "max": 0
    },
-   "bytes": 123742
+   "bytes": 123987
   },
   {
    "id": "170y2019",
-   "version": "170y2019-ea59e902",
+   "version": "170y2019-397b01cc",
    "name": "Colombia",
    "level": "ADM2",
    "clubs": 20,
@@ -9971,9 +9971,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.3
+    "max": 0
    },
-   "bytes": 130561
+   "bytes": 130497
   },
   {
    "id": "188y2019",
@@ -10062,7 +10062,7 @@
   },
   {
    "id": "218y2019",
-   "version": "218y2019-7da77859",
+   "version": "218y2019-f0151731",
    "name": "Ecuador",
    "level": "ADM2",
    "clubs": 13,
@@ -10072,13 +10072,13 @@
     "CD River Plate Ecuador",
     "CD Clan Juvenil"
    ],
-   "homeInSection": 8,
+   "homeInSection": 9,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 111847
+   "bytes": 111972
   },
   {
    "id": "233y2019",
@@ -10116,20 +10116,20 @@
   },
   {
    "id": "250y2019",
-   "version": "250y2019-c87e848e",
+   "version": "250y2019-66949ab7",
    "name": "France",
    "level": "ADM3",
    "clubs": 40,
    "located": 40,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 37,
+   "homeInSection": 38,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.4
    },
-   "bytes": 156068
+   "bytes": 156061
   },
   {
    "id": "268y2019",
@@ -10188,7 +10188,7 @@
   },
   {
    "id": "300y2019",
-   "version": "300y2019-5435cfea",
+   "version": "300y2019-3ddc37b8",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 40,
@@ -10208,7 +10208,7 @@
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 146200
+   "bytes": 146178
   },
   {
    "id": "348y2019",
@@ -10326,20 +10326,20 @@
   },
   {
    "id": "376y2019",
-   "version": "376y2019-40c1ce9b",
+   "version": "376y2019-40d2c17c",
    "name": "Israel",
    "level": "ADM2",
    "clubs": 32,
    "located": 32,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 27,
+   "homeInSection": 28,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 81912
+   "bytes": 81710
   },
   {
    "id": "380y2019",
@@ -10483,7 +10483,7 @@
   },
   {
    "id": "499y2019",
-   "version": "499y2019-c0c9e7c7",
+   "version": "499y2019-d3eb00c5",
    "name": "Montenegro",
    "level": "ADM1",
    "clubs": 11,
@@ -10498,7 +10498,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 54752
+   "bytes": 54684
   },
   {
    "id": "504y2019",
@@ -10643,7 +10643,7 @@
   },
   {
    "id": "642y2019",
-   "version": "642y2019-69c1d0f6",
+   "version": "642y2019-60138fa4",
    "name": "Romania",
    "level": "ADM2",
    "clubs": 36,
@@ -10658,28 +10658,28 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 141739
+   "bytes": 141767
   },
   {
    "id": "643y2019",
-   "version": "643y2019-d88a8891",
+   "version": "643y2019-0a8a1b64",
    "name": "Russia",
    "level": "ADM2",
    "clubs": 60,
    "located": 60,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 53,
+   "homeInSection": 55,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 2.1
    },
-   "bytes": 167825
+   "bytes": 167866
   },
   {
    "id": "682y2019",
-   "version": "682y2019-294a4eba",
+   "version": "682y2019-2908f8d3",
    "name": "Saudi Arabia",
    "level": "ADM2",
    "clubs": 16,
@@ -10692,28 +10692,28 @@
     "p90": 0,
     "max": 0.3
    },
-   "bytes": 120663
+   "bytes": 120659
   },
   {
    "id": "688y2019",
-   "version": "688y2019-8e87e3a7",
+   "version": "688y2019-0791f34b",
    "name": "Serbia",
    "level": "ADM2",
    "clubs": 35,
    "located": 35,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 33,
+   "homeInSection": 34,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 137965
+   "bytes": 138034
   },
   {
    "id": "703y2019",
-   "version": "703y2019-c0506716",
+   "version": "703y2019-775b3efc",
    "name": "Slovakia",
    "level": "ADM3",
    "clubs": 24,
@@ -10726,7 +10726,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 126959
+   "bytes": 126955
   },
   {
    "id": "705y2019",
@@ -10749,7 +10749,7 @@
   },
   {
    "id": "710y2019",
-   "version": "710y2019-463de987",
+   "version": "710y2019-49c60f0d",
    "name": "South Africa",
    "level": "ADM3",
    "clubs": 20,
@@ -10762,7 +10762,7 @@
     "p90": 0,
     "max": 1.1
    },
-   "bytes": 122937
+   "bytes": 122941
   },
   {
    "id": "724y2019",
@@ -10817,37 +10817,37 @@
   },
   {
    "id": "764y2019",
-   "version": "764y2019-e3221c8b",
+   "version": "764y2019-751cc4f9",
    "name": "Thailand",
    "level": "ADM2",
    "clubs": 21,
    "located": 21,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 19,
+   "homeInSection": 21,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 124291
+   "bytes": 124315
   },
   {
    "id": "784y2019",
-   "version": "784y2019-d2e67f1c",
+   "version": "784y2019-97838f41",
    "name": "United Arab Emirates",
    "level": "ADM1",
    "clubs": 15,
    "located": 15,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 14,
+   "homeInSection": 15,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 109703
+   "bytes": 109729
   },
   {
    "id": "788y2019",
@@ -10887,7 +10887,7 @@
   },
   {
    "id": "804y2019",
-   "version": "804y2019-44de432c",
+   "version": "804y2019-d5e413fd",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 31,
@@ -10902,9 +10902,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.2
+    "max": 0
    },
-   "bytes": 101341
+   "bytes": 100028
   },
   {
    "id": "807y2019",
@@ -10925,7 +10925,7 @@
   },
   {
    "id": "818y2019",
-   "version": "818y2019-b561a3c8",
+   "version": "818y2019-3f8426ff",
    "name": "Egypt",
    "level": "ADM2",
    "clubs": 23,
@@ -10935,13 +10935,13 @@
     "El Dakhlia SC",
     "Harras El Hodoud"
    ],
-   "homeInSection": 16,
+   "homeInSection": 15,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 119593
+   "bytes": 120009
   },
   {
    "id": "826y2019",
@@ -11015,20 +11015,20 @@
   },
   {
    "id": "862y2019",
-   "version": "862y2019-776be347",
+   "version": "862y2019-d0bcb513",
    "name": "Venezuela",
    "level": "ADM1",
    "clubs": 19,
    "located": 19,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 15,
+   "homeInSection": 16,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.6
+    "max": 0
    },
-   "bytes": 116495
+   "bytes": 116257
   },
   {
    "id": "NIRy2019",
@@ -11189,20 +11189,20 @@
   },
   {
    "id": "070y2018",
-   "version": "070y2018-ebd1c50b",
+   "version": "070y2018-469def1f",
    "name": "Bosnia & Herz.",
    "level": "ADM3",
    "clubs": 24,
    "located": 24,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 22,
+   "homeInSection": 24,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 102696
+   "bytes": 103996
   },
   {
    "id": "076y2018",
@@ -11276,7 +11276,7 @@
   },
   {
    "id": "156y2018",
-   "version": "156y2018-7cf044ba",
+   "version": "156y2018-2afdd860",
    "name": "China",
    "level": "ADM2",
    "clubs": 56,
@@ -11292,17 +11292,17 @@
     "Hainan Boying",
     "Hebei Elite"
    ],
-   "homeInSection": 40,
+   "homeInSection": 43,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 0.2
    },
-   "bytes": 161657
+   "bytes": 161484
   },
   {
    "id": "170y2018",
-   "version": "170y2018-ec184485",
+   "version": "170y2018-e4a246fc",
    "name": "Colombia",
    "level": "ADM2",
    "clubs": 20,
@@ -11315,7 +11315,7 @@
     "p90": 0,
     "max": 1.7
    },
-   "bytes": 130433
+   "bytes": 130446
   },
   {
    "id": "188y2018",
@@ -11423,11 +11423,62 @@
   },
   {
    "id": "233y2018",
-   "version": "233y2018-41c8a6a7",
+   "version": "233y2018-d0780436",
    "name": "Estonia",
    "level": "ADM2",
    "clubs": 16,
    "located": 16,
+   "unlocated": [],
+   "placed": [],
+   "homeInSection": 13,
+   "displacementKm": {
+    "median": 0,
+    "p90": 0,
+    "max": 0
+   },
+   "bytes": 117103
+  },
+  {
+   "id": "246y2018",
+   "version": "246y2018-58433d20",
+   "name": "Finland",
+   "level": "ADM3",
+   "clubs": 24,
+   "located": 24,
+   "unlocated": [],
+   "placed": [],
+   "homeInSection": 21,
+   "displacementKm": {
+    "median": 0,
+    "p90": 0,
+    "max": 0
+   },
+   "bytes": 126121
+  },
+  {
+   "id": "250y2018",
+   "version": "250y2018-e9f88ebe",
+   "name": "France",
+   "level": "ADM3",
+   "clubs": 40,
+   "located": 40,
+   "unlocated": [],
+   "placed": [],
+   "homeInSection": 39,
+   "displacementKm": {
+    "median": 0,
+    "p90": 0,
+    "max": 0.4
+   },
+   "bytes": 156048
+  },
+  {
+   "id": "268y2018",
+   "version": "268y2018-32dcb41c",
+   "name": "Georgia",
+   "level": "ADM2",
+   "clubs": 14,
+   "located": 14,
    "unlocated": [],
    "placed": [],
    "homeInSection": 12,
@@ -11436,58 +11487,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 117172
-  },
-  {
-   "id": "246y2018",
-   "version": "246y2018-66c771f5",
-   "name": "Finland",
-   "level": "ADM3",
-   "clubs": 24,
-   "located": 24,
-   "unlocated": [],
-   "placed": [],
-   "homeInSection": 20,
-   "displacementKm": {
-    "median": 0,
-    "p90": 0,
-    "max": 0.1
-   },
-   "bytes": 126324
-  },
-  {
-   "id": "250y2018",
-   "version": "250y2018-3abc2ef7",
-   "name": "France",
-   "level": "ADM3",
-   "clubs": 40,
-   "located": 40,
-   "unlocated": [],
-   "placed": [],
-   "homeInSection": 38,
-   "displacementKm": {
-    "median": 0,
-    "p90": 0,
-    "max": 0.4
-   },
-   "bytes": 156054
-  },
-  {
-   "id": "268y2018",
-   "version": "268y2018-7fc2fff6",
-   "name": "Georgia",
-   "level": "ADM2",
-   "clubs": 14,
-   "located": 14,
-   "unlocated": [],
-   "placed": [],
-   "homeInSection": 13,
-   "displacementKm": {
-    "median": 0,
-    "p90": 0,
-    "max": 0.1
-   },
-   "bytes": 114982
+   "bytes": 114417
   },
   {
    "id": "276y2018",
@@ -11527,7 +11527,7 @@
   },
   {
    "id": "300y2018",
-   "version": "300y2018-f429f3af",
+   "version": "300y2018-c5562ce2",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 40,
@@ -11552,7 +11552,7 @@
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 146747
+   "bytes": 146725
   },
   {
    "id": "348y2018",
@@ -11577,37 +11577,37 @@
   },
   {
    "id": "352y2018",
-   "version": "352y2018-e670d743",
+   "version": "352y2018-928863b0",
    "name": "Iceland",
    "level": "ADM2",
    "clubs": 24,
    "located": 24,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 19,
+   "homeInSection": 17,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 126173
+   "bytes": 126397
   },
   {
    "id": "356y2018",
-   "version": "356y2018-b4c033af",
+   "version": "356y2018-95a41c36",
    "name": "India",
    "level": "ADM2",
    "clubs": 13,
    "located": 13,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 11,
+   "homeInSection": 12,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.3
+    "max": 0
    },
-   "bytes": 115314
+   "bytes": 115287
   },
   {
    "id": "360y2018",
@@ -11630,7 +11630,7 @@
   },
   {
    "id": "364y2018",
-   "version": "364y2018-754f0ab1",
+   "version": "364y2018-3e103307",
    "name": "Iran",
    "level": "ADM2",
    "clubs": 32,
@@ -11641,13 +11641,13 @@
     "Oxin Alborz",
     "Khooneh Be Khooneh"
    ],
-   "homeInSection": 24,
+   "homeInSection": 25,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.3
    },
-   "bytes": 133853
+   "bytes": 133748
   },
   {
    "id": "372y2018",
@@ -11787,7 +11787,7 @@
   },
   {
    "id": "499y2018",
-   "version": "499y2018-28c184f2",
+   "version": "499y2018-83f7dc75",
    "name": "Montenegro",
    "level": "ADM1",
    "clubs": 11,
@@ -11796,13 +11796,13 @@
    "placed": [
     "Zeta Golubovac"
    ],
-   "homeInSection": 8,
+   "homeInSection": 9,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 54814
+   "bytes": 54554
   },
   {
    "id": "504y2018",
@@ -11982,7 +11982,7 @@
   },
   {
    "id": "682y2018",
-   "version": "682y2018-b5392330",
+   "version": "682y2018-7fe37196",
    "name": "Saudi Arabia",
    "level": "ADM2",
    "clubs": 14,
@@ -11995,7 +11995,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 118330
+   "bytes": 118326
   },
   {
    "id": "688y2018",
@@ -12019,7 +12019,7 @@
   },
   {
    "id": "703y2018",
-   "version": "703y2018-94ec7357",
+   "version": "703y2018-87bd2224",
    "name": "Slovakia",
    "level": "ADM3",
    "clubs": 24,
@@ -12030,9 +12030,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 0.1
    },
-   "bytes": 127094
+   "bytes": 127066
   },
   {
    "id": "705y2018",
@@ -12055,7 +12055,7 @@
   },
   {
    "id": "710y2018",
-   "version": "710y2018-5a7e59cb",
+   "version": "710y2018-3318339e",
    "name": "South Africa",
    "level": "ADM3",
    "clubs": 18,
@@ -12068,7 +12068,7 @@
     "p90": 0,
     "max": 1.1
    },
-   "bytes": 120464
+   "bytes": 120468
   },
   {
    "id": "724y2018",
@@ -12123,20 +12123,20 @@
   },
   {
    "id": "764y2018",
-   "version": "764y2018-df0be9e0",
+   "version": "764y2018-fdf2609d",
    "name": "Thailand",
    "level": "ADM2",
    "clubs": 18,
    "located": 18,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 15,
+   "homeInSection": 16,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 120324
+   "bytes": 120549
   },
   {
    "id": "784y2018",
@@ -12191,7 +12191,7 @@
   },
   {
    "id": "804y2018",
-   "version": "804y2018-07126b25",
+   "version": "804y2018-564c8c2a",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 30,
@@ -12202,9 +12202,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 0.4
    },
-   "bytes": 98470
+   "bytes": 100836
   },
   {
    "id": "807y2018",
@@ -12320,20 +12320,20 @@
   },
   {
    "id": "862y2018",
-   "version": "862y2018-d578ed6a",
+   "version": "862y2018-21ef27a8",
    "name": "Venezuela",
    "level": "ADM1",
    "clubs": 18,
    "located": 18,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 15,
+   "homeInSection": 16,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.5
+    "max": 0.1
    },
-   "bytes": 115222
+   "bytes": 115135
   },
   {
    "id": "NIRy2018",
@@ -12477,7 +12477,7 @@
   },
   {
    "id": "070y2017",
-   "version": "070y2017-7dda8bb6",
+   "version": "070y2017-2dfcfd88",
    "name": "Bosnia & Herz.",
    "level": "ADM3",
    "clubs": 14,
@@ -12490,7 +12490,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 92984
+   "bytes": 93728
   },
   {
    "id": "076y2017",
@@ -12562,24 +12562,24 @@
   },
   {
    "id": "156y2017",
-   "version": "156y2017-60405ef4",
+   "version": "156y2017-c4608bc4",
    "name": "China",
    "level": "ADM2",
    "clubs": 18,
    "located": 18,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 15,
+   "homeInSection": 18,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 121607
+   "bytes": 122007
   },
   {
    "id": "170y2017",
-   "version": "170y2017-931e24da",
+   "version": "170y2017-28cf5d86",
    "name": "Colombia",
    "level": "ADM2",
    "clubs": 20,
@@ -12590,9 +12590,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 0.3
    },
-   "bytes": 129869
+   "bytes": 130293
   },
   {
    "id": "191y2017",
@@ -12664,7 +12664,7 @@
   },
   {
    "id": "246y2017",
-   "version": "246y2017-e78412ad",
+   "version": "246y2017-148e070e",
    "name": "Finland",
    "level": "ADM3",
    "clubs": 24,
@@ -12675,30 +12675,30 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.3
+    "max": 0
    },
-   "bytes": 127580
+   "bytes": 127281
   },
   {
    "id": "250y2017",
-   "version": "250y2017-28989ab6",
+   "version": "250y2017-b1809a02",
    "name": "France",
    "level": "ADM3",
    "clubs": 40,
    "located": 40,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 38,
+   "homeInSection": 39,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.4
    },
-   "bytes": 156095
+   "bytes": 156060
   },
   {
    "id": "268y2017",
-   "version": "268y2017-34e993ab",
+   "version": "268y2017-38f9f30f",
    "name": "Georgia",
    "level": "ADM2",
    "clubs": 11,
@@ -12711,7 +12711,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 111982
+   "bytes": 111877
   },
   {
    "id": "276y2017",
@@ -12732,7 +12732,7 @@
   },
   {
    "id": "300y2017",
-   "version": "300y2017-8af31541",
+   "version": "300y2017-4663f53c",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 40,
@@ -12754,7 +12754,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 146417
+   "bytes": 146344
   },
   {
    "id": "348y2017",
@@ -12792,20 +12792,20 @@
   },
   {
    "id": "356y2017",
-   "version": "356y2017-9a847c7b",
+   "version": "356y2017-574ca1fe",
    "name": "India",
    "level": "ADM2",
    "clubs": 14,
    "located": 14,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 11,
+   "homeInSection": 12,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 116333
+   "bytes": 116508
   },
   {
    "id": "360y2017",
@@ -12911,20 +12911,20 @@
   },
   {
    "id": "410y2017",
-   "version": "410y2017-5c02a3cc",
+   "version": "410y2017-6aa5f094",
    "name": "South Korea",
    "level": "ADM2",
    "clubs": 12,
    "located": 12,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 10,
+   "homeInSection": 12,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 119621
+   "bytes": 119496
   },
   {
    "id": "484y2017",
@@ -13064,7 +13064,7 @@
   },
   {
    "id": "682y2017",
-   "version": "682y2017-7a1b9ce0",
+   "version": "682y2017-01ca7565",
    "name": "Saudi Arabia",
    "level": "ADM2",
    "clubs": 14,
@@ -13077,7 +13077,7 @@
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 118404
+   "bytes": 118400
   },
   {
    "id": "688y2017",
@@ -13098,7 +13098,7 @@
   },
   {
    "id": "710y2017",
-   "version": "710y2017-d904443c",
+   "version": "710y2017-7d4aab37",
    "name": "South Africa",
    "level": "ADM3",
    "clubs": 18,
@@ -13113,7 +13113,7 @@
     "p90": 0,
     "max": 1.1
    },
-   "bytes": 120832
+   "bytes": 120836
   },
   {
    "id": "724y2017",
@@ -13151,20 +13151,20 @@
   },
   {
    "id": "756y2017",
-   "version": "756y2017-0463fb38",
+   "version": "756y2017-19d2a2b0",
    "name": "Switzerland",
    "level": "ADM3",
    "clubs": 20,
    "located": 20,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 18,
+   "homeInSection": 19,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 121493
+   "bytes": 121673
   },
   {
    "id": "792y2017",
@@ -13259,20 +13259,20 @@
   },
   {
    "id": "862y2017",
-   "version": "862y2017-e5e05539",
+   "version": "862y2017-559e52ac",
    "name": "Venezuela",
    "level": "ADM1",
    "clubs": 11,
    "located": 11,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 9,
+   "homeInSection": 10,
    "displacementKm": {
     "median": 0,
-    "p90": 0.1,
-    "max": 1.3
+    "p90": 0,
+    "max": 0.1
    },
-   "bytes": 106731
+   "bytes": 106641
   },
   {
    "id": "NIRy2017",
@@ -13414,20 +13414,20 @@
   },
   {
    "id": "070y2016",
-   "version": "070y2016-7342b505",
+   "version": "070y2016-07ba9bba",
    "name": "Bosnia & Herz.",
    "level": "ADM3",
    "clubs": 16,
    "located": 16,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 14,
+   "homeInSection": 15,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 95199
+   "bytes": 95915
   },
   {
    "id": "076y2016",
@@ -13499,7 +13499,7 @@
   },
   {
    "id": "156y2016",
-   "version": "156y2016-a4e0fcca",
+   "version": "156y2016-7a395d42",
    "name": "China",
    "level": "ADM2",
    "clubs": 18,
@@ -13508,17 +13508,17 @@
    "placed": [
     "Jiangsu Sainty"
    ],
-   "homeInSection": 16,
+   "homeInSection": 17,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 122101
+   "bytes": 122044
   },
   {
    "id": "170y2016",
-   "version": "170y2016-f3b56e58",
+   "version": "170y2016-a348e5a5",
    "name": "Colombia",
    "level": "ADM2",
    "clubs": 20,
@@ -13529,9 +13529,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 0.1
    },
-   "bytes": 130217
+   "bytes": 129891
   },
   {
    "id": "191y2016",
@@ -13620,7 +13620,7 @@
   },
   {
    "id": "246y2016",
-   "version": "246y2016-74d77c1f",
+   "version": "246y2016-92b59053",
    "name": "Finland",
    "level": "ADM3",
    "clubs": 24,
@@ -13633,24 +13633,24 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 127491
+   "bytes": 127419
   },
   {
    "id": "250y2016",
-   "version": "250y2016-ebcdbb51",
+   "version": "250y2016-86f91f55",
    "name": "France",
    "level": "ADM3",
    "clubs": 40,
    "located": 40,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 37,
+   "homeInSection": 38,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.4
    },
-   "bytes": 156169
+   "bytes": 156147
   },
   {
    "id": "276y2016",
@@ -13671,7 +13671,7 @@
   },
   {
    "id": "300y2016",
-   "version": "300y2016-538e47bb",
+   "version": "300y2016-4c6b4e9a",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 40,
@@ -13691,7 +13691,7 @@
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 145772
+   "bytes": 145691
   },
   {
    "id": "348y2016",
@@ -13765,20 +13765,20 @@
   },
   {
    "id": "364y2016",
-   "version": "364y2016-eded010d",
+   "version": "364y2016-c9646f27",
    "name": "Iran",
    "level": "ADM2",
    "clubs": 10,
    "located": 10,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 8,
+   "homeInSection": 9,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 109487
+   "bytes": 109238
   },
   {
    "id": "372y2016",
@@ -13884,7 +13884,7 @@
   },
   {
    "id": "428y2016",
-   "version": "428y2016-390fe433",
+   "version": "428y2016-6bf26e71",
    "name": "Latvia",
    "level": "ADM2",
    "clubs": 13,
@@ -13895,13 +13895,13 @@
     "Rezeknes FA",
     "Rigas Futbola skola"
    ],
-   "homeInSection": 9,
+   "homeInSection": 10,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 113322
+   "bytes": 113368
   },
   {
    "id": "440y2016",
@@ -14060,7 +14060,7 @@
   },
   {
    "id": "682y2016",
-   "version": "682y2016-6d92163b",
+   "version": "682y2016-0245841a",
    "name": "Saudi Arabia",
    "level": "ADM2",
    "clubs": 14,
@@ -14073,7 +14073,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 117606
+   "bytes": 117602
   },
   {
    "id": "688y2016",
@@ -14094,7 +14094,7 @@
   },
   {
    "id": "703y2016",
-   "version": "703y2016-b78e7b08",
+   "version": "703y2016-175f517d",
    "name": "Slovakia",
    "level": "ADM3",
    "clubs": 10,
@@ -14107,11 +14107,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 110637
+   "bytes": 110574
   },
   {
    "id": "710y2016",
-   "version": "710y2016-cc0dff30",
+   "version": "710y2016-db0674cc",
    "name": "South Africa",
    "level": "ADM3",
    "clubs": 17,
@@ -14126,7 +14126,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 120164
+   "bytes": 120168
   },
   {
    "id": "724y2016",
@@ -14164,20 +14164,20 @@
   },
   {
    "id": "756y2016",
-   "version": "756y2016-9fc2bffa",
+   "version": "756y2016-b43ff3c2",
    "name": "Switzerland",
    "level": "ADM3",
    "clubs": 16,
    "located": 16,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 14,
+   "homeInSection": 15,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 117180
+   "bytes": 117293
   },
   {
    "id": "792y2016",
@@ -14198,7 +14198,7 @@
   },
   {
    "id": "804y2016",
-   "version": "804y2016-9f3be874",
+   "version": "804y2016-a0f2752d",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 11,
@@ -14211,7 +14211,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 76874
+   "bytes": 76838
   },
   {
    "id": "818y2016",
@@ -14289,20 +14289,20 @@
   },
   {
    "id": "862y2016",
-   "version": "862y2016-d22f3e68",
+   "version": "862y2016-50efa647",
    "name": "Venezuela",
    "level": "ADM1",
    "clubs": 13,
    "located": 13,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 11,
+   "homeInSection": 12,
    "displacementKm": {
     "median": 0,
-    "p90": 0.6,
-    "max": 1.7
+    "p90": 0,
+    "max": 0.2
    },
-   "bytes": 109450
+   "bytes": 109103
   },
   {
    "id": "NIRy2016",
@@ -14410,20 +14410,20 @@
   },
   {
    "id": "040y2015",
-   "version": "040y2015-a0bfe730",
+   "version": "040y2015-8e8d574f",
    "name": "Austria",
    "level": "ADM3",
    "clubs": 10,
    "located": 10,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 10,
+   "homeInSection": 9,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 120250
+   "bytes": 120186
   },
   {
    "id": "056y2015",
@@ -14444,7 +14444,7 @@
   },
   {
    "id": "070y2015",
-   "version": "070y2015-bfe1f99a",
+   "version": "070y2015-d6ecc81f",
    "name": "Bosnia & Herz.",
    "level": "ADM3",
    "clubs": 14,
@@ -14457,24 +14457,24 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 92518
+   "bytes": 94017
   },
   {
    "id": "076y2015",
-   "version": "076y2015-2696d92a",
+   "version": "076y2015-8c8cbdb5",
    "name": "Brazil",
    "level": "ADM2",
    "clubs": 98,
    "located": 98,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 89,
+   "homeInSection": 90,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 240851
+   "bytes": 240791
   },
   {
    "id": "100y2015",
@@ -14548,7 +14548,7 @@
   },
   {
    "id": "170y2015",
-   "version": "170y2015-b68ceac5",
+   "version": "170y2015-b27f2a0c",
    "name": "Colombia",
    "level": "ADM2",
    "clubs": 18,
@@ -14561,7 +14561,7 @@
     "p90": 0.1,
     "max": 1.2
    },
-   "bytes": 126639
+   "bytes": 126732
   },
   {
    "id": "191y2015",
@@ -14599,20 +14599,20 @@
   },
   {
    "id": "203y2015",
-   "version": "203y2015-38837f4f",
+   "version": "203y2015-b781bc12",
    "name": "Czechia",
    "level": "ADM3",
    "clubs": 19,
    "located": 19,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 16,
+   "homeInSection": 18,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 123002
+   "bytes": 122776
   },
   {
    "id": "208y2015",
@@ -14669,7 +14669,7 @@
   },
   {
    "id": "246y2015",
-   "version": "246y2015-17733c7f",
+   "version": "246y2015-9c7e3b0e",
    "name": "Finland",
    "level": "ADM3",
    "clubs": 24,
@@ -14678,30 +14678,30 @@
    "placed": [
     "HIFK"
    ],
-   "homeInSection": 18,
+   "homeInSection": 20,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 127114
+   "bytes": 127179
   },
   {
    "id": "250y2015",
-   "version": "250y2015-f417e6ad",
+   "version": "250y2015-1b577eda",
    "name": "France",
    "level": "ADM3",
    "clubs": 40,
    "located": 40,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 38,
+   "homeInSection": 39,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.4
    },
-   "bytes": 155412
+   "bytes": 155352
   },
   {
    "id": "276y2015",
@@ -14722,7 +14722,7 @@
   },
   {
    "id": "300y2015",
-   "version": "300y2015-5bf84d2b",
+   "version": "300y2015-e0d0c9f4",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 40,
@@ -14736,13 +14736,13 @@
     "Panachaiki GE",
     "Ermionida Enosis"
    ],
-   "homeInSection": 30,
+   "homeInSection": 32,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 146478
+   "bytes": 146341
   },
   {
    "id": "348y2015",
@@ -14784,20 +14784,20 @@
   },
   {
    "id": "356y2015",
-   "version": "356y2015-c080ec6a",
+   "version": "356y2015-11c5bf1b",
    "name": "India",
    "level": "ADM2",
    "clubs": 14,
    "located": 14,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 9,
+   "homeInSection": 10,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.3
+    "max": 0
    },
-   "bytes": 115381
+   "bytes": 115394
   },
   {
    "id": "360y2015",
@@ -14818,20 +14818,20 @@
   },
   {
    "id": "364y2015",
-   "version": "364y2015-0ecb090b",
+   "version": "364y2015-38fe4d76",
    "name": "Iran",
    "level": "ADM2",
    "clubs": 10,
    "located": 10,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 8,
+   "homeInSection": 9,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 109676
+   "bytes": 109539
   },
   {
    "id": "372y2015",
@@ -15077,7 +15077,7 @@
   },
   {
    "id": "642y2015",
-   "version": "642y2015-a6563465",
+   "version": "642y2015-32cba663",
    "name": "Romania",
    "level": "ADM2",
    "clubs": 25,
@@ -15090,7 +15090,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 129736
+   "bytes": 129805
   },
   {
    "id": "643y2015",
@@ -15111,7 +15111,7 @@
   },
   {
    "id": "682y2015",
-   "version": "682y2015-0b50ad06",
+   "version": "682y2015-171a6284",
    "name": "Saudi Arabia",
    "level": "ADM2",
    "clubs": 14,
@@ -15124,7 +15124,7 @@
     "p90": 0,
     "max": 0.4
    },
-   "bytes": 118243
+   "bytes": 118239
   },
   {
    "id": "688y2015",
@@ -15145,7 +15145,7 @@
   },
   {
    "id": "710y2015",
-   "version": "710y2015-fcb06d82",
+   "version": "710y2015-4726594a",
    "name": "South Africa",
    "level": "ADM3",
    "clubs": 21,
@@ -15158,9 +15158,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 0.1
    },
-   "bytes": 124610
+   "bytes": 124419
   },
   {
    "id": "724y2015",
@@ -15198,20 +15198,20 @@
   },
   {
    "id": "756y2015",
-   "version": "756y2015-2f4f70c1",
+   "version": "756y2015-4107fb8e",
    "name": "Switzerland",
    "level": "ADM3",
    "clubs": 15,
    "located": 15,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 13,
+   "homeInSection": 14,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.1
+    "max": 0
    },
-   "bytes": 115600
+   "bytes": 115858
   },
   {
    "id": "792y2015",
@@ -15413,7 +15413,7 @@
   },
   {
    "id": "031y2014",
-   "version": "031y2014-0848b216",
+   "version": "031y2014-b896d494",
    "name": "Azerbaijan",
    "level": "ADM2",
    "clubs": 11,
@@ -15426,7 +15426,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 71577
+   "bytes": 71543
   },
   {
    "id": "032y2014",
@@ -15464,20 +15464,20 @@
   },
   {
    "id": "040y2014",
-   "version": "040y2014-d493826c",
+   "version": "040y2014-d46c6c47",
    "name": "Austria",
    "level": "ADM3",
    "clubs": 10,
    "located": 10,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 10,
+   "homeInSection": 9,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 120882
+   "bytes": 120807
   },
   {
    "id": "056y2014",
@@ -15498,20 +15498,20 @@
   },
   {
    "id": "070y2014",
-   "version": "070y2014-63810495",
+   "version": "070y2014-2da91ccd",
    "name": "Bosnia & Herz.",
    "level": "ADM3",
    "clubs": 14,
    "located": 14,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 12,
+   "homeInSection": 13,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.2
+    "max": 0
    },
-   "bytes": 94277
+   "bytes": 93505
   },
   {
    "id": "076y2014",
@@ -15532,7 +15532,7 @@
   },
   {
    "id": "100y2014",
-   "version": "100y2014-7ed685bd",
+   "version": "100y2014-883f6c39",
    "name": "Bulgaria",
    "level": "ADM2",
    "clubs": 26,
@@ -15545,11 +15545,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 108770
+   "bytes": 108706
   },
   {
    "id": "112y2014",
-   "version": "112y2014-9924da96",
+   "version": "112y2014-a3131bf0",
    "name": "Belarus",
    "level": "ADM2",
    "clubs": 16,
@@ -15562,7 +15562,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 117640
+   "bytes": 117622
   },
   {
    "id": "152y2014",
@@ -15602,7 +15602,7 @@
   },
   {
    "id": "170y2014",
-   "version": "170y2014-0942b610",
+   "version": "170y2014-e2e15c9f",
    "name": "Colombia",
    "level": "ADM2",
    "clubs": 18,
@@ -15613,13 +15613,13 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.3
+    "max": 0.6
    },
-   "bytes": 124818
+   "bytes": 124711
   },
   {
    "id": "191y2014",
-   "version": "191y2014-ab560333",
+   "version": "191y2014-ccedf795",
    "name": "Croatia",
    "level": "ADM2",
    "clubs": 40,
@@ -15632,7 +15632,7 @@
     "p90": 0,
     "max": 0.5
    },
-   "bytes": 145118
+   "bytes": 145086
   },
   {
    "id": "196y2014",
@@ -15655,7 +15655,7 @@
   },
   {
    "id": "203y2014",
-   "version": "203y2014-9af24c53",
+   "version": "203y2014-f33e7c81",
    "name": "Czechia",
    "level": "ADM3",
    "clubs": 22,
@@ -15668,7 +15668,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 126833
+   "bytes": 126700
   },
   {
    "id": "208y2014",
@@ -15742,37 +15742,37 @@
   },
   {
    "id": "250y2014",
-   "version": "250y2014-707b0a2f",
+   "version": "250y2014-c4ec7899",
    "name": "France",
    "level": "ADM3",
    "clubs": 40,
    "located": 40,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 38,
+   "homeInSection": 39,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.4
    },
-   "bytes": 157745
+   "bytes": 157763
   },
   {
    "id": "268y2014",
-   "version": "268y2014-fdff7366",
+   "version": "268y2014-8a29f45b",
    "name": "Georgia",
    "level": "ADM2",
    "clubs": 10,
    "located": 10,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 10,
+   "homeInSection": 9,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 111005
+   "bytes": 111214
   },
   {
    "id": "276y2014",
@@ -15793,7 +15793,7 @@
   },
   {
    "id": "300y2014",
-   "version": "300y2014-d06845a1",
+   "version": "300y2014-6bf8bba1",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 40,
@@ -15807,13 +15807,13 @@
     "Anagennisi Epanomis",
     "Proodeftiki"
    ],
-   "homeInSection": 30,
+   "homeInSection": 32,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.4
+    "max": 0
    },
-   "bytes": 147257
+   "bytes": 147234
   },
   {
    "id": "348y2014",
@@ -15974,7 +15974,7 @@
   },
   {
    "id": "428y2014",
-   "version": "428y2014-f8086ff7",
+   "version": "428y2014-d4c17658",
    "name": "Latvia",
    "level": "ADM2",
    "clubs": 13,
@@ -15989,7 +15989,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 114134
+   "bytes": 113942
   },
   {
    "id": "442y2014",
@@ -16180,7 +16180,7 @@
   },
   {
    "id": "688y2014",
-   "version": "688y2014-eeb6e752",
+   "version": "688y2014-4e3b5d55",
    "name": "Serbia",
    "level": "ADM2",
    "clubs": 38,
@@ -16189,17 +16189,17 @@
    "placed": [
     "Polet Ljubic"
    ],
-   "homeInSection": 34,
+   "homeInSection": 35,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 143497
+   "bytes": 143349
   },
   {
    "id": "710y2014",
-   "version": "710y2014-5992ff41",
+   "version": "710y2014-b83bc898",
    "name": "South Africa",
    "level": "ADM3",
    "clubs": 20,
@@ -16215,7 +16215,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 123357
+   "bytes": 123361
   },
   {
    "id": "724y2014",
@@ -16485,20 +16485,20 @@
   },
   {
    "id": "040y2013",
-   "version": "040y2013-a95a5a2a",
+   "version": "040y2013-9b8c69d6",
    "name": "Austria",
    "level": "ADM3",
    "clubs": 10,
    "located": 10,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 10,
+   "homeInSection": 9,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 120910
+   "bytes": 120881
   },
   {
    "id": "056y2013",
@@ -16519,20 +16519,20 @@
   },
   {
    "id": "070y2013",
-   "version": "070y2013-c67ead72",
+   "version": "070y2013-528d2f33",
    "name": "Bosnia & Herz.",
    "level": "ADM3",
    "clubs": 11,
    "located": 11,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 9,
+   "homeInSection": 10,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 87450
+   "bytes": 89508
   },
   {
    "id": "076y2013",
@@ -16553,7 +16553,7 @@
   },
   {
    "id": "100y2013",
-   "version": "100y2013-aef3d0cc",
+   "version": "100y2013-8a396299",
    "name": "Bulgaria",
    "level": "ADM2",
    "clubs": 28,
@@ -16566,11 +16566,11 @@
     "p90": 0,
     "max": 1.2
    },
-   "bytes": 112932
+   "bytes": 112864
   },
   {
    "id": "112y2013",
-   "version": "112y2013-805320f4",
+   "version": "112y2013-f8629c1d",
    "name": "Belarus",
    "level": "ADM2",
    "clubs": 24,
@@ -16583,7 +16583,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 126667
+   "bytes": 126556
   },
   {
    "id": "152y2013",
@@ -16645,20 +16645,20 @@
   },
   {
    "id": "191y2013",
-   "version": "191y2013-c46d5557",
+   "version": "191y2013-c09fc93d",
    "name": "Croatia",
    "level": "ADM2",
    "clubs": 40,
    "located": 40,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 35,
+   "homeInSection": 36,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 144802
+   "bytes": 144807
   },
   {
    "id": "196y2013",
@@ -16679,20 +16679,20 @@
   },
   {
    "id": "203y2013",
-   "version": "203y2013-db8f61ab",
+   "version": "203y2013-7f0339b4",
    "name": "Czechia",
    "level": "ADM3",
    "clubs": 19,
    "located": 19,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 18,
+   "homeInSection": 19,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.1
+    "max": 0
    },
-   "bytes": 122970
+   "bytes": 122850
   },
   {
    "id": "208y2013",
@@ -16766,37 +16766,37 @@
   },
   {
    "id": "250y2013",
-   "version": "250y2013-1a4e8d47",
+   "version": "250y2013-994596c3",
    "name": "France",
    "level": "ADM3",
    "clubs": 40,
    "located": 40,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 38,
+   "homeInSection": 39,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.4
    },
-   "bytes": 157913
+   "bytes": 157891
   },
   {
    "id": "268y2013",
-   "version": "268y2013-43ec504f",
+   "version": "268y2013-b98a543b",
    "name": "Georgia",
    "level": "ADM2",
    "clubs": 10,
    "located": 10,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 10,
+   "homeInSection": 9,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 110888
+   "bytes": 111177
   },
   {
    "id": "276y2013",
@@ -16817,7 +16817,7 @@
   },
   {
    "id": "300y2013",
-   "version": "300y2013-035aac98",
+   "version": "300y2013-752d2b65",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 37,
@@ -16831,13 +16831,13 @@
     "Ionikos Nikeas",
     "I.S. Paniliakos"
    ],
-   "homeInSection": 27,
+   "homeInSection": 29,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 144282
+   "bytes": 144140
   },
   {
    "id": "348y2013",
@@ -17049,7 +17049,7 @@
   },
   {
    "id": "604y2013",
-   "version": "604y2013-c4aab9fa",
+   "version": "604y2013-a32ea277",
    "name": "Peru",
    "level": "ADM2",
    "clubs": 19,
@@ -17064,7 +17064,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 122046
+   "bytes": 122087
   },
   {
    "id": "616y2013",
@@ -17153,7 +17153,7 @@
   },
   {
    "id": "688y2013",
-   "version": "688y2013-4937d8c4",
+   "version": "688y2013-3e496629",
    "name": "Serbia",
    "level": "ADM2",
    "clubs": 34,
@@ -17162,17 +17162,17 @@
    "placed": [
     "Polet Ljubic"
    ],
-   "homeInSection": 29,
+   "homeInSection": 31,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.1
+    "max": 0
    },
-   "bytes": 138082
+   "bytes": 137699
   },
   {
    "id": "710y2013",
-   "version": "710y2013-bfd3b94d",
+   "version": "710y2013-1cb0f279",
    "name": "South Africa",
    "level": "ADM3",
    "clubs": 22,
@@ -17188,7 +17188,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 126040
+   "bytes": 126044
   },
   {
    "id": "724y2013",
@@ -17263,7 +17263,7 @@
   },
   {
    "id": "804y2013",
-   "version": "804y2013-9b86114e",
+   "version": "804y2013-26a377aa",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 18,
@@ -17278,7 +17278,7 @@
     "p90": 0,
     "max": 3.1
    },
-   "bytes": 87971
+   "bytes": 87935
   },
   {
    "id": "818y2013",
@@ -17336,20 +17336,20 @@
   },
   {
    "id": "858y2013",
-   "version": "858y2013-e3bfd437",
+   "version": "858y2013-f0cc2d4a",
    "name": "Uruguay",
    "level": "ADM1",
    "clubs": 20,
    "located": 20,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 19,
+   "homeInSection": 20,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 102328
+   "bytes": 103915
   },
   {
    "id": "862y2013",
@@ -17423,24 +17423,26 @@
   },
   {
    "id": "008y2012",
-   "version": "008y2012-2297cf3a",
+   "version": "008y2012-04292948",
    "name": "Albania",
    "level": "ADM3",
    "clubs": 17,
-   "located": 17,
+   "located": 16,
    "unlocated": [],
-   "placed": [],
+   "placed": [
+    "KF Besa (P)"
+   ],
    "homeInSection": 15,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 101224
+   "bytes": 101329
   },
   {
    "id": "032y2012",
-   "version": "032y2012-45780c85",
+   "version": "032y2012-4e6552fb",
    "name": "Argentina",
    "level": "ADM2",
    "clubs": 65,
@@ -17449,13 +17451,13 @@
    "placed": [
     "Defensores de Cambaceres"
    ],
-   "homeInSection": 59,
+   "homeInSection": 61,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 175036
+   "bytes": 175182
   },
   {
    "id": "036y2012",
@@ -17478,20 +17480,20 @@
   },
   {
    "id": "040y2012",
-   "version": "040y2012-b28aad62",
+   "version": "040y2012-b3ecb2e0",
    "name": "Austria",
    "level": "ADM3",
    "clubs": 10,
    "located": 10,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 10,
+   "homeInSection": 9,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 121224
+   "bytes": 120862
   },
   {
    "id": "056y2012",
@@ -17565,7 +17567,7 @@
   },
   {
    "id": "100y2012",
-   "version": "100y2012-7d4f0d57",
+   "version": "100y2012-84f17fc8",
    "name": "Bulgaria",
    "level": "ADM2",
    "clubs": 28,
@@ -17578,24 +17580,24 @@
     "p90": 0,
     "max": 1.2
    },
-   "bytes": 113833
+   "bytes": 113775
   },
   {
    "id": "112y2012",
-   "version": "112y2012-fd38f36f",
+   "version": "112y2012-e94f9fc2",
    "name": "Belarus",
    "level": "ADM2",
    "clubs": 24,
    "located": 24,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 21,
+   "homeInSection": 23,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 126912
+   "bytes": 126837
   },
   {
    "id": "152y2012",
@@ -17616,7 +17618,7 @@
   },
   {
    "id": "156y2012",
-   "version": "156y2012-b7eaf12b",
+   "version": "156y2012-50bfbec8",
    "name": "China",
    "level": "ADM2",
    "clubs": 27,
@@ -17630,13 +17632,13 @@
     "Shanxi Guoli",
     "Hebei Shiyue"
    ],
-   "homeInSection": 21,
+   "homeInSection": 20,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 0.7
    },
-   "bytes": 132486
+   "bytes": 132403
   },
   {
    "id": "170y2012",
@@ -17661,7 +17663,7 @@
   },
   {
    "id": "191y2012",
-   "version": "191y2012-ed0fa00b",
+   "version": "191y2012-1bf78414",
    "name": "Croatia",
    "level": "ADM2",
    "clubs": 30,
@@ -17676,7 +17678,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 134037
+   "bytes": 134016
   },
   {
    "id": "196y2012",
@@ -17699,20 +17701,20 @@
   },
   {
    "id": "203y2012",
-   "version": "203y2012-33c89700",
+   "version": "203y2012-68a5826e",
    "name": "Czechia",
    "level": "ADM3",
    "clubs": 19,
    "located": 19,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 18,
+   "homeInSection": 19,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.2
+    "max": 0
    },
-   "bytes": 123254
+   "bytes": 122892
   },
   {
    "id": "208y2012",
@@ -17733,7 +17735,7 @@
   },
   {
    "id": "218y2012",
-   "version": "218y2012-76dde56f",
+   "version": "218y2012-67cca753",
    "name": "Ecuador",
    "level": "ADM2",
    "clubs": 19,
@@ -17742,13 +17744,13 @@
    "placed": [
     "Club Deportivo Santa Rita"
    ],
-   "homeInSection": 12,
+   "homeInSection": 14,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 121413
+   "bytes": 121821
   },
   {
    "id": "233y2012",
@@ -17769,7 +17771,7 @@
   },
   {
    "id": "246y2012",
-   "version": "246y2012-fd647be5",
+   "version": "246y2012-baf57d13",
    "name": "Finland",
    "level": "ADM3",
    "clubs": 24,
@@ -17782,9 +17784,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.4
+    "max": 1.3
    },
-   "bytes": 127181
+   "bytes": 126496
   },
   {
    "id": "250y2012",
@@ -17822,7 +17824,7 @@
   },
   {
    "id": "300y2012",
-   "version": "300y2012-d5ac6141",
+   "version": "300y2012-90174ffc",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 40,
@@ -17839,13 +17841,13 @@
     "Pierikos",
     "Vyzas Megaron"
    ],
-   "homeInSection": 29,
+   "homeInSection": 30,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 147137
+   "bytes": 147113
   },
   {
    "id": "348y2012",
@@ -17885,20 +17887,20 @@
   },
   {
    "id": "372y2012",
-   "version": "372y2012-6151eeb0",
+   "version": "372y2012-f9253469",
    "name": "Ireland",
    "level": "ADM2",
    "clubs": 20,
    "located": 20,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 19,
+   "homeInSection": 18,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 125891
+   "bytes": 125781
   },
   {
    "id": "376y2012",
@@ -17973,7 +17975,7 @@
   },
   {
    "id": "428y2012",
-   "version": "428y2012-564d2280",
+   "version": "428y2012-e52b561b",
    "name": "Latvia",
    "level": "ADM2",
    "clubs": 10,
@@ -17986,7 +17988,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 109881
+   "bytes": 109852
   },
   {
    "id": "484y2012",
@@ -18058,7 +18060,7 @@
   },
   {
    "id": "604y2012",
-   "version": "604y2012-f605dab0",
+   "version": "604y2012-f3508cdc",
    "name": "Peru",
    "level": "ADM2",
    "clubs": 24,
@@ -18076,7 +18078,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 127647
+   "bytes": 127388
   },
   {
    "id": "616y2012",
@@ -18148,7 +18150,7 @@
   },
   {
    "id": "688y2012",
-   "version": "688y2012-3f325552",
+   "version": "688y2012-35ef06b9",
    "name": "Serbia",
    "level": "ADM2",
    "clubs": 40,
@@ -18165,11 +18167,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 143557
+   "bytes": 143450
   },
   {
    "id": "705y2012",
-   "version": "705y2012-b26349e7",
+   "version": "705y2012-4b482cb2",
    "name": "Slovenia",
    "level": "ADM2",
    "clubs": 12,
@@ -18182,11 +18184,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 112232
+   "bytes": 112188
   },
   {
    "id": "710y2012",
-   "version": "710y2012-4dcede7c",
+   "version": "710y2012-94b905ab",
    "name": "South Africa",
    "level": "ADM3",
    "clubs": 23,
@@ -18205,7 +18207,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 126996
+   "bytes": 127000
   },
   {
    "id": "724y2012",
@@ -18283,7 +18285,7 @@
   },
   {
    "id": "804y2012",
-   "version": "804y2012-2523bbe2",
+   "version": "804y2012-ecfb3ae1",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 15,
@@ -18296,7 +18298,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 85846
+   "bytes": 85810
   },
   {
    "id": "826y2012",
@@ -18334,20 +18336,20 @@
   },
   {
    "id": "858y2012",
-   "version": "858y2012-2b0d3018",
+   "version": "858y2012-163ef5f5",
    "name": "Uruguay",
    "level": "ADM1",
    "clubs": 19,
    "located": 19,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 18,
+   "homeInSection": 19,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 102367
+   "bytes": 102105
   },
   {
    "id": "862y2012",
@@ -18421,24 +18423,26 @@
   },
   {
    "id": "008y2011",
-   "version": "008y2011-2bfaf4a1",
+   "version": "008y2011-09ba5fef",
    "name": "Albania",
    "level": "ADM3",
    "clubs": 16,
-   "located": 16,
+   "located": 15,
    "unlocated": [],
-   "placed": [],
+   "placed": [
+    "KF Besa (P)"
+   ],
    "homeInSection": 13,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.8
+    "max": 0
    },
-   "bytes": 101465
+   "bytes": 99703
   },
   {
    "id": "032y2011",
-   "version": "032y2011-1934596e",
+   "version": "032y2011-a14aa1e4",
    "name": "Argentina",
    "level": "ADM2",
    "clubs": 72,
@@ -18447,13 +18451,13 @@
    "placed": [
     "Defensores de Cambaceres"
    ],
-   "homeInSection": 64,
+   "homeInSection": 67,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 183281
+   "bytes": 183132
   },
   {
    "id": "036y2011",
@@ -18474,7 +18478,7 @@
   },
   {
    "id": "040y2011",
-   "version": "040y2011-3444a21f",
+   "version": "040y2011-1a177e0c",
    "name": "Austria",
    "level": "ADM3",
    "clubs": 10,
@@ -18487,7 +18491,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 121222
+   "bytes": 121077
   },
   {
    "id": "056y2011",
@@ -18569,37 +18573,37 @@
   },
   {
    "id": "100y2011",
-   "version": "100y2011-059733b7",
+   "version": "100y2011-0ca9a6b3",
    "name": "Bulgaria",
    "level": "ADM2",
    "clubs": 25,
    "located": 25,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 22,
+   "homeInSection": 23,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 1.5
    },
-   "bytes": 106613
+   "bytes": 107524
   },
   {
    "id": "112y2011",
-   "version": "112y2011-587fc668",
+   "version": "112y2011-9968a5fc",
    "name": "Belarus",
    "level": "ADM2",
    "clubs": 24,
    "located": 24,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 21,
+   "homeInSection": 23,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 126933
+   "bytes": 126570
   },
   {
    "id": "152y2011",
@@ -18620,7 +18624,7 @@
   },
   {
    "id": "156y2011",
-   "version": "156y2011-2279c36a",
+   "version": "156y2011-f0f98a76",
    "name": "China",
    "level": "ADM2",
    "clubs": 43,
@@ -18643,10 +18647,10 @@
    "homeInSection": 23,
    "displacementKm": {
     "median": 0,
-    "p90": 0,
-    "max": 0
+    "p90": 1.2,
+    "max": 1.2
    },
-   "bytes": 150219
+   "bytes": 149838
   },
   {
    "id": "170y2011",
@@ -18688,7 +18692,7 @@
   },
   {
    "id": "191y2011",
-   "version": "191y2011-31324211",
+   "version": "191y2011-040537fd",
    "name": "Croatia",
    "level": "ADM2",
    "clubs": 40,
@@ -18700,13 +18704,13 @@
     "NK Graficar Vodovod",
     "NK Ilovac"
    ],
-   "homeInSection": 29,
+   "homeInSection": 30,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 144384
+   "bytes": 144408
   },
   {
    "id": "196y2011",
@@ -18764,7 +18768,7 @@
   },
   {
    "id": "218y2011",
-   "version": "218y2011-1b4b3e2f",
+   "version": "218y2011-52e61e2c",
    "name": "Ecuador",
    "level": "ADM2",
    "clubs": 19,
@@ -18773,13 +18777,13 @@
    "placed": [
     "Club Deportivo Santa Rita"
    ],
-   "homeInSection": 12,
+   "homeInSection": 14,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 121586
+   "bytes": 121931
   },
   {
    "id": "222y2011",
@@ -18870,7 +18874,7 @@
   },
   {
    "id": "300y2011",
-   "version": "300y2011-005b68bd",
+   "version": "300y2011-747c08fa",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 40,
@@ -18890,9 +18894,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.2
+    "max": 0
    },
-   "bytes": 147386
+   "bytes": 147442
   },
   {
    "id": "320y2011",
@@ -18951,7 +18955,7 @@
   },
   {
    "id": "360y2011",
-   "version": "360y2011-a30043e4",
+   "version": "360y2011-b0435ff9",
    "name": "Indonesia",
    "level": "ADM2",
    "clubs": 21,
@@ -18964,7 +18968,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 144700
+   "bytes": 144635
   },
   {
    "id": "372y2011",
@@ -19023,7 +19027,7 @@
   },
   {
    "id": "392y2011",
-   "version": "392y2011-41827cde",
+   "version": "392y2011-3800d4cb",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 50,
@@ -19036,13 +19040,13 @@
     "Kokushikan University Soccer Club",
     "Zunan SC"
    ],
-   "homeInSection": 39,
+   "homeInSection": 41,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.2
+    "max": 0
    },
-   "bytes": 154670
+   "bytes": 154634
   },
   {
    "id": "410y2011",
@@ -19131,7 +19135,7 @@
   },
   {
    "id": "604y2011",
-   "version": "604y2011-f1157e0f",
+   "version": "604y2011-b091a11e",
    "name": "Peru",
    "level": "ADM2",
    "clubs": 27,
@@ -19145,13 +19149,13 @@
     "C Sport Coopsol SA B",
     "C Somos Aduanas"
    ],
-   "homeInSection": 19,
+   "homeInSection": 18,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 130998
+   "bytes": 130823
   },
   {
    "id": "616y2011",
@@ -19223,7 +19227,7 @@
   },
   {
    "id": "688y2011",
-   "version": "688y2011-14bbd993",
+   "version": "688y2011-912c1cd6",
    "name": "Serbia",
    "level": "ADM2",
    "clubs": 40,
@@ -19245,11 +19249,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 145978
+   "bytes": 145652
   },
   {
    "id": "705y2011",
-   "version": "705y2011-6eff11a2",
+   "version": "705y2011-2454b4e4",
    "name": "Slovenia",
    "level": "ADM2",
    "clubs": 11,
@@ -19262,11 +19266,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 111154
+   "bytes": 111124
   },
   {
    "id": "710y2011",
-   "version": "710y2011-14acc429",
+   "version": "710y2011-d86139a6",
    "name": "South Africa",
    "level": "ADM3",
    "clubs": 34,
@@ -19293,7 +19297,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 139022
+   "bytes": 139026
   },
   {
    "id": "724y2011",
@@ -19348,7 +19352,7 @@
   },
   {
    "id": "764y2011",
-   "version": "764y2011-bf9d4956",
+   "version": "764y2011-405218df",
    "name": "Thailand",
    "level": "ADM2",
    "clubs": 10,
@@ -19365,7 +19369,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 110833
+   "bytes": 111059
   },
   {
    "id": "792y2011",
@@ -19386,7 +19390,7 @@
   },
   {
    "id": "804y2011",
-   "version": "804y2011-8a78715b",
+   "version": "804y2011-c505c6e8",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 15,
@@ -19399,7 +19403,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 84822
+   "bytes": 84786
   },
   {
    "id": "826y2011",
@@ -19437,7 +19441,7 @@
   },
   {
    "id": "858y2011",
-   "version": "858y2011-3396048f",
+   "version": "858y2011-94255046",
    "name": "Uruguay",
    "level": "ADM1",
    "clubs": 16,
@@ -19450,7 +19454,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 97230
+   "bytes": 100927
   },
   {
    "id": "860y2011",
@@ -19543,24 +19547,26 @@
   },
   {
    "id": "008y2010",
-   "version": "008y2010-61447d50",
+   "version": "008y2010-1ca9a812",
    "name": "Albania",
    "level": "ADM3",
    "clubs": 16,
-   "located": 16,
+   "located": 15,
    "unlocated": [],
-   "placed": [],
+   "placed": [
+    "KF Besa (P)"
+   ],
    "homeInSection": 14,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 100617
+   "bytes": 102285
   },
   {
    "id": "032y2010",
-   "version": "032y2010-04d1abce",
+   "version": "032y2010-1af8801b",
    "name": "Argentina",
    "level": "ADM2",
    "clubs": 70,
@@ -19569,13 +19575,13 @@
    "placed": [
     "Defensores de Cambaceres"
    ],
-   "homeInSection": 62,
+   "homeInSection": 64,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 180836
+   "bytes": 180728
   },
   {
    "id": "036y2010",
@@ -19598,7 +19604,7 @@
   },
   {
    "id": "040y2010",
-   "version": "040y2010-25db27d9",
+   "version": "040y2010-b9a2b465",
    "name": "Austria",
    "level": "ADM3",
    "clubs": 10,
@@ -19611,7 +19617,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 120957
+   "bytes": 121526
   },
   {
    "id": "056y2010",
@@ -19651,20 +19657,20 @@
   },
   {
    "id": "076y2010",
-   "version": "076y2010-8084e074",
+   "version": "076y2010-45f40422",
    "name": "Brazil",
    "level": "ADM2",
    "clubs": 20,
    "located": 20,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 16,
+   "homeInSection": 18,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 124139
+   "bytes": 123993
   },
   {
    "id": "084y2010",
@@ -19693,37 +19699,37 @@
   },
   {
    "id": "100y2010",
-   "version": "100y2010-555f7984",
+   "version": "100y2010-b4480e1c",
    "name": "Bulgaria",
    "level": "ADM2",
    "clubs": 25,
    "located": 25,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 22,
+   "homeInSection": 23,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 1.5
    },
-   "bytes": 106738
+   "bytes": 107630
   },
   {
    "id": "112y2010",
-   "version": "112y2010-46094daf",
+   "version": "112y2010-35ca4c6d",
    "name": "Belarus",
    "level": "ADM2",
    "clubs": 24,
    "located": 24,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 21,
+   "homeInSection": 23,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 126859
+   "bytes": 126591
   },
   {
    "id": "152y2010",
@@ -19744,7 +19750,7 @@
   },
   {
    "id": "156y2010",
-   "version": "156y2010-3b08f382",
+   "version": "156y2010-823fdbd7",
    "name": "China",
    "level": "ADM2",
    "clubs": 49,
@@ -19769,13 +19775,13 @@
     "Xiamen Xiaxing",
     "Xiamen Jianfa"
    ],
-   "homeInSection": 24,
+   "homeInSection": 25,
    "displacementKm": {
     "median": 0,
-    "p90": 0,
-    "max": 0.8
+    "p90": 1.2,
+    "max": 1.5
    },
-   "bytes": 157295
+   "bytes": 157100
   },
   {
    "id": "170y2010",
@@ -19818,7 +19824,7 @@
   },
   {
    "id": "191y2010",
-   "version": "191y2010-57c16469",
+   "version": "191y2010-7f9c9967",
    "name": "Croatia",
    "level": "ADM2",
    "clubs": 37,
@@ -19829,13 +19835,13 @@
     "NK Graficar Vodovod",
     "NK Ilovac"
    ],
-   "homeInSection": 27,
+   "homeInSection": 28,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 141095
+   "bytes": 141070
   },
   {
    "id": "196y2010",
@@ -19859,20 +19865,20 @@
   },
   {
    "id": "203y2010",
-   "version": "203y2010-2c8fd308",
+   "version": "203y2010-216b8762",
    "name": "Czechia",
    "level": "ADM3",
    "clubs": 16,
    "located": 16,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 14,
+   "homeInSection": 16,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.1
+    "max": 0
    },
-   "bytes": 124170
+   "bytes": 124056
   },
   {
    "id": "208y2010",
@@ -19893,7 +19899,7 @@
   },
   {
    "id": "218y2010",
-   "version": "218y2010-7773609d",
+   "version": "218y2010-cd5e9f96",
    "name": "Ecuador",
    "level": "ADM2",
    "clubs": 19,
@@ -19902,13 +19908,13 @@
    "placed": [
     "Club Deportivo Santa Rita"
    ],
-   "homeInSection": 12,
+   "homeInSection": 14,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 121590
+   "bytes": 121932
   },
   {
    "id": "222y2010",
@@ -19982,7 +19988,7 @@
   },
   {
    "id": "300y2010",
-   "version": "300y2010-cc7455cc",
+   "version": "300y2010-072b2bed",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 40,
@@ -19998,13 +20004,13 @@
     "Ionikos Nikeas",
     "Enosi Panaspropyrgiakou Doxas"
    ],
-   "homeInSection": 30,
+   "homeInSection": 29,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 147809
+   "bytes": 147665
   },
   {
    "id": "320y2010",
@@ -20063,7 +20069,7 @@
   },
   {
    "id": "360y2010",
-   "version": "360y2010-5ff7eddb",
+   "version": "360y2010-4c3e52cb",
    "name": "Indonesia",
    "level": "ADM2",
    "clubs": 23,
@@ -20074,13 +20080,13 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 1.1
    },
-   "bytes": 147077
+   "bytes": 146970
   },
   {
    "id": "372y2010",
-   "version": "372y2010-99e7a040",
+   "version": "372y2010-a1cbd004",
    "name": "Ireland",
    "level": "ADM2",
    "clubs": 24,
@@ -20093,9 +20099,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.4
+    "max": 0
    },
-   "bytes": 130633
+   "bytes": 130505
   },
   {
    "id": "376y2010",
@@ -20137,7 +20143,7 @@
   },
   {
    "id": "392y2010",
-   "version": "392y2010-aeea5c86",
+   "version": "392y2010-a53cf86e",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 50,
@@ -20150,13 +20156,13 @@
     "Kokushikan University Soccer Club",
     "Zunan SC"
    ],
-   "homeInSection": 39,
+   "homeInSection": 41,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.2
+    "max": 0
    },
-   "bytes": 154800
+   "bytes": 154788
   },
   {
    "id": "410y2010",
@@ -20245,7 +20251,7 @@
   },
   {
    "id": "604y2010",
-   "version": "604y2010-d494563d",
+   "version": "604y2010-f7c858a2",
    "name": "Peru",
    "level": "ADM2",
    "clubs": 27,
@@ -20259,13 +20265,13 @@
     "C Sport Coopsol SA B",
     "C Somos Aduanas"
    ],
-   "homeInSection": 19,
+   "homeInSection": 18,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 131016
+   "bytes": 130842
   },
   {
    "id": "616y2010",
@@ -20337,7 +20343,7 @@
   },
   {
    "id": "688y2010",
-   "version": "688y2010-99a184d2",
+   "version": "688y2010-2435d141",
    "name": "Serbia",
    "level": "ADM2",
    "clubs": 40,
@@ -20360,11 +20366,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 146454
+   "bytes": 145957
   },
   {
    "id": "705y2010",
-   "version": "705y2010-fa21a397",
+   "version": "705y2010-5f3425ed",
    "name": "Slovenia",
    "level": "ADM2",
    "clubs": 11,
@@ -20377,7 +20383,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 111344
+   "bytes": 111314
   },
   {
    "id": "710y2010",
@@ -20465,7 +20471,7 @@
   },
   {
    "id": "764y2010",
-   "version": "764y2010-a84d03dc",
+   "version": "764y2010-0f8ce3dc",
    "name": "Thailand",
    "level": "ADM2",
    "clubs": 11,
@@ -20484,7 +20490,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 112013
+   "bytes": 112351
   },
   {
    "id": "792y2010",
@@ -20505,7 +20511,7 @@
   },
   {
    "id": "804y2010",
-   "version": "804y2010-15f1cf82",
+   "version": "804y2010-5c62db0f",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 15,
@@ -20518,7 +20524,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 84648
+   "bytes": 84612
   },
   {
    "id": "826y2010",
@@ -20556,7 +20562,7 @@
   },
   {
    "id": "858y2010",
-   "version": "858y2010-e2b39a5a",
+   "version": "858y2010-b551f739",
    "name": "Uruguay",
    "level": "ADM1",
    "clubs": 16,
@@ -20569,7 +20575,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 97189
+   "bytes": 100894
   },
   {
    "id": "860y2010",
@@ -20662,24 +20668,26 @@
   },
   {
    "id": "008y2009",
-   "version": "008y2009-094017c8",
+   "version": "008y2009-8a69f142",
    "name": "Albania",
    "level": "ADM3",
    "clubs": 15,
-   "located": 15,
+   "located": 14,
    "unlocated": [],
-   "placed": [],
+   "placed": [
+    "KF Besa (P)"
+   ],
    "homeInSection": 14,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 99097
+   "bytes": 100897
   },
   {
    "id": "032y2009",
-   "version": "032y2009-fc167f67",
+   "version": "032y2009-aae978b8",
    "name": "Argentina",
    "level": "ADM2",
    "clubs": 68,
@@ -20688,17 +20696,17 @@
    "placed": [
     "Defensores de Cambaceres"
    ],
-   "homeInSection": 60,
+   "homeInSection": 63,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 178143
+   "bytes": 178361
   },
   {
    "id": "036y2009",
-   "version": "036y2009-cd5d1c7b",
+   "version": "036y2009-7a6415ef",
    "name": "Australia",
    "level": "ADM2",
    "clubs": 38,
@@ -20711,13 +20719,13 @@
     "Cockburn City",
     "Northern Demons"
    ],
-   "homeInSection": 32,
+   "homeInSection": 33,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 140643
+   "bytes": 140486
   },
   {
    "id": "040y2009",
@@ -20816,37 +20824,37 @@
   },
   {
    "id": "100y2009",
-   "version": "100y2009-5d382f4f",
+   "version": "100y2009-ac014efb",
    "name": "Bulgaria",
    "level": "ADM2",
    "clubs": 23,
    "located": 23,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 20,
+   "homeInSection": 21,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 1.5
    },
-   "bytes": 102842
+   "bytes": 103833
   },
   {
    "id": "112y2009",
-   "version": "112y2009-d59af74f",
+   "version": "112y2009-376bbe1f",
    "name": "Belarus",
    "level": "ADM2",
    "clubs": 24,
    "located": 24,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 21,
+   "homeInSection": 23,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 127002
+   "bytes": 126607
   },
   {
    "id": "152y2009",
@@ -20867,7 +20875,7 @@
   },
   {
    "id": "156y2009",
-   "version": "156y2009-5d33221b",
+   "version": "156y2009-6808e26b",
    "name": "China",
    "level": "ADM2",
    "clubs": 49,
@@ -20895,10 +20903,10 @@
    "homeInSection": 24,
    "displacementKm": {
     "median": 0,
-    "p90": 0,
-    "max": 0.8
+    "p90": 1.2,
+    "max": 2.2
    },
-   "bytes": 157460
+   "bytes": 157210
   },
   {
    "id": "170y2009",
@@ -20941,7 +20949,7 @@
   },
   {
    "id": "191y2009",
-   "version": "191y2009-eb48aed8",
+   "version": "191y2009-e5165a7e",
    "name": "Croatia",
    "level": "ADM2",
    "clubs": 38,
@@ -20953,13 +20961,13 @@
     "NK Ilovac",
     "GOSK Adriachem"
    ],
-   "homeInSection": 30,
+   "homeInSection": 31,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 141810
+   "bytes": 141644
   },
   {
    "id": "196y2009",
@@ -20983,20 +20991,20 @@
   },
   {
    "id": "203y2009",
-   "version": "203y2009-0ace8729",
+   "version": "203y2009-c1756272",
    "name": "Czechia",
    "level": "ADM3",
    "clubs": 16,
    "located": 16,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 16,
+   "homeInSection": 15,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 124359
+   "bytes": 124166
   },
   {
    "id": "208y2009",
@@ -21017,7 +21025,7 @@
   },
   {
    "id": "218y2009",
-   "version": "218y2009-6d0766da",
+   "version": "218y2009-32fe9a14",
    "name": "Ecuador",
    "level": "ADM2",
    "clubs": 19,
@@ -21027,13 +21035,13 @@
     "CDU Católica",
     "Club Deportivo Santa Rita"
    ],
-   "homeInSection": 12,
+   "homeInSection": 14,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 0.5
    },
-   "bytes": 121784
+   "bytes": 122044
   },
   {
    "id": "222y2009",
@@ -21126,7 +21134,7 @@
   },
   {
    "id": "300y2009",
-   "version": "300y2009-28dc148f",
+   "version": "300y2009-d52be556",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 40,
@@ -21144,13 +21152,13 @@
     "Panaitolikos",
     "FAS Pyrsos Grevenon"
    ],
-   "homeInSection": 26,
+   "homeInSection": 27,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 147321
+   "bytes": 147225
   },
   {
    "id": "320y2009",
@@ -21209,7 +21217,7 @@
   },
   {
    "id": "360y2009",
-   "version": "360y2009-816630b3",
+   "version": "360y2009-6ae19ebe",
    "name": "Indonesia",
    "level": "ADM2",
    "clubs": 23,
@@ -21220,9 +21228,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 1.1
    },
-   "bytes": 147092
+   "bytes": 146985
   },
   {
    "id": "372y2009",
@@ -21282,7 +21290,7 @@
   },
   {
    "id": "392y2009",
-   "version": "392y2009-2d4f8c5a",
+   "version": "392y2009-638a73f7",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 51,
@@ -21295,13 +21303,13 @@
     "Kokushikan University Soccer Club",
     "Zunan SC"
    ],
-   "homeInSection": 40,
+   "homeInSection": 42,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 156259
+   "bytes": 156242
   },
   {
    "id": "410y2009",
@@ -21390,7 +21398,7 @@
   },
   {
    "id": "604y2009",
-   "version": "604y2009-7ef2e910",
+   "version": "604y2009-c56be6e3",
    "name": "Peru",
    "level": "ADM2",
    "clubs": 26,
@@ -21406,10 +21414,10 @@
    "homeInSection": 18,
    "displacementKm": {
     "median": 0,
-    "p90": 0.1,
-    "max": 0.2
+    "p90": 0,
+    "max": 0
    },
-   "bytes": 129891
+   "bytes": 129906
   },
   {
    "id": "616y2009",
@@ -21464,24 +21472,24 @@
   },
   {
    "id": "643y2009",
-   "version": "643y2009-098905e7",
+   "version": "643y2009-2195a956",
    "name": "Russia",
    "level": "ADM2",
    "clubs": 60,
    "located": 60,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 57,
+   "homeInSection": 58,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.8
    },
-   "bytes": 170817
+   "bytes": 170826
   },
   {
    "id": "688y2009",
-   "version": "688y2009-5b433dfd",
+   "version": "688y2009-d28e10bf",
    "name": "Serbia",
    "level": "ADM2",
    "clubs": 40,
@@ -21503,11 +21511,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 146240
+   "bytes": 145821
   },
   {
    "id": "703y2009",
-   "version": "703y2009-5090a6dd",
+   "version": "703y2009-a056d61e",
    "name": "Slovakia",
    "level": "ADM3",
    "clubs": 18,
@@ -21522,11 +21530,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 119733
+   "bytes": 119683
   },
   {
    "id": "705y2009",
-   "version": "705y2009-808e6228",
+   "version": "705y2009-3431c1ef",
    "name": "Slovenia",
    "level": "ADM2",
    "clubs": 11,
@@ -21539,7 +21547,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 110984
+   "bytes": 110954
   },
   {
    "id": "710y2009",
@@ -21576,7 +21584,7 @@
   },
   {
    "id": "724y2009",
-   "version": "724y2009-6e508dde",
+   "version": "724y2009-2104c4a8",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 41,
@@ -21589,7 +21597,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 146994
+   "bytes": 147048
   },
   {
    "id": "752y2009",
@@ -21627,7 +21635,7 @@
   },
   {
    "id": "764y2009",
-   "version": "764y2009-3c7bcd31",
+   "version": "764y2009-94b484a2",
    "name": "Thailand",
    "level": "ADM2",
    "clubs": 11,
@@ -21646,7 +21654,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 112012
+   "bytes": 112350
   },
   {
    "id": "792y2009",
@@ -21667,7 +21675,7 @@
   },
   {
    "id": "804y2009",
-   "version": "804y2009-3a2843eb",
+   "version": "804y2009-cea866fd",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 27,
@@ -21683,7 +21691,7 @@
     "p90": 0,
     "max": 3.1
    },
-   "bytes": 98981
+   "bytes": 98945
   },
   {
    "id": "826y2009",
@@ -21721,20 +21729,20 @@
   },
   {
    "id": "858y2009",
-   "version": "858y2009-4e8a2b2f",
+   "version": "858y2009-3d98180b",
    "name": "Uruguay",
    "level": "ADM1",
    "clubs": 22,
    "located": 22,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 20,
+   "homeInSection": 22,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 98143
+   "bytes": 105224
   },
   {
    "id": "860y2009",
@@ -21849,7 +21857,7 @@
   },
   {
    "id": "032y2008",
-   "version": "032y2008-ab709744",
+   "version": "032y2008-0009c401",
    "name": "Argentina",
    "level": "ADM2",
    "clubs": 71,
@@ -21858,17 +21866,17 @@
    "placed": [
     "Defensores de Cambaceres"
    ],
-   "homeInSection": 62,
+   "homeInSection": 66,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 182247
+   "bytes": 182068
   },
   {
    "id": "036y2008",
-   "version": "036y2008-6a3ba46e",
+   "version": "036y2008-b1257f9e",
    "name": "Australia",
    "level": "ADM2",
    "clubs": 40,
@@ -21882,13 +21890,13 @@
     "Cockburn City",
     "Northern Demons"
    ],
-   "homeInSection": 33,
+   "homeInSection": 31,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.2
+    "max": 0.3
    },
-   "bytes": 143071
+   "bytes": 143168
   },
   {
    "id": "040y2008",
@@ -21987,37 +21995,37 @@
   },
   {
    "id": "100y2008",
-   "version": "100y2008-7c677c48",
+   "version": "100y2008-8d0294b7",
    "name": "Bulgaria",
    "level": "ADM2",
    "clubs": 28,
    "located": 28,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 25,
+   "homeInSection": 26,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 1.5
    },
-   "bytes": 108645
+   "bytes": 108367
   },
   {
    "id": "112y2008",
-   "version": "112y2008-c43a1ad3",
+   "version": "112y2008-cf8f3a5b",
    "name": "Belarus",
    "level": "ADM2",
    "clubs": 24,
    "located": 24,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 21,
+   "homeInSection": 23,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 127047
+   "bytes": 126989
   },
   {
    "id": "152y2008",
@@ -22038,7 +22046,7 @@
   },
   {
    "id": "156y2008",
-   "version": "156y2008-143e66dc",
+   "version": "156y2008-e20905cf",
    "name": "China",
    "level": "ADM2",
    "clubs": 50,
@@ -22064,13 +22072,13 @@
     "Xiamen Xiaxing",
     "Xiamen Jianfa"
    ],
-   "homeInSection": 23,
+   "homeInSection": 24,
    "displacementKm": {
     "median": 0,
-    "p90": 0,
-    "max": 1.9
+    "p90": 1.2,
+    "max": 1.2
    },
-   "bytes": 158484
+   "bytes": 158107
   },
   {
    "id": "170y2008",
@@ -22096,7 +22104,7 @@
   },
   {
    "id": "188y2008",
-   "version": "188y2008-80a675cf",
+   "version": "188y2008-8ddce884",
    "name": "Costa Rica",
    "level": "ADM3",
    "clubs": 12,
@@ -22109,11 +22117,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 114130
+   "bytes": 114098
   },
   {
    "id": "191y2008",
-   "version": "191y2008-999c5e10",
+   "version": "191y2008-f8143658",
    "name": "Croatia",
    "level": "ADM2",
    "clubs": 40,
@@ -22126,13 +22134,13 @@
     "NK Podravac",
     "NK Sloga"
    ],
-   "homeInSection": 29,
+   "homeInSection": 30,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.1
+    "max": 0.6
    },
-   "bytes": 143640
+   "bytes": 143567
   },
   {
    "id": "196y2008",
@@ -22189,7 +22197,7 @@
   },
   {
    "id": "218y2008",
-   "version": "218y2008-c3b54e24",
+   "version": "218y2008-075e1883",
    "name": "Ecuador",
    "level": "ADM2",
    "clubs": 19,
@@ -22199,13 +22207,13 @@
     "CDU Católica",
     "Club Deportivo Santa Rita"
    ],
-   "homeInSection": 12,
+   "homeInSection": 14,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 0.5
    },
-   "bytes": 121999
+   "bytes": 122196
   },
   {
    "id": "222y2008",
@@ -22304,7 +22312,7 @@
   },
   {
    "id": "300y2008",
-   "version": "300y2008-b9e12bef",
+   "version": "300y2008-865b0c5a",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 40,
@@ -22320,13 +22328,13 @@
     "Vizas Megaron",
     "Aiolikos"
    ],
-   "homeInSection": 27,
+   "homeInSection": 28,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 146145
+   "bytes": 146104
   },
   {
    "id": "320y2008",
@@ -22403,7 +22411,7 @@
   },
   {
    "id": "360y2008",
-   "version": "360y2008-1348e3d4",
+   "version": "360y2008-2e0d3d06",
    "name": "Indonesia",
    "level": "ADM2",
    "clubs": 24,
@@ -22414,9 +22422,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 1.1
    },
-   "bytes": 147674
+   "bytes": 147546
   },
   {
    "id": "372y2008",
@@ -22475,7 +22483,7 @@
   },
   {
    "id": "392y2008",
-   "version": "392y2008-95397c24",
+   "version": "392y2008-b9ef4be1",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 51,
@@ -22489,13 +22497,13 @@
     "Zunan SC",
     "Kagawa Shiun FC"
    ],
-   "homeInSection": 39,
+   "homeInSection": 41,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 156535
+   "bytes": 156531
   },
   {
    "id": "410y2008",
@@ -22621,7 +22629,7 @@
   },
   {
    "id": "604y2008",
-   "version": "604y2008-a54a27e5",
+   "version": "604y2008-a3149a18",
    "name": "Peru",
    "level": "ADM2",
    "clubs": 26,
@@ -22638,9 +22646,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.3
+    "max": 0
    },
-   "bytes": 129243
+   "bytes": 128990
   },
   {
    "id": "616y2008",
@@ -22678,24 +22686,24 @@
   },
   {
    "id": "642y2008",
-   "version": "642y2008-4584cde3",
+   "version": "642y2008-70a9bc63",
    "name": "Romania",
    "level": "ADM2",
    "clubs": 26,
    "located": 26,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 26,
+   "homeInSection": 25,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 131379
+   "bytes": 131228
   },
   {
    "id": "643y2008",
-   "version": "643y2008-335a5fc7",
+   "version": "643y2008-2835f07b",
    "name": "Russia",
    "level": "ADM2",
    "clubs": 60,
@@ -22706,17 +22714,17 @@
     "Spartak-MGK",
     "Spartak Schelkovo"
    ],
-   "homeInSection": 55,
+   "homeInSection": 56,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.8
    },
-   "bytes": 170800
+   "bytes": 170724
   },
   {
    "id": "688y2008",
-   "version": "688y2008-e3fadbc1",
+   "version": "688y2008-3313dd8d",
    "name": "Serbia",
    "level": "ADM2",
    "clubs": 40,
@@ -22730,17 +22738,17 @@
     "Buducnost Podgorica",
     "Mornar Bar"
    ],
-   "homeInSection": 29,
+   "homeInSection": 33,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 145034
+   "bytes": 144948
   },
   {
    "id": "703y2008",
-   "version": "703y2008-bfdfc041",
+   "version": "703y2008-0fabd266",
    "name": "Slovakia",
    "level": "ADM3",
    "clubs": 24,
@@ -22755,11 +22763,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 126305
+   "bytes": 126124
   },
   {
    "id": "705y2008",
-   "version": "705y2008-36784ec3",
+   "version": "705y2008-765f3fba",
    "name": "Slovenia",
    "level": "ADM2",
    "clubs": 12,
@@ -22772,11 +22780,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 111411
+   "bytes": 111740
   },
   {
    "id": "710y2008",
-   "version": "710y2008-fa7c0369",
+   "version": "710y2008-f28622bf",
    "name": "South Africa",
    "level": "ADM3",
    "clubs": 36,
@@ -22806,11 +22814,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 141897
+   "bytes": 141803
   },
   {
    "id": "724y2008",
-   "version": "724y2008-59f299b0",
+   "version": "724y2008-6e758c2e",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 41,
@@ -22823,7 +22831,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 147691
+   "bytes": 147632
   },
   {
    "id": "752y2008",
@@ -22861,7 +22869,7 @@
   },
   {
    "id": "764y2008",
-   "version": "764y2008-fb082d6a",
+   "version": "764y2008-2964af75",
    "name": "Thailand",
    "level": "ADM2",
    "clubs": 11,
@@ -22874,13 +22882,13 @@
     "Telephone Organization of Thailand",
     "Royal Thai Police"
    ],
-   "homeInSection": 6,
+   "homeInSection": 5,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 111970
+   "bytes": 112571
   },
   {
    "id": "792y2008",
@@ -22901,7 +22909,7 @@
   },
   {
    "id": "804y2008",
-   "version": "804y2008-b61c3a9a",
+   "version": "804y2008-aa77972e",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 28,
@@ -22917,7 +22925,7 @@
     "p90": 0,
     "max": 3.1
    },
-   "bytes": 100163
+   "bytes": 100127
   },
   {
    "id": "807y2008",
@@ -22972,20 +22980,20 @@
   },
   {
    "id": "858y2008",
-   "version": "858y2008-ec8ca830",
+   "version": "858y2008-154e6515",
    "name": "Uruguay",
    "level": "ADM1",
    "clubs": 22,
    "located": 22,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 20,
+   "homeInSection": 22,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 97781
+   "bytes": 106089
   },
   {
    "id": "860y2008",
@@ -23008,20 +23016,20 @@
   },
   {
    "id": "862y2008",
-   "version": "862y2008-57e08f79",
+   "version": "862y2008-12200240",
    "name": "Venezuela",
    "level": "ADM1",
    "clubs": 10,
    "located": 10,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 9,
+   "homeInSection": 10,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.4
+    "max": 0
    },
-   "bytes": 108254
+   "bytes": 107632
   },
   {
    "id": "NIRy2008",
@@ -23096,7 +23104,7 @@
   },
   {
    "id": "056y2007",
-   "version": "056y2007-717b660d",
+   "version": "056y2007-646d1fc0",
    "name": "Belgium",
    "level": "ADM4",
    "clubs": 18,
@@ -23109,7 +23117,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 103258
+   "bytes": 103222
   },
   {
    "id": "076y2007",
@@ -23300,20 +23308,20 @@
   },
   {
    "id": "724y2007",
-   "version": "724y2007-b2e78268",
+   "version": "724y2007-9bf4b3f7",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 41,
    "located": 41,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 39,
+   "homeInSection": 40,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 146745
+   "bytes": 146983
   },
   {
    "id": "752y2007",
@@ -23457,24 +23465,24 @@
   },
   {
    "id": "032y2004",
-   "version": "032y2004-2cdcec57",
+   "version": "032y2004-d86190eb",
    "name": "Argentina",
    "level": "ADM2",
    "clubs": 53,
    "located": 53,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 49,
+   "homeInSection": 50,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 161808
+   "bytes": 161696
   },
   {
    "id": "036y2004",
-   "version": "036y2004-c5ca49ba",
+   "version": "036y2004-364139f9",
    "name": "Australia",
    "level": "ADM2",
    "clubs": 30,
@@ -23486,17 +23494,17 @@
     "Cockburn City",
     "Swan IC"
    ],
-   "homeInSection": 22,
+   "homeInSection": 24,
    "displacementKm": {
     "median": 0,
-    "p90": 0.1,
-    "max": 0.2
+    "p90": 0,
+    "max": 0.1
    },
-   "bytes": 132489
+   "bytes": 132345
   },
   {
    "id": "040y2004",
-   "version": "040y2004-74b59b9f",
+   "version": "040y2004-6d4d7941",
    "name": "Austria",
    "level": "ADM3",
    "clubs": 21,
@@ -23509,11 +23517,11 @@
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 130360
+   "bytes": 130118
   },
   {
    "id": "056y2004",
-   "version": "056y2004-a7adcaef",
+   "version": "056y2004-a53513dc",
    "name": "Belgium",
    "level": "ADM4",
    "clubs": 60,
@@ -23525,13 +23533,13 @@
     "FC Nieuwkerken",
     "K Bocholter VV"
    ],
-   "homeInSection": 53,
+   "homeInSection": 54,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 147772
+   "bytes": 148456
   },
   {
    "id": "068y2004",
@@ -23554,20 +23562,20 @@
   },
   {
    "id": "076y2004",
-   "version": "076y2004-dc7fc49b",
+   "version": "076y2004-0ad7bbab",
    "name": "Brazil",
    "level": "ADM2",
    "clubs": 100,
    "located": 100,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 88,
+   "homeInSection": 90,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 1.8
    },
-   "bytes": 247453
+   "bytes": 247384
   },
   {
    "id": "100y2004",
@@ -23588,7 +23596,7 @@
   },
   {
    "id": "112y2004",
-   "version": "112y2004-efc3f75b",
+   "version": "112y2004-bd0fe3fa",
    "name": "Belarus",
    "level": "ADM2",
    "clubs": 24,
@@ -23601,7 +23609,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 129516
+   "bytes": 129380
   },
   {
    "id": "152y2004",
@@ -23622,7 +23630,7 @@
   },
   {
    "id": "156y2004",
-   "version": "156y2004-7b073b60",
+   "version": "156y2004-824ee595",
    "name": "China",
    "level": "ADM2",
    "clubs": 32,
@@ -23641,9 +23649,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 1
+    "max": 0.8
    },
-   "bytes": 140346
+   "bytes": 140099
   },
   {
    "id": "170y2004",
@@ -23688,7 +23696,7 @@
   },
   {
    "id": "203y2004",
-   "version": "203y2004-7dfa432e",
+   "version": "203y2004-2e9281bc",
    "name": "Czechia",
    "level": "ADM3",
    "clubs": 22,
@@ -23701,11 +23709,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 128764
+   "bytes": 128725
   },
   {
    "id": "208y2004",
-   "version": "208y2004-a451ebfb",
+   "version": "208y2004-99584d83",
    "name": "Denmark",
    "level": "ADM2",
    "clubs": 34,
@@ -23718,10 +23726,10 @@
    "homeInSection": 27,
    "displacementKm": {
     "median": 0,
-    "p90": 0.1,
+    "p90": 0,
     "max": 1
    },
-   "bytes": 125024
+   "bytes": 121023
   },
   {
    "id": "218y2004",
@@ -23781,24 +23789,24 @@
   },
   {
    "id": "276y2004",
-   "version": "276y2004-8599f806",
+   "version": "276y2004-24010883",
    "name": "Germany",
    "level": "ADM3",
    "clubs": 100,
    "located": 100,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 94,
+   "homeInSection": 95,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 218411
+   "bytes": 218388
   },
   {
    "id": "300y2004",
-   "version": "300y2004-fa7d3246",
+   "version": "300y2004-10b21d08",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 40,
@@ -23814,13 +23822,13 @@
     "Pierikos",
     "Apollon Kryas Vrisis"
    ],
-   "homeInSection": 28,
+   "homeInSection": 30,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 146666
+   "bytes": 146612
   },
   {
    "id": "348y2004",
@@ -23846,7 +23854,7 @@
   },
   {
    "id": "360y2004",
-   "version": "360y2004-f0263f0f",
+   "version": "360y2004-41ce8e8c",
    "name": "Indonesia",
    "level": "ADM2",
    "clubs": 20,
@@ -23857,13 +23865,13 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.1
+    "max": 0
    },
-   "bytes": 145088
+   "bytes": 144978
   },
   {
    "id": "372y2004",
-   "version": "372y2004-4afd2b8c",
+   "version": "372y2004-60b0ebb3",
    "name": "Ireland",
    "level": "ADM2",
    "clubs": 24,
@@ -23878,7 +23886,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 132298
+   "bytes": 132181
   },
   {
    "id": "380y2004",
@@ -23922,7 +23930,7 @@
   },
   {
    "id": "410y2004",
-   "version": "410y2004-ab2d78a2",
+   "version": "410y2004-733859bf",
    "name": "South Korea",
    "level": "ADM2",
    "clubs": 12,
@@ -23938,7 +23946,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 118908
+   "bytes": 118985
   },
   {
    "id": "484y2004",
@@ -24036,24 +24044,24 @@
   },
   {
    "id": "616y2004",
-   "version": "616y2004-1f213039",
+   "version": "616y2004-3638f8bc",
    "name": "Poland",
    "level": "ADM2",
    "clubs": 46,
    "located": 46,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 41,
+   "homeInSection": 44,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 154756
+   "bytes": 154687
   },
   {
    "id": "620y2004",
-   "version": "620y2004-1ac4393d",
+   "version": "620y2004-4f314b41",
    "name": "Portugal",
    "level": "ADM2",
    "clubs": 60,
@@ -24065,13 +24073,13 @@
     "Grupo Desportivo Sourense",
     "Os Sandinenses G.D.R.C."
    ],
-   "homeInSection": 45,
+   "homeInSection": 46,
    "displacementKm": {
     "median": 0,
     "p90": 0.5,
     "max": 2.3
    },
-   "bytes": 123785
+   "bytes": 123850
   },
   {
    "id": "642y2004",
@@ -24111,7 +24119,7 @@
   },
   {
    "id": "688y2004",
-   "version": "688y2004-58e80a6c",
+   "version": "688y2004-152c30c0",
    "name": "Serbia",
    "level": "ADM2",
    "clubs": 40,
@@ -24125,17 +24133,17 @@
     "Buducnost Podgorica",
     "Mornar Bar"
    ],
-   "homeInSection": 28,
+   "homeInSection": 32,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.2
+    "max": 0
    },
-   "bytes": 145432
+   "bytes": 145328
   },
   {
    "id": "710y2004",
-   "version": "710y2004-6b39b7c7",
+   "version": "710y2004-4dcb2419",
    "name": "South Africa",
    "level": "ADM3",
    "clubs": 25,
@@ -24154,11 +24162,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 129271
+   "bytes": 129275
   },
   {
    "id": "724y2004",
-   "version": "724y2004-9689c083",
+   "version": "724y2004-04ff778f",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 65,
@@ -24168,13 +24176,13 @@
     "U.D. Atlética Gramanet",
     "C.E. Premiá"
    ],
-   "homeInSection": 59,
+   "homeInSection": 60,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 176223
+   "bytes": 176256
   },
   {
    "id": "752y2004",
@@ -24197,7 +24205,7 @@
   },
   {
    "id": "792y2004",
-   "version": "792y2004-954afd6f",
+   "version": "792y2004-81a1f393",
    "name": "Turkey",
    "level": "ADM2",
    "clubs": 100,
@@ -24220,17 +24228,17 @@
     "UMPAS Usakspor A.S.",
     "Sirnakspor"
    ],
-   "homeInSection": 77,
+   "homeInSection": 78,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 211457
+   "bytes": 211437
   },
   {
    "id": "804y2004",
-   "version": "804y2004-14a3aa0a",
+   "version": "804y2004-5d71269b",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 18,
@@ -24245,7 +24253,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 90578
+   "bytes": 90542
   },
   {
    "id": "807y2004",
@@ -24266,7 +24274,7 @@
   },
   {
    "id": "826y2004",
-   "version": "826y2004-b18e2c7d",
+   "version": "826y2004-8b897966",
    "name": "England",
    "level": "LAD 2019",
    "clubs": 100,
@@ -24279,11 +24287,11 @@
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 211269
+   "bytes": 211239
   },
   {
    "id": "840y2004",
-   "version": "840y2004-c7f436cc",
+   "version": "840y2004-7d6fef9e",
    "name": "United States",
    "level": "ADM2",
    "clubs": 18,
@@ -24298,24 +24306,24 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 119677
+   "bytes": 119574
   },
   {
    "id": "858y2004",
-   "version": "858y2004-5dc56de1",
+   "version": "858y2004-6725f6a2",
    "name": "Uruguay",
    "level": "ADM1",
    "clubs": 22,
    "located": 22,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 21,
+   "homeInSection": 22,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 100226
+   "bytes": 108002
   },
   {
    "id": "860y2004",
@@ -24338,20 +24346,20 @@
   },
   {
    "id": "862y2004",
-   "version": "862y2004-90ea3d42",
+   "version": "862y2004-0b0d503e",
    "name": "Venezuela",
    "level": "ADM1",
    "clubs": 10,
    "located": 10,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 9,
+   "homeInSection": 10,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.4
+    "max": 0
    },
-   "bytes": 109471
+   "bytes": 109436
   },
   {
    "id": "NIRy2004",
@@ -24450,24 +24458,24 @@
   },
   {
    "id": "032y2003",
-   "version": "032y2003-eda80a53",
+   "version": "032y2003-f2bc903c",
    "name": "Argentina",
    "level": "ADM2",
    "clubs": 53,
    "located": 53,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 49,
+   "homeInSection": 50,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 160318
+   "bytes": 160174
   },
   {
    "id": "036y2003",
-   "version": "036y2003-92dd837d",
+   "version": "036y2003-f1e42c08",
    "name": "Australia",
    "level": "ADM2",
    "clubs": 30,
@@ -24479,17 +24487,17 @@
     "Cockburn City",
     "Swan IC"
    ],
-   "homeInSection": 22,
+   "homeInSection": 24,
    "displacementKm": {
     "median": 0,
-    "p90": 0.1,
-    "max": 0.2
+    "p90": 0,
+    "max": 0.1
    },
-   "bytes": 130960
+   "bytes": 130815
   },
   {
    "id": "040y2003",
-   "version": "040y2003-44a61c92",
+   "version": "040y2003-196903f6",
    "name": "Austria",
    "level": "ADM3",
    "clubs": 22,
@@ -24502,11 +24510,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 129885
+   "bytes": 129707
   },
   {
    "id": "056y2003",
-   "version": "056y2003-a87b19f3",
+   "version": "056y2003-42254bdd",
    "name": "Belgium",
    "level": "ADM4",
    "clubs": 60,
@@ -24516,13 +24524,13 @@
     "FC Nieuwkerken",
     "K Bocholter VV"
    ],
-   "homeInSection": 55,
+   "homeInSection": 56,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 143579
+   "bytes": 143952
   },
   {
    "id": "068y2003",
@@ -24545,20 +24553,20 @@
   },
   {
    "id": "076y2003",
-   "version": "076y2003-b30e7d07",
+   "version": "076y2003-60221f3c",
    "name": "Brazil",
    "level": "ADM2",
    "clubs": 100,
    "located": 100,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 87,
+   "homeInSection": 91,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.2
+    "max": 1.8
    },
-   "bytes": 245818
+   "bytes": 245853
   },
   {
    "id": "100y2003",
@@ -24579,7 +24587,7 @@
   },
   {
    "id": "112y2003",
-   "version": "112y2003-aceb329d",
+   "version": "112y2003-fc53c906",
    "name": "Belarus",
    "level": "ADM2",
    "clubs": 24,
@@ -24592,7 +24600,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 127975
+   "bytes": 127831
   },
   {
    "id": "152y2003",
@@ -24613,7 +24621,7 @@
   },
   {
    "id": "156y2003",
-   "version": "156y2003-858be896",
+   "version": "156y2003-571a68d2",
    "name": "China",
    "level": "ADM2",
    "clubs": 32,
@@ -24628,13 +24636,13 @@
     "Hebei Shiyue",
     "Guangdong Xiangxue"
    ],
-   "homeInSection": 22,
+   "homeInSection": 23,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 0.8
    },
-   "bytes": 138747
+   "bytes": 138841
   },
   {
    "id": "170y2003",
@@ -24679,7 +24687,7 @@
   },
   {
    "id": "203y2003",
-   "version": "203y2003-e8bc7409",
+   "version": "203y2003-1889159b",
    "name": "Czechia",
    "level": "ADM3",
    "clubs": 23,
@@ -24692,11 +24700,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 128647
+   "bytes": 128484
   },
   {
    "id": "208y2003",
-   "version": "208y2003-2d27c123",
+   "version": "208y2003-c9f831cb",
    "name": "Denmark",
    "level": "ADM2",
    "clubs": 34,
@@ -24709,10 +24717,10 @@
    "homeInSection": 27,
    "displacementKm": {
     "median": 0,
-    "p90": 0.1,
+    "p90": 0,
     "max": 1
    },
-   "bytes": 123503
+   "bytes": 119505
   },
   {
    "id": "218y2003",
@@ -24772,24 +24780,24 @@
   },
   {
    "id": "276y2003",
-   "version": "276y2003-618bb1ae",
+   "version": "276y2003-f9a444f9",
    "name": "Germany",
    "level": "ADM3",
    "clubs": 100,
    "located": 100,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 93,
+   "homeInSection": 94,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 217128
+   "bytes": 217110
   },
   {
    "id": "300y2003",
-   "version": "300y2003-c1c7eead",
+   "version": "300y2003-66972325",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 40,
@@ -24805,13 +24813,13 @@
     "Pierikos",
     "Apollon Kryas Vrisis"
    ],
-   "homeInSection": 28,
+   "homeInSection": 30,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 145119
+   "bytes": 145065
   },
   {
    "id": "348y2003",
@@ -24838,7 +24846,7 @@
   },
   {
    "id": "360y2003",
-   "version": "360y2003-069128d1",
+   "version": "360y2003-84517161",
    "name": "Indonesia",
    "level": "ADM2",
    "clubs": 20,
@@ -24849,13 +24857,13 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.1
+    "max": 0
    },
-   "bytes": 143555
+   "bytes": 143445
   },
   {
    "id": "372y2003",
-   "version": "372y2003-3030a9e8",
+   "version": "372y2003-5a1ba520",
    "name": "Ireland",
    "level": "ADM2",
    "clubs": 24,
@@ -24870,7 +24878,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 130797
+   "bytes": 130689
   },
   {
    "id": "380y2003",
@@ -24914,7 +24922,7 @@
   },
   {
    "id": "410y2003",
-   "version": "410y2003-d0c27f7f",
+   "version": "410y2003-c0d17f00",
    "name": "South Korea",
    "level": "ADM2",
    "clubs": 12,
@@ -24930,7 +24938,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 117496
+   "bytes": 117505
   },
   {
    "id": "484y2003",
@@ -25028,24 +25036,24 @@
   },
   {
    "id": "616y2003",
-   "version": "616y2003-88b38557",
+   "version": "616y2003-0b22ec54",
    "name": "Poland",
    "level": "ADM2",
    "clubs": 46,
    "located": 46,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 41,
+   "homeInSection": 44,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 153203
+   "bytes": 153138
   },
   {
    "id": "620y2003",
-   "version": "620y2003-616f29b0",
+   "version": "620y2003-ddf22d99",
    "name": "Portugal",
    "level": "ADM2",
    "clubs": 60,
@@ -25057,13 +25065,13 @@
     "Grupo Desportivo Sourense",
     "Os Sandinenses G.D.R.C."
    ],
-   "homeInSection": 45,
+   "homeInSection": 46,
    "displacementKm": {
     "median": 0,
     "p90": 0.5,
     "max": 2.3
    },
-   "bytes": 122142
+   "bytes": 122200
   },
   {
    "id": "642y2003",
@@ -25084,7 +25092,7 @@
   },
   {
    "id": "643y2003",
-   "version": "643y2003-d28a4bde",
+   "version": "643y2003-304bf428",
    "name": "Russia",
    "level": "ADM2",
    "clubs": 32,
@@ -25097,11 +25105,11 @@
     "p90": 0,
     "max": 0.8
    },
-   "bytes": 138457
+   "bytes": 138431
   },
   {
    "id": "688y2003",
-   "version": "688y2003-21dee124",
+   "version": "688y2003-9d1704f2",
    "name": "Serbia",
    "level": "ADM2",
    "clubs": 40,
@@ -25115,17 +25123,17 @@
     "Buducnost Podgorica",
     "Mornar Bar"
    ],
-   "homeInSection": 28,
+   "homeInSection": 32,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.2
+    "max": 0
    },
-   "bytes": 144336
+   "bytes": 143807
   },
   {
    "id": "710y2003",
-   "version": "710y2003-f68b962b",
+   "version": "710y2003-76d21016",
    "name": "South Africa",
    "level": "ADM3",
    "clubs": 24,
@@ -25143,11 +25151,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 126746
+   "bytes": 126750
   },
   {
    "id": "724y2003",
-   "version": "724y2003-f52a6ff4",
+   "version": "724y2003-21cb4c16",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 65,
@@ -25157,13 +25165,13 @@
     "U.D. Atlética Gramanet",
     "C.E. Premiá"
    ],
-   "homeInSection": 59,
+   "homeInSection": 60,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 174616
+   "bytes": 174649
   },
   {
    "id": "752y2003",
@@ -25186,7 +25194,7 @@
   },
   {
    "id": "792y2003",
-   "version": "792y2003-9d2b71d2",
+   "version": "792y2003-bebe8c50",
    "name": "Turkey",
    "level": "ADM2",
    "clubs": 100,
@@ -25209,17 +25217,17 @@
     "Sapancaspor",
     "Sirnakspor"
    ],
-   "homeInSection": 77,
+   "homeInSection": 78,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 209735
+   "bytes": 209715
   },
   {
    "id": "804y2003",
-   "version": "804y2003-e6099069",
+   "version": "804y2003-63a3d8a0",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 19,
@@ -25234,7 +25242,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 88826
+   "bytes": 88790
   },
   {
    "id": "807y2003",
@@ -25255,7 +25263,7 @@
   },
   {
    "id": "826y2003",
-   "version": "826y2003-894323cd",
+   "version": "826y2003-3a8e4f8d",
    "name": "England",
    "level": "LAD 2019",
    "clubs": 100,
@@ -25268,11 +25276,11 @@
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 209428
+   "bytes": 209398
   },
   {
    "id": "840y2003",
-   "version": "840y2003-fc931d5e",
+   "version": "840y2003-521f0e80",
    "name": "United States",
    "level": "ADM2",
    "clubs": 19,
@@ -25287,24 +25295,24 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 119153
+   "bytes": 119075
   },
   {
    "id": "858y2003",
-   "version": "858y2003-77f93a3c",
+   "version": "858y2003-13bd3ca6",
    "name": "Uruguay",
    "level": "ADM1",
    "clubs": 22,
    "located": 22,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 21,
+   "homeInSection": 22,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 98701
+   "bytes": 106477
   },
   {
    "id": "860y2003",
@@ -25327,20 +25335,20 @@
   },
   {
    "id": "862y2003",
-   "version": "862y2003-2dad7009",
+   "version": "862y2003-ca566d75",
    "name": "Venezuela",
    "level": "ADM1",
    "clubs": 10,
    "located": 10,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 9,
+   "homeInSection": 10,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.4
+    "max": 0
    },
-   "bytes": 107938
+   "bytes": 107903
   },
   {
    "id": "NIRy2003",
@@ -25420,7 +25428,7 @@
   },
   {
    "id": "032y2002",
-   "version": "032y2002-633ac1c8",
+   "version": "032y2002-be42f102",
    "name": "Argentina",
    "level": "ADM2",
    "clubs": 52,
@@ -25431,13 +25439,13 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.1
+    "max": 0
    },
-   "bytes": 159785
+   "bytes": 159526
   },
   {
    "id": "036y2002",
-   "version": "036y2002-04dcc5eb",
+   "version": "036y2002-1a94207d",
    "name": "Australia",
    "level": "ADM2",
    "clubs": 31,
@@ -25449,17 +25457,17 @@
     "Cockburn City",
     "Swan IC"
    ],
-   "homeInSection": 22,
+   "homeInSection": 25,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.2
+    "max": 0
    },
-   "bytes": 131544
+   "bytes": 131527
   },
   {
    "id": "040y2002",
-   "version": "040y2002-a457616d",
+   "version": "040y2002-5edde06a",
    "name": "Austria",
    "level": "ADM3",
    "clubs": 20,
@@ -25472,11 +25480,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 128081
+   "bytes": 127541
   },
   {
    "id": "056y2002",
-   "version": "056y2002-4fba65eb",
+   "version": "056y2002-2e1f60d3",
    "name": "Belgium",
    "level": "ADM4",
    "clubs": 60,
@@ -25487,13 +25495,13 @@
     "R Francs Borains",
     "K Bocholter VV"
    ],
-   "homeInSection": 55,
+   "homeInSection": 56,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 145193
+   "bytes": 145067
   },
   {
    "id": "068y2002",
@@ -25516,20 +25524,20 @@
   },
   {
    "id": "076y2002",
-   "version": "076y2002-9e66b87e",
+   "version": "076y2002-e2035c61",
    "name": "Brazil",
    "level": "ADM2",
    "clubs": 100,
    "located": 100,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 88,
+   "homeInSection": 90,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 0.2
    },
-   "bytes": 245804
+   "bytes": 245768
   },
   {
    "id": "152y2002",
@@ -25550,7 +25558,7 @@
   },
   {
    "id": "156y2002",
-   "version": "156y2002-f1d8edfc",
+   "version": "156y2002-ce96cd17",
    "name": "China",
    "level": "ADM2",
    "clubs": 29,
@@ -25563,17 +25571,17 @@
     "Chinese Army",
     "Hebei Shiyue"
    ],
-   "homeInSection": 21,
+   "homeInSection": 23,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.6
+    "max": 1
    },
-   "bytes": 132408
+   "bytes": 132392
   },
   {
    "id": "170y2002",
-   "version": "170y2002-1f58b30a",
+   "version": "170y2002-216465ed",
    "name": "Colombia",
    "level": "ADM2",
    "clubs": 32,
@@ -25591,7 +25599,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 142538
+   "bytes": 142699
   },
   {
    "id": "191y2002",
@@ -25615,7 +25623,7 @@
   },
   {
    "id": "203y2002",
-   "version": "203y2002-2aa44695",
+   "version": "203y2002-396c206f",
    "name": "Czechia",
    "level": "ADM3",
    "clubs": 24,
@@ -25628,11 +25636,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 129596
+   "bytes": 129575
   },
   {
    "id": "208y2002",
-   "version": "208y2002-679f8805",
+   "version": "208y2002-bd2cce5e",
    "name": "Denmark",
    "level": "ADM2",
    "clubs": 33,
@@ -25641,13 +25649,13 @@
    "placed": [
     "Football Club Nordjylland"
    ],
-   "homeInSection": 27,
+   "homeInSection": 28,
    "displacementKm": {
     "median": 0,
-    "p90": 0.1,
+    "p90": 0,
     "max": 0.2
    },
-   "bytes": 127592
+   "bytes": 119902
   },
   {
    "id": "246y2002",
@@ -25688,24 +25696,24 @@
   },
   {
    "id": "276y2002",
-   "version": "276y2002-8a0432d2",
+   "version": "276y2002-8b2b0664",
    "name": "Germany",
    "level": "ADM3",
    "clubs": 98,
    "located": 98,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 92,
+   "homeInSection": 93,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 213846
+   "bytes": 213780
   },
   {
    "id": "300y2002",
-   "version": "300y2002-b57067db",
+   "version": "300y2002-73a29536",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 40,
@@ -25722,13 +25730,13 @@
     "Pierikos",
     "Panaitolikos"
    ],
-   "homeInSection": 28,
+   "homeInSection": 29,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.5
    },
-   "bytes": 145325
+   "bytes": 145328
   },
   {
    "id": "348y2002",
@@ -25754,7 +25762,7 @@
   },
   {
    "id": "372y2002",
-   "version": "372y2002-9c73f0e9",
+   "version": "372y2002-0e19959d",
    "name": "Ireland",
    "level": "ADM2",
    "clubs": 21,
@@ -25763,13 +25771,13 @@
    "placed": [
     "Saint James's Gate"
    ],
-   "homeInSection": 19,
+   "homeInSection": 20,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 127158
+   "bytes": 127052
   },
   {
    "id": "380y2002",
@@ -25792,24 +25800,24 @@
   },
   {
    "id": "392y2002",
-   "version": "392y2002-df37a2b0",
+   "version": "392y2002-dfaa49f9",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 28,
    "located": 28,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 25,
+   "homeInSection": 26,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.3
    },
-   "bytes": 130061
+   "bytes": 129984
   },
   {
    "id": "410y2002",
-   "version": "410y2002-37c25b0b",
+   "version": "410y2002-f42c1528",
    "name": "South Korea",
    "level": "ADM2",
    "clubs": 11,
@@ -25824,7 +25832,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 116191
+   "bytes": 116256
   },
   {
    "id": "484y2002",
@@ -25920,24 +25928,24 @@
   },
   {
    "id": "616y2002",
-   "version": "616y2002-336b4d7b",
+   "version": "616y2002-3e7aa545",
    "name": "Poland",
    "level": "ADM2",
    "clubs": 45,
    "located": 45,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 41,
+   "homeInSection": 44,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 151475
+   "bytes": 151487
   },
   {
    "id": "620y2002",
-   "version": "620y2002-a1d50720",
+   "version": "620y2002-e36c7b7c",
    "name": "Portugal",
    "level": "ADM2",
    "clubs": 60,
@@ -25958,28 +25966,28 @@
     "p90": 0.5,
     "max": 2.3
    },
-   "bytes": 122773
+   "bytes": 122826
   },
   {
    "id": "643y2002",
-   "version": "643y2002-ae5ce3db",
+   "version": "643y2002-c1f12fed",
    "name": "Russia",
    "level": "ADM2",
    "clubs": 30,
    "located": 30,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 27,
+   "homeInSection": 28,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.8
    },
-   "bytes": 135962
+   "bytes": 135885
   },
   {
    "id": "688y2002",
-   "version": "688y2002-147944a0",
+   "version": "688y2002-95850755",
    "name": "Serbia",
    "level": "ADM2",
    "clubs": 40,
@@ -25994,17 +26002,17 @@
     "Bokelj Kotor",
     "Mornar Bar"
    ],
-   "homeInSection": 27,
+   "homeInSection": 30,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.2
+    "max": 0
    },
-   "bytes": 143972
+   "bytes": 143772
   },
   {
    "id": "710y2002",
-   "version": "710y2002-cce2f944",
+   "version": "710y2002-995da708",
    "name": "South Africa",
    "level": "ADM3",
    "clubs": 19,
@@ -26019,11 +26027,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 121029
+   "bytes": 121033
   },
   {
    "id": "724y2002",
-   "version": "724y2002-380993e5",
+   "version": "724y2002-a4d1325b",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 70,
@@ -26033,13 +26041,13 @@
     "U.D. Atlética Gramanet",
     "C.E. Premiá"
    ],
-   "homeInSection": 63,
+   "homeInSection": 65,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.1
+    "max": 0
    },
-   "bytes": 180611
+   "bytes": 180478
   },
   {
    "id": "752y2002",
@@ -26062,7 +26070,7 @@
   },
   {
    "id": "792y2002",
-   "version": "792y2002-1672be3a",
+   "version": "792y2002-92d80aff",
    "name": "Turkey",
    "level": "ADM2",
    "clubs": 100,
@@ -26093,11 +26101,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 210396
+   "bytes": 210364
   },
   {
    "id": "804y2002",
-   "version": "804y2002-c9a19165",
+   "version": "804y2002-0310efa1",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 11,
@@ -26110,11 +26118,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 79806
+   "bytes": 79770
   },
   {
    "id": "826y2002",
-   "version": "826y2002-d9ca23f2",
+   "version": "826y2002-2b6b0499",
    "name": "England",
    "level": "LAD 2019",
    "clubs": 100,
@@ -26127,11 +26135,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 209600
+   "bytes": 209570
   },
   {
    "id": "840y2002",
-   "version": "840y2002-31abaa29",
+   "version": "840y2002-40892921",
    "name": "United States",
    "level": "ADM2",
    "clubs": 12,
@@ -26146,24 +26154,24 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 110968
+   "bytes": 110839
   },
   {
    "id": "858y2002",
-   "version": "858y2002-a658f0c5",
+   "version": "858y2002-61f869a2",
    "name": "Uruguay",
    "level": "ADM1",
    "clubs": 22,
    "located": 22,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 21,
+   "homeInSection": 22,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 98686
+   "bytes": 105514
   },
   {
    "id": "NIRy2002",
@@ -26223,7 +26231,7 @@
   },
   {
    "id": "032y2001",
-   "version": "032y2001-210cce46",
+   "version": "032y2001-80f00654",
    "name": "Argentina",
    "level": "ADM2",
    "clubs": 48,
@@ -26236,7 +26244,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 154959
+   "bytes": 154666
   },
   {
    "id": "036y2001",
@@ -26259,7 +26267,7 @@
   },
   {
    "id": "056y2001",
-   "version": "056y2001-c817321b",
+   "version": "056y2001-8a06d930",
    "name": "Belgium",
    "level": "ADM4",
    "clubs": 60,
@@ -26269,17 +26277,17 @@
     "R Francs Borains",
     "RRC Tournaisien"
    ],
-   "homeInSection": 56,
+   "homeInSection": 57,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 146224
+   "bytes": 146054
   },
   {
    "id": "076y2001",
-   "version": "076y2001-971457af",
+   "version": "076y2001-1af0dfd2",
    "name": "Brazil",
    "level": "ADM2",
    "clubs": 100,
@@ -26288,17 +26296,17 @@
    "placed": [
     "Atlético Clube Goianense"
    ],
-   "homeInSection": 90,
+   "homeInSection": 93,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.9
    },
-   "bytes": 241981
+   "bytes": 241842
   },
   {
    "id": "156y2001",
-   "version": "156y2001-64983f7c",
+   "version": "156y2001-f47c71bb",
    "name": "China",
    "level": "ADM2",
    "clubs": 17,
@@ -26309,13 +26317,13 @@
     "Sichuan Quanxing",
     "Chinese Army"
    ],
-   "homeInSection": 14,
+   "homeInSection": 13,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 0.7
    },
-   "bytes": 119903
+   "bytes": 119853
   },
   {
    "id": "203y2001",
@@ -26336,7 +26344,7 @@
   },
   {
    "id": "208y2001",
-   "version": "208y2001-d1bbf800",
+   "version": "208y2001-6c9b480b",
    "name": "Denmark",
    "level": "ADM2",
    "clubs": 14,
@@ -26349,7 +26357,7 @@
     "p90": 0,
     "max": 1
    },
-   "bytes": 98016
+   "bytes": 97984
   },
   {
    "id": "246y2001",
@@ -26391,24 +26399,24 @@
   },
   {
    "id": "276y2001",
-   "version": "276y2001-db98cab0",
+   "version": "276y2001-fb4c6e04",
    "name": "Germany",
    "level": "ADM3",
    "clubs": 96,
    "located": 96,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 89,
+   "homeInSection": 90,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 213928
+   "bytes": 213880
   },
   {
    "id": "300y2001",
-   "version": "300y2001-ba6958db",
+   "version": "300y2001-3ae3e2e6",
    "name": "Greece",
    "level": "ADM3",
    "clubs": 38,
@@ -26424,13 +26432,13 @@
     "Anagenisi Karditsas",
     "Pierikos"
    ],
-   "homeInSection": 27,
+   "homeInSection": 28,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.5
    },
-   "bytes": 143781
+   "bytes": 143754
   },
   {
    "id": "348y2001",
@@ -26478,7 +26486,7 @@
   },
   {
    "id": "380y2001",
-   "version": "380y2001-6ef1ffee",
+   "version": "380y2001-976cacd2",
    "name": "Italy",
    "level": "ADM4",
    "clubs": 74,
@@ -26487,30 +26495,30 @@
    "placed": [
     "Lucchese-Libertas"
    ],
-   "homeInSection": 67,
+   "homeInSection": 68,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 175488
+   "bytes": 175504
   },
   {
    "id": "392y2001",
-   "version": "392y2001-02deb46b",
+   "version": "392y2001-4ec8c613",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 25,
    "located": 25,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 23,
+   "homeInSection": 24,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 127457
+   "bytes": 127571
   },
   {
    "id": "528y2001",
@@ -26552,24 +26560,24 @@
   },
   {
    "id": "616y2001",
-   "version": "616y2001-458e2626",
+   "version": "616y2001-c3f3e54f",
    "name": "Poland",
    "level": "ADM2",
    "clubs": 40,
    "located": 40,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 38,
+   "homeInSection": 39,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 146632
+   "bytes": 146616
   },
   {
    "id": "620y2001",
-   "version": "620y2001-ebe0c550",
+   "version": "620y2001-bdd450ef",
    "name": "Portugal",
    "level": "ADM2",
    "clubs": 46,
@@ -26582,13 +26590,13 @@
     "Grupo Desportivo Recreio Bidoeirense",
     "Universidade Católica Portuguesa"
    ],
-   "homeInSection": 32,
+   "homeInSection": 31,
    "displacementKm": {
     "median": 0,
     "p90": 0.5,
     "max": 2.3
    },
-   "bytes": 104741
+   "bytes": 105068
   },
   {
    "id": "642y2001",
@@ -26609,7 +26617,7 @@
   },
   {
    "id": "643y2001",
-   "version": "643y2001-d8a7fd8b",
+   "version": "643y2001-bc38dbe4",
    "name": "Russia",
    "level": "ADM2",
    "clubs": 31,
@@ -26620,9 +26628,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 2.1
+    "max": 0.8
    },
-   "bytes": 137349
+   "bytes": 137434
   },
   {
    "id": "688y2001",
@@ -26648,7 +26656,7 @@
   },
   {
    "id": "710y2001",
-   "version": "710y2001-ca124df4",
+   "version": "710y2001-53e404b2",
    "name": "South Africa",
    "level": "ADM3",
    "clubs": 16,
@@ -26663,11 +26671,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 118615
+   "bytes": 118619
   },
   {
    "id": "724y2001",
-   "version": "724y2001-ef6f732d",
+   "version": "724y2001-e3022e65",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 67,
@@ -26677,13 +26685,13 @@
     "C.D. Hospitalet",
     "U.D. Atlética Gramanet"
    ],
-   "homeInSection": 63,
+   "homeInSection": 64,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 177255
+   "bytes": 177254
   },
   {
    "id": "752y2001",
@@ -26728,7 +26736,7 @@
   },
   {
    "id": "826y2001",
-   "version": "826y2001-e555b652",
+   "version": "826y2001-53259c32",
    "name": "England",
    "level": "LAD 2019",
    "clubs": 100,
@@ -26741,7 +26749,7 @@
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 209815
+   "bytes": 209785
   },
   {
    "id": "NIRy2001",
@@ -26798,7 +26806,7 @@
   },
   {
    "id": "056y2000",
-   "version": "056y2000-88c6a281",
+   "version": "056y2000-24a964a5",
    "name": "Belgium",
    "level": "ADM4",
    "clubs": 43,
@@ -26808,13 +26816,13 @@
     "KSV Roeselaere",
     "RRC Tournaisien"
    ],
-   "homeInSection": 39,
+   "homeInSection": 40,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 127137
+   "bytes": 127984
   },
   {
    "id": "076y2000",
@@ -26835,7 +26843,7 @@
   },
   {
    "id": "208y2000",
-   "version": "208y2000-663f0c9e",
+   "version": "208y2000-f4ba5bfa",
    "name": "Denmark",
    "level": "ADM2",
    "clubs": 14,
@@ -26848,7 +26856,7 @@
     "p90": 0,
     "max": 1
    },
-   "bytes": 97825
+   "bytes": 97793
   },
   {
    "id": "250y2000",
@@ -26869,20 +26877,20 @@
   },
   {
    "id": "276y2000",
-   "version": "276y2000-5194e9f0",
+   "version": "276y2000-d9e7b7ee",
    "name": "Germany",
    "level": "ADM3",
    "clubs": 97,
    "located": 97,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 89,
+   "homeInSection": 90,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 215022
+   "bytes": 214992
   },
   {
    "id": "380y2000",
@@ -26905,7 +26913,7 @@
   },
   {
    "id": "392y2000",
-   "version": "392y2000-fd3a3b23",
+   "version": "392y2000-86653b44",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 23,
@@ -26920,7 +26928,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 124980
+   "bytes": 124911
   },
   {
    "id": "528y2000",
@@ -26963,7 +26971,7 @@
   },
   {
    "id": "620y2000",
-   "version": "620y2000-2afa3c05",
+   "version": "620y2000-32e93f35",
    "name": "Portugal",
    "level": "ADM2",
    "clubs": 30,
@@ -26978,7 +26986,7 @@
     "p90": 0.8,
     "max": 2.3
    },
-   "bytes": 85241
+   "bytes": 85336
   },
   {
    "id": "642y2000",
@@ -26999,7 +27007,7 @@
   },
   {
    "id": "724y2000",
-   "version": "724y2000-cf4849ff",
+   "version": "724y2000-4f368615",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 65,
@@ -27015,7 +27023,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 174322
+   "bytes": 174295
   },
   {
    "id": "752y2000",
@@ -27038,7 +27046,7 @@
   },
   {
    "id": "826y2000",
-   "version": "826y2000-1d02b584",
+   "version": "826y2000-382edf0e",
    "name": "England",
    "level": "LAD 2019",
    "clubs": 100,
@@ -27051,11 +27059,11 @@
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 209736
+   "bytes": 209706
   },
   {
    "id": "840y2000",
-   "version": "840y2000-6bb16ba0",
+   "version": "840y2000-ce49a25c",
    "name": "United States",
    "level": "ADM2",
    "clubs": 10,
@@ -27068,7 +27076,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 109660
+   "bytes": 109549
   },
   {
    "id": "SCOy2000",
@@ -27108,20 +27116,20 @@
   },
   {
    "id": "056y1999",
-   "version": "056y1999-65842597",
+   "version": "056y1999-ed705740",
    "name": "Belgium",
    "level": "ADM4",
    "clubs": 20,
    "located": 20,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 19,
+   "homeInSection": 20,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 100003
+   "bytes": 100237
   },
   {
    "id": "076y1999",
@@ -27195,7 +27203,7 @@
   },
   {
    "id": "392y1999",
-   "version": "392y1999-c9a8f5e0",
+   "version": "392y1999-b1b34829",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 16,
@@ -27208,7 +27216,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 116628
+   "bytes": 116662
   },
   {
    "id": "528y1999",
@@ -27229,7 +27237,7 @@
   },
   {
    "id": "620y1999",
-   "version": "620y1999-2a12d12f",
+   "version": "620y1999-e00a9ce8",
    "name": "Portugal",
    "level": "ADM2",
    "clubs": 25,
@@ -27238,13 +27246,13 @@
    "placed": [
     "Sporting Clube Campomaiorense"
    ],
-   "homeInSection": 18,
+   "homeInSection": 19,
    "displacementKm": {
     "median": 0,
     "p90": 0.8,
     "max": 2.3
    },
-   "bytes": 77831
+   "bytes": 77737
   },
   {
    "id": "724y1999",
@@ -27285,7 +27293,7 @@
   },
   {
    "id": "826y1999",
-   "version": "826y1999-1883e737",
+   "version": "826y1999-331d9ce2",
    "name": "England",
    "level": "LAD 2019",
    "clubs": 100,
@@ -27298,11 +27306,11 @@
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 209016
+   "bytes": 208986
   },
   {
    "id": "840y1999",
-   "version": "840y1999-13ff55d2",
+   "version": "840y1999-7e8cd64c",
    "name": "United States",
    "level": "ADM2",
    "clubs": 10,
@@ -27315,7 +27323,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 108825
+   "bytes": 108739
   },
   {
    "id": "SCOy1999",
@@ -27356,37 +27364,37 @@
   },
   {
    "id": "208y1998",
-   "version": "208y1998-e3b956e1",
+   "version": "208y1998-c18d076e",
    "name": "Denmark",
    "level": "ADM2",
    "clubs": 40,
    "located": 40,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 35,
+   "homeInSection": 36,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 1
    },
-   "bytes": 118197
+   "bytes": 117415
   },
   {
    "id": "250y1998",
-   "version": "250y1998-f2e638b2",
+   "version": "250y1998-e94e126e",
    "name": "France",
    "level": "ADM3",
    "clubs": 44,
    "located": 44,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 40,
+   "homeInSection": 41,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.7
    },
-   "bytes": 146073
+   "bytes": 146068
   },
   {
    "id": "276y1998",
@@ -27407,7 +27415,7 @@
   },
   {
    "id": "380y1998",
-   "version": "380y1998-b9d5d226",
+   "version": "380y1998-0a3981ad",
    "name": "Italy",
    "level": "ADM4",
    "clubs": 53,
@@ -27420,7 +27428,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 147139
+   "bytes": 147121
   },
   {
    "id": "528y1998",
@@ -27441,7 +27449,7 @@
   },
   {
    "id": "578y1998",
-   "version": "578y1998-858cf4d1",
+   "version": "578y1998-7dba695f",
    "name": "Norway",
    "level": "ADM2",
    "clubs": 40,
@@ -27456,7 +27464,7 @@
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 139732
+   "bytes": 139718
   },
   {
    "id": "620y1998",
@@ -27513,7 +27521,7 @@
   },
   {
    "id": "826y1998",
-   "version": "826y1998-dddbc920",
+   "version": "826y1998-ed0fafda",
    "name": "England",
    "level": "LAD 2019",
    "clubs": 68,
@@ -27526,7 +27534,7 @@
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 166726
+   "bytes": 166696
   },
   {
    "id": "008y1997",
@@ -27689,20 +27697,20 @@
   },
   {
    "id": "112y1997",
-   "version": "112y1997-73b4d04d",
+   "version": "112y1997-1c3e5e1a",
    "name": "Belarus",
    "level": "ADM2",
    "clubs": 18,
    "located": 18,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 16,
+   "homeInSection": 17,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 116688
+   "bytes": 116654
   },
   {
    "id": "152y1997",
@@ -27768,7 +27776,7 @@
   },
   {
    "id": "191y1997",
-   "version": "191y1997-4181c2bc",
+   "version": "191y1997-25671a2d",
    "name": "Croatia",
    "level": "ADM2",
    "clubs": 12,
@@ -27781,7 +27789,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 112500
+   "bytes": 112431
   },
   {
    "id": "196y1997",
@@ -28021,7 +28029,7 @@
   },
   {
    "id": "376y1997",
-   "version": "376y1997-8ef3e98a",
+   "version": "376y1997-ce366130",
    "name": "Israel",
    "level": "ADM2",
    "clubs": 17,
@@ -28034,7 +28042,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 57024
+   "bytes": 57000
   },
   {
    "id": "380y1997",
@@ -28074,7 +28082,7 @@
   },
   {
    "id": "428y1997",
-   "version": "428y1997-bc562219",
+   "version": "428y1997-49d01c36",
    "name": "Latvia",
    "level": "ADM2",
    "clubs": 10,
@@ -28089,7 +28097,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 108947
+   "bytes": 108919
   },
   {
    "id": "440y1997",
@@ -28110,7 +28118,7 @@
   },
   {
    "id": "442y1997",
-   "version": "442y1997-2ef9cd96",
+   "version": "442y1997-e8609ce7",
    "name": "Luxembourg",
    "level": "ADM2",
    "clubs": 16,
@@ -28123,7 +28131,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 64446
+   "bytes": 64412
   },
   {
    "id": "484y1997",
@@ -28251,7 +28259,7 @@
   },
   {
    "id": "620y1997",
-   "version": "620y1997-7572120f",
+   "version": "620y1997-79354f29",
    "name": "Portugal",
    "level": "ADM2",
    "clubs": 26,
@@ -28263,14 +28271,14 @@
    "homeInSection": 21,
    "displacementKm": {
     "median": 0,
-    "p90": 0,
+    "p90": 0.1,
     "max": 1.1
    },
-   "bytes": 67059
+   "bytes": 67171
   },
   {
    "id": "642y1997",
-   "version": "642y1997-87348dc8",
+   "version": "642y1997-9b14da30",
    "name": "Romania",
    "level": "ADM2",
    "clubs": 22,
@@ -28283,7 +28291,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 122266
+   "bytes": 122084
   },
   {
    "id": "643y1997",
@@ -28323,20 +28331,20 @@
   },
   {
    "id": "703y1997",
-   "version": "703y1997-3d52843f",
+   "version": "703y1997-4214e649",
    "name": "Slovakia",
    "level": "ADM3",
    "clubs": 12,
    "located": 12,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 11,
+   "homeInSection": 10,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 112078
+   "bytes": 111785
   },
   {
    "id": "705y1997",
@@ -28487,7 +28495,7 @@
   },
   {
    "id": "826y1997",
-   "version": "826y1997-95bf3517",
+   "version": "826y1997-b08a25cb",
    "name": "England",
    "level": "LAD 2019",
    "clubs": 90,
@@ -28500,11 +28508,11 @@
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 176617
+   "bytes": 176587
   },
   {
    "id": "840y1997",
-   "version": "840y1997-f692bde0",
+   "version": "840y1997-1619227b",
    "name": "United States",
    "level": "ADM2",
    "clubs": 15,
@@ -28515,9 +28523,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.6
+    "max": 0
    },
-   "bytes": 110905
+   "bytes": 110937
   },
   {
    "id": "858y1997",
@@ -28541,7 +28549,7 @@
   },
   {
    "id": "862y1997",
-   "version": "862y1997-193a427e",
+   "version": "862y1997-3c0024a7",
    "name": "Venezuela",
    "level": "ADM1",
    "clubs": 22,
@@ -28557,9 +28565,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 1.7
+    "max": 0
    },
-   "bytes": 115020
+   "bytes": 114739
   },
   {
    "id": "NIRy1997",
@@ -28775,20 +28783,20 @@
   },
   {
    "id": "112y1996",
-   "version": "112y1996-56239a1a",
+   "version": "112y1996-b627040f",
    "name": "Belarus",
    "level": "ADM2",
    "clubs": 18,
    "located": 18,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 16,
+   "homeInSection": 17,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 115979
+   "bytes": 115945
   },
   {
    "id": "152y1996",
@@ -28854,7 +28862,7 @@
   },
   {
    "id": "191y1996",
-   "version": "191y1996-c038073b",
+   "version": "191y1996-97d45213",
    "name": "Croatia",
    "level": "ADM2",
    "clubs": 18,
@@ -28867,7 +28875,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 116519
+   "bytes": 116439
   },
   {
    "id": "196y1996",
@@ -29107,7 +29115,7 @@
   },
   {
    "id": "376y1996",
-   "version": "376y1996-5a70d972",
+   "version": "376y1996-bbdd0aa5",
    "name": "Israel",
    "level": "ADM2",
    "clubs": 15,
@@ -29120,7 +29128,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 57468
+   "bytes": 57444
   },
   {
    "id": "380y1996",
@@ -29160,7 +29168,7 @@
   },
   {
    "id": "428y1996",
-   "version": "428y1996-7e09b823",
+   "version": "428y1996-66992c36",
    "name": "Latvia",
    "level": "ADM2",
    "clubs": 10,
@@ -29175,7 +29183,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 108242
+   "bytes": 108214
   },
   {
    "id": "440y1996",
@@ -29196,7 +29204,7 @@
   },
   {
    "id": "442y1996",
-   "version": "442y1996-aa81dbf2",
+   "version": "442y1996-628b8c4f",
    "name": "Luxembourg",
    "level": "ADM2",
    "clubs": 14,
@@ -29209,7 +29217,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 61152
+   "bytes": 61117
   },
   {
    "id": "484y1996",
@@ -29338,7 +29346,7 @@
   },
   {
    "id": "620y1996",
-   "version": "620y1996-503793fe",
+   "version": "620y1996-7373315e",
    "name": "Portugal",
    "level": "ADM2",
    "clubs": 25,
@@ -29350,14 +29358,14 @@
    "homeInSection": 20,
    "displacementKm": {
     "median": 0,
-    "p90": 0,
+    "p90": 0.1,
     "max": 1.1
    },
-   "bytes": 65713
+   "bytes": 65722
   },
   {
    "id": "642y1996",
-   "version": "642y1996-66de47f7",
+   "version": "642y1996-ba850e67",
    "name": "Romania",
    "level": "ADM2",
    "clubs": 20,
@@ -29370,7 +29378,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 119697
+   "bytes": 119343
   },
   {
    "id": "643y1996",
@@ -29413,20 +29421,20 @@
   },
   {
    "id": "703y1996",
-   "version": "703y1996-e8516ffb",
+   "version": "703y1996-5cd1a910",
    "name": "Slovakia",
    "level": "ADM3",
    "clubs": 12,
    "located": 12,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 11,
+   "homeInSection": 10,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 111368
+   "bytes": 111075
   },
   {
    "id": "705y1996",
@@ -29587,7 +29595,7 @@
   },
   {
    "id": "826y1996",
-   "version": "826y1996-b1088b68",
+   "version": "826y1996-7ea49356",
    "name": "England",
    "level": "LAD 2019",
    "clubs": 90,
@@ -29600,7 +29608,7 @@
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 175964
+   "bytes": 175934
   },
   {
    "id": "858y1996",
@@ -29854,20 +29862,20 @@
   },
   {
    "id": "112y1995",
-   "version": "112y1995-827e8a6f",
+   "version": "112y1995-df7e59ad",
    "name": "Belarus",
    "level": "ADM2",
    "clubs": 18,
    "located": 18,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 16,
+   "homeInSection": 17,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 116112
+   "bytes": 116078
   },
   {
    "id": "152y1995",
@@ -29933,7 +29941,7 @@
   },
   {
    "id": "191y1995",
-   "version": "191y1995-3aa8f4f2",
+   "version": "191y1995-8c4c6259",
    "name": "Croatia",
    "level": "ADM2",
    "clubs": 18,
@@ -29946,7 +29954,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 116675
+   "bytes": 116595
   },
   {
    "id": "196y1995",
@@ -30187,7 +30195,7 @@
   },
   {
    "id": "376y1995",
-   "version": "376y1995-9ff473da",
+   "version": "376y1995-ba01595c",
    "name": "Israel",
    "level": "ADM2",
    "clubs": 15,
@@ -30200,7 +30208,7 @@
     "p90": 0,
     "max": 0.3
    },
-   "bytes": 57576
+   "bytes": 57552
   },
   {
    "id": "380y1995",
@@ -30240,7 +30248,7 @@
   },
   {
    "id": "428y1995",
-   "version": "428y1995-611d57ad",
+   "version": "428y1995-444504a6",
    "name": "Latvia",
    "level": "ADM2",
    "clubs": 10,
@@ -30255,7 +30263,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 108338
+   "bytes": 108310
   },
   {
    "id": "440y1995",
@@ -30276,7 +30284,7 @@
   },
   {
    "id": "442y1995",
-   "version": "442y1995-a1115483",
+   "version": "442y1995-e557e5bb",
    "name": "Luxembourg",
    "level": "ADM2",
    "clubs": 11,
@@ -30289,7 +30297,7 @@
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 59013
+   "bytes": 58984
   },
   {
    "id": "484y1995",
@@ -30420,7 +30428,7 @@
   },
   {
    "id": "620y1995",
-   "version": "620y1995-76352e0b",
+   "version": "620y1995-354fec48",
    "name": "Portugal",
    "level": "ADM2",
    "clubs": 22,
@@ -30430,14 +30438,14 @@
    "homeInSection": 19,
    "displacementKm": {
     "median": 0,
-    "p90": 0,
+    "p90": 0.1,
     "max": 1.1
    },
-   "bytes": 63489
+   "bytes": 64224
   },
   {
    "id": "642y1995",
-   "version": "642y1995-3e77b9d6",
+   "version": "642y1995-8a214bf7",
    "name": "Romania",
    "level": "ADM2",
    "clubs": 20,
@@ -30450,7 +30458,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 119806
+   "bytes": 119518
   },
   {
    "id": "643y1995",
@@ -30493,20 +30501,20 @@
   },
   {
    "id": "703y1995",
-   "version": "703y1995-d973d282",
+   "version": "703y1995-1123b34f",
    "name": "Slovakia",
    "level": "ADM3",
    "clubs": 12,
    "located": 12,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 11,
+   "homeInSection": 10,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 111099
+   "bytes": 111084
   },
   {
    "id": "705y1995",
@@ -30667,7 +30675,7 @@
   },
   {
    "id": "826y1995",
-   "version": "826y1995-d874f78d",
+   "version": "826y1995-f9608fe3",
    "name": "England",
    "level": "LAD 2019",
    "clubs": 90,
@@ -30680,7 +30688,7 @@
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 176217
+   "bytes": 176187
   },
   {
    "id": "858y1995",
@@ -30791,7 +30799,7 @@
   },
   {
    "id": "056y1994",
-   "version": "056y1994-2425be3a",
+   "version": "056y1994-23424c72",
    "name": "Belgium",
    "level": "ADM4",
    "clubs": 24,
@@ -30804,7 +30812,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 104373
+   "bytes": 103626
   },
   {
    "id": "076y1994",
@@ -30859,20 +30867,20 @@
   },
   {
    "id": "276y1994",
-   "version": "276y1994-e303df61",
+   "version": "276y1994-c6202f99",
    "name": "Germany",
    "level": "ADM3",
    "clubs": 61,
    "located": 61,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 57,
+   "homeInSection": 58,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.1
+    "max": 0
    },
-   "bytes": 172022
+   "bytes": 171992
   },
   {
    "id": "380y1994",
@@ -30895,7 +30903,7 @@
   },
   {
    "id": "392y1994",
-   "version": "392y1994-5499c604",
+   "version": "392y1994-623c76d1",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 18,
@@ -30908,7 +30916,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 119896
+   "bytes": 119870
   },
   {
    "id": "528y1994",
@@ -30948,7 +30956,7 @@
   },
   {
    "id": "620y1994",
-   "version": "620y1994-8fce9d6e",
+   "version": "620y1994-bcbd8920",
    "name": "Portugal",
    "level": "ADM2",
    "clubs": 32,
@@ -30960,10 +30968,10 @@
    "homeInSection": 26,
    "displacementKm": {
     "median": 0,
-    "p90": 0,
+    "p90": 0.1,
     "max": 1.1
    },
-   "bytes": 89068
+   "bytes": 88903
   },
   {
    "id": "724y1994",
@@ -31023,7 +31031,7 @@
   },
   {
    "id": "826y1994",
-   "version": "826y1994-3a74196f",
+   "version": "826y1994-72d25b39",
    "name": "England",
    "level": "LAD 2019",
    "clubs": 100,
@@ -31036,7 +31044,7 @@
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 209638
+   "bytes": 209608
   },
   {
    "id": "SCOy1994",
