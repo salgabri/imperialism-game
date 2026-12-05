@@ -53,6 +53,10 @@ export const RUNTIME_CACHES = Object.freeze([
   // names the drawing it asks for (`?v=`, CREST_DRAWING in src/data/crests.js).
   Object.freeze({ cacheName: 'imperialism-images', handler: 'StaleWhileRevalidate', maxEntries: 10000,
     pattern: /\/(?:flags|flags-symbols|club-logos|textures)\/[^/?#]+\.(?:svg|webp|png)(?:\?v=\d+)?$/ }),
+  // The flags' and crests' packs a build writes (src/data/markPacks.js, README "Mark packs"): ten of flags and one of
+  // crests per club map, about 2,200. Kept as the files they hold are.
+  Object.freeze({ cacheName: 'imperialism-marks', handler: 'StaleWhileRevalidate', maxEntries: 3000,
+    pattern: /\/marks\/(?:flags-[a-z-]+\.json|crests-[0-9A-Za-z]+\.bin\?v=\d+)$/ }),
 ]);
 
 /** Whether the worker caches `url` on first use (a whole URL, as the worker sees it). */

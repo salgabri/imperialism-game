@@ -219,10 +219,11 @@ country maps come from the network while online, so they always match the
 deployed build, and from the cache offline. Flags and crests show from the cache
 at once and refresh in the background, which the browser answers from its own
 copy for a month. In the installed app, starting or resuming a campaign online
-also fetches every one of its teams' crests and flags that is not cached yet, a
-few at a time, so teams the game never showed online still show offline. A
-browser tab skips that: a world campaign has about 200 of
-them, each a request against the host's allowance (see **Caching** below). A
+also fetches the packs that hold its teams' crests and flags (see **Mark packs**
+below), and file by file any mark that no pack holds, so teams the game never
+showed online still show offline. A browser tab skips that: it fetches a pack
+the first time the game shows one of its marks, and every request counts against
+the host's allowance (see **Caching** below). A
 first visit installs the worker only once the setup screen is up and the page
 is idle, or about 10 seconds after the game starts if setup takes longer, so its
 downloads leave the game's own alone. After one online visit that got that far,
@@ -341,6 +342,42 @@ share one file (`npm run build:fonts`), and React and football's players are a
 chunk of their own (`chunkOf` in `vite.config.js`). That chunk keeps a release
 cheap: when only the game's code changed, a returning player downloads about
 290 KB, not 500 KB. An open page looks for a new version every six hours.
+
+**Mark packs.** Flags and crests reach the page in packs, a few files per map
+instead of a request for each one. On 5 December 2026, before the packs, a world
+map in Flags mode asked for 127 flags, and a Europe clubs map in Crests mode
+for 119 crests. `npm run build` writes the packs into `dist/marks/`
+(`markPacks` in `vite.config.js`, `scripts/lib/mark-packs.mjs`), and none is
+committed. `src/data/markPacks.js` says which pack holds each file, and
+`src/engine/markPacks.js` loads them in the page.
+
+- **Ten flag packs.** Each nation theatre's region has one for today's flags,
+  with their separated emblems: Europe, Africa, Asia with Oceania, North and
+  Central America, and South America. Each region's flags of another day sit in
+  a pack of their own, so a season of today never loads them. The packs are
+  JSON, which the host compresses: with brotli, Europe's is 105–125 KB and the
+  five of today 310–360 KB together, depending on the level.
+- **One crest pack per club map, about 2,220.** Each holds the crest every club
+  on that map wears in every season played on it. A country's top 20 have their
+  own pack where the build drew them a map (`builtCut`), and a game of fewer is
+  cut from that map, so it uses the same pack. The format is binary: a short
+  JSON index, then each crest's WebP bytes. A crest is copied into every pack of
+  a map it plays on, so the packs come to about 375 MB. A build writes them in
+  about two seconds, byte for byte the same each time. Maps kept only for old
+  saves (`replacedBy`) have none.
+
+A pack is asked for the first time one of its marks is shown. A chip asks once
+it nears the screen, as a lazy image would. The map's banners in Flags mode ask
+at once. Until its pack arrives, a mark shows its placeholder. A crest pack
+comes whole: the first crest a club map shows costs its whole pack. That is
+125 KB for the median map and under 170 KB for a country's top 20. The biggest
+are 650–850 KB: England's 100 clubs, and Europe's top 124. A single crest is
+about 7 KB. That trades data for requests, the allowance that runs out first.
+A mark that no pack holds, or whose pack failed, loads from its own file in
+`public/`, which a build still ships: for example a former club's crest in the
+squad tables, or a crest of another drawing. Packs are cached like the files (30 days, then
+revalidated), and the worker keeps each pack the first time it is used. The dev
+server and the tests have no packs, so they load each file.
 
 **Link previews.** `index.html` carries a description, a canonical URL, and
 Open Graph and Twitter tags, so a shared link shows a card. Crawlers need

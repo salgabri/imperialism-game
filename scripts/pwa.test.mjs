@@ -16,6 +16,7 @@ import { decodeDomestic } from '../src/engine/domestic.js';
 import { fieldedNations } from '../src/engine/footballSets.js';
 import { buildClub, buildTeam, makeRng } from '../src/data/teams.js';
 import { CREST_DRAWING } from '../src/data/crests.js';
+import { crestPackMaps, crestPackPath, flagPackFiles, flagPackPath } from '../src/data/markPacks.js';
 import { getSport } from '../src/sports/index.js';
 import { ROOT, bundleApp, bundleComponents, syncAppFixture, withDom } from './lib/app-harness.mjs';
 
@@ -91,9 +92,13 @@ test('the precache is the app shell only; seasons, country maps, flags and crest
   for (const folder of ['flags', 'flags-symbols', 'club-logos']) {
     for (const file of files(folder)) assert.equal(cacheOf(file), 'imperialism-images', file);
   }
+  // The packs a build writes (README "Mark packs"), as the page asks for them.
+  const packs = [...[...flagPackFiles().keys()].map(flagPackPath), ...[...crestPackMaps()].map(id => `${crestPackPath(id)}?v=${CREST_DRAWING}`)];
+  for (const pack of packs) assert.equal(cacheOf(pack), 'imperialism-marks', pack);
   for (const cache of RUNTIME_CACHES) {
     const count = cache.cacheName === 'imperialism-data' ? dataFolders.flatMap(files).length
-      : ['flags', 'flags-symbols', 'club-logos', 'textures'].flatMap(files).length;
+      : cache.cacheName === 'imperialism-marks' ? packs.length
+        : ['flags', 'flags-symbols', 'club-logos', 'textures'].flatMap(files).length;
     assert.ok(cache.maxEntries > count, `${cache.cacheName} holds all ${count} files`);
   }
   for (const file of ['index.html', 'assets/index-abc123.js', 'world-110m.v1.json', 'fonts/archivo-latin-variable.woff2', 'icon-512.png']) {

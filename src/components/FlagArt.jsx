@@ -1,6 +1,7 @@
 import React, { memo } from 'react';
 import { flagLip } from '../engine/flagFit.js';
 import { useFlagBitmap } from './flagBitmaps.js';
+import { useMark } from './useMark.js';
 
 /**
  * One geographic banner in map coordinates, drawn once in the map's defs: WorldMap shows it through each of the
@@ -19,9 +20,14 @@ function FlagArt({ flag: f, scale = 0 }) {
   const layered = !club && !!(layout && f.fieldUrl && f.symbolUrl);
   const fit = !club && !layered ? f.fitLayout || null : null;
   const art = fit ? fit.flag : b;
-  const flagHref = useArtwork(club || layered ? null : f.url, art, scale, fit?.kind);
-  const fieldHref = useArtwork(layered ? f.fieldUrl : null, layout?.field, scale);
-  const symbolHref = useArtwork(layered ? f.symbolUrl : null, layout?.symbol, scale);
+  // Each artwork from its pack (useMark, README "Mark packs"): a banner shows its colour until the pack has loaded.
+  const [, crestHref] = useMark(crest ? f.crestUrl : null);
+  const [, flagSvg] = useMark(club || layered ? null : f.url);
+  const [, fieldSvg] = useMark(layered ? f.fieldUrl : null);
+  const [, symbolSvg] = useMark(layered ? f.symbolUrl : null);
+  const flagHref = useArtwork(flagSvg, art, scale, fit?.kind);
+  const fieldHref = useArtwork(fieldSvg, layout?.field, scale);
+  const symbolHref = useArtwork(symbolSvg, layout?.symbol, scale);
   const gradientId = side => `fi-flag-${f.id}-${side}`;
   return (
     <>
@@ -38,7 +44,7 @@ function FlagArt({ flag: f, scale = 0 }) {
         pointerEvents="none">
         <rect x={b.x} y={b.y} width={b.w} height={b.h} fill={f.color} />
         {/* Land too small for a crest, or a monogram, keeps the plain colour. */}
-        {crest ? layout && <image data-flag-symbol="" href={f.crestUrl} x={layout.symbol.x} y={layout.symbol.y}
+        {crest ? layout && <image data-flag-symbol="" href={crestHref ?? undefined} x={layout.symbol.x} y={layout.symbol.y}
           width={layout.symbol.w} height={layout.symbol.h} preserveAspectRatio="xMidYMid meet" />
         : monogram ? layout && <MonogramChip code={f.monogram} box={layout.symbol} />
         : layered ? <>
@@ -51,7 +57,7 @@ function FlagArt({ flag: f, scale = 0 }) {
             width={strip.w} height={strip.h} fill={strip.color || `url(#${gradientId(strip.side)})`} />)}
           <image href={flagHref} x={art.x} y={art.y} width={art.w} height={art.h} preserveAspectRatio="none" />
           {/* An SVG's layers leave a seam along its edge, which a lip in the strip's colours hides (engine/flagFit.js). */}
-          {flagHref === f.url && fit?.strips.map(({ side, color }) => {
+          {flagHref && flagHref === flagSvg && fit?.strips.map(({ side, color }) => {
             const lip = flagLip(art, side, scale);
             return <rect key={`lip-${side}`} data-flag-lip={side} x={lip.x} y={lip.y} width={lip.w} height={lip.h}
               fill={color || `url(#${gradientId(side)})`} />;

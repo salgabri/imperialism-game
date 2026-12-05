@@ -35,13 +35,17 @@ export function twinOf(id, year = null) {
   return (year == null ? latestTwins.get(id) : twins.get(`${year}|${id}`)) ?? null;
 }
 
-/** The crest file club `id` wears in season year `year` (null: today's season), or null for none (its monogram). */
-export function crestFile(id, year) {
+/**
+ * The crest file club `id` wears in season year `year` (null: today's season), or null for none (its monogram).
+ * `twin(id, year)` finds a club's twin: the ones the decoded maps gave (twinOf), or the build's, one map's at a time
+ * (scripts/lib/mark-packs.mjs).
+ */
+export function crestFile(id, year, twin = twinOf) {
   const eras = year == null ? null : CREST_ERAS[id];
   if (eras) for (const [from, through, file] of eras) if (from <= year && year <= through) return file;
   const own = clubLogoFile(id);
-  const twin = own ? null : twinOf(id, year);
-  return twin ? crestFile(twin, year) : own;
+  const other = own ? null : twin(id, year);
+  return other ? crestFile(other, year, twin) : own;
 }
 
 /**

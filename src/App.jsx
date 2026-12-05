@@ -12,6 +12,7 @@ import { clearDomesticCache, domesticLands, domesticSurroundings, getLoadedDomes
   retainDomestic } from './engine/domestic.js';
 import { domesticEntry, domesticLabel, hasTheatreMaps, isCountryScope } from './data/domesticScope.js';
 import { mapFileId, parseSplitId } from './engine/clubSplit.js';
+import { setCrestBoard } from './engine/markPacks.js';
 import { BUILT_IN_SETS, clearFootballSetCache, fieldedNations, getLoadedFootballSet, heldShapes, loadFootballSet,
   loadFootballSetIndex, retainFootballSets, seasonSport, setHasClubs, setHasLayer, setSportOf, sportOf } from './engine/footballSets.js';
 import { FLAG_REGION_GAP_KM } from './engine/flagRegions.js';
@@ -392,6 +393,9 @@ export default class App extends React.Component {
     if (this.challengeTeam != null && this.state.phase === 'setup') this.settleChallengeTeam();
     // Flags mode's first view, made ahead while the map shows another mode (mapMethods.jsx).
     this.queueFlagWarmup();
+    // The crests on screen come from the pack of the club map on screen: the setup's, else the campaign's (README "Mark packs").
+    const board = domesticIdOf(this.state.phase === 'setup' ? this.state.setup : this.state.settings);
+    setCrestBoard(board ? mapFileId(board) : null);
   }
 
   /**

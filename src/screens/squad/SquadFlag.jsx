@@ -5,15 +5,17 @@ import React from 'react';
 import Flag from '../../components/Flag.jsx';
 import { crestUrl } from '../../data/crests.js';
 import { useSeasonYear } from '../../components/seasonYear.js';
+import { useMark } from '../../components/useMark.js';
 
 export default function SquadFlag({ flagId = null, teamId = null, isClub = false, width = 16, height = Math.round(width * 0.75), className = '' }) {
-  // A club wears the crest of the season on screen (src/data/crests.js).
+  // A club wears the crest of the season on screen (src/data/crests.js), from its map's pack (useMark).
   const year = useSeasonYear();
   const logo = isClub ? crestUrl(teamId, year) : null;
+  const [ref, src] = useMark(logo, { lazy: true });
   return (
     <span className={`squad-flag${logo ? ' squad-flag--logo' : ''}${className ? ` ${className}` : ''}`} style={{ width, height }} aria-hidden="true">
       {!isClub && flagId != null && <Flag nationId={flagId} width={width} height={height} className="squad-flag__img" />}
-      {logo && <img src={logo} alt="" width={width} height={height} loading="lazy" decoding="async" className="squad-flag__img" />}
+      {logo && <img ref={ref} src={src ?? undefined} alt="" width={width} height={height} loading="lazy" decoding="async" className="squad-flag__img" />}
     </span>
   );
 }

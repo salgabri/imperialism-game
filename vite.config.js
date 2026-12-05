@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { defineConfig, loadEnv, normalizePath } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
@@ -105,6 +106,32 @@ export function chunkOf(id) {
 }
 
 /**
+ * The flags' and crests' packs (README "Mark packs", src/data/markPacks.js): written into dist/marks/ once the bundle
+ * is, from the files public/ holds, which a build still copies for whatever no pack holds. Outside the precache
+ * (src/pwa.js PRECACHE): the worker keeps each pack the first time the game uses it.
+ */
+export function markPacks() {
+  let root = process.cwd(), publicDir = null, outDir = null;
+  return {
+    name: 'mark-packs',
+    apply: 'build',
+    configResolved(config) {
+      root = config.root;
+      publicDir = config.publicDir;
+      outDir = path.resolve(config.root, config.build.outDir);
+    },
+    async closeBundle() {
+      if (!publicDir) return;
+      // From the project's root: Vite may run a bundled copy of this config from elsewhere.
+      const { writeMarkPacks } = await import(pathToFileURL(path.join(root, 'scripts', 'lib', 'mark-packs.mjs')).href);
+      const { flags, crests, bytes, missing } = await writeMarkPacks({ root, publicDir, outDir });
+      this.info?.(`${flags} flag packs and ${crests} crest packs, ${(bytes / 1048576).toFixed(0)} MB`);
+      if (missing.length) this.warn?.(`crest packs left out ${missing.length} files public/ lacks: ${missing.slice(0, 5).join(', ')}`);
+    },
+  };
+}
+
+/**
  * AdSense (src/ads.js, README "Advertising"): a mistyped publisher or slot id stops the build instead of quietly serving
  * no ads, and a build with a publisher writes the ads.txt line AdSense looks for at the root of the domain.
  */
@@ -129,6 +156,7 @@ export default defineConfig(({ mode }) => ({
     adsense(loadEnv(mode, process.cwd(), 'VITE_ADSENSE_')),
     localSeasonIndex(),
     hashedShell(),
+    markPacks(),
     // Installable and offline (src/pwa.js). The page registers the worker itself (src/serviceWorker.js) and runs the
     // update prompt, so a new version waits for the player instead of reloading a campaign.
     VitePWA({

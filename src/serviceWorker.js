@@ -5,6 +5,7 @@
 // (keepCampaignMarks). UI-only: nothing here touches a campaign.
 import { useEffect, useState } from 'react';
 import { isRuntimeCached } from './pwa.js';
+import { markHref, markPacksOf, wantMarkPack } from './engine/markPacks.js';
 
 // A page left open looks for a new version this often. Each look is a request for sw.js against the host's allowance
 // (README "Caching"): hourly, an open tab cost 24 a day.
@@ -162,13 +163,17 @@ export function runsInstalled(env = globalThis) {
 }
 
 /**
- * Keep a campaign's crests and flags for offline play (cacheForOffline), in the installed app only. A world campaign
- * has about 200 of them, each a request against the host's monthly allowance (README "Caching"), and a player in a
- * browser tab rarely goes offline: a tab fetches each one the first time the game shows it. Resolves as cacheForOffline
- * does, at once in a tab.
+ * Keep a campaign's crests and flags for offline play, in the installed app only. A world campaign has about 200 of
+ * them, and a player in a browser tab rarely goes offline: a tab fetches them the first time the game shows them.
+ * They come in their packs (engine/markPacks.js, README "Mark packs"): the page loads the few packs they wait for,
+ * through the worker, which keeps them as it keeps every pack; only the marks no pack held are kept file by file
+ * (cacheForOffline), each a request against the host's monthly allowance (README "Caching"). Resolves once they have
+ * settled, at once in a tab; never rejects.
  */
-export function keepCampaignMarks(urls, env = globalThis) {
-  return runsInstalled(env) ? cacheForOffline(urls, env) : Promise.resolve();
+export async function keepCampaignMarks(urls, env = globalThis) {
+  if (!runsInstalled(env)) return;
+  await Promise.all(markPacksOf(urls).map(wantMarkPack));
+  return cacheForOffline(urls.filter(url => markHref(url) === url), env);
 }
 
 /** Reload into the waiting version: its worker takes over, then this tab reloads. False when nothing waits. */

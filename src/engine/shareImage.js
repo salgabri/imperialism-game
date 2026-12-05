@@ -2,6 +2,7 @@
 // phones as a file through the Web Share API, elsewhere as a download. Browser only: canvas, Path2D and the page's
 // own fonts. A test DOM without them gets null and draws nothing.
 import { FONT, V4 } from '../theme.js';
+import { markHref } from './markPacks.js';
 
 // Canvas pixels per card pixel, so text stays sharp on a phone's screen.
 const DENSITY = 2;
@@ -19,7 +20,8 @@ function loadImage(url, win) {
     const image = new win.Image();
     image.onload = () => resolve(image);
     image.onerror = () => resolve(null);
-    image.src = url;
+    // A mark's pack copy when its pack has loaded (engine/markPacks.js), else its own file.
+    image.src = markHref(url) ?? url;
   });
 }
 
