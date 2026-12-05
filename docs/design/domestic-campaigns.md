@@ -1898,6 +1898,10 @@ The maps before 1998 name their seasons' premiership in the NRL's place (2026-11
 `nrl1982`, `NSWRL` from `nrl1984`, `ARL` from `nrl1995` and `Super League` on `sl1997`, as the AFL's maps name the AFL,
 so the setup's theatre and club count and the campaign's title say the competition of the day; the seasons' clubs carry
 the same league. `LEAGUES.nrl.eraLeagues` lists the four, so that building another league's maps keeps their entries.
+The eight maps from `nrl1960` to `nrl1984` (all but `nrl1977`) were rebuilt on 2026-12-05 to match the builder again: a
+later change to it had cut the same borders into arcs at other points. Every ring stayed the same vertex for vertex, and
+so did every score, but their versions changed, so a save on one resumes "on an updated map" (any interrupted draw starts
+again).
 
 | Map | Seasons | Grounds and bases that set it apart |
 | --- | --- | --- |
