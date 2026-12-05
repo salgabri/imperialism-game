@@ -5149,22 +5149,20 @@
   },
   {
    "id": "804y2023",
-   "version": "804y2023-bf018140",
+   "version": "804y2023-4c8ac395",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 30,
-   "located": 29,
+   "located": 30,
    "unlocated": [],
-   "placed": [
-    "MFK Metalurg Zaporizhya"
-   ],
-   "homeInSection": 25,
+   "placed": [],
+   "homeInSection": 26,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.3
    },
-   "bytes": 98944
+   "bytes": 101307
   },
   {
    "id": "807y2023",
@@ -8110,24 +8108,22 @@
   },
   {
    "id": "804y2021",
-   "version": "804y2021-0e1706dd",
+   "version": "804y2021-5794624a",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 32,
-   "located": 29,
+   "located": 31,
    "unlocated": [],
    "placed": [
-    "VPK-Agro Magdalynivka",
-    "OPFK Cherkashchyna",
-    "MFK Metalurg Zaporizhya"
+    "VPK-Agro Magdalynivka"
    ],
-   "homeInSection": 28,
+   "homeInSection": 30,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.3
    },
-   "bytes": 101720
+   "bytes": 101702
   },
   {
    "id": "807y2021",
@@ -9525,23 +9521,22 @@
   },
   {
    "id": "804y2020",
-   "version": "804y2020-6e0b72d9",
+   "version": "804y2020-dcfdee32",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 28,
-   "located": 26,
+   "located": 27,
    "unlocated": [],
    "placed": [
-    "FK Oleksandria",
-    "MFK Metalurh Zaporizhyaa"
+    "FK Oleksandria"
    ],
-   "homeInSection": 24,
+   "homeInSection": 25,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.3
    },
-   "bytes": 97088
+   "bytes": 96096
   },
   {
    "id": "807y2020",
@@ -15237,22 +15232,20 @@
   },
   {
    "id": "804y2015",
-   "version": "804y2015-ad3459a6",
+   "version": "804y2015-f7994672",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 13,
-   "located": 12,
+   "located": 13,
    "unlocated": [],
-   "placed": [
-    "Metalurh Zaporizhya"
-   ],
-   "homeInSection": 11,
+   "placed": [],
+   "homeInSection": 12,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 3.1
    },
-   "bytes": 81116
+   "bytes": 81007
   },
   {
    "id": "818y2015",
@@ -16297,22 +16290,20 @@
   },
   {
    "id": "804y2014",
-   "version": "804y2014-5def924f",
+   "version": "804y2014-049c2ac8",
    "name": "Ukraine",
    "level": "ADM2",
    "clubs": 18,
-   "located": 17,
+   "located": 18,
    "unlocated": [],
-   "placed": [
-    "Metalurh Zaporizhya"
-   ],
-   "homeInSection": 15,
+   "placed": [],
+   "homeInSection": 16,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 3.1
    },
-   "bytes": 88584
+   "bytes": 87968
   },
   {
    "id": "818y2014",

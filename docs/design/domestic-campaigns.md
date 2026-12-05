@@ -1320,7 +1320,7 @@ Thin, pinched, hooked and wrapped land and the colours are on the page and in
 | | maps | clubs | spread (median) | under ¼ | over 3 | starved maps | grounds out | specks | thin % | over 20% thin | pinched % | over 20% pinched | hooked | wrapped | one section | look-alike |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Today's country maps | 128 | 4,184 | 1.27 | 1,245 | 151 | 82 | 26 | 0 | 17.0 | 751 | 8.5 | 279 | 40 | 648 | | 0 |
-| Earlier seasons' | 1,718 | 41,076 | 1.01 | 9,412 | 1,394 | 799 | 192 | 0 | 18.3 | 8,175 | 8.4 | 2,406 | 315 | 5,033 | | 0 |
+| Earlier seasons' | 1,718 | 41,076 | 1.01 | 9,412 | 1,394 | 799 | 192 | 0 | 18.3 | 8,172 | 8.4 | 2,404 | 315 | 5,031 | | 0 |
 | Europe maps in play | 99 | 5,976 | 0.66 | 335 | 50 | 67 | 182 | 0 | 19.0 | 1,329 | 3.4 | 124 | 17 | 458 | | 0 |
 | League maps | 222 | 7,086 | 1.40 | 1,256 | 385 | 145 | 71 | 234 | 12.2 | 995 | 3.4 | 252 | 37 | 581 | | 0 |
 | Today's maps cut | 228 | 3,676 | 0.96 | 800 | 150 | 97 | 25 | 0 | 22.2 | 1,415 | 11.2 | 599 | 72 | 747 | 102 | 0 |
@@ -2460,6 +2460,22 @@ are overrides at the grounds they play at (`scripts/data/domestic-locations.json
 Fatih Terim Stadium, Arena Khimki, the Steaua stadium in Ghencea), and today's Romania, Turkey and
 Russia are rebuilt. The season names of İstanbul Büyükşehir Belediyespor, Başakşehir's name until
 2014, are overrides at the Olympic Stadium, so that its new home does not move them.
+
+**Spellings no source places.** The Update Team spells Zaporizhzhia as neither Wikidata nor GeoNames
+does in "Metalurh Zaporizhya" (2013/14 and 2014/15), "MFK Metalurh Zaporizhyaa" (2019/20) and "MFK
+Metalurg Zaporizhya" (2020/21 and 2022/23), so nothing placed those names, and their maps started
+them where no other club stood: in Kryvyi Rih, Lviv, Zhytomyr, Chernivtsi and Mykolaiv. Since 5
+December 2026 each is an override at Zaporizhzhia's GeoNames point, where the club's older spellings
+stand ("Metallurg Zaporozhye", "Metalurg Zaporizhzhya"); the Update Team's own data has every one at
+the Slavutych Arena. On the map of 2020/21 the estimates moved round. OPFK Cherkashchyna, which had
+started in Cherkasy only by chance, is an override at its ground there in that data, the Central
+Stadium, where "Cherkashchyna" stands. VPK-Agro Magdalynivka, which had started on Zaporizhzhia's
+point, starts at Chernivtsi, still an estimate: the Update Team's data puts its ground in Vinnytsia,
+not in Mahdalynivka, and neither is checked. Still estimates too: FK Oleksandria (2018/19 and
+2019/20), Cherkashchyna Akademia (2018/19) and VPK-Agro (2021/22). On the scorecard ("Map scorecard") four of
+the five rebuilt maps spread their land a little less evenly (2014/15's spread 0.24 → 0.32), and
+thin and pinched land fell on three of them; on 2022/23 it rose, eight clubs over a fifth thin
+where there had been four. No ground left its land.
 
 **Homes** (`scripts/lib/season-club-homes.mjs`, written once to
 `scripts/data/season-club-homes.json` by `--homes`, offline from the caches): a hand

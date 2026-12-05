@@ -126,7 +126,7 @@ test("a hand override gives a club today's club's home, its crest at another gro
   await assert.rejects(locate({ Moved: { eras: [{ from: 2009, through: 2015, ...GHENCEA }] } }), /Moved has eras but no home/);
 });
 
-test('clubs once placed as another club, in a namesake town or at a ground of another time stand at their own', () => {
+test('clubs once placed as another club, in a namesake town, at a ground of another time or in a town not theirs stand at their own', () => {
   const clubs = new Map();
   const club = (id, name) => {
     if (!clubs.has(id)) clubs.set(id, JSON.parse(readFileSync(path.join(shippedDir, `${id}.json`), 'utf8')).clubs);
@@ -160,6 +160,13 @@ test('clubs once placed as another club, in a namesake town or at a ground of an
     ['804y2008', 'Stal Alchevsk', [38.7978, 48.4742]], ['804y2014', 'Zirka Kirovohrad', [32.2667, 48.5158]],
     ['276y1996', 'Nuremberg', [11.1256, 49.4262], 'd276-899'], ['643y2022', 'Dynamo Moscow', [37.5597, 55.7914], 'd643-1520'],
     ['643y2022', 'Rodina Moscow', [37.7131, 55.8097], 'd643-58126754'], ['643y2026', 'Rodina Moscow', [37.4542, 55.8853], 'd643-58126754'],
+    // Spellings no source places, which the maps started in a town not theirs (Lviv, Chernivtsi...): Metalurh
+    // Zaporizhzhia's, at the town its other spellings stand in, and Cherkashchyna's of 2020/21 at its ground in Cherkasy,
+    // which by chance it had started at until Metalurh's place left it to another estimate.
+    ['804y2012', 'Metalurg Zaporizhzhya', [35.1171, 47.8517]], ['804y2014', 'Metalurh Zaporizhya', [35.1171, 47.8517]],
+    ['804y2015', 'Metalurh Zaporizhya', [35.1171, 47.8517]], ['804y2020', 'MFK Metalurh Zaporizhyaa', [35.1171, 47.8517]],
+    ['804y2021', 'MFK Metalurg Zaporizhya', [35.1171, 47.8517]], ['804y2023', 'MFK Metalurg Zaporizhya', [35.1171, 47.8517]],
+    ['804y2021', 'OPFK Cherkashchyna', [32.0547, 49.4361]],
   ]) {
     const found = club(id, name);
     assert.ok(found, `${id} ${name}`);
