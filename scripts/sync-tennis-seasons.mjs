@@ -266,7 +266,8 @@ const v1 = rateMatches(matches, manifest.method.v1, { seasons: manifest.reports.
 
 const isoDate = yyyymmdd => `${String(yyyymmdd).slice(0, 4)}-${String(yyyymmdd).slice(4, 6)}-${String(yyyymmdd).slice(6)}`;
 const row = cells => JSON.stringify(cells);
-const documentText = (head, rows) => `{\n${Object.entries(head).map(([key, value]) => `${JSON.stringify(key)}: ${JSON.stringify(value)}`).join(',\n')},\n"players": [\n${rows.map(row).join(',\n')}\n]\n}\n`;
+// A snapshot: its head, one line a key, then its players one row a line, then any further lists of rows (`more`) the same way.
+const documentText = (head, rows, more = {}) => `{\n${Object.entries(head).map(([key, value]) => `${JSON.stringify(key)}: ${JSON.stringify(value)}`).join(',\n')},\n"players": [\n${rows.map(row).join(',\n')}\n]${Object.entries(more).map(([key, list]) => `,\n${JSON.stringify(key)}: [\n${list.map(row).join(',\n')}\n]`).join('')}\n}\n`;
 
 /**
  * A computed season's rows, strongest first: every player of `players` with `activity` counted matches in it (or whom
@@ -283,13 +284,51 @@ function computedRows(players, season, activity, cup, { personOf = id => people.
 }
 const COLUMNS = ['id', 'name', 'nation of the day', 'how', 'born', 'elo', 'matches'];
 
+/**
+ * The cup's singles players (`method.cupSingles`, docs/design/tennis.md "Nations of the cup"): a season also lists a
+ * player who played a counted singles rubber of that season's cup (the Davis Cup's, the Fed Cup's) and has
+ * `cupSingles.career` counted matches outside the cup in all by the season's end, from season `cupSingles.from` on:
+ * an Elo that rests on the tour, the challengers or the majors, not on the cup's zones alone, where a weak nation meets
+ * only its like. Without the key a season lists by its counted matches alone. `list` is a run's matches in order and
+ * `levelOf` its rule of counted matches. → (season, player) → listed by the cup
+ */
+const CUP = manifest.method.cupSingles ?? null;
+function cupSinglesRule(list, levelOf) {
+  const cupBySeason = new Map(), outsideAt = new Map();
+  if (CUP) {
+    for (const m of list) {
+      if (m.level !== 'D' || m.why || m.season < (CUP.from ?? -Infinity)) continue;
+      if (!cupBySeason.has(m.season)) cupBySeason.set(m.season, new Set());
+      cupBySeason.get(m.season).add(m.winner).add(m.loser);
+    }
+    // Each cup player's counted matches outside the cup by the end of his cup's season.
+    const outside = new Map();
+    let season = null;
+    const close = () => {
+      if (season == null || !cupBySeason.has(season)) return;
+      outsideAt.set(season, new Map([...cupBySeason.get(season)].map(id => [id, outside.get(id) ?? 0])));
+    };
+    for (const m of list) {
+      if (m.season !== season) { close(); season = m.season; }
+      if (m.why || m.level === 'D' || levelOf(m, manifest.method) == null) continue;
+      for (const id of [m.winner, m.loser]) outside.set(id, (outside.get(id) ?? 0) + 1);
+    }
+    close();
+  }
+  return (season, player) => !!CUP && (outsideAt.get(season)?.get(player.id) ?? -1) >= CUP.career;
+}
+/** A season head's listing rule, when the cup's singles players are listed too: its activity and how many the cup lists. */
+const cupHead = (activity, rows, at = 6) => (CUP ? { activity, cupListed: rows.filter(cells => cells[at] < activity).length } : {});
+const mainCup = cupSinglesRule(matches, levelOf);
+
 const outputs = [];
 // Each computed season's rows and its run's whole list (everyone with a counted match), for the checks.
 const seasonLists = {};
 for (let season = firstComputed; season <= lastComputed; season++) {
   const { last, date, players } = main.snapshots[season];
-  const rows = computedRows(players, season, manifest.method.activity, davisCup);
-  const head = { season, kind: 'computed', lastEvent: isoDate(last), date: isoDate(date), rated: rows.length, columns: COLUMNS };
+  const activity = manifest.method.activity;
+  const rows = computedRows(players, season, activity, davisCup, { listed: player => player.season >= activity || mainCup(season, player) });
+  const head = { season, kind: 'computed', ...cupHead(activity, rows), lastEvent: isoDate(last), date: isoDate(date), rated: rows.length, columns: COLUMNS };
   outputs.push([path.join(outDir, `${season}.json`), documentText(head, rows)]);
   seasonLists[season] = { rows, players, run: main };
 }
@@ -345,11 +384,13 @@ async function earlyRun() {
   const eras = [[from, lastAmateur], [lastAmateur + 1, to]];
   const listedOf = run => listedIn(run, activityOf);
   const { run, offsets, originOf } = earlyRegions({ earlyMatches, method, levelOf: earlyLevelOf, codeOf, seasons, listedOf, eras });
+  const earlyCup = cupSinglesRule(earlyMatches, earlyLevelOf);
   for (let season = from; season <= to; season++) {
     const activity = activityOf(season);
     const { last, date, players } = run.snapshots[season];
-    const rows = computedRows(players, season, activity, cup);
-    const head = { season, kind: 'computed', run: 'early', activity, lastEvent: isoDate(last), date: isoDate(date), rated: rows.length, columns: COLUMNS };
+    const rows = computedRows(players, season, activity, cup, { listed: player => player.season >= activity || earlyCup(season, player) });
+    const head = { season, kind: 'computed', run: 'early', activity, ...(CUP ? { cupListed: rows.filter(cells => cells[6] < activity).length } : {}),
+      lastEvent: isoDate(last), date: isoDate(date), rated: rows.length, columns: COLUMNS };
     outputs.push([path.join(outDir, `${season}.json`), documentText(head, rows)]);
     seasonLists[season] = { rows, players, run };
   }
@@ -443,6 +484,37 @@ for (const [id, person] of people) {
   peopleByName.get(key).push(id);
 }
 const seasonCounts = season => new Map(main.snapshots[season].players.map(player => [player.id, player.season]));
+const seasonPlayers = season => new Map(main.snapshots[season].players.map(player => [player.id, player]));
+/**
+ * The published seasons' fill (`publishedFill`, docs/design/tennis.md "Nations of the cup"): the players the season's
+ * rule lists (its counted matches, or the cup's singles) whom Tennis Abstract's list lacks, each with the Elo the run
+ * dated as the report gives him, mapped onto the list's own scale by the line that gives the players both have the
+ * list's mean and spread (the run's Elo and the list's are two measures of the same men: a least-squares line of one on
+ * the other would shrink the spread by their correlation, 0.92 in 2018). → { line: { pairs, r, intercept, slope }, rows }
+ */
+const FILL = manifest.publishedFill ?? null;
+function publishedFill(season, linked, listedHere) {
+  const ours = dated.snapshots[season].players;
+  const byId = new Map(ours.map(player => [player.id, player]));
+  const pairs = linked.filter(player => player.id && byId.has(player.id)).map(player => [byId.get(player.id).elo, player.elo]);
+  const mean = xs => xs.reduce((sum, x) => sum + x, 0) / xs.length;
+  const mx = mean(pairs.map(([x]) => x)), my = mean(pairs.map(([, y]) => y));
+  const sxx = pairs.reduce((sum, [x]) => sum + (x - mx) ** 2, 0), syy = pairs.reduce((sum, [, y]) => sum + (y - my) ** 2, 0);
+  const sxy = pairs.reduce((sum, [x, y]) => sum + (x - mx) * (y - my), 0);
+  const slope = Math.sqrt(syy / sxx), intercept = my - slope * mx;
+  const taken = new Set(linked.map(player => player.id).filter(Boolean));
+  const rows = [];
+  for (const player of ours) {
+    if (taken.has(player.id) || !listedHere(player)) continue;
+    const person = people.get(player.id);
+    if (!person) throw new Error(`${season}: ${player.name} (${player.id}) is not in the player file`);
+    const { code, how } = nationOfDay({ id: player.id, ioc: person.ioc, davisCup: davisCup.get(player.id) }, season, nationRules);
+    rows.push([player.id, person.name, code, how, person.born, Math.round((intercept + slope * player.elo) * 10) / 10, player.elo, player.season]);
+  }
+  rows.sort((a, b) => b[5] - a[5] || (a[0] < b[0] ? -1 : 1));
+  return { line: { pairs: pairs.length, r: Math.round(sxy / Math.sqrt(sxx * syy) * 10000) / 10000, intercept: Math.round(intercept * 10) / 10,
+    slope: Math.round(slope * 10000) / 10000 }, rows };
+}
 const daysApart = (a, b) => Math.abs(Date.parse(a) - Date.parse(b)) / 864e5;
 
 const publishedChecks = {};
@@ -459,6 +531,9 @@ for (const report of manifest.reports) {
     : ['Hard', 'Clay', 'Grass'].every(name => col(name) >= 0) ? ['Hard', 'Clay', 'Grass'] : [];
   if (col('Player') !== 1 || col('Elo') !== 3 || eloRankAt !== 0) throw new Error(`The Elo capture ${report.capture}'s columns changed: ${JSON.stringify(head)}`);
   const counts = seasonCounts(season);
+  const everyone = seasonPlayers(season);
+  // The season's rule: ten counted matches, or (method.cupSingles) a singles rubber of its cup.
+  const listedHere = player => player.season >= manifest.method.activity || mainCup(season, player);
   const byRank = rankings.slice().sort((a, b) => daysApart(a.updated, report.updated) - daysApart(b.updated, report.updated) || (a.updated < b.updated ? -1 : 1));
   const rows = [], left = [], linked = [];
   for (const { key, cells } of body) {
@@ -472,7 +547,7 @@ for (const report of manifest.reports) {
     const matchesPlayed = id ? counts.get(id) || 0 : 0;
     linked.push({ key, name, elo, id });
     if (!id) { left.push([key, name, 'not in the match files']); continue; }
-    if (matchesPlayed < manifest.method.activity) { left.push([key, name, `${matchesPlayed} counted matches`]); continue; }
+    if (matchesPlayed < manifest.method.activity && !(everyone.has(id) && listedHere(everyone.get(id)))) { left.push([key, name, `${matchesPlayed} counted matches`]); continue; }
     const listed = byRank.find(capture => capture.byKey.has(canonical(key)));
     const person = people.get(id);
     const code = listed ? listed.byKey.get(canonical(key)).country : person.ioc;
@@ -484,9 +559,12 @@ for (const report of manifest.reports) {
     rows.push([key, name, codeOfDay(code, season, person.ioc, nationRules), how, born, elo, surfaces.map(surface),
       eloRank, tourRank, id, matchesPlayed]);
   }
+  const fill = FILL ? publishedFill(season, linked, listedHere) : null;
   const headRow = { season, kind: 'published', updated: report.updated, capture: report.capture, listed: body.length, rated: rows.length,
-    surfaces, columns: ['key', 'name', 'nation of the day', 'how', 'born', 'elo', 'surface elos', 'elo rank', tour.rank.toLowerCase(), 'match-file id', 'matches'], left };
-  outputs.push([path.join(outDir, `${season}.json`), documentText(headRow, rows)]);
+    surfaces, columns: ['key', 'name', 'nation of the day', 'how', 'born', 'elo', 'surface elos', 'elo rank', tour.rank.toLowerCase(), 'match-file id', 'matches'], left,
+    ...cupHead(manifest.method.activity, rows, 10),
+    ...(fill ? { fill: { ...fill.line, rows: fill.rows.length, columns: ['id', 'name', 'nation of the day', 'how', 'born', 'elo on the list\'s scale', 'elo', 'matches'] } } : {}) };
+  outputs.push([path.join(outDir, `${season}.json`), documentText(headRow, rows, fill ? { filled: fill.rows } : {})]);
   publishedChecks[season] = linked;
   publishedRegions.push(...rows.map(([, , code, , , elo, , , , id]) => ({ season, code, elo, id })));
 }

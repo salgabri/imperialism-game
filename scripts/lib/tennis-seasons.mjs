@@ -67,10 +67,11 @@ export function nationOfDay({ id, ioc, davisCup }, season, rules) {
 
 /**
  * The game's nation for a code of `season`: a federation's holder (null for one that fielded no Davis Cup team, East
- * Germany), null for a country off the map; throws on a code it does not know.
+ * Germany), null for a country off the map or a combined team (`combinedTeams`); throws on a code it does not know.
  */
 export function nationIdOf(code, season, rules) {
-  if (code == null || rules.offMap.includes(code)) return null;
+  // A man the player file knows only by a combined team (the Caribbean's) has no country of his own to play for.
+  if (code == null || rules.offMap.includes(code) || rules.combinedTeams?.includes(code)) return null;
   // A nation of the map's earlier years a code stood for then (`dayNations`): Vietnam's team to 1975 was South Vietnam's.
   const day = (rules.dayNations || []).find(entry => entry.code === code && season <= entry.through);
   if (day) return day.nation;
@@ -106,14 +107,19 @@ export const federationOf = (nation, season, rules) => rules.federations.find(f 
 const byElo = (a, b) => b.elo - a.elo || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 
 /**
- * A season's teams from its rated players (`{ name, elo, nation, source }`, `nation` the game's id or null): each
- * nation's five best by Elo with ratings `gameRating(elo) − shift`, where `shift` brings the season's best player in
- * the game down to 99 (match odds depend only on rating gaps, so a shift of the whole season keeps every match's odds).
+ * A season's teams from its rated players (`{ name, elo, nation, source, full? }`, `nation` the game's id or null):
+ * each nation's five best by Elo with ratings `gameRating(elo) − shift`, where `shift` brings the season's best player
+ * in the game down to 99 (match odds depend only on rating gaps, so a shift of the whole season keeps every match's
+ * odds). A player with `full` false is listed by his cup's singles alone (the snapshots' `cupListed`): under
+ * `rules.cupTeams` (`{ full, floor? }`, docs/design/tennis.md "Nations of the cup") a nation without two players
+ * listed in full fields a team only with `full` of them and, given `floor`, a team as strong as it before any shift;
+ * else its players are `left.small`.
  * → `{ nations: [{ id, name, str, squad, players }], shift, left }`, strongest first; `left` the players of a nation
  * of one or of a barred nation, and of no nation. `sport`: the men's game (the default) or the women's.
  */
 export function teamsOf(players, season, rules, sport = tennis) {
-  const pools = new Map(), left = { offMap: [], barred: [], alone: [] };
+  const pools = new Map(), left = { offMap: [], barred: [], alone: [], ...(rules.cupTeams ? { small: [] } : {}) };
+  const strengthOf = squad => selectLineup({ sport: sport.id, squad: squad.map(player => ({ name: player.name, pos: 'SGL', rating: player.rating })) }).rating;
   for (const player of players) {
     if (player.nation == null) { left.offMap.push(player); continue; }
     if (isBarred(player.nation, season, rules)) { left.barred.push(player); continue; }
@@ -123,15 +129,23 @@ export function teamsOf(players, season, rules, sport = tennis) {
   const teams = [];
   for (const [id, pool] of pools) {
     if (pool.length < MIN_PLAYERS) { left.alone.push(...pool); continue; }
-    teams.push({ id, pool: pool.slice().sort(byElo) });
+    const sorted = pool.slice().sort(byElo);
+    const full = pool.filter(player => player.full !== false).length;
+    if (rules.cupTeams && full < MIN_PLAYERS) {
+      const strength = strengthOf(sorted.slice(0, TEAM_SIZE).map(player => ({ ...player, rating: gameRating(player.elo) })));
+      if (full < rules.cupTeams.full || (rules.cupTeams.floor != null && strength < rules.cupTeams.floor)) {
+        left.small.push({ id, strength, full, players: sorted });
+        continue;
+      }
+    }
+    teams.push({ id, pool: sorted });
   }
   const best = Math.max(...teams.flatMap(team => team.pool.slice(0, TEAM_SIZE).map(player => gameRating(player.elo))));
   const shift = Math.max(0, best - 99);
   const nations = teams.map(({ id, pool }) => {
     const squad = pool.slice(0, TEAM_SIZE).map(player => ({ ...player, rating: gameRating(player.elo) - shift }));
     if (squad.some(player => player.rating < 1)) throw new Error(`${season}: a rating under 1 in ${id}`);
-    const lineup = selectLineup({ sport: sport.id, squad: squad.map(player => ({ name: player.name, pos: 'SGL', rating: player.rating })) });
-    return { id, name: nationIdentity(id, sport).name, str: lineup.rating, squad, players: pool.length };
+    return { id, name: nationIdentity(id, sport).name, str: strengthOf(squad), squad, players: pool.length };
   }).sort((a, b) => b.str - a.str || (a.name < b.name ? -1 : 1));
   return { nations, shift, left };
 }
