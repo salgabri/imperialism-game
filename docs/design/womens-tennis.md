@@ -80,11 +80,16 @@ ties; real: the World Group's singles, every tie's, in the match files):
 
 | Measure | 1972 | Real, 1968–1975 | 1985 | Real, 1980–1994 | 2005 | Real, 1995–2017 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ties won 2–0 / 2–1 | 70.9 / 29.1% | 64.8 / 35.2% | 61.9 / 38.1% | 57.6 / 42.4% | — | — |
-| Ties won 3–0 / 3–1 / 3–2 | — | — | — | — | 40.8 / 33.6 / 25.6% | 38.5 / 34.0 / 27.5% |
-| Rubbers to a third set | 29.4% | 23.6% | 33.1% | 23.8% | 33.6% | 31.6% |
-| Sets that reached 6–6 | 9.8% | 6.0% | 10.4% | 7.2% | 10.6% | 10.3% |
-| Sets past 7–5 ending 8–6 / 9–7 / longer | 47.1 / 25.0 / 27.9% | 54.5 / 21.2 / 24.2% (with 1977–1979) | 43.1 / 26.1 / 30.7% | 38.6 / 24.3 / 37.1% (deciding sets, 1980–2017) | 45.9 / 25.0 / 29.1% | the same |
+| Ties won 2–0 / 2–1 | 66.9 / 33.1% | 64.8 / 35.2% | 62.1 / 37.9% | 57.6 / 42.4% | — | — |
+| Ties won 3–0 / 3–1 / 3–2 | — | — | — | — | 40.6 / 34.1 / 25.3% | 38.5 / 34.0 / 27.5% |
+| Rubbers to a third set | 30.5% | 23.6% | 31.8% | 23.8% | 33.7% | 31.6% |
+| Sets that reached 6–6 | 10.5% | 6.0% | 10.5% | 7.2% | 11.0% | 10.3% |
+| Sets past 7–5 ending 8–6 / 9–7 / longer | 47.9 / 24.4 / 27.7% | 54.5 / 21.2 / 24.2% (with 1977–1979) | 51.7 / 22.1 / 26.2% | 38.6 / 24.3 / 37.1% (deciding sets, 1980–2017) | 46.9 / 23.8 / 29.3% | the same |
+
+Measured again on 2026-12-11 with the cup's nations ([The cup's nations](#the-cups-nations)): 1972's sixteen take in
+Japan, Mexico, Uruguay, Argentina and Colombia for Indonesia, Ireland, Canada, New Zealand and Italy, and its ties won 2–0
+fall from 70.9% to 66.9%, nearer the real 64.8%; 1985's take in the Netherlands for Peru and 2005's for Colombia, and the
+rest moves within a point and a half, but 1985's few sets past 7–5 (466): 43.1% to 51.7% ending 8–6.
 
 The real samples (`scripts/tennis-formats-real.mjs`): 250, 806 and 265 ties; 1,118, 3,607 and 2,399 sets; 99 sets and
 70 deciding sets past 7–5. The Federation Cup to 1994 was an open event, every entrant in one draw rather than sixteen of
