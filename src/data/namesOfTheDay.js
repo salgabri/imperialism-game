@@ -5,14 +5,15 @@
 // Each entry plays a holder shape under its name, code and flag from season-end year `from` to `through` (either open)
 // in the sports it lists (every sport where it lists none). A sport lists a federation of the day only where its
 // seasons already field the federation's players as one team and give it its members' land (tennis's nations of the
-// day, docs/design/tennis.md; ice hockey's earlier seasons, scripts/lib/nhl-seasons.mjs FEDERATIONS; football's from
-// 1996/97, whose seasons hold Montenegro in Serbia's empire): the name is all that was missing. A plain renaming holds
+// day, docs/design/tennis.md; ice hockey's earlier seasons, scripts/lib/nhl-seasons.mjs FEDERATIONS; basketball's national
+// teams of the earlier seasons, scripts/lib/fiba-seasons.mjs; football's from 1996/97, whose seasons hold Montenegro in
+// Serbia's empire): the name is all that was missing. A plain renaming holds
 // in every sport. The holder keeps its land's own name ("Ukraine, held by Soviet Union"); the team, its map label, its
 // flag and the chronicle play under the name of the day.
 
 const TENNIS = Object.freeze(['tennis', 'womens-tennis']);
-// The sports whose seasons play the federations of the day: tennis's and ice hockey's.
-const FEDERATIONS = Object.freeze([...TENNIS, 'hockey']);
+// The sports whose seasons play the federations of the day: tennis's, ice hockey's and basketball's.
+const FEDERATIONS = Object.freeze([...TENNIS, 'hockey', 'basketball']);
 
 export const NAMES_OF_THE_DAY = Object.freeze([
   // The federations of the day (docs/design/tennis.md "Nations of the day", the table of tennis's seasons' builder,

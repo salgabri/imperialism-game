@@ -406,6 +406,69 @@ name its EuroLeague's map, and no other season's. In passing, the seasons 2014/1
 play on today's NBA map, listed stray theatres (All, Elite and NBA) instead of the NBA's map; they
 now list the NBA's and their EuroLeague's.
 
+## Before 2000/01: FIBA's European League, 1991/92 to 1999/2000
+
+Asked for on 2026-12-11 ("complete the history of basketball clubs and national teams as much as
+possible, while not adding pointless small teams"). The seasons 1991/92 to 1999/2000 now offer
+Europe's first club competition beside the NBA, as 2000/01 on do: FIBA's European League (the
+European Championship for Men's Clubs) to 1995/96 and its EuroLeague of 1996/97 to 1999/2000, the
+competition the EuroLeague took over. The setup calls it the EuroLeague throughout.
+
+**Source.** The EuroLeague's API holds nothing before 2000/01, so these seasons come from FIBA's
+own history pages (`npm run sync:fiba-history`, docs/design/basketball-nations-history.md "Source"):
+`scripts/data/fiba-history/european-cup.json` holds every edition of FIBA's first-tier European
+club competition from the Champions Cup of 1957/58 to the SuproLeague of 2000/01 (FIBA files its
+Basketball Champions League, 2016/17 on, under the same competition; the sync stops at 2000/01,
+`through`). Only the editions from 1991/92 give their players; the 33 before have teams and games
+alone, so they give no season. `npm run build:european-cup-snapshots`
+(`scripts/build-european-cup-snapshots.mjs`) writes each of the nine as the EuroLeague's own
+seasons are kept, `scripts/data/euroleague-seasons/E1991.json` … `E1999.json`, and from there the
+earlier seasons' pipeline above rates, moves and maps them unchanged.
+
+- **The clubs: the group stage's.** Each season holds the clubs of its group stage, sixteen to
+  1995/96 (fifteen in 1992/93, one group short a game) and twenty-four after, not the qualifying
+  rounds' champions of the smaller leagues: 58 clubs in all, 20 of them not in the EuroLeague
+  since 2000/01 (Bayer Leverkusen, Split, Varese, Benfica, Kalev Tallinn…). FIBA names a club by
+  its sponsor of the day or of later (Adecco for Olimpia Milano, WATCO for Racing Mechelen), so
+  each was checked by its roster and is listed by FIBA's organisation id in
+  `scripts/data/european-cup-clubs.json`, as the EuroLeague's own code where the club played the
+  EuroLeague since, else a code of ours (`XLEV`…) in `scripts/data/euroleague-teams.json`'s
+  `history`. Ülkerspor, which FIBA's 1998/99 has beside Fenerbahçe, keeps a code of its own then.
+  A club is named as it was then where its name has changed for good: Samara (FIBA's BC Samara; the
+  CSK VVS name came in 2002) and PSG Racing (Paris Basket Racing from 2000).
+- **Crests.** A club of today's crest eras wears its earliest pictured crest back over its seasons
+  of the 1990s (the rule of period-marks.md, "No club without a crest": CSKA's red-star shield, Real
+  Madrid's club crest, Cibona's of 2000/01, Limoges' of 2014/15), 37 clubs. Of the 20 new ones, 15 wear
+  the crest their Wikipedia article pictures (`el-<id>.<year>` in `scripts/data/crest-eras.json`,
+  researched 11 December 2026): their own of the day where a page dates one (Antibes' «Logo avant
+  2005» and PSG Racing's of 1992-2000, both from fr.wiki), else the club's crest of today (Split,
+  Varese, Leverkusen, Laško, Türk Telekom, Avtodor, Iraklis, Manresa's under its sponsor's name),
+  Tofaş its former logo, Benfica, Porto and Racing Mechelen their sports clubs' crests, which their
+  basketball articles show. Five keep their code (`NO_PICTURE` in `scripts/club-crests.test.mjs`):
+  Kalev, Den Helder, Juvecaserta and Samara, whose articles picture only a later club's crest (one
+  founded or revived after they folded), and Sevilla, whose only picture is Real Betis's logo of
+  2016-19, after Betis took the club over.
+- **A player's line** is his edition's totals a game, every round he played included (the
+  qualifying rounds too, which his club's games count as well). FIBA's efficiency stands for PIR:
+  the EuroLeague's also adds fouls drawn and takes away fouls committed and shots blocked, about the
+  same a team. His position is FIBA's where its pages give one (few before 1996), else the one FIBA
+  lists him at most for his nation, else his box score's (`boxScorePosition`); his nationality is
+  the nation he last played for at FIBA's championships by that season. The player's code is
+  `F` and his FIBA id, so the national teams of those seasons
+  ([basketball-nations-history.md](basketball-nations-history.md)) find his club's estimate by it.
+- **League figures** (pace, points per 100 possessions, team efficiency, assists, rebounds and
+  three-point attempts a game) are the group-stage clubs' players' totals over their clubs' games;
+  points, margins and home wins the group stage's games. FIBA's pages date no venue, so the
+  first-named side is at home and the Final Four is neutral; nor do they mark overtime
+  (`overtime: null`).
+- **What every season shares stays the EuroLeague's own.** The constants the ratings read off
+  consecutive seasons (`leagueConstants`) are measured on 2000/01 to 2025/26 alone, so these
+  seasons are rated by them and change nothing else: the built-in season's clubs and every season
+  from 2000/01 come out byte for byte as before.
+
+Each season has its own map (`el1992` … `el2000`), each club on its own country's land at its
+arena of the day, placed by hand for the 21 new clubs (`scripts/data/europe-clubs.json`).
+
 ## EuroBasket
 
 `SCOPES` (src/data/teams.js) gains **EuroBasket**, offered in basketball only (`sports`; the rule

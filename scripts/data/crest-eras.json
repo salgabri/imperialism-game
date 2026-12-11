@@ -1,6 +1,22 @@
 {
  "about": "Period crests: see scripts/sync-crest-eras.mjs and docs/design/period-marks.md.",
  "crests": {
+  "b-anaheim-amigos.1968": {
+   "club": "Anaheim Amigos",
+   "years": "1968–1968",
+   "kind": "wikipedia",
+   "title": "File:AmigosStars.svg",
+   "page": "https://en.wikipedia.org/wiki/File:AmigosStars.svg",
+   "download": "https://upload.wikimedia.org/wikipedia/en/9/9a/AmigosStars.svg",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "3fd33a84c4b4ea9359f3a2bb7988093c207452dfd2e76901ecdcc9a690b3209a",
+   "cache": "data-src/crest-eras/files/nba/b-anaheim-amigos/1968-AmigosStars.svg",
+   "evidence": "en \"Anaheim Amigos\" (where \"Los Angeles Stars\" redirects): its infobox shows this one file of two logos, the Anaheim Amigos' above and the Los Angeles Stars' below; the club was the Amigos in 1967/68. The lower logo (rows 250 on, as drawn) is cut away.",
+   "verified": "ANAHEIM AMIGOS in black capitals beside a basketball wearing a black sombrero",
+   "league": "nba",
+   "background": "#ffffff",
+   "inset": "0 0 264 0"
+  },
   "b-atlanta-hawks.1969": {
    "club": "Atlanta Hawks",
    "years": "1969–1969",
@@ -101,6 +117,21 @@
    "evidence": "en: «On June 24, 2015, the team unveiled ... its updated logos and colors. The new color scheme consisted of Torch Red, Volt Green and Georgia Granite Gray»; the roundel became primary after 2014-15; «On July 21, 2020, the Hawks unveiled new uniforms ... returned to the red, black and yellow color scheme». fr gallery: this file «De 2015 à 2020» (description: from the 2015-16 season), then «Depuis 2020». Today's crest (en File:Atlanta_Hawks_logo.svg) took its current version on 28 Nov 2020 («Update logo», from cdn.nba.com): it reads ATLANTA HAWKS / BASKETBALL in serif letters, deeper red, where this 2015 roundel reads ATLANTA HAWKS / BASKETBALL CLUB in block letters: another lettering, so seasons 2015-16 to 2019-20 get this picture. Sources disagree on the 2020 version: fr's «Depuis 2020» file (from the NBA store) still reads BASKETBALL CLUB; the club's en article shows today's crest, so 2020-21 on stays today's.",
    "verified": "sheets hawks-roundels.png, game-2.png: torch-red roundel, white Pac-Man hawk head in a red disc inside a white ring, ATLANTA HAWKS above and BASKETBALL CLUB below in white block letters; transparent PNG 300x300",
    "league": "nba"
+  },
+  "b-baltimore-bullets-1948.1948": {
+   "club": "Baltimore Bullets",
+   "years": "1948–1954",
+   "kind": "wikipedia",
+   "title": "File:The_logo_of_the_original_Baltimore_Bullets_from_the_postwar_era.gif",
+   "page": "https://en.wikipedia.org/wiki/File:The_logo_of_the_original_Baltimore_Bullets_from_the_postwar_era.gif",
+   "download": "https://upload.wikimedia.org/wikipedia/en/9/9a/The_logo_of_the_original_Baltimore_Bullets_from_the_postwar_era.gif",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "79d7383340593406b9baf3ab650205f3670ed7d4dcd7839ae3f90842202e60b2",
+   "cache": "data-src/crest-eras/files/nba/b-baltimore-bullets-1948/1948-The_logo_of_the_original_Baltimore_Bullets_from_the_postwar_era.gif",
+   "evidence": "en \"Baltimore Bullets (1944–1954)\": the original club (not the Bullets of 1963-73); its infobox shows this file, described as the logo of the original Baltimore Bullets from the postwar era (source Hoopedia).",
+   "verified": "a black-and-white drawing of a basketball streaking left, with speed lines; no lettering",
+   "league": "nba",
+   "background": "#ffffff"
   },
   "b-baltimore-bullets.1964": {
    "club": "Baltimore Bullets",
@@ -240,6 +271,21 @@
    "background": "#ffffff",
    "clear": "enclosed"
   },
+  "b-carolina-cougars.1970": {
+   "club": "Carolina Cougars",
+   "years": "1970–1974",
+   "kind": "wikipedia",
+   "title": "File:CarolinaCougarslogo.jpg",
+   "page": "https://en.wikipedia.org/wiki/File:CarolinaCougarslogo.jpg",
+   "download": "https://upload.wikimedia.org/wikipedia/en/1/1b/CarolinaCougarslogo.jpg",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "f7f9ca5e5ad501156f94c99565d5a8d1670cac616c77b225296de42d334d4106",
+   "cache": "data-src/crest-eras/files/nba/b-carolina-cougars/1970-CarolinaCougarslogo.jpg",
+   "evidence": "en \"Carolina Cougars\": the ABA club of 1969-74; its infobox shows this file (undated, from nba.com's vintage logos), the only logo pictured.",
+   "verified": "CAROLINA / COUGARS in red and navy capitals over a cartoon cougar holding the ABA ball",
+   "league": "nba",
+   "background": "#ffffff"
+  },
   "b-charlotte-bobcats.2005": {
    "club": "Charlotte Bobcats",
    "years": "2005–2012",
@@ -298,6 +344,21 @@
    "league": "nba",
    "background": "#ffffff",
    "tolerance": 110
+  },
+  "b-chicago-stags.1947": {
+   "club": "Chicago Stags",
+   "years": "1947–1950",
+   "kind": "wikipedia",
+   "title": "File:Chicago_Stags_logo.png",
+   "page": "https://en.wikipedia.org/wiki/File:Chicago_Stags_logo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/4/4d/Chicago_Stags_logo.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "d28c153d61d0ce3486f22f1312c151242d6a74364582c78c6f7c95deefa6ce6c",
+   "cache": "data-src/crest-eras/files/nba/b-chicago-stags/1947-Chicago_Stags_logo.png",
+   "evidence": "en \"Chicago Stags\": the BAA/NBA club of 1946-50; its infobox shows this file (undated), the only logo pictured.",
+   "verified": "a red stag's head with antlers over a basketball lettered CHICAGO STAGS in blue and red",
+   "league": "nba",
+   "background": "#ffffff"
   },
   "b-chicago-zephyrs.1963": {
    "club": "Chicago Zephyrs",
@@ -429,6 +490,36 @@
    "verified": "black shield, CLEVELAND CAVALIERS in white and gold over a wine C pierced by a gold sword",
    "league": "nba"
   },
+  "b-dallas-chaparrals.1968": {
+   "club": "Dallas Chaparrals",
+   "years": "1968–1970",
+   "kind": "wikipedia",
+   "title": "File:Dallas_Chaparrals_1967.gif",
+   "page": "https://he.wikipedia.org/wiki/File:Dallas_Chaparrals_1967.gif",
+   "download": "https://upload.wikimedia.org/wikipedia/he/a/a4/Dallas_Chaparrals_1967.gif",
+   "licence": "non-free logo, as the file page states (he.wikipedia's non-free content)",
+   "sha256": "7c02d9e475b4e52967f7f7ccd19107951811cc63e1b8905f926393483e35b7b3",
+   "cache": "data-src/crest-eras/files/nba/b-dallas-chaparrals/1968-Dallas_Chaparrals_1967.gif",
+   "evidence": "he.wikipedia סן אנטוניו ספרס gallery: the logo of 1967–1970 (this file; source sportslogos.net's Dallas Chaparrals 1968 Primary Logo), before the Texas outline of 1970–1973.",
+   "verified": "a light-blue roadrunner outlined in black running at an orange basketball; no lettering",
+   "league": "nba",
+   "background": "#ffffff"
+  },
+  "b-dallas-chaparrals.1971": {
+   "club": "Dallas Chaparrals",
+   "years": "1971–1973",
+   "kind": "wikipedia",
+   "title": "File:Dallas_Chaparrals_1970.gif",
+   "page": "https://he.wikipedia.org/wiki/File:Dallas_Chaparrals_1970.gif",
+   "download": "https://upload.wikimedia.org/wikipedia/he/5/55/Dallas_Chaparrals_1970.gif",
+   "licence": "non-free logo, as the file page states (he.wikipedia's non-free content)",
+   "sha256": "0dc7731b81b834c0f15df892ce1bb9019aa6a7d240988a71009d82f737e33976",
+   "cache": "data-src/crest-eras/files/nba/b-dallas-chaparrals/1971-Dallas_Chaparrals_1970.gif",
+   "evidence": "he.wikipedia סן אנטוניו ספרס gallery: the logo of 1970–1973 (this file; source sportslogos.net's 1971 Primary Logo), so of the Texas Chaparrals of 1970/71 too, whose name it fits (CHAPARRALS on Texas, no city); en \"Dallas Chaparrals\"' infobox shows the same design with Texas filled grey (Dallas_Chaparrals_team_logo.jpg, undated).",
+   "verified": "a white Texas outlined in black with a blue roadrunner and the red, white and blue ABA ball, CHAPARRALS in red",
+   "league": "nba",
+   "background": "#ffffff"
+  },
   "b-dallas-mavericks.1981": {
    "club": "Dallas Mavericks",
    "years": "1981–1993",
@@ -461,6 +552,21 @@
    "background": "#ffffff",
    "clear": "enclosed",
    "keep": "77,33 62,11 37,23 23,50 39,32 24,63"
+  },
+  "b-denver-nuggets-1950.1950": {
+   "club": "Denver Nuggets",
+   "years": "1950–1950",
+   "kind": "wikipedia",
+   "title": "File:The_logo_of_the_original_Denver_Nuggets.gif",
+   "page": "https://en.wikipedia.org/wiki/File:The_logo_of_the_original_Denver_Nuggets.gif",
+   "download": "https://upload.wikimedia.org/wikipedia/en/b/bd/The_logo_of_the_original_Denver_Nuggets.gif",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "4eb933a6417d2e7f2317bba84929fb6f8b1e16f2fec1ee33c88fa36b11331c6a",
+   "cache": "data-src/crest-eras/files/nba/b-denver-nuggets-1950/1950-The_logo_of_the_original_Denver_Nuggets.gif",
+   "evidence": "en \"Denver Nuggets (1948–1950)\": the NBA club of 1949/50 (not today's Nuggets); its infobox shows this file, described as the logo of the original Denver Nuggets from the 1940s (via Chris Creamer).",
+   "verified": "a navy cartoon prospector on a rock swinging a pickaxe, a pan of nuggets in his hand",
+   "league": "nba",
+   "background": "#ffffff"
   },
   "b-denver-nuggets.1977": {
    "club": "Denver Nuggets",
@@ -532,6 +638,34 @@
    "cache": "data-src/crest-eras/files/nba/b-denver-nuggets/2009-Nuggets_de_Denver_logo.svg.png",
    "evidence": "en Denver Nuggets: royal blue \"changed to navy blue in 2008\"; fr gallery \"Logo des Nuggets (2008-2018)\" (file dated 5 April 2009 from en File:Denver_Nuggets.svg); he 2008–2018",
    "verified": "same mountain-and-ribbon design with the DENVER ribbon and outlines in navy",
+   "league": "nba"
+  },
+  "b-denver-rockets.1968": {
+   "club": "Denver Rockets",
+   "years": "1968–1971",
+   "kind": "wikipedia",
+   "title": "File:Denver_rockets_1967.gif",
+   "page": "https://he.wikipedia.org/wiki/File:Denver_rockets_1967.gif",
+   "download": "https://upload.wikimedia.org/wikipedia/he/e/ec/Denver_rockets_1967.gif",
+   "licence": "non-free logo, as the file page states (he.wikipedia's non-free content)",
+   "sha256": "7606ede4648036ed1823de1572a176ea965026537c01c40b9da6942caa49c9e0",
+   "cache": "data-src/crest-eras/files/nba/b-denver-rockets/1968-Denver_rockets_1967.gif",
+   "evidence": "he.wikipedia דנוור נאגטס gallery: the logo of 1967–1971 (this file; source sportslogos.net's Denver Rockets 1968 Primary Logo), before the cartoon rocket of 1971–1974; Commons holds only a redraw of it (NewRocketsLogo.gif, 2024).",
+   "verified": "a black ring lettered DENVER and RINGSBY SYSTEM in white round a red ball, a red bar across it lettered ROCKETS in black",
+   "league": "nba"
+  },
+  "b-denver-rockets.1972": {
+   "club": "Denver Rockets",
+   "years": "1972–1974",
+   "kind": "wikipedia",
+   "title": "File:Denver_rockets_1971.gif",
+   "page": "https://he.wikipedia.org/wiki/File:Denver_rockets_1971.gif",
+   "download": "https://upload.wikimedia.org/wikipedia/he/f/f8/Denver_rockets_1971.gif",
+   "licence": "non-free logo, as the file page states (he.wikipedia's non-free content)",
+   "sha256": "94b874232992e6bb213e6e86879eb0a8cef549928d703b1205c2370ab7afde51",
+   "cache": "data-src/crest-eras/files/nba/b-denver-rockets/1972-Denver_rockets_1971.gif",
+   "evidence": "he.wikipedia דנוור נאגטס gallery: the logo of 1971–1974 (this file; source sportslogos.net's Denver Rockets 1972 Primary Logo), until the club became the Nuggets in 1974.",
+   "verified": "a white disc in a purple ring, DENVER and ROCKETS arched in purple, a cartoon yellow and purple rocket with arms and legs dribbling over purple mountains",
    "league": "nba"
   },
   "b-detroit-pistons.1961": {
@@ -633,6 +767,21 @@
    "verified": "red ball roundel reading DETROIT PISTONS",
    "league": "nba"
   },
+  "b-fort-wayne-pistons.1949": {
+   "club": "Fort Wayne Pistons",
+   "years": "1949–1957",
+   "kind": "wikipedia",
+   "title": "File:Fort_Wayne_Zollner_Pistons_logo.png",
+   "page": "https://sr.wikipedia.org/wiki/File:Fort_Wayne_Zollner_Pistons_logo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/sr/2/2d/Fort_Wayne_Zollner_Pistons_logo.png",
+   "licence": "non-free logo, as the file page states (sr.wikipedia's non-free content)",
+   "sha256": "88fc966ca713b835a1b9a21f73ca4d6c432dc00e393818aa551eb63e185a171c",
+   "cache": "data-src/crest-eras/files/nba/b-fort-wayne-pistons/1949-Fort_Wayne_Zollner_Pistons_logo.png",
+   "evidence": "sr.wikipedia \"Детроит пистонси\": this file, captioned «Лого Форт Вејн Пистонса» (the Fort Wayne Pistons' logo; the page gives no years or source, uploaded 9 December 2008), the only picture of a Fort Wayne logo on any Wikipedia or Commons; the Z is Zollner's, the club's owner and its name to 1948.",
+   "verified": "a grey cartoon man built of engine pistons, an angry face on the head piston and a red Z on his chest, dribbling a brown ball",
+   "league": "nba",
+   "background": "#ffffff"
+  },
   "b-golden-state-warriors.1972": {
    "club": "Golden State Warriors",
    "years": "1972–1975",
@@ -692,6 +841,21 @@
    "evidence": "kept from round 2 (caption \"Warriors Logo 1997-2010\"); en: identity changed for 1997–98; fr \"Logo de 1997 à 2010\"; he 1997–2010",
    "verified": "lightning-bolt WARRIORS in orange and navy over a ball with a muscular figure",
    "league": "nba"
+  },
+  "b-houston-mavericks.1968": {
+   "club": "Houston Mavericks",
+   "years": "1968–1969",
+   "kind": "wikipedia",
+   "title": "File:Houstonmavericks.png",
+   "page": "https://en.wikipedia.org/wiki/File:Houstonmavericks.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/a/ad/Houstonmavericks.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "36a72a3452ed128dba50e0de418a98bf52376cfa3a0c0b161b9fe84027b5d0ab",
+   "cache": "data-src/crest-eras/files/nba/b-houston-mavericks/1968-Houstonmavericks.png",
+   "evidence": "en \"Houston Mavericks\": the ABA club of 1967-69; its infobox shows this file (undated, from remembertheaba.com), the only logo pictured.",
+   "verified": "a gold H with a cartoon steer, HOUSTON MAVERICKS on its bar",
+   "league": "nba",
+   "background": "#ffffff"
   },
   "b-houston-rockets.1972": {
    "club": "Houston Rockets",
@@ -807,6 +971,20 @@
    "verified": "navy P around a gold ball with silver trim, Pacers script (seen again on the round-3 sheet)",
    "league": "nba"
   },
+  "b-indianapolis-olympians.1950": {
+   "club": "Indianapolis Olympians",
+   "years": "1950–1953",
+   "kind": "commons",
+   "title": "File:Indianapolis_Olympians_logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Indianapolis_Olympians_logo.svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/4/44/Indianapolis_Olympians_logo.svg",
+   "licence": "public domain (PD-textlogo: simple text), as the file page states",
+   "sha256": "a64db0589d392f818d6b65999dd29af5a30f3945cbb9362efdac39ac9e0348b8",
+   "cache": "data-src/crest-eras/files/nba/b-indianapolis-olympians/1950-Indianapolis_Olympians_logo.svg",
+   "evidence": "en \"Indianapolis Olympians\": the NBA club of 1949-53; its infobox shows this Commons file, whose source is the NBA's stats site's 1952-53 logo.",
+   "verified": "an arched navy wordmark OLYMPIANS",
+   "league": "nba"
+  },
   "b-kansas-city-kings.1976": {
    "club": "Kansas City Kings",
    "years": "1976–1985",
@@ -834,6 +1012,21 @@
    "evidence": "en Sacramento Kings: \"For the 1972–73 season, the renamed and relocated Kansas City-Omaha Kings kept their uniforms and logos, with the exception of the name change\"; fr gallery \"1972-1975 Kings de Kansas City-Omaha\"; he file description 1972–1975",
    "verified": "red crown reading KINGS over a blue half-ball, KANSAS CITY · OMAHA arched below",
    "league": "nba"
+  },
+  "b-kentucky-colonels.1968": {
+   "club": "Kentucky Colonels",
+   "years": "1968–1976",
+   "kind": "wikipedia",
+   "title": "File:KentuckyColonelslogo.jpg",
+   "page": "https://en.wikipedia.org/wiki/File:KentuckyColonelslogo.jpg",
+   "download": "https://upload.wikimedia.org/wikipedia/en/d/dc/KentuckyColonelslogo.jpg",
+   "licence": "public domain in the US (PD-US: published without a copyright notice), as the file page states",
+   "sha256": "1548bcb603a3b83248135004fef6c8fd8a623371f84fd21fd7c562796f3e8741",
+   "cache": "data-src/crest-eras/files/nba/b-kentucky-colonels/1968-KentuckyColonelslogo.jpg",
+   "evidence": "en \"Kentucky Colonels\": the ABA club of 1967-76; the article shows this file in its body (undated, from nba.com's vintage logos); its infobox's other file is a 2010 redraw, so this is the period picture.",
+   "verified": "KENTUCKY / COLONELS in red capitals over a cartoon colonel in a hat, dribbling, a small dog at his heels",
+   "league": "nba",
+   "background": "#ffffff"
   },
   "b-los-angeles-clippers.1985": {
    "club": "Los Angeles Clippers",
@@ -893,6 +1086,22 @@
    "background": "#ffffff",
    "clear": "enclosed"
   },
+  "b-los-angeles-stars.1969": {
+   "club": "Los Angeles Stars",
+   "years": "1969–1970",
+   "kind": "wikipedia",
+   "title": "File:AmigosStars.svg",
+   "page": "https://en.wikipedia.org/wiki/File:AmigosStars.svg",
+   "download": "https://upload.wikimedia.org/wikipedia/en/9/9a/AmigosStars.svg",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "3fd33a84c4b4ea9359f3a2bb7988093c207452dfd2e76901ecdcc9a690b3209a",
+   "cache": "data-src/crest-eras/files/nba/b-los-angeles-stars/1969-AmigosStars.svg",
+   "evidence": "en \"Anaheim Amigos\" (where \"Los Angeles Stars\" redirects): its infobox shows this one file of two logos, the Anaheim Amigos' above and the Los Angeles Stars' below; the club was the Stars in 1968-70 (in Utah from 1970). The upper logo (rows to 249, as drawn) is cut away.",
+   "verified": "LOS ANGELES in black capitals over a red STARS wordmark with a blue star",
+   "league": "nba",
+   "background": "#ffffff",
+   "inset": "250 0 0 0"
+  },
   "b-memphis-grizzlies.2002": {
    "club": "Memphis Grizzlies",
    "years": "2002–2004",
@@ -923,6 +1132,36 @@
    "league": "nba",
    "background": "#ffffff",
    "clear": "enclosed"
+  },
+  "b-memphis-sounds.1975": {
+   "club": "Memphis Sounds",
+   "years": "1975–1975",
+   "kind": "wikipedia",
+   "title": "File:Memphissounds.png",
+   "page": "https://en.wikipedia.org/wiki/File:Memphissounds.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/0/03/Memphissounds.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "c9dea1549698c7f45674f30a3bb70ed146eb2ba48352180170a055095acb72ce",
+   "cache": "data-src/crest-eras/files/nba/b-memphis-sounds/1975-Memphissounds.png",
+   "evidence": "en \"Memphis Sounds\" (where Memphis Pros and Memphis Tams redirect): its infobox shows this file, in the red and white the article gives the Sounds of 1974/75.",
+   "verified": "a red ball with a white S, Memphis Sounds in red script below",
+   "league": "nba",
+   "background": "#ffffff"
+  },
+  "b-miami-floridians.1969": {
+   "club": "Miami Floridians",
+   "years": "1969–1970",
+   "kind": "wikipedia",
+   "title": "File:Miamifloridians.png",
+   "page": "https://en.wikipedia.org/wiki/File:Miamifloridians.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/b/b6/Miamifloridians.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "bfdd3965cf00b807a55b7148ef18987f7a34eba29b8f042ab7815cdc9e16e1b5",
+   "cache": "data-src/crest-eras/files/nba/b-miami-floridians/1969-Miamifloridians.png",
+   "evidence": "en \"Miami Floridians\": the club was the Miami Floridians in 1968-70 (The Floridians after); its infobox shows this file, lettered MIAMI FLORIDIANS, so it is of those seasons.",
+   "verified": "a roundel lettered MIAMI / FLORIDIANS and American Basketball Association, a cartoon character in sunglasses dribbling over a map of Florida",
+   "league": "nba",
+   "background": "#ffffff"
   },
   "b-miami-heat.1989": {
    "club": "Miami Heat",
@@ -985,6 +1224,50 @@
    "verified": "green deer head over a red triangle, MILWAUKEE BUCKS (seen again on the round-3 sheet)",
    "league": "nba"
   },
+  "b-milwaukee-hawks.1952": {
+   "club": "Milwaukee Hawks",
+   "years": "1952–1955",
+   "kind": "wikipedia",
+   "title": "File:Milwaukee_Hawks_1951.gif",
+   "page": "https://he.wikipedia.org/wiki/File:Milwaukee_Hawks_1951.gif",
+   "download": "https://upload.wikimedia.org/wikipedia/he/6/67/Milwaukee_Hawks_1951.gif",
+   "licence": "non-free logo, as the file page states (he.wikipedia's non-free content)",
+   "sha256": "220ec24fe2f05cd1a98aea031eb984634c55f6d347ca4214c653c9922a1fa99f",
+   "cache": "data-src/crest-eras/files/nba/b-milwaukee-hawks/1952-Milwaukee_Hawks_1951.gif",
+   "evidence": "he.wikipedia אטלנטה הוקס gallery: «לוגו הקבוצה בין השנים 1951–1955» (this file; description: the official logo of 1951-1955, source sportslogos.net's Milwaukee Hawks 1952 Primary Logo). No English, French or Commons page pictures a Milwaukee logo.",
+   "verified": "a turquoise and black hawk with spread wings perched on a ball in a hoop and net, MILWAUKEE down the left and HAWKS down the right in black",
+   "league": "nba"
+  },
+  "b-minneapolis-lakers.1949": {
+   "club": "Minneapolis Lakers",
+   "years": "1949–1960",
+   "kind": "wikipedia",
+   "title": "File:Minneapolis_Lakers.gif",
+   "page": "https://he.wikipedia.org/wiki/File:Minneapolis_Lakers.gif",
+   "download": "https://upload.wikimedia.org/wikipedia/he/c/c4/Minneapolis_Lakers.gif",
+   "licence": "non-free logo, as the file page states (he.wikipedia's non-free content)",
+   "sha256": "10e839e62462e410400789310c011b7cecbda9cc1be4e992e6577aa93971d143",
+   "cache": "data-src/crest-eras/files/nba/b-minneapolis-lakers/1949-Minneapolis_Lakers.gif",
+   "evidence": "he.wikipedia לוס אנג'לס לייקרס gallery: the logo of the Minneapolis Lakers' years, 1947–1960 (this file; source sportslogos.net's 1948 Primary Logo); fr.wikipedia's Lakers article shows the same design (MIN-L_5536.gif). No English or Commons page pictures it.",
+   "verified": "MPLS. arched in yellow between two stars over a speckled yellow ball with a white Minnesota lettered MINNEAPOLIS, LAKERS below, yellow with blue outlines",
+   "league": "nba",
+   "background": "#fcfefc"
+  },
+  "b-minnesota-muskies.1968": {
+   "club": "Minnesota Muskies",
+   "years": "1968–1968",
+   "kind": "wikipedia",
+   "title": "File:Minnesota_Muskies.jpg",
+   "page": "https://en.wikipedia.org/wiki/File:Minnesota_Muskies.jpg",
+   "download": "https://upload.wikimedia.org/wikipedia/en/b/b5/Minnesota_Muskies.jpg",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "e0d8e359762f719c5b371e48b7470878fdd6b08ec813c725c6c08faf54dac95c",
+   "cache": "data-src/crest-eras/files/nba/b-minnesota-muskies/1968-Minnesota_Muskies.jpg",
+   "evidence": "en \"Minnesota Muskies\": the ABA club of 1967/68; its infobox shows this file (undated), the only logo pictured.",
+   "verified": "a muskie curled round a blue ball lettered MINNESOTA MUSKIES",
+   "league": "nba",
+   "background": "#ffffff"
+  },
   "b-minnesota-timberwolves.1990": {
    "club": "Minnesota Timberwolves",
    "years": "1990–1996",
@@ -1041,6 +1324,20 @@
    "cache": "data-src/crest-eras/files/nba/b-minnesota-timberwolves/2018-Logo_Minnesota_Timberwolves_-_2017.svg.png",
    "evidence": "en Minnesota Timberwolves: \"On April 11, 2017, the team unveiled a new logo\"; \"Prior to the 2026–27 season, the Timberwolves unveiled new logos ... The logo was also tweaked to the classic blue and green color scheme\"; fr \"De 2017 à 2026\" (this file) and \"Depuis 2026\"; he since 2017. Today's crest is already the 2026-27 blue-and-green version, so 2017-18 to 2025-26 needs this navy one (round 2 had today's crest here)",
    "verified": "navy roundel MINNESOTA TIMBERWOLVES around a grey howling wolf and green star; today's crest is green-ringed with a white wolf",
+   "league": "nba"
+  },
+  "b-new-jersey-americans.1968": {
+   "club": "New Jersey Americans",
+   "years": "1968–1968",
+   "kind": "wikipedia",
+   "title": "File:New_jersey_americans.gif",
+   "page": "https://he.wikipedia.org/wiki/File:New_jersey_americans.gif",
+   "download": "https://upload.wikimedia.org/wikipedia/he/7/76/New_jersey_americans.gif",
+   "licence": "non-free logo, as the file page states (he.wikipedia's non-free content)",
+   "sha256": "ea66a41cbe8a68c4c5a7e54f2231367665b6092c56a4394fe04a51d1541f8701",
+   "cache": "data-src/crest-eras/files/nba/b-new-jersey-americans/1968-New_jersey_americans.gif",
+   "evidence": "he.wikipedia ברוקלין נטס gallery: the logo of the 1967/68 season (this file; source sportslogos.net's New Jersey Americans 1968 Primary Logo), the club's one season under that name.",
+   "verified": "a shield in the US flag's style: a blue bar lettered N.J. AMERICANS in white, a blue band with five white stars, red and white stripes and a red, white and blue ball",
    "league": "nba"
   },
   "b-new-jersey-nets.1978": {
@@ -1101,6 +1398,21 @@
    "evidence": "kept from round 2: caption \"New Jersey Nets logo, 1998-present\" (2010); en Brooklyn Nets: identity updated prior to 1997–98, the 1997–2012 shield logo",
    "verified": "navy shield with NETS in white and red over a ball ringed in red",
    "league": "nba"
+  },
+  "b-new-orleans-buccaneers.1968": {
+   "club": "New Orleans Buccaneers",
+   "years": "1968–1970",
+   "kind": "wikipedia",
+   "title": "File:Neworleansbucs.png",
+   "page": "https://en.wikipedia.org/wiki/File:Neworleansbucs.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/5/59/Neworleansbucs.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "97ac6549c008b77668a1d20decc1854728fe5c53ea7e7f959623ba46fefb084b",
+   "cache": "data-src/crest-eras/files/nba/b-new-orleans-buccaneers/1968-Neworleansbucs.png",
+   "evidence": "en \"New Orleans Buccaneers\": the ABA club of 1967-70; its infobox shows this file (undated, from remembertheaba.com), the only logo pictured.",
+   "verified": "a red, white and navy roundel lettered BUCCANEERS, a cartoon pirate holding a ball marked NEW ORLEANS",
+   "league": "nba",
+   "background": "#ffffff"
   },
   "b-new-orleans-hornets.2003": {
    "club": "New Orleans Hornets",
@@ -1276,6 +1588,20 @@
    "league": "nba",
    "background": "#ffffff"
   },
+  "b-oakland-oaks.1968": {
+   "club": "Oakland Oaks",
+   "years": "1968–1969",
+   "kind": "wikipedia",
+   "title": "File:OaklandOaks.png",
+   "page": "https://en.wikipedia.org/wiki/File:OaklandOaks.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/5/53/OaklandOaks.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "d45565cde843da969603cbf454151c56112eb8deb5a2b764182ef913f3ac4de7",
+   "cache": "data-src/crest-eras/files/nba/b-oakland-oaks/1968-OaklandOaks.png",
+   "evidence": "en \"Oakland Oaks (ABA)\": the ABA club of 1967-69; its infobox shows this file (undated; one rationale on the page names the Virginia Squires by mistake, the picture is the Oaks').",
+   "verified": "a green and gold roundel lettered OAKLAND OAKS, a cartoon acorn dribbling a ball",
+   "league": "nba"
+  },
   "b-orlando-magic.1990": {
    "club": "Orlando Magic",
    "years": "1990–2000",
@@ -1420,6 +1746,21 @@
    "verified": "purple parallelogram with a sun ball, PHOENIX SUNS (seen again on the round-3 sheet)",
    "league": "nba"
   },
+  "b-pittsburgh-condors.1971": {
+   "club": "Pittsburgh Condors",
+   "years": "1971–1972",
+   "kind": "wikipedia",
+   "title": "File:PittsburghCondors.png",
+   "page": "https://en.wikipedia.org/wiki/File:PittsburghCondors.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/d/d1/PittsburghCondors.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "932ef1180efaf81bfaa4ae3426ca5e5d4d30918876425f363ad8cfee70184b70",
+   "cache": "data-src/crest-eras/files/nba/b-pittsburgh-condors/1971-PittsburghCondors.png",
+   "evidence": "en \"Pittsburgh Condors\": the club's name in 1970-72 (the Pipers' before); its infobox shows this file (undated), described as a condor resting on the ABA ball.",
+   "verified": "a red condor with spread wings over the red, white and blue ABA ball, condors in yellow script",
+   "league": "nba",
+   "background": "#ffffff"
+  },
   "b-portland-trail-blazers.1971": {
    "club": "Portland Trail Blazers",
    "years": "1971–1990",
@@ -1490,6 +1831,34 @@
    "cache": "data-src/crest-eras/files/nba/b-portland-trail-blazers/2005-Portland-Trail-Blazers-Logo-2004.png",
    "evidence": "Commons description \"... between 2004 and 2017\"; he gallery 2004–2017; en: \"In May 2017, the team revealed their new logo\"",
    "verified": "black slanted panel with PORTLAND, the pinwheel and TRAIL BLAZERS",
+   "league": "nba"
+  },
+  "b-providence-steamrollers.1947": {
+   "club": "Providence Steamrollers",
+   "years": "1947–1949",
+   "kind": "wikipedia",
+   "title": "File:Providence_Steamrollers_logo.svg",
+   "page": "https://en.wikipedia.org/wiki/File:Providence_Steamrollers_logo.svg",
+   "download": "https://upload.wikimedia.org/wikipedia/en/4/42/Providence_Steamrollers_logo.svg",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "2d766d57734b762863b17742fc1d229bd9c141be5f0de910e979d83e5a3cf74b",
+   "cache": "data-src/crest-eras/files/nba/b-providence-steamrollers/1947-Providence_Steamrollers_logo.svg",
+   "evidence": "en \"Providence Steamrollers\": the BAA club of 1946-49; its infobox shows this file, whose source is the NBA's stats site's 1948-49 logo.",
+   "verified": "a pink steamroller lettered PROVIDENCE in a red roundel",
+   "league": "nba"
+  },
+  "b-rochester-royals.1949": {
+   "club": "Rochester Royals",
+   "years": "1949–1957",
+   "kind": "commons",
+   "title": "File:Rochester_Royals_logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Rochester_Royals_logo.svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/1/16/Rochester_Royals_logo.svg",
+   "licence": "public domain (PD-textlogo: simple text and shapes), as the file page states",
+   "sha256": "77b0454b7f9b8581737e03cb92401512261c7b188621edd8fdeb30a08a0de1d5",
+   "cache": "data-src/crest-eras/files/nba/b-rochester-royals/1949-Rochester_Royals_logo.svg",
+   "evidence": "en \"Sacramento Kings\" shows this Commons file captioned \"The logo of the Rochester Royals\" (source: the Kings' 2022-23 media guide); fr.wikipedia's Kings gallery has the same shield captioned «1945-1957 Royals de Rochester», he.wikipedia's 1945–1957.",
+   "verified": "a royal-blue shield with crown points, ROCHESTER in white over a white ribbon lettered ROYALS in blue",
    "league": "nba"
   },
   "b-sacramento-kings.1986": {
@@ -1592,6 +1961,20 @@
    "cache": "data-src/crest-eras/files/nba/b-san-diego-clippers/1983-Los_Angeles_Clippers_Logo,_1983-1984.png",
    "evidence": "Commons file Los_Angeles_Clippers_Logo,_1983-1984.png; the file Logo_san_diego_clippers_1982_bis_1984.png shows the same design",
    "verified": "red/blue CLIPPERS script in outlined ball, SAN DIEGO",
+   "league": "nba"
+  },
+  "b-san-diego-conquistadors.1973": {
+   "club": "San Diego Conquistadors",
+   "years": "1973–1975",
+   "kind": "wikipedia",
+   "title": "File:San_Diego_Conquistadors_logo.png",
+   "page": "https://en.wikipedia.org/wiki/File:San_Diego_Conquistadors_logo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/2/20/San_Diego_Conquistadors_logo.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "b858a5e9ea489c5e89706e101243d9425a02033d97e35081f4b1921d3e1ff16a",
+   "cache": "data-src/crest-eras/files/nba/b-san-diego-conquistadors/1973-San_Diego_Conquistadors_logo.png",
+   "evidence": "en \"San Diego Conquistadors\": the ABA club of 1972-75; its infobox shows this file (undated, from sportslogohistory.com), the only logo pictured.",
+   "verified": "a cartoon conquistador with a halberd and the ABA ball, SAN DIEGO above and CONQUISTADORS below",
    "league": "nba"
   },
   "b-san-diego-rockets.1968": {
@@ -1707,6 +2090,36 @@
    "league": "nba",
    "background": "#ffffff"
   },
+  "b-spirits-of-st-louis.1975": {
+   "club": "Spirits of St. Louis",
+   "years": "1975–1976",
+   "kind": "wikipedia",
+   "title": "File:StLouis(SpiritsOf).png",
+   "page": "https://en.wikipedia.org/wiki/File:StLouis(SpiritsOf).png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/1/12/StLouis%28SpiritsOf%29.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "558b9f0a1830ddc9767fd544dbc50af0806e92dac47c6eb537baadf26775caa9",
+   "cache": "data-src/crest-eras/files/nba/b-spirits-of-st-louis/1975-StLouis(SpiritsOf).png",
+   "evidence": "en \"Spirits of St. Louis\": the ABA club of 1974-76; its infobox shows this file (undated, from logoserver.com), the only logo pictured.",
+   "verified": "Spirits of St. Louis in copper script over a monoplane",
+   "league": "nba",
+   "background": "#ffffff"
+  },
+  "b-st-louis-bombers.1947": {
+   "club": "St. Louis Bombers",
+   "years": "1947–1950",
+   "kind": "wikipedia",
+   "title": "File:The_logo_of_the_St._Louis_Bombers_NBA_team.png",
+   "page": "https://en.wikipedia.org/wiki/File:The_logo_of_the_St._Louis_Bombers_NBA_team.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/9/9e/The_logo_of_the_St._Louis_Bombers_NBA_team.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "ec21791502e926d73ee7ac6410ef4287ed7ddb06dc8e14b66d7543fcb9a12c8a",
+   "cache": "data-src/crest-eras/files/nba/b-st-louis-bombers/1947-The_logo_of_the_St._Louis_Bombers_NBA_team.png",
+   "evidence": "en \"St. Louis Bombers\": the BAA/NBA club of 1946-50; its infobox shows this file (undated; the file page names a memorabilia dealer as its source), the only logo pictured.",
+   "verified": "a brown wordmark St Louis BOMBERS, a ball dropping through a net under the O",
+   "league": "nba",
+   "background": "#ffffff"
+  },
   "b-st-louis-hawks.1961": {
    "club": "St. Louis Hawks",
    "years": "1961–1968",
@@ -1735,6 +2148,20 @@
    "verified": "SYRACUSE Nationals script over a US map in red and white stripes ringed by blue stars",
    "league": "nba",
    "background": "#ffffff"
+  },
+  "b-toronto-huskies.1947": {
+   "club": "Toronto Huskies",
+   "years": "1947–1947",
+   "kind": "wikipedia",
+   "title": "File:Torontohuskies.png",
+   "page": "https://en.wikipedia.org/wiki/File:Torontohuskies.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/4/4c/Torontohuskies.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "3ced0f6d47ccb30af2209c381e43ec3cb12ab71298e44e4d285c48bbb1489ce7",
+   "cache": "data-src/crest-eras/files/nba/b-toronto-huskies/1947-Torontohuskies.png",
+   "evidence": "en \"Toronto Huskies\": the BAA club of 1946/47; its infobox shows this file (undated, from sportslogos.net), the only logo pictured.",
+   "verified": "TORONTO / HUSKIES in navy capitals round a white husky dog",
+   "league": "nba"
   },
   "b-toronto-raptors.1996": {
    "club": "Toronto Raptors",
@@ -1864,6 +2291,21 @@
    "verified": "black music note with ball, UTAH JAZZ",
    "league": "nba"
   },
+  "b-utah-stars.1971": {
+   "club": "Utah Stars",
+   "years": "1971–1975",
+   "kind": "wikipedia",
+   "title": "File:Utah_Stars_ABA_logo.png",
+   "page": "https://en.wikipedia.org/wiki/File:Utah_Stars_ABA_logo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/7/78/Utah_Stars_ABA_logo.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "2d08b1474a148fd4eb9f4c323f4ce3b8953f83e60d65f46dbd16799830011c3d",
+   "cache": "data-src/crest-eras/files/nba/b-utah-stars/1971-Utah_Stars_ABA_logo.png",
+   "evidence": "en \"Utah Stars\": the ABA club of 1970-75; its infobox shows this file (undated, from the Deseret News), the only logo pictured.",
+   "verified": "UTAH STARS in red over a red, white and blue ball with a swoosh",
+   "league": "nba",
+   "background": "#ffffff"
+  },
   "b-vancouver-grizzlies.1996": {
    "club": "Vancouver Grizzlies",
    "years": "1996–2001",
@@ -1877,6 +2319,21 @@
    "evidence": "en Vancouver Grizzlies: \"Josh Davis was credited with designing the Vancouver Grizzlies logo in 1995\"; uniforms carried \"the full team name from the logo\"; he gallery 1995–2001 (Vancouver_grizzlies.gif, same picture); fr \"Logo des Grizzlies de Vancouver\"",
    "verified": "brown grizzly gripping a red ball under teal VANCOUVER GRIZZLIES lettering",
    "league": "nba"
+  },
+  "b-virginia-squires.1971": {
+   "club": "Virginia Squires",
+   "years": "1971–1976",
+   "kind": "wikipedia",
+   "title": "File:VirginiaSquiresLogo.png",
+   "page": "https://en.wikipedia.org/wiki/File:VirginiaSquiresLogo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/0/0c/VirginiaSquiresLogo.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "147effcd77f5100a65acf1671a5e3fee1a8085adbf5c2e4379dc3dc8f7142454",
+   "cache": "data-src/crest-eras/files/nba/b-virginia-squires/1971-VirginiaSquiresLogo.png",
+   "evidence": "en \"Virginia Squires\": the ABA club of 1970-76; its infobox shows this file (undated, the only logo pictured; its source was named NewSquiresLogo2, so perhaps a later one of the club's).",
+   "verified": "a cartoon colonial squire in a tricorn hat and red coat dribbling the ABA ball over the outline of Virginia",
+   "league": "nba",
+   "background": "#fffffe"
   },
   "b-washington-bullets.1975": {
    "club": "Washington Bullets",
@@ -1908,6 +2365,35 @@
    "verified": "blue italic 'Bullets' with the ll as hands raising a red ball",
    "league": "nba",
    "clear": "60,152 53,188 304,168"
+  },
+  "b-washington-capitols-1970.1970": {
+   "club": "Washington Capitols",
+   "years": "1970–1970",
+   "kind": "wikipedia",
+   "title": "File:WashingtonCapsABA.png",
+   "page": "https://en.wikipedia.org/wiki/File:WashingtonCapsABA.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/5/51/WashingtonCapsABA.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "12f6a56276d55cf221ac7fea87697dffa3734158b61b513d809dfb8105d2bada",
+   "cache": "data-src/crest-eras/files/nba/b-washington-capitols-1970/1970-WashingtonCapsABA.png",
+   "evidence": "en \"Washington Caps\": the ABA club of 1969/70 (Basketball-Reference's Washington Capitols; not the BAA's of 1946-51); its infobox shows this file (undated, from remembertheaba.com), the only logo pictured.",
+   "verified": "the Capitol dome beside WASHINGTON over a red and navy Caps wordmark",
+   "league": "nba",
+   "background": "#fefcf9"
+  },
+  "b-washington-capitols.1947": {
+   "club": "Washington Capitols",
+   "years": "1947–1950",
+   "kind": "wikipedia",
+   "title": "File:Washington_Capitols_logo.svg",
+   "page": "https://en.wikipedia.org/wiki/File:Washington_Capitols_logo.svg",
+   "download": "https://upload.wikimedia.org/wikipedia/en/0/06/Washington_Capitols_logo.svg",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "51777870311cab3f84de7b6a967381dcc1a420f2e86b55d452695afbb26aec25",
+   "cache": "data-src/crest-eras/files/nba/b-washington-capitols/1947-Washington_Capitols_logo.svg",
+   "evidence": "en \"Washington Capitols\": the BAA/NBA club of 1946-51 (not the ABA's Washington Caps of 1969/70); its infobox shows this file, whose source is the NBA's stats site's 1950-51 logo (WAS_logo.svg).",
+   "verified": "a green and white basketball with the Capitol dome, WASHINGTON over it and CAPITOLS below in green",
+   "league": "nba"
   },
   "b-washington-wizards.1998": {
    "club": "Washington Wizards",
@@ -1953,6 +2439,20 @@
    "cache": "data-src/crest-eras/files/nba/b-washington-wizards/2012-Washington_Wizards_logo_(2011-2015).svg.png",
    "evidence": "Commons file Washington_Wizards_logo_(2011-2015).svg, 'the old Washington Wizards logo from 2011-2015'",
    "verified": "red/blue/white W with stars and ball, WIZARDS",
+   "league": "nba"
+  },
+  "b-waterloo-hawks.1950": {
+   "club": "Waterloo Hawks",
+   "years": "1950–1950",
+   "kind": "commons",
+   "title": "File:Waterloo_hawks_logo.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Waterloo_hawks_logo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Waterloo_hawks_logo.png",
+   "licence": "public domain (anonymous work published over 50 years ago), as the file page states",
+   "sha256": "5350152dbe590dd3ddfdff4224091e25afb8b967bd99bb8c4f25bac2d6276493",
+   "cache": "data-src/crest-eras/files/nba/b-waterloo-hawks/1950-Waterloo_hawks_logo.png",
+   "evidence": "en \"Waterloo Hawks\": the NBA club of 1949/50; its infobox shows this Commons file, dated 1948 (retouched from nbahoopsonline.com).",
+   "verified": "a black-and-white drawing of a diving hawk",
    "league": "nba"
   },
   "cfb-air-force.2006": {
@@ -3470,6 +3970,21 @@
    "league": "euroleague",
    "background": "#ffffff"
   },
+  "el-antibes.1992": {
+   "club": "Antibes",
+   "years": "1992–1996",
+   "kind": "wikipedia",
+   "title": "Fichier:Logo_antibesJLP.gif",
+   "page": "https://fr.wikipedia.org/wiki/Fichier:Logo_antibesJLP.gif",
+   "download": "https://upload.wikimedia.org/wikipedia/fr/1/1c/Logo_antibesJLP.gif",
+   "licence": "non-free logo, as the file page states (fr.wikipedia's non-free content)",
+   "sha256": "6e7a410df32f59534c9d095993833ac7067784dde6f48235ca5e5666c2267e1a",
+   "cache": "data-src/crest-eras/files/euroleague/el-antibes/1992-Logo_antibesJLP.gif",
+   "background": "#ffffff",
+   "evidence": "fr \"Sharks d'Antibes\", Historique du logo: this file, captioned «Logo avant 2005»; the club is the Olympique d'Antibes of these seasons, rebranded Sharks in 2012 without refounding.",
+   "verified": "OLYMPIQUE ANTIBES on a basketball under a palm tree, blue waves and stars, ESPACE PISCINE / JEAN BUNOZ below",
+   "league": "euroleague"
+  },
   "el-aris.2007": {
    "club": "Aris Thessaloniki",
    "years": "2007–2008",
@@ -3573,6 +4088,20 @@
    "verified": "a leaping cartoon wolf (the club's lupo) drawn in green outline, wearing a green vest, over Felice Scandone in outlined green letters; white ground, 180 x 100 JPEG; no sponsor",
    "league": "euroleague",
    "background": "#ffffff"
+  },
+  "el-avtodor-saratov.1999": {
+   "club": "Avtodor Saratov",
+   "years": "1999–1999",
+   "kind": "wikipedia",
+   "title": "File:Avtodor_Saratov_logo.png",
+   "page": "https://en.wikipedia.org/wiki/File:Avtodor_Saratov_logo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/e/e4/Avtodor_Saratov_logo.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "1d0b25a06ad6aa00da3ebe6effed8cac7ee45c9e45f2d5e434d95a11d146b6e5",
+   "cache": "data-src/crest-eras/files/euroleague/el-avtodor-saratov/1999-Avtodor_Saratov_logo.png",
+   "evidence": "en \"BC Avtodor\": one club since 1960, named Avtodor since 1996; the 2004 move founded Dynamo Saint Petersburg as another club, Avtodor carrying on in Saratov. Its infobox shows this file.",
+   "verified": "a basketball with Avtodor in black script on a white swoosh, BASKETBALL CLUB / SARATOV round it",
+   "league": "euroleague"
   },
   "el-bamberg.2006": {
    "club": "Bamberg",
@@ -3692,6 +4221,20 @@
    "league": "euroleague",
    "background": "#ffffff",
    "clear": "enclosed"
+  },
+  "el-benfica.1994": {
+   "club": "Benfica",
+   "years": "1994–1996",
+   "kind": "wikipedia",
+   "title": "File:SL_Benfica_logo.svg",
+   "page": "https://en.wikipedia.org/wiki/File:SL_Benfica_logo.svg",
+   "download": "https://upload.wikimedia.org/wikipedia/en/a/a2/SL_Benfica_logo.svg",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "c843e3793f5aedb2433de351a92eb449747b8ed24d302a890202e3e1681fd580",
+   "cache": "data-src/crest-eras/files/euroleague/el-benfica/1994-SL_Benfica_logo.svg",
+   "evidence": "en \"S.L. Benfica (basketball)\": the section plays under the club's crest; its infobox shows this file, whose page gives a rationale for the basketball article.",
+   "verified": "the eagle over the S.L.B. shield on a wheel, Benfica's crest",
+   "league": "euroleague"
   },
   "el-bilbao-basket.2012": {
    "club": "Bilbao Basket",
@@ -3992,6 +4535,22 @@
    "verified": "yellow silhouette of the island with a blue-white swoosh and a basketball, GRAN CANARIA in blue-outlined yellow letters",
    "league": "euroleague"
   },
+  "el-guildford-kings.1994": {
+   "club": "Guildford Kings",
+   "years": "1994–1994",
+   "kind": "wikipedia",
+   "title": "File:Guildford_Kings_logo.jpg",
+   "page": "https://en.wikipedia.org/wiki/File:Guildford_Kings_logo.jpg",
+   "download": "https://upload.wikimedia.org/wikipedia/en/f/f7/Guildford_Kings_logo.jpg",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "e42bd38ae852475c3bee7291bb4ced6f2fe0ab09eb7b5401f0d76b2286cdb8c7",
+   "cache": "data-src/crest-eras/files/euroleague/el-guildford-kings/1994-Guildford_Kings_logo.jpg",
+   "background": "#c7c8ca",
+   "tolerance": 48,
+   "evidence": "en \"Guildford Kings\": the club's own logo (it folded in 1994), from a photograph of it taken in 2007, its grey background cut away.",
+   "verified": "a jester-king spinning a red, white and black ball, GUILDFORD KINGS above and BASKETBALL below",
+   "league": "euroleague"
+  },
   "el-hapoel-jerusalem.2001": {
    "club": "Hapoel Jerusalem",
    "years": "2001–2001",
@@ -4004,6 +4563,20 @@
    "cache": "data-src/crest-eras/files/euroleague/el-hapoel-jerusalem/2001-Hjm1.png",
    "evidence": "he.wikipedia הפועל ירושלים (כדורסל), logo gallery: Hapoel123.jpg 1943–1991, Hapoel_JLM_old.jpg 1991–1999, Hjm1.png «סמל הקבוצה בעבר (1999–2014)», the 2014 logo from 2014-15 to 2025-26, a new one from 2026-27. The en article's infobox showed the same roundel (Hjm.png, alt «Hapoel 'Migdal' Jerusalem B.C. logo») in its capture of 2008-02-28; the en logo file was replaced by a «New 2014 Logo» in July 2014.",
    "verified": "red roundel, white ring lettering הפועל ירושלים above and HAPOEL JERUSALEM B.C. below; inside, a white half basketball on the left and the white Jerusalem lion on red on the right; the 2008 en copy is the same drawing",
+   "league": "euroleague"
+  },
+  "el-iraklis.1996": {
+   "club": "Iraklis",
+   "years": "1996–1996",
+   "kind": "wikipedia",
+   "title": "File:Iraklis_BC_Official_Logo.png",
+   "page": "https://en.wikipedia.org/wiki/File:Iraklis_BC_Official_Logo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/6/63/Iraklis_BC_Official_Logo.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "dd8e8b49e53111be9ba384e3c4346307d7928b606e51bc223990e1d6d0032bbf",
+   "cache": "data-src/crest-eras/files/euroleague/el-iraklis/1996-Iraklis_BC_Official_Logo.png",
+   "evidence": "en \"G.S. Iraklis Thessaloniki (men's basketball)\": one club since 1921 (in 2011 it dropped to the third tier to clear its debts, not refounded); its infobox shows this file, the basketball team's own logo.",
+   "verified": "Heracles with his club over a navy shield, ΗΡΑΚΛΗΣ in white capitals",
    "league": "euroleague"
   },
   "el-joventut.2007": {
@@ -4092,6 +4665,20 @@
    "league": "missing",
    "background": "#ffffff"
   },
+  "el-lasko.2000": {
+   "club": "Pivovarna Laško",
+   "years": "2000–2000",
+   "kind": "wikipedia",
+   "title": "File:KK_Zlatorog.png",
+   "page": "https://en.wikipedia.org/wiki/File:KK_Zlatorog.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/1/16/KK_Zlatorog.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "522a8d3a05a4de15999c9fe0a61a527b72002eb50692cc94b8dcb447b61514b7",
+   "cache": "data-src/crest-eras/files/euroleague/el-lasko/2000-KK_Zlatorog.png",
+   "evidence": "en \"KK Zlatorog Laško\": the club was KK Pivovarna Laško in 1994-2006, a sponsor's name; its infobox shows this file.",
+   "verified": "an orange basketball with the chamois Zlatorog in a green band, košarkarski klub ZLATOROG / LAŠKO",
+   "league": "euroleague"
+  },
   "el-le-mans.2007": {
    "club": "Le Mans",
    "years": "2007–2009",
@@ -4106,6 +4693,20 @@
    "verified": "navy horizontal banner with white outlined 'MSB', an orange-red star at each end, an orange basketball behind it, 'Le Mans Sarthe Basket' in orange with the M, S and B outlined in blue under it (120x120 PNG on white, enlarged to read it); the fr 99x74 copy shows the same banner, stars and ball",
    "league": "euroleague",
    "background": "#ffffff"
+  },
+  "el-leverkusen.1992": {
+   "club": "Bayer Leverkusen",
+   "years": "1992–1997",
+   "kind": "wikipedia",
+   "title": "File:Bayer_Giants_Leverkusen_logo.svg",
+   "page": "https://en.wikipedia.org/wiki/File:Bayer_Giants_Leverkusen_logo.svg",
+   "download": "https://upload.wikimedia.org/wikipedia/en/a/aa/Bayer_Giants_Leverkusen_logo.svg",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "4d24c64ab887777a5856a2be55f5122f6322bcc28271a63858549109314db96c",
+   "cache": "data-src/crest-eras/files/euroleague/el-leverkusen/1992-Bayer_Giants_Leverkusen_logo.svg",
+   "evidence": "en \"Bayer Giants Leverkusen\": the same club as TSV Bayer 04 Leverkusen of 1983-2000 (the Giants name from 2000, the 2008 licence sale no dissolution); its infobox shows this file. de.wiki shows only the Giants' logo to 2009; no picture of the 1990s crest was found.",
+   "verified": "a red shield with the Bayer cross, GIANTS / LEVERKUSEN, five gold stars above and a basketball below",
+   "league": "euroleague"
   },
   "el-limoges.2015": {
    "club": "Limoges CSP",
@@ -4179,6 +4780,20 @@
    "evidence": "no source pictures the crest of its seasons here, so the nearest picture stands for them",
    "verified": "contact sheet (missing logos, November 2026)",
    "league": "missing"
+  },
+  "el-manresa.1999": {
+   "club": "Manresa",
+   "years": "1999–1999",
+   "kind": "wikipedia",
+   "title": "File:Kids&Us_Manresa.svg",
+   "page": "https://en.wikipedia.org/wiki/File:Kids%26Us_Manresa.svg",
+   "download": "https://upload.wikimedia.org/wikipedia/en/a/aa/Kids%26Us_Manresa.svg",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "1468839df7981632a1551aca7a403305bb588132575ed04b3841a57520100e11",
+   "cache": "data-src/crest-eras/files/euroleague/el-manresa/1999-Kids&Us_Manresa.svg",
+   "evidence": "en \"Bàsquet Manresa\": one club since 1931, TDK Manresa in 1998/99; its infobox shows this file, the club's crest of today under its sponsor's name; ca.wiki and es.wiki show no crest.",
+   "verified": "a red player dunking over an orange ball in a navy ring, KIDS&US / MANRESA",
+   "league": "euroleague"
   },
   "el-maroussi.2010": {
    "club": "Maroussi",
@@ -4476,6 +5091,21 @@
    "background": "#ffffff",
    "clear": "enclosed"
   },
+  "el-paris-racing.1998": {
+   "club": "PSG Racing",
+   "years": "1998–1998",
+   "kind": "wikipedia",
+   "title": "Fichier:Logo_PSGracing_3.gif",
+   "page": "https://fr.wikipedia.org/wiki/Fichier:Logo_PSGracing_3.gif",
+   "download": "https://upload.wikimedia.org/wikipedia/fr/a/a2/Logo_PSGracing_3.gif",
+   "licence": "non-free logo, as the file page states (fr.wikipedia's non-free content)",
+   "sha256": "825b7f35ad56ac78bd4a6be98f1293ad86f3a8af6344f2465f177507e0401eeb",
+   "cache": "data-src/crest-eras/files/euroleague/el-paris-racing/1998-Logo_PSGracing_3.gif",
+   "background": "#f7f7f7",
+   "evidence": "fr \"Paris Basket Racing\": this file, captioned «Logo du PSG Racing (1992-2000)», the club's name in 1997/98.",
+   "verified": "RACING / PSG / BASKET in black capitals on white, PSG's S in red, in a black frame",
+   "league": "euroleague"
+  },
   "el-partizan.2005": {
    "club": "Partizan",
    "years": "2005–2014",
@@ -4534,6 +5164,34 @@
    "evidence": "no source pictures the crest of its seasons here, so the nearest picture stands for them",
    "verified": "contact sheet (missing logos, November 2026)",
    "league": "missing"
+  },
+  "el-porto.1998": {
+   "club": "FC Porto",
+   "years": "1998–1998",
+   "kind": "wikipedia",
+   "title": "File:FC_Porto.svg",
+   "page": "https://en.wikipedia.org/wiki/File:FC_Porto.svg",
+   "download": "https://upload.wikimedia.org/wikipedia/en/f/f1/FC_Porto.svg",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "4b8681828feec23d707dd362a4124082d7795b645352c17d18c959e8930758a0",
+   "cache": "data-src/crest-eras/files/euroleague/el-porto/1998-FC_Porto.svg",
+   "evidence": "en \"FC Porto (basketball)\": the section plays under the club's crest; its infobox shows this file, whose page gives a rationale for the basketball article.",
+   "verified": "the crowned shield over a blue ball with F C P, Porto's crest",
+   "league": "euroleague"
+  },
+  "el-racing-mechelen.1992": {
+   "club": "Racing Mechelen",
+   "years": "1992–1994",
+   "kind": "wikipedia",
+   "title": "File:Logo_of_KRC_Mechelen.gif",
+   "page": "https://en.wikipedia.org/wiki/File:Logo_of_KRC_Mechelen.gif",
+   "download": "https://upload.wikimedia.org/wikipedia/en/a/ae/Logo_of_KRC_Mechelen.gif",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "56673cf78b038b91eb9a271615da31d2eb1ccad705b2a98c8e22e0ad4576b4b8",
+   "cache": "data-src/crest-eras/files/euroleague/el-racing-mechelen/1992-Logo_of_KRC_Mechelen.gif",
+   "evidence": "en \"R.C. Mechelen\": its infobox shows this file, whose page gives a rationale as the logo of the basketball team of Royal Racing Club Mechelen; the section merged into Racing Basket Antwerpen in 1995, so the crest is its own.",
+   "verified": "a green pointed shield, R C M in white, a gold crown above",
+   "league": "euroleague"
   },
   "el-rytas.2006": {
    "club": "Rytas Vilnius",
@@ -4658,6 +5316,20 @@
    "background": "#ffffff",
    "clear": "enclosed"
   },
+  "el-split.1992": {
+   "club": "Split",
+   "years": "1992–1998",
+   "kind": "wikipedia",
+   "title": "File:KK_Split_logo.jpg",
+   "page": "https://en.wikipedia.org/wiki/File:KK_Split_logo.jpg",
+   "download": "https://upload.wikimedia.org/wikipedia/en/7/71/KK_Split_logo.jpg",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "0ab192df3172a06d30d3360e7fe07cd86cdbd7282ff4d953d48f9b4086955e67",
+   "cache": "data-src/crest-eras/files/euroleague/el-split/1992-KK_Split_logo.jpg",
+   "evidence": "en: KK Split is one club from 1945 to today: Jugoplastika, Pop 84, Slobodna Dalmacija and Croatia Osiguranje were its sponsors' names, with no refounding; its infobox shows this file.",
+   "verified": "a yellow square, a black basketball over a black lower-case \"split\", KOŠARKAŠKI KLUB below",
+   "league": "euroleague"
+  },
   "el-strasbourg.2006": {
    "club": "Strasbourg",
    "years": "2006–2015",
@@ -4684,6 +5356,34 @@
    "cache": "data-src/crest-eras/files/euroleague/el-strasbourg/2016-Logo_SIG_Strasbourg_-_2015.svg",
    "evidence": "fr gallery 'De 2015 à 2024' (file 'Logo du SIG Strasbourg de 2015 à 2024', dated 2015). Introduced in summer 2015: the en article's infobox still had the old logo on 17 June 2015 but showed this one (File:Strasbourg_Basketball_logo.png, 234x425, archived at https://web.archive.org/web/20151023100703im_/http://upload.wikimedia.org/wikipedia/en/8/8e/Strasbourg_Basketball_logo.png, saved beside it as 2016-wb-Strasbourg_Basketball_logo.png, sha256 613ac2a63b9ffdde15990ed621824bc7daafdfe4d187e6543c1be0401239fc14) on 23 October 2015, as the 2015-16 EuroLeague opened, and again on 1 April 2016; el Wikipedia's copy came from LNB's Pro A teams page as archived on 23 March 2016. The fr article itself kept the old logo until after October 2015 (slow to update).",
    "verified": "red panel with a slanted striped top, a white ball with a red speed trail inside the panel, big white 'SIG', 'STRASBOURG' in small spaced red capitals over a red line; the October 2015 en PNG is the same; differs from the older logo by the ball inside the panel and the lettering under it",
+   "league": "euroleague"
+  },
+  "el-tofas.2000": {
+   "club": "Tofaş",
+   "years": "2000–2000",
+   "kind": "wikipedia",
+   "title": "File:Tofaş_SK_logo.png",
+   "page": "https://en.wikipedia.org/wiki/File:Tofa%C5%9F_SK_logo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/9/9d/Tofa%C5%9F_SK_logo.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "14f8e324b52e6fceaf811a938f598eb8a98eaeb2d5ad7abd2ebda5792e88cf7c",
+   "cache": "data-src/crest-eras/files/euroleague/el-tofas/2000-Tofaş_SK_logo.png",
+   "evidence": "en \"Tofaş S.K.\": one club since 1974; the article shows this file as the club's former logo (its years not given) beside the 2016 crest of today, so the older is nearer these seasons.",
+   "verified": "orange and white stripes on a navy quarter-ball, TOFAŞ in orange capitals",
+   "league": "euroleague"
+  },
+  "el-turk-telekom.1998": {
+   "club": "Türk Telekom",
+   "years": "1998–1998",
+   "kind": "wikipedia",
+   "title": "File:Türk_Telekom_Basketbol_logo.png",
+   "page": "https://en.wikipedia.org/wiki/File:T%C3%BCrk_Telekom_Basketbol_logo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/c/cb/T%C3%BCrk_Telekom_Basketbol_logo.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "5add92e67b3440be61ef4c08351bb546fd76156886100f48ab03a092a8dc8f47",
+   "cache": "data-src/crest-eras/files/euroleague/el-turk-telekom/1998-Türk_Telekom_Basketbol_logo.png",
+   "evidence": "en \"Türk Telekom B.K.\": one club (PTT 1991-96, Türk Telekom PTT 1996-98, Türk Telekom since 1998); its infobox shows this file, uploaded 2024. The article's other picture is the company's corporate logo.",
+   "verified": "a navy shield, Türk / Telekom / BASKETBOL in white over a blue ball",
    "league": "euroleague"
   },
   "el-turow-zgorzelec.2015": {
@@ -4848,6 +5548,20 @@
    "cache": "data-src/crest-eras/files/euroleague/el-valencia-basket/2018-Logo_Valencia_Basket_Club.png",
    "evidence": "the badge of the 2017 logo: en Valencia Basket, Logos gallery, File:Valencia_Basket_logo.svg '2017–present' (this badge beside the club name, from the EuroLeague media centre, uploaded 2017-09-23); Commons File:Valencia_Basket_Club_2017.png: 'the logo of Valencia Basket since 2017', dated 2017-09-01; this badge-only copy is it.wikipedia's, taken from valenciabasket.com on 2019-11-17. Today's File:Valencia_Basket_(40_anys).svg is captioned '2026–2027' and was uploaded 2026-08-24 from the EuroLeague hub (founded 15 July 1986, the 40th year begins with 2026-27; the 30-year logo likewise covered only 2016-17), so 2025-26 (2026) still wore this badge",
    "verified": "the same shield redrawn: grey wings and net without black outlines, cyan VALENCIA BASKET band, orange ball, red-yellow stripes; at chip size it looks like the 2004–2016 shield (a curator may use one image for both), unlike today's black-winged 40 ANYS crest",
+   "league": "euroleague"
+  },
+  "el-varese.1999": {
+   "club": "Varese",
+   "years": "1999–2000",
+   "kind": "commons",
+   "title": "File:Pallacanestro_Varese_logo_2014.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Pallacanestro_Varese_logo_2014.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/3/35/Pallacanestro_Varese_logo_2014.png",
+   "licence": "CC BY 2.5 (with a VRT permission ticket), as the file page states",
+   "sha256": "fd1f99c3948b3e53ce8589e3966419a896b66dc18484aa23c2e5f208ddeb2623",
+   "cache": "data-src/crest-eras/files/euroleague/el-varese/1999-Pallacanestro_Varese_logo_2014.png",
+   "evidence": "en: Pallacanestro Varese, one club since 1946 with no refounding (Roosters in these seasons); its infobox shows this 2014 crest, the only one pictured.",
+   "verified": "a red shield, VARESE / PALLACANESTRO in white capitals over a white star with 1945",
    "league": "euroleague"
   },
   "el-verona.2001": {
@@ -52325,6 +53039,13 @@
   }
  },
  "clubs": {
+  "b-anaheim-amigos": [
+   [
+    1968,
+    1968,
+    "b-anaheim-amigos.1968"
+   ]
+  ],
   "b-atlanta-hawks": [
    [
     1969,
@@ -52374,7 +53095,19 @@
     "b-baltimore-bullets.1970"
    ]
   ],
+  "b-baltimore-bullets-1948": [
+   [
+    1948,
+    1954,
+    "b-baltimore-bullets-1948.1948"
+   ]
+  ],
   "b-boston-celtics": [
+   [
+    1947,
+    1960,
+    "b-boston-celtics.1961"
+   ],
    [
     1961,
     1968,
@@ -52417,6 +53150,13 @@
     "b-capital-bullets.1974"
    ]
   ],
+  "b-carolina-cougars": [
+   [
+    1970,
+    1974,
+    "b-carolina-cougars.1970"
+   ]
+  ],
   "b-charlotte-bobcats": [
    [
     2005,
@@ -52443,6 +53183,13 @@
     "b-chicago-packers.1962"
    ]
   ],
+  "b-chicago-stags": [
+   [
+    1947,
+    1950,
+    "b-chicago-stags.1947"
+   ]
+  ],
   "b-chicago-zephyrs": [
    [
     1963,
@@ -52451,6 +53198,11 @@
    ]
   ],
   "b-cincinnati-royals": [
+   [
+    1958,
+    1960,
+    "b-cincinnati-royals.1961"
+   ],
    [
     1961,
     1971,
@@ -52508,6 +53260,11 @@
   ],
   "b-denver-nuggets": [
    [
+    1975,
+    1976,
+    "b-denver-nuggets.1977"
+   ],
+   [
     1977,
     1981,
     "b-denver-nuggets.1977"
@@ -52533,7 +53290,19 @@
     "b-denver-nuggets.2009"
    ]
   ],
+  "b-denver-nuggets-1950": [
+   [
+    1950,
+    1950,
+    "b-denver-nuggets-1950.1950"
+   ]
+  ],
   "b-detroit-pistons": [
+   [
+    1958,
+    1960,
+    "b-detroit-pistons.1961"
+   ],
    [
     1961,
     1968,
@@ -52592,6 +53361,13 @@
     "b-golden-state-warriors.1998"
    ]
   ],
+  "b-houston-mavericks": [
+   [
+    1968,
+    1969,
+    "b-houston-mavericks.1968"
+   ]
+  ],
   "b-houston-rockets": [
    [
     1972,
@@ -52621,6 +53397,11 @@
   ],
   "b-indiana-pacers": [
    [
+    1968,
+    1976,
+    "b-indiana-pacers.1977"
+   ],
+   [
     1977,
     1990,
     "b-indiana-pacers.1977"
@@ -52636,6 +53417,13 @@
     "b-indiana-pacers.2006"
    ]
   ],
+  "b-indianapolis-olympians": [
+   [
+    1950,
+    1953,
+    "b-indianapolis-olympians.1950"
+   ]
+  ],
   "b-kansas-city-kings": [
    [
     1976,
@@ -52648,6 +53436,13 @@
     1973,
     1975,
     "b-kansas-city-omaha-kings.1973"
+   ]
+  ],
+  "b-kentucky-colonels": [
+   [
+    1968,
+    1976,
+    "b-kentucky-colonels.1968"
    ]
   ],
   "b-los-angeles-clippers": [
@@ -52674,6 +53469,13 @@
     "b-los-angeles-lakers.1961"
    ]
   ],
+  "b-los-angeles-stars": [
+   [
+    1969,
+    1970,
+    "b-los-angeles-stars.1969"
+   ]
+  ],
   "b-memphis-grizzlies": [
    [
     2002,
@@ -52684,6 +53486,20 @@
     2005,
     2018,
     "b-memphis-grizzlies.2005"
+   ]
+  ],
+  "b-memphis-sounds": [
+   [
+    1975,
+    1975,
+    "b-memphis-sounds.1975"
+   ]
+  ],
+  "b-miami-floridians": [
+   [
+    1969,
+    1970,
+    "b-miami-floridians.1969"
    ]
   ],
   "b-miami-heat": [
@@ -52708,6 +53524,13 @@
     2007,
     2015,
     "b-milwaukee-bucks.2007"
+   ]
+  ],
+  "b-minnesota-muskies": [
+   [
+    1968,
+    1968,
+    "b-minnesota-muskies.1968"
    ]
   ],
   "b-minnesota-timberwolves": [
@@ -52754,6 +53577,13 @@
     "b-new-jersey-nets.1998"
    ]
   ],
+  "b-new-orleans-buccaneers": [
+   [
+    1968,
+    1970,
+    "b-new-orleans-buccaneers.1968"
+   ]
+  ],
   "b-new-orleans-hornets": [
    [
     2003,
@@ -52788,6 +53618,11 @@
    ]
   ],
   "b-new-york-knicks": [
+   [
+    1947,
+    1960,
+    "b-new-york-knicks.1961"
+   ],
    [
     1961,
     1964,
@@ -52826,9 +53661,21 @@
   ],
   "b-new-york-nets": [
    [
+    1969,
+    1976,
+    "b-new-york-nets.1977"
+   ],
+   [
     1977,
     1977,
     "b-new-york-nets.1977"
+   ]
+  ],
+  "b-oakland-oaks": [
+   [
+    1968,
+    1969,
+    "b-oakland-oaks.1968"
    ]
   ],
   "b-orlando-magic": [
@@ -52872,7 +53719,7 @@
   ],
   "b-philadelphia-warriors": [
    [
-    1961,
+    1947,
     1962,
     null
    ]
@@ -52892,6 +53739,13 @@
     2001,
     2013,
     "b-phoenix-suns.2001"
+   ]
+  ],
+  "b-pittsburgh-condors": [
+   [
+    1971,
+    1972,
+    "b-pittsburgh-condors.1971"
    ]
   ],
   "b-portland-trail-blazers": [
@@ -52921,6 +53775,13 @@
     "b-portland-trail-blazers.2005"
    ]
   ],
+  "b-providence-steamrollers": [
+   [
+    1947,
+    1949,
+    "b-providence-steamrollers.1947"
+   ]
+  ],
   "b-sacramento-kings": [
    [
     1986,
@@ -52934,6 +53795,11 @@
    ]
   ],
   "b-san-antonio-spurs": [
+   [
+    1974,
+    1976,
+    "b-san-antonio-spurs.1977"
+   ],
    [
     1977,
     1989,
@@ -52960,6 +53826,13 @@
     1983,
     1984,
     "b-san-diego-clippers.1983"
+   ]
+  ],
+  "b-san-diego-conquistadors": [
+   [
+    1973,
+    1975,
+    "b-san-diego-conquistadors.1973"
    ]
   ],
   "b-san-diego-rockets": [
@@ -53008,7 +53881,26 @@
     "b-seattle-supersonics.2002"
    ]
   ],
+  "b-spirits-of-st-louis": [
+   [
+    1975,
+    1976,
+    "b-spirits-of-st-louis.1975"
+   ]
+  ],
+  "b-st-louis-bombers": [
+   [
+    1947,
+    1950,
+    "b-st-louis-bombers.1947"
+   ]
+  ],
   "b-st-louis-hawks": [
+   [
+    1956,
+    1960,
+    "b-st-louis-hawks.1961"
+   ],
    [
     1961,
     1968,
@@ -53017,9 +53909,21 @@
   ],
   "b-syracuse-nationals": [
    [
+    1950,
+    1960,
+    "b-syracuse-nationals.1961"
+   ],
+   [
     1961,
     1963,
     "b-syracuse-nationals.1961"
+   ]
+  ],
+  "b-toronto-huskies": [
+   [
+    1947,
+    1947,
+    "b-toronto-huskies.1947"
    ]
   ],
   "b-toronto-raptors": [
@@ -53071,11 +53975,25 @@
     "b-utah-jazz.2023"
    ]
   ],
+  "b-utah-stars": [
+   [
+    1971,
+    1975,
+    "b-utah-stars.1971"
+   ]
+  ],
   "b-vancouver-grizzlies": [
    [
     1996,
     2001,
     "b-vancouver-grizzlies.1996"
+   ]
+  ],
+  "b-virginia-squires": [
+   [
+    1971,
+    1976,
+    "b-virginia-squires.1971"
    ]
   ],
   "b-washington-bullets": [
@@ -53088,6 +54006,20 @@
     1988,
     1997,
     "b-washington-bullets.1988"
+   ]
+  ],
+  "b-washington-capitols": [
+   [
+    1947,
+    1950,
+    "b-washington-capitols.1947"
+   ]
+  ],
+  "b-washington-capitols-1970": [
+   [
+    1970,
+    1970,
+    "b-washington-capitols-1970.1970"
    ]
   ],
   "b-washington-wizards": [
@@ -53105,6 +54037,13 @@
     2012,
     2015,
     "b-washington-wizards.2012"
+   ]
+  ],
+  "b-waterloo-hawks": [
+   [
+    1950,
+    1950,
+    "b-waterloo-hawks.1950"
    ]
   ],
   "cfb-air-force": [
@@ -53760,7 +54699,7 @@
   ],
   "el-aek-athens": [
    [
-    2001,
+    1998,
     2004,
     "el-aek-athens.2005"
    ],
@@ -53772,7 +54711,7 @@
   ],
   "el-alba-berlin": [
    [
-    2002,
+    1997,
     2009,
     "el-alba-berlin.2002"
    ],
@@ -53789,7 +54728,7 @@
   ],
   "el-anadolu-efes": [
    [
-    2002,
+    1994,
     2009,
     "el-anadolu-efes.2002"
    ],
@@ -53809,9 +54748,16 @@
     "el-anadolu-efes.2026"
    ]
   ],
+  "el-antibes": [
+   [
+    1992,
+    1996,
+    "el-antibes.1992"
+   ]
+  ],
   "el-aris": [
    [
-    2007,
+    1992,
     2008,
     "el-aris.2007"
    ]
@@ -53837,7 +54783,7 @@
   ],
   "el-asvel": [
    [
-    2002,
+    1997,
     2007,
     "el-asvel.2002"
    ],
@@ -53852,6 +54798,13 @@
     2009,
     2009,
     "el-avellino.2009"
+   ]
+  ],
+  "el-avtodor-saratov": [
+   [
+    1999,
+    1999,
+    "el-avtodor-saratov.1999"
    ]
   ],
   "el-bamberg": [
@@ -53873,7 +54826,7 @@
   ],
   "el-baskonia": [
    [
-    2001,
+    1999,
     2009,
     "el-baskonia.2001"
    ],
@@ -53892,7 +54845,7 @@
   ],
   "el-benetton-treviso": [
    [
-    2001,
+    1993,
     2006,
     "el-benetton-treviso.2001"
    ],
@@ -53900,6 +54853,13 @@
     2007,
     2007,
     "el-benetton-treviso.2007"
+   ]
+  ],
+  "el-benfica": [
+   [
+    1994,
+    1996,
+    "el-benfica.1994"
    ]
   ],
   "el-bilbao-basket": [
@@ -53918,7 +54878,7 @@
   ],
   "el-buducnost": [
    [
-    2001,
+    2000,
     2003,
     "el-buducnost.2019"
    ],
@@ -53930,7 +54890,7 @@
   ],
   "el-cantu": [
    [
-    2012,
+    1994,
     2013,
     "el-cantu.2012"
    ]
@@ -53944,7 +54904,7 @@
   ],
   "el-cholet": [
    [
-    2011,
+    2000,
     2011,
     "el-cholet.2011"
    ]
@@ -53958,21 +54918,21 @@
   ],
   "el-cibona": [
    [
-    2001,
+    1992,
     2011,
     "el-cibona.2001"
    ]
   ],
   "el-crvena-zvezda": [
    [
-    2014,
+    1999,
     2018,
     "el-crvena-zvezda.2014"
    ]
   ],
   "el-cska-moscow": [
    [
-    2002,
+    1995,
     2017,
     "el-cska-moscow.2007"
    ],
@@ -54003,7 +54963,7 @@
   ],
   "el-dynamo-moscow": [
    [
-    2007,
+    1997,
     2007,
     "el-dynamo-moscow.2007"
    ]
@@ -54017,21 +54977,21 @@
   ],
   "el-estudiantes": [
    [
-    2001,
+    1992,
     2005,
     "el-estudiantes.2001"
    ]
   ],
   "el-fc-barcelona": [
    [
-    2001,
+    1992,
     2002,
     "el-fc-barcelona.2001"
    ]
   ],
   "el-fenerbahce": [
    [
-    2007,
+    1999,
     2017,
     "d792-1870"
    ],
@@ -54043,7 +55003,7 @@
   ],
   "el-fortitudo-bologna": [
    [
-    2001,
+    1997,
     2007,
     "el-fortitudo-bologna.2001"
    ]
@@ -54062,16 +55022,30 @@
     "el-gran-canaria.2019"
    ]
   ],
+  "el-guildford-kings": [
+   [
+    1994,
+    1994,
+    "el-guildford-kings.1994"
+   ]
+  ],
   "el-hapoel-jerusalem": [
    [
-    2001,
+    1998,
     2001,
     "el-hapoel-jerusalem.2001"
    ]
   ],
+  "el-iraklis": [
+   [
+    1996,
+    1996,
+    "el-iraklis.1996"
+   ]
+  ],
   "el-joventut": [
    [
-    2007,
+    1992,
     2009,
     "el-joventut.2007"
    ]
@@ -54114,6 +55088,13 @@
     "el-krka.2002"
    ]
   ],
+  "el-lasko": [
+   [
+    2000,
+    2000,
+    "el-lasko.2000"
+   ]
+  ],
   "el-le-mans": [
    [
     2007,
@@ -54121,9 +55102,16 @@
     "el-le-mans.2007"
    ]
   ],
+  "el-leverkusen": [
+   [
+    1992,
+    1997,
+    "el-leverkusen.1992"
+   ]
+  ],
   "el-limoges": [
    [
-    2015,
+    1993,
     2016,
     "el-limoges.2015"
    ]
@@ -54152,6 +55140,13 @@
     2001,
     2001,
     "el-lugano.2001"
+   ]
+  ],
+  "el-manresa": [
+   [
+    1999,
+    1999,
+    "el-manresa.1999"
    ]
   ],
   "el-maroussi": [
@@ -54198,7 +55193,7 @@
   ],
   "el-olimpia-milano": [
    [
-    2006,
+    1992,
     2009,
     "el-olimpia-milano.2006"
    ],
@@ -54210,14 +55205,14 @@
   ],
   "el-olimpija": [
    [
-    2001,
+    1995,
     2013,
     "el-olimpija.2006"
    ]
   ],
   "el-olympiacos": [
    [
-    2001,
+    1993,
     2003,
     "el-olympiacos.2001"
    ],
@@ -54250,7 +55245,7 @@
   ],
   "el-panathinaikos": [
    [
-    2002,
+    1994,
     2008,
     "el-panathinaikos.2008"
    ],
@@ -54272,28 +55267,35 @@
   ],
   "el-panionios": [
    [
-    2009,
+    1997,
     2009,
     "el-panionios.2009"
    ]
   ],
   "el-paok": [
    [
-    2001,
+    1993,
     2001,
     "el-paok.2001"
    ]
   ],
+  "el-paris-racing": [
+   [
+    1998,
+    1998,
+    "el-paris-racing.1998"
+   ]
+  ],
   "el-partizan": [
    [
-    2005,
+    1992,
     2014,
     "el-partizan.2005"
    ]
   ],
   "el-pau-orthez": [
    [
-    2002,
+    1993,
     2007,
     "el-pau-orthez.2002"
    ]
@@ -54307,7 +55309,7 @@
   ],
   "el-pesaro": [
    [
-    2002,
+    1993,
     2002,
     "el-pesaro.2002"
    ],
@@ -54317,9 +55319,23 @@
     "el-pesaro.2002"
    ]
   ],
+  "el-porto": [
+   [
+    1998,
+    1998,
+    "el-porto.1998"
+   ]
+  ],
+  "el-racing-mechelen": [
+   [
+    1992,
+    1994,
+    "el-racing-mechelen.1992"
+   ]
+  ],
   "el-real-madrid": [
    [
-    2001,
+    1993,
     2009,
     "d724-1736"
    ]
@@ -54371,7 +55387,7 @@
   ],
   "el-spirou-charleroi": [
    [
-    2001,
+    1997,
     2002,
     "el-spirou-charleroi.2011"
    ],
@@ -54379,6 +55395,13 @@
     2011,
     2012,
     "el-spirou-charleroi.2011"
+   ]
+  ],
+  "el-split": [
+   [
+    1992,
+    1998,
+    "el-split.1992"
    ]
   ],
   "el-st-petersburg-lions": [
@@ -54400,6 +55423,20 @@
     "el-strasbourg.2016"
    ]
   ],
+  "el-tofas": [
+   [
+    2000,
+    2000,
+    "el-tofas.2000"
+   ]
+  ],
+  "el-turk-telekom": [
+   [
+    1998,
+    1998,
+    "el-turk-telekom.1998"
+   ]
+  ],
   "el-turow-zgorzelec": [
    [
     2015,
@@ -54409,14 +55446,14 @@
   ],
   "el-ulkerspor": [
    [
-    2002,
+    1996,
     2006,
     "el-ulkerspor.2002"
    ]
   ],
   "el-unicaja": [
    [
-    2002,
+    1996,
     2008,
     "el-unicaja.2002"
    ],
@@ -54467,6 +55504,13 @@
     "el-valencia-basket.2018"
    ]
   ],
+  "el-varese": [
+   [
+    1999,
+    2000,
+    "el-varese.1999"
+   ]
+  ],
   "el-verona": [
    [
     2001,
@@ -54476,7 +55520,7 @@
   ],
   "el-virtus-bologna": [
    [
-    2001,
+    1992,
     2026,
     "el-virtus-bologna.2001"
    ]
@@ -54490,7 +55534,7 @@
   ],
   "el-zadar": [
    [
-    2001,
+    1993,
     2002,
     "el-zadar.2001"
    ]
@@ -54504,7 +55548,7 @@
   ],
   "el-zalgiris": [
    [
-    2001,
+    1999,
     2023,
     "el-zalgiris.2001"
    ]
@@ -91733,6 +92777,79 @@
     1998,
     1998,
     "f-uniao-desportiva-de-leiria.1995"
+   ]
+  ],
+  "b-new-jersey-americans": [
+   [
+    1968,
+    1968,
+    "b-new-jersey-americans.1968"
+   ]
+  ],
+  "b-denver-rockets": [
+   [
+    1968,
+    1971,
+    "b-denver-rockets.1968"
+   ],
+   [
+    1972,
+    1974,
+    "b-denver-rockets.1972"
+   ]
+  ],
+  "b-dallas-chaparrals": [
+   [
+    1968,
+    1970,
+    "b-dallas-chaparrals.1968"
+   ],
+   [
+    1971,
+    1973,
+    "b-dallas-chaparrals.1971"
+   ]
+  ],
+  "b-texas-chaparrals": [
+   [
+    1971,
+    1971,
+    "b-dallas-chaparrals.1971"
+   ]
+  ],
+  "b-tri-cities-blackhawks": [
+   [
+    1950,
+    1951,
+    null
+   ]
+  ],
+  "b-milwaukee-hawks": [
+   [
+    1952,
+    1955,
+    "b-milwaukee-hawks.1952"
+   ]
+  ],
+  "b-rochester-royals": [
+   [
+    1949,
+    1957,
+    "b-rochester-royals.1949"
+   ]
+  ],
+  "b-fort-wayne-pistons": [
+   [
+    1949,
+    1957,
+    "b-fort-wayne-pistons.1949"
+   ]
+  ],
+  "b-minneapolis-lakers": [
+   [
+    1949,
+    1960,
+    "b-minneapolis-lakers.1949"
    ]
   ]
  }

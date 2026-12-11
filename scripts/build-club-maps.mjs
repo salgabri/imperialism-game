@@ -55,7 +55,7 @@ import { CLUB_MAPS } from '../src/data/clubMaps.js';
 import { decodeDomestic } from '../src/engine/domestic.js';
 import { createBoundarySource, cutForeignLand, GB_CITATION } from './lib/domestic-boundaries.mjs';
 import { colourSections, contentHash, serialize } from './lib/domestic-output.mjs';
-import { setIdOf, teamsOf } from './lib/nba-seasons.mjs';
+import { abaManifest, setIdOf, teamsOf } from './lib/nba-seasons.mjs';
 import { seasonIdOf as mlbSeasonIdOf, teamsOf as mlbTeamsOf } from './lib/mlb.mjs';
 import { teamsOfWar, warSeasonIdOf } from './lib/mlb-war.mjs';
 import { setIdOf as nflSetIdOf, teamsOf as nflTeamsOf } from './lib/nfl.mjs';
@@ -110,6 +110,11 @@ const LEAGUES = {
   nba: { id: 'nba', sport: 'basketball', league: 'NBA', name: 'USA and Canada', countries: [USA, CAN], joins: {}, entry: {},
     venues: 'Arena locations: scripts/data/nba-arenas.json.',
     eraVenues: 'Arena locations: scripts/data/nba-arenas.json, and scripts/data/nba-seasons.json for teams that have moved since.' },
+  // The American Basketball Association's seasons, 1967/68 to 1975/76 (scripts/data/nba-seasons.json, `aba`): era maps
+  // only, its clubs alone on them, as the AFL's beside the NFL's.
+  aba: { id: 'aba', sport: 'basketball', league: 'ABA', name: 'USA', countries: [USA], joins: {}, entry: {},
+    venues: 'Arena locations: scripts/data/nba-seasons.json.',
+    eraVenues: 'Arena locations: scripts/data/nba-seasons.json, every club of the season in the arena it played most of its home games in, each placed from its English Wikipedia article (CC BY-SA 4.0) at the revision the manifest names.' },
   // The Rams' Coliseum and the Chargers' StubHub Center of 2017–2019 are both Los Angeles County's (5 km cuts it between
   // them; today's map is the same with or without it).
   nfl: { id: 'nfl', sport: 'american-football', league: 'NFL', name: 'USA', countries: [USA], joins: { 'US-NJ': ['US-NY'], 'US-MD': ['US-DC'] },
@@ -344,7 +349,28 @@ function fitBorder(pieces, line, log) {
 // codes, from the Syracuse Nationals (the 76ers) and the Chicago Packers (the Wizards) to the New York Nets.
 const LINEAGE = { VAN: 'MEM', SEA: 'OKC', NJN: 'BKN', CHH: 'CHA', NOH: 'NOP', KCK: 'SAC', SDC: 'LAC', WSB: 'WAS',
   PHW: 'GSW', SFW: 'GSW', SYR: 'PHI', CIN: 'SAC', KCO: 'SAC', STL: 'ATL', CHP: 'WAS', CHZ: 'WAS', BAL: 'WAS', CAP: 'WAS',
-  SDR: 'HOU', BUF: 'LAC', NOJ: 'UTA', NYN: 'BKN' };
+  SDR: 'HOU', BUF: 'LAC', NOJ: 'UTA', NYN: 'BKN',
+  // The 1940s' and 1950s': the Minneapolis Lakers, the Rochester Royals (the Kings), the Fort Wayne Pistons, and the
+  // Tri-Cities and Milwaukee Hawks.
+  MNL: 'LAL', ROC: 'SAC', FTW: 'DET', TRI: 'ATL', MLH: 'ATL' };
+// The BAA's and the early NBA's clubs that folded and are no franchise of today's: an era map ranks them after today's,
+// by name. The Baltimore Bullets of 1947–1954 (BLB) are not the Bullets of 1963 (BAL, the Wizards).
+const DEFUNCT = new Set(['CHS', 'CLR', 'DTF', 'PIT', 'PRO', 'STB', 'TRH', 'WSC', 'BLB', 'INJ', 'INO', 'AND', 'DNN', 'SHE', 'WAT']);
+// The ABA's clubs by Basketball-Reference's codes (scripts/data/nba-seasons.json `aba`): the four that joined the NBA in
+// 1976 rank as their franchises rank today (the Pacers, the Nuggets, once the Rockets, the Nets, once the New Jersey
+// Americans, and the Spurs, once the Dallas and Texas Chaparrals); every other club folded, and ranks after them by name.
+const ABA_LINEAGE = { INA: 'IND', DNR: 'DEN', DNA: 'DEN', NJA: 'BKN', NYA: 'BKN', DLC: 'SAS', TEX: 'SAS', SAA: 'SAS' };
+
+/**
+ * An era map's teams in rank order: each as its franchise ranks today (`rankOf`, undefined for a club that is none),
+ * then the clubs that folded (`defunct`, by Basketball-Reference's code), by name. Any other club stops the build.
+ */
+function eraOrder(map, teams, rankOf, defunct) {
+  const unranked = teams.filter(team => rankOf(team) === undefined && !defunct(team));
+  if (unranked.length) throw new Error(`${map.id}: ${unranked.map(team => team.name).join(', ')} is no franchise of today's (LINEAGE)`);
+  const gone = teams.filter(team => rankOf(team) === undefined).sort((a, b) => a.name.localeCompare(b.name) || a.code.localeCompare(b.code));
+  return [...teams.filter(team => rankOf(team) !== undefined).sort((a, b) => rankOf(a) - rankOf(b)), ...gone];
+}
 
 /** A league's clubs strongest first, as the partition ranks them (section ids follow this order), each with its venue. */
 function rankedClubs(clubs, venues, noun) {
@@ -597,11 +623,33 @@ async function nbaSpecs() {
       continue;
     }
     const rankOf = team => rank.get(todayOf.get(LINEAGE[team.code] || team.code));
-    const unranked = teams.filter(team => rankOf(team) === undefined);
-    if (unranked.length) throw new Error(`${map.id}: ${unranked.map(team => team.name).join(', ')} is no franchise of today's (LINEAGE)`);
-    specs.push({ id: map.id, seasons: map.seasons.map(year => setIdOf(manifest, year)), clubs: teams.slice().sort((a, b) => rankOf(a) - rankOf(b)) });
+    specs.push({ id: map.id, seasons: map.seasons.map(year => setIdOf(manifest, year)), clubs: eraOrder(map, teams, rankOf, team => DEFUNCT.has(team.code)) });
   }
   return specs;
+}
+
+/**
+ * The ABA's maps, one per season of scripts/data/nba-seasons.json's `aba` (1967/68 to 1975/76), each `{ id, seasons,
+ * clubs }`: its clubs alone, the four that joined the NBA ranked as their franchises rank today, the rest after them by
+ * name (ABA_LINEAGE).
+ */
+async function abaSpecs() {
+  const arenas = JSON.parse(await readFile(arenasFile, 'utf8')).clubs;
+  const manifest = JSON.parse(await readFile(seasonsFile, 'utf8'));
+  const aba = abaManifest(manifest);
+  const rank = new Map(rankedClubs(NBA_CLUBS, arenas, 'arena').map((c, i) => [c.id, i]));
+  const latest = Math.max(...manifest.maps.find(map => map.id === LEAGUES.nba.id).seasons);
+  const todayOf = new Map(teamsOf(manifest, latest, arenas).map(t => [t.code, t.id]));
+  const places = teams => JSON.stringify(teams.map(t => [t.id, t.city, t.home]).sort());
+  return aba.maps.map(map => {
+    const [first, ...rest] = map.seasons;
+    const teams = teamsOf(aba, first, arenas);
+    if (!teams.length) throw new Error(`${map.id}: no ABA club in ${first}`);
+    const differs = rest.find(year => places(teamsOf(aba, year, arenas)) !== places(teams));
+    if (differs) throw new Error(`${map.id}: the teams or arenas of the season ending ${differs} are not those of ${first}`);
+    const rankOf = team => (ABA_LINEAGE[team.code] ? rank.get(todayOf.get(ABA_LINEAGE[team.code])) : undefined);
+    return { id: map.id, seasons: map.seasons.map(year => setIdOf(aba, year)), clubs: eraOrder(map, teams, rankOf, team => !ABA_LINEAGE[team.code]) };
+  });
 }
 
 /**
@@ -867,7 +915,7 @@ function attributionText(doc, league, venues = null) {
   return `${lines.join('\n')}\n`;
 }
 
-const SPECS = { nba: nbaSpecs, nfl: nflSpecs, afl: aflSpecs, mlb: mlbSpecs, nhl: nhlSpecs, nrl: nrlSpecs, nwsl: nwslSpecs, cfb: cfbSpecs };
+const SPECS = { nba: nbaSpecs, aba: abaSpecs, nfl: nflSpecs, afl: aflSpecs, mlb: mlbSpecs, nhl: nhlSpecs, nrl: nrlSpecs, nwsl: nwslSpecs, cfb: cfbSpecs };
 
 async function main() {
   const argv = process.argv.slice(2), args = new Set(argv);

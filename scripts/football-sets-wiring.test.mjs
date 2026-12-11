@@ -716,7 +716,8 @@ test('a Teams switch keeps a season that fields the teams, else takes the neares
   assert.equal(of('football', 'nt-1961', 'clubs'), 'cm0102-2020-11-cm93', 'the earliest season with clubs');
   assert.equal(of('hockey', 'nhl-1966', 'nations'), 'nhl-1978', 'the first season with three nations');
   assert.equal(of('womens-football', 'eaw-fifa-19', 'clubs'), 'eaw-fifa-23', 'the first season EA rated clubs in');
-  assert.equal(of('basketball', 'nba-stats-1986', 'nations'), null, 'only the built-in season has nations');
+  assert.equal(of('basketball', 'nba-stats-1986', 'nations'), 'fiba-1986', 'the same season\'s national teams');
+  assert.equal(of('basketball', 'fiba-1986', 'clubs'), 'nba-stats-1986', 'and back to its NBA');
   assert.equal(of('football', null, 'clubs'), null, 'the built-in season has both');
   const sets = [{ id: 'cm0102-2005-08-x', year: 2006 }, { id: 'ea-fifa-05', year: 2005 }, { id: 'cm0102-2003-10', year: 2004 }];
   assert.equal(of('football', 'ea-fifa-05', 'clubs', sets), 'cm0102-2005-08-x', 'a year back and a year on: the later');

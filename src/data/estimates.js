@@ -9,6 +9,10 @@ const REASONS = Object.freeze({
   // taken by players capped for it that season (then by the Update Team's, DATABASE_FILL below).
   'International football': Object.freeze({ reason: 'EA rated too few of this nation\'s players for an XI',
     basis: 'his caps for it that season and its World Football Elo, levelled across confederations' }),
+  // Basketball's national teams of the earlier seasons (scripts/lib/fiba-seasons.mjs): a player neither the NBA's ratings
+  // of the season nor the EuroLeague's estimates rate.
+  'International basketball': Object.freeze({ reason: 'no game rates this national team\'s players',
+    basis: 'his minutes and efficiency at FIBA\'s championships of that summer and the one before, placed in his five around his nation\'s level from its results' }),
   // Rugby union's (scripts/lib/rugby-union.mjs): every player's, as no game publishes its ratings.
   'Rugby union': Object.freeze({ reason: 'no game publishes rugby union ratings',
     basis: 'his minutes for his club and in Tests and his RugbyPass match stats, ranked within his position, then moved by his club\'s results (his nation\'s Tests, for his country)' }),

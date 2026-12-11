@@ -10,20 +10,24 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { SAVE_KEY } from '../src/config.js';
 import { BUILT_IN_BASKETBALL_SEASONS } from '../src/data/basketballSeasons.js';
+import { BUILT_IN_FIBA_SEASONS } from '../src/data/fibaSeasons.js';
 import { CLUB_MAPS } from '../src/data/clubMaps.js';
 import { CLUBS } from '../src/data/clubs.basketball.js';
 import { colourFor, contentHash } from '../src/data/footballSetBuild.js';
 import { NBA_LEAGUE_AVERAGES } from '../src/data/nbaLeagueAverages.js';
+import { ABA_LEAGUE_AVERAGES } from '../src/data/abaLeagueAverages.js';
+import { abaBasketballIn, nbaBasketballIn } from '../src/sports/basketball.js';
+import { matchSport } from '../src/sports/index.js';
 import { decodeDomestic } from '../src/engine/domestic.js';
 import { BUILT_IN_SETS, builtInSeasonOf, clearFootballSetIndex, decodeFootballSet, loadFootballSetIndex, seasonMapOf, seasonSport,
   setSportOf, sportOf } from '../src/engine/footballSets.js';
 import { parseCampaign } from '../src/engine/storage.js';
 import { buildSetupModel } from '../src/screens/setup/setupModel.js';
-import { brefPlayerSeasons, brefPositions, buildNbaSeason, checkScore, checkSpread, clubGamesOf, computedConversion, computedSeasonPlayers, editionOf,
+import { abaLink, abaManifest, brefPlayerSeasons, brefPositions, buildNbaSeason, checkScore, checkSpread, clubGamesOf, computedConversion, computedSeasonPlayers, editionOf,
   enginePerPoint, engineStrengthOf, extractYears, fitLine, isComputed, labelOf, leastSquares, leaveOneEditionOut, leftOutNotes, listedPositions,
   liveScale, mapOf, marginSigmaOf, nameKey, normalCdf, notListed, onLine, parseCsv, parseErasPage, parseLive99, positionsOf, rateComputedSeason,
-  ratingSpread, readDbf, readPlayerSeasons, readTable, realPlayers, resultsMove, SCORE_INPUTS, scoreOf, seasonIdOf, setIdOf, srsReliabilityOf,
-  teamsOf, trainingPairs, valueInputs } from './lib/nba-seasons.mjs';
+  ratingSpread, rateAgainstNba, readDbf, readPlayerSeasons, readTable, realPlayers, reassignFolded, resultsMove, SCORE_INPUTS, scoreOf, seasonIdOf,
+  setIdOf, srsReliabilityOf, teamsOf, trainingPairs, valueInputs, leagueAveragesOf } from './lib/nba-seasons.mjs';
 import { pooled, priorFromReliability, replacementRate, shrunkRate } from './lib/computed-ratings.mjs';
 import { bundleComponents, syncAppFixture } from './lib/app-harness.mjs';
 
@@ -31,8 +35,13 @@ const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'
 const MANIFEST = JSON.parse(read('scripts/data/nba-seasons.json'));
 const ARENAS = JSON.parse(read('scripts/data/nba-arenas.json')).clubs;
 const seasonFile = id => JSON.parse(read(`public/basketball/${id}.json`));
-// A season's NBA franchises: from 2000/01 its file carries the EuroLeague's clubs too (scripts/euroleague.test.mjs).
-const nbaClubs = doc => doc.clubs.filter(club => club.league === 'NBA');
+// A season's NBA franchises (an ABA season's, its ABA clubs): from 1991/92 its file carries the EuroLeague's clubs too
+// (scripts/euroleague.test.mjs).
+const nbaClubs = doc => doc.clubs.filter(club => club.league !== 'EuroLeague');
+// The ABA's seasons (`nba-aba-<year>`) read the manifest's `aba`.
+const ABA = abaManifest(MANIFEST);
+const isAba = id => id.startsWith('nba-aba-');
+const manifestOf = id => (isAba(id) ? ABA : MANIFEST);
 const mapFile = id => JSON.parse(read(`public/domestic/${id}.json`));
 
 // ---------- the builder, on invented players ----------
@@ -293,7 +302,7 @@ test('Basketball-Reference\'s player seasons are read as data: a traded player\'
   assert.deepEqual(records.map(r => `${r.season} ${r.name} ${r.team}`), ['1971 Star Centre MOV', '1971 Traded Wing MOV', '1971 Even Split MOV',
     '1971 Bench Guard NEW', '1970 Bench Guard NEW'], 'NBA seasons only, in the table\'s order');
   const [star, traded, even, bench] = records;
-  assert.deepEqual(star, { season: 1971, id: 'starce01', name: 'Star Centre', pos: 'C', team: 'MOV', stints: [{ team: 'MOV', minutes: 3200, games: 80 }],
+  assert.deepEqual(star, { season: 1971, league: 'NBA', id: 'starce01', name: 'Star Centre', pos: 'C', team: 'MOV', stints: [{ team: 'MOV', minutes: 3200, games: 80 }],
     games: 80, minutes: 3200, per: 25, ws48: 0.25, dws: 6, points: 2000, rebounds: 1200, assists: 240, allStar: 1, allNba: 3 });
   // His total line, both clubs in the order he played for them, and the club he played the most minutes for.
   assert.deepEqual([traded.games, traded.minutes, traded.per, traded.points, traded.allNba, traded.allStar], [70, 2400, 15, 1050, 2, 0]);
@@ -303,6 +312,9 @@ test('Basketball-Reference\'s player seasons are read as data: a traded player\'
   assert.throws(() => brefPlayerSeasons({ ...BREF, advanced: BREF.advanced.replace('2TM,SF', 'NEW,SF') }, ALL_NBA), /tradewi01 has 0 total rows/);
   assert.throws(() => brefPlayerSeasons({ ...BREF, endOfSeason: `${BREF.endOfSeason}\n1971,NBA,All-NBA,4th,Bench Guard,benchgu01` }, ALL_NBA),
     /an All-NBA team "4th"/);
+  // Another league is read when asked for, with its own All-Star Game and All-League teams.
+  const aba = brefPlayerSeasons({ ...BREF, endOfSeason: `${BREF.endOfSeason}\n1971,ABA,All-ABA,1st,Other League,otherle01` }, ALL_NBA, { leagues: ['ABA'] });
+  assert.deepEqual(aba.map(r => [r.season, r.league, r.id, r.team, r.allStar, r.allNba]), [[1971, 'ABA', 'otherle01', 'ABQ', 1, 3]]);
 });
 
 /**
@@ -589,16 +601,23 @@ test('a completed season\'s clubs move toward their results by whole points, non
 // Basketball's era maps; baseball's are scripts/baseball-seasons.test.mjs's.
 const ERA_MAPS = CLUB_MAPS.filter(entry => entry.seasons && entry.sport === 'basketball');
 
-test('the built-in seasons are the manifest\'s, newest first: every NBA 2K edition, then every season back to 1960/61', () => {
-  assert.deepEqual(BUILT_IN_BASKETBALL_SEASONS.map(set => set.year), MANIFEST.seasons.slice().sort((a, b) => b - a));
-  assert.deepEqual(BUILT_IN_BASKETBALL_SEASONS.map(set => set.id), MANIFEST.seasons.slice().sort((a, b) => b - a).map(year => setIdOf(MANIFEST, year)));
-  assert.equal(BUILT_IN_BASKETBALL_SEASONS.length, 66);
+test('the built-in seasons are the manifest\'s, newest first: every NBA 2K edition, every season back to the BAA\'s first, and the ABA\'s', () => {
+  const nba = BUILT_IN_BASKETBALL_SEASONS.filter(set => !isAba(set.id)), aba = BUILT_IN_BASKETBALL_SEASONS.filter(set => isAba(set.id));
+  assert.deepEqual(nba.map(set => set.year), MANIFEST.seasons.slice().sort((a, b) => b - a));
+  assert.deepEqual(nba.map(set => set.id), MANIFEST.seasons.slice().sort((a, b) => b - a).map(year => setIdOf(MANIFEST, year)));
+  assert.equal(BUILT_IN_BASKETBALL_SEASONS.length, 89);
   assert.deepEqual([BUILT_IN_BASKETBALL_SEASONS[0].label, BUILT_IN_BASKETBALL_SEASONS.at(-1).label], ['NBA 2K26', 'Basketball-Reference (computed)']);
-  assert.deepEqual(MANIFEST.seasons, Array.from({ length: 66 }, (_, i) => 1961 + i), 'no season from 1960/61 to 2025/26 is missing');
+  assert.deepEqual(MANIFEST.seasons, Array.from({ length: 80 }, (_, i) => 1947 + i), 'no season from 1946/47 to 2025/26 is missing');
+  assert.equal(BUILT_IN_BASKETBALL_SEASONS.at(-1).season, '1946/47', 'the BAA\'s first');
+  // The ABA's nine seasons, each a set of its own right after the NBA's of its year, on its own map.
+  assert.deepEqual(aba.map(set => [set.id, set.season, set.label, set.map]),
+    Array.from({ length: 9 }, (_, i) => 1976 - i).map(year => [`nba-aba-${year}`, `${year - 1}/${String(year).slice(2)}`, 'ABA (computed)', `aba${year}`]));
+  for (const set of aba) assert.equal(BUILT_IN_BASKETBALL_SEASONS[BUILT_IN_BASKETBALL_SEASONS.indexOf(set) - 1].id, `nba-stats-${set.year}`);
+  assert.deepEqual(ABA.seasons, Array.from({ length: 9 }, (_, i) => 1968 + i));
   // The seasons no game rated are computed; a season a game rated never is.
   const computed = MANIFEST.computed.seasons;
   assert.deepEqual(computed, MANIFEST.seasons.filter(year => year < 1999 && !MANIFEST.extra[String(year)]));
-  assert.deepEqual(BUILT_IN_BASKETBALL_SEASONS.filter(set => set.id.startsWith('nba-stats-')).map(set => [set.id, set.label]),
+  assert.deepEqual(nba.filter(set => set.id.startsWith('nba-stats-')).map(set => [set.id, set.label]),
     computed.slice().reverse().map(year => [`nba-stats-${year}`, 'Basketball-Reference (computed)']));
   assert.deepEqual(BUILT_IN_BASKETBALL_SEASONS.filter(set => set.year >= 1983 && set.year <= 1985).map(set => set.id),
     ['nba-stats-1985', 'nba-eras-1984', 'nba-stats-1983'], 'computed and game seasons run by year');
@@ -612,7 +631,7 @@ test('the built-in seasons are the manifest\'s, newest first: every NBA 2K editi
     const set = BUILT_IN_SETS.find(entry => entry.id === listed.id);
     assert.deepEqual(set, { id: listed.id, version: listed.version, year: listed.year, season: listed.season, label: listed.label, map: listed.map });
     assert.equal(setSportOf(set.id), 'basketball');
-    assert.equal(seasonMapOf(set.id), mapOf(MANIFEST, set.year));
+    assert.equal(seasonMapOf(set.id), mapOf(manifestOf(set.id), set.year));
   }
   assert.ok(BUILT_IN_SETS.filter(set => setSportOf(set.id) === 'football').every(set => !('map' in set)));
 });
@@ -632,13 +651,16 @@ test('every season loads and fits its era\'s map: the same franchises, named and
     const set = decodeFootballSet(structuredClone(doc), listed.id);
     assert.equal(doc.version, listed.version);
     assert.equal(doc.version, `${listed.id}-${contentHash(doc)}`, `${listed.id} is the builder's file`);
-    assert.equal(doc.label, labelOf(MANIFEST, doc.year));
-    assert.equal(doc.id, setIdOf(MANIFEST, doc.year));
+    const manifest = manifestOf(listed.id);
+    assert.equal(doc.label, labelOf(manifest, doc.year));
+    assert.equal(doc.id, setIdOf(manifest, doc.year));
     const map = decodeDomestic(mapFile(listed.map), listed.map);
     const entry = CLUB_MAPS.find(item => item.id === listed.map);
     assert.equal(map.meta.version, entry.version);
+    assert.equal(entry.league, isAba(listed.id) ? 'ABA' : 'NBA', 'the ABA\'s clubs on maps of their own');
+    assert.ok(nbaClubs(set).every(club => club.league === entry.league));
     assert.deepEqual(nbaClubs(set).map(club => club.id).sort(), map.clubs.map(club => club.id).sort(), `${listed.id} has ${listed.map}'s franchises`);
-    const teams = new Map(teamsOf(MANIFEST, doc.year, ARENAS).map(team => [team.id, team]));
+    const teams = new Map(teamsOf(manifest, doc.year, ARENAS).map(team => [team.id, team]));
     for (const row of map.clubs) {
       const team = teams.get(row.id), club = set.clubs.find(item => item.id === row.id);
       assert.equal(club.name, team.name);
@@ -659,7 +681,7 @@ test('every season loads and fits its era\'s map: the same franchises, named and
   }
   // 1981/82 to 1983/84 had the same franchises in the same arenas: one map.
   assert.deepEqual(CLUB_MAPS.find(entry => entry.id === 'nba1984').seasons, ['nba-stats-1982', 'nba-stats-1983', 'nba-eras-1984']);
-  assert.deepEqual(ERA_MAPS.map(entry => entry.id), MANIFEST.maps.map(map => map.id).filter(id => id !== 'nba'));
+  assert.deepEqual(ERA_MAPS.map(entry => entry.id), [...MANIFEST.maps, ...ABA.maps].map(map => map.id).filter(id => id !== 'nba'));
 });
 
 test('franchises that moved play where they played then', () => {
@@ -741,7 +763,10 @@ test('the computed seasons are computed by the manifest\'s rule, moved toward th
   // One game-margin spread for every season, from their records: the NBA's games end about eleven points from form.
   assert.ok(computed.marginSigma.seasons === 36 && computed.marginSigma.points > 9 && computed.marginSigma.points < 13, JSON.stringify(computed.marginSigma));
   const rule = computedConversion(MANIFEST.computed);
-  for (const listed of BUILT_IN_BASKETBALL_SEASONS.filter(set => isComputed(MANIFEST, set.year))) {
+  // The seasons from 1960/61; those before it, and the ABA's, have their own test below.
+  const later = BUILT_IN_BASKETBALL_SEASONS.filter(set => set.id.startsWith('nba-stats-') && set.year >= 1961);
+  assert.equal(later.length, 36);
+  for (const listed of later) {
     const doc = seasonFile(listed.id);
     const entry = audit.seasons.find(season => season.id === listed.id);
     const { conversion, ...source } = doc.source;
@@ -756,7 +781,7 @@ test('the computed seasons are computed by the manifest\'s rule, moved toward th
       && Math.abs(perPoint - results.perPoint) < 0.0006 && Math.abs(sigma - computed.marginSigma.points) < 0.006 && games === results.games,
     `${listed.id}: ${conversion.slice(rule.length)} against ${JSON.stringify(results)}`);
     assert.equal(results.sigma, computed.marginSigma.points);
-    assert.equal(entry.fives.length, doc.clubs.length);
+    assert.equal(entry.fives.length, nbaClubs(doc).length);
     // Each five as the audit gives it: the season's own players, rated by their scores, none passing a teammate.
     for (const text of entry.fives) {
       const [, clubName, str, players] = /^(.+) (\d+): (.+)$/.exec(text);
@@ -770,11 +795,11 @@ test('the computed seasons are computed by the manifest\'s rule, moved toward th
       assert.ok(scored.every(([score, rating], i) => i === 0 || score === scored[i - 1][0] || rating >= scored[i - 1][1]), `${clubName}: no player passes a teammate`);
     }
     // NBA 2K27's spread, each club moved by a few points: Kareem Abdul-Jabbar's 97 meets the top in 1971/72.
-    assert.ok(doc.clubs.every(club => club.squad.every(([, , rating]) => rating >= 60 && rating <= 99)), `${listed.id}: ratings 60-99`);
-    assert.ok(entry.population >= doc.clubs.length * 10 && entry.rated === entry.population, `${listed.id}: every club's rotation is rated`);
+    assert.ok(nbaClubs(doc).every(club => club.squad.every(([, , rating]) => rating >= 60 && rating <= 99)), `${listed.id}: ratings 60-99`);
+    assert.ok(entry.population >= nbaClubs(doc).length * 10 && entry.rated === entry.population, `${listed.id}: every club's rotation is rated`);
     // Moved, the clubs follow their season's SRS and spread as their results did.
     assert.ok(entry.clubsAgainstSRSBeforeMove > 0.4 && entry.clubsAgainstSRS >= 0.95, `${listed.id}: clubs against SRS ${entry.clubsAgainstSRSBeforeMove} → ${entry.clubsAgainstSRS}`);
-    assert.equal(entry.moves.length, doc.clubs.length);
+    assert.equal(entry.moves.length, nbaClubs(doc).length);
     for (const move of entry.moves) {
       const [, target, after] = /target ([\d.]+); plays [\d.]+ → ([\d.]+)/.exec(move).map(Number);
       assert.ok(Math.abs(after - target) < 0.4, `${listed.id}: ${move}`);
@@ -797,6 +822,163 @@ test('the computed seasons are computed by the manifest\'s rule, moved toward th
   assert.deepEqual(player('nba-stats-1972', 'Milwaukee Bucks', 'Kareem Abdul-Jabbar'), ['Kareem Abdul-Jabbar', 'C', 99]);
   // 1988/89's Bullets had two Charles Joneses: the one with more minutes plays.
   assert.deepEqual(audit.seasons.find(season => season.id === 'nba-stats-1989').namesakes, ['Charles Jones (WSB, 73, 516 min; Basketball-Reference\'s jonesch02)']);
+});
+
+// The audit's moves, best target first, as [club, strength after the move]; the first plays strongest.
+const movesOf = (audit, id) => audit.seasons.find(season => season.id === id).moves.map(move => [/^(.+): SRS/.exec(move)[1], Number(/→ ([\d.]+)/.exec(move)[1])]);
+const squadPlayer = (id, club, name) => seasonFile(id).clubs.find(item => item.name === club).squad.find(([who]) => who === name);
+
+test('the BAA\'s and the 1950s\' seasons are computed by the same rule, with their own where the statistics were not kept, and say so', () => {
+  const audit = JSON.parse(read('docs/design/basketball-seasons-audit.json'));
+  const { early } = MANIFEST.computed, summary = audit.computed.early;
+  assert.deepEqual(early.seasons, Array.from({ length: 14 }, (_, i) => 1947 + i));
+  assert.deepEqual(MANIFEST.computed.seasons.slice(0, 14), early.seasons);
+  // Before 1951/52 no minutes were kept: the early score takes every input but PER and the minutes share, fitted again on
+  // the main score's pairs to the manifest's coefficients, and ranks the left-out editions nearly as well.
+  assert.deepEqual(early.score.inputs, SCORE_INPUTS.filter(name => name !== 'per' && name !== 'share'));
+  assert.deepEqual(summary.fit.coefficients, { intercept: early.score.intercept, ...early.score.coefficients });
+  assert.ok(Object.values(early.score.coefficients).every(value => value > 0), 'every input counts for a player');
+  assert.equal(summary.fit.pairs, 9971);
+  assert.ok(summary.fit.leaveOneEditionOut.rankCorrelation >= 0.88, JSON.stringify(summary.fit.leaveOneEditionOut));
+  // Their own game-margin spread; the seasons from 1960/61 keep the one of their thirty-six.
+  assert.ok(summary.marginSigma.seasons === 14 && summary.marginSigma.points > 9 && summary.marginSigma.points < 13, JSON.stringify(summary.marginSigma));
+  assert.equal(audit.computed.marginSigma.seasons, 36);
+  // Basketball-Reference's pace from 1950/51; the four seasons before, the shooting count times the pinned ratio.
+  assert.equal(Number(summary.paceRatio.toFixed(4)), early.pace.ratio);
+  assert.deepEqual(early.pace.seasons, [1947, 1948, 1949, 1950]);
+  assert.deepEqual(NBA_LEAGUE_AVERAGES['1946/47'], { pace: 103.4, rating: 65.6, points: 67.8 });
+  const counted = [{ season: '1947', team: 'League Average', pace: 'NA', o_rtg: 'NA', pts_per_game: '67.8', fga_per_game: '83.0', fta_per_game: '22.0' }];
+  assert.deepEqual(leagueAveragesOf(counted, counted, 1947, { ratio: 1 }), { pace: 92.7, rating: 73.2, points: 67.8 }, '83 + 0.44 × 22 = 92.68, 100 × 67.8 / 92.68 = 73.16');
+  assert.equal(leagueAveragesOf(counted, counted, 1947), null, 'no pace, no estimate asked: none');
+  for (const year of early.seasons) {
+    const id = `nba-stats-${year}`, doc = seasonFile(id), entry = audit.seasons.find(season => season.id === id);
+    const scored = early.score.seasons.includes(year);
+    // The BAA's three seasons are the NBA's history: its clubs play in the NBA.
+    assert.equal(doc.source.edition, `${doc.season} ${year <= 1949 ? 'BAA' : 'NBA'} regular season`);
+    assert.ok(nbaClubs(doc).every(club => club.league === 'NBA'));
+    const rule = computedConversion(MANIFEST.computed, null, { ...(scored ? { score: early.score, used: 'the most points (no minutes were kept before 1951/52)' } : {}),
+      ...(year <= 1949 ? { honours: 'All-BAA' } : {}) });
+    assert.ok(doc.source.conversion.startsWith(`${rule}; then each club moved toward its results`), `${id} says how it was computed`);
+    assert.match(doc.source.conversion, /the game-margin spread fitted to the records of the seasons from 1946\/47 to 1959\/60;/);
+    assert.equal(entry.results.sigma, summary.marginSigma.points);
+    assert.deepEqual(entry.leagueAverages, NBA_LEAGUE_AVERAGES[doc.season], 'played at its league\'s averages');
+    assert.ok(entry.population >= doc.clubs.length * 10 && entry.rated === entry.population, `${id}: every club's rotation is rated`);
+    assert.ok(doc.clubs.every(club => club.squad.every(([, , rating]) => rating >= 60 && rating <= 99)), `${id}: ratings 60-99`);
+    // Moved, the clubs follow their season's SRS (1954/55's records were close: its SRS is mostly luck).
+    assert.ok(entry.clubsAgainstSRS >= 0.75, `${id}: clubs against SRS ${entry.clubsAgainstSRS}`);
+    for (const move of entry.moves) {
+      const [, target, after] = /target ([\d.]+); plays [\d.]+ → ([\d.]+)/.exec(move).map(Number);
+      assert.ok(Math.abs(after - target) < 0.4, `${id}: ${move}`);
+    }
+  }
+  // A rate the season before cannot measure is measured against the season after: 1946/47's, and PER in 1951/52.
+  assert.equal(audit.seasons.find(season => season.id === 'nba-stats-1947').priors.ppg.against, '1947/48');
+  assert.equal(audit.seasons.find(season => season.id === 'nba-stats-1952').priors.per.against, '1952/53');
+  assert.equal(audit.seasons.find(season => season.id === 'nba-stats-1952').priors.ppg.against, undefined);
+  // The clubs that folded during a season are left out; every club of 1949/50 is in.
+  assert.deepEqual(early.folded, { 1951: ['WSC'], 1955: ['BLB'] });
+  assert.ok(!seasonFile('nba-stats-1951').clubs.some(club => club.id === 'b-washington-capitols'), 'folded in January 1951');
+  assert.ok(!seasonFile('nba-stats-1955').clubs.some(club => club.id === 'b-baltimore-bullets-1948'), 'folded in November 1954');
+  assert.equal(seasonFile('nba-stats-1950').clubs.length, 17);
+  for (const id of ['b-anderson-packers', 'b-sheboygan-red-skins', 'b-waterloo-hawks', 'b-denver-nuggets-1950', 'b-tri-cities-blackhawks']) {
+    assert.ok(seasonFile('nba-stats-1950').clubs.some(club => club.id === id), id);
+  }
+  // The club with the season's best SRS plays strongest.
+  for (const [id, club] of [['nba-stats-1947', 'Washington Capitols'], ['nba-stats-1950', 'Minneapolis Lakers'], ['nba-stats-1960', 'Boston Celtics']]) {
+    const moves = movesOf(audit, id);
+    assert.equal(moves[0][0], club, id);
+    assert.ok(moves.every(([, after]) => after <= moves[0][1]), id);
+  }
+  assert.deepEqual(squadPlayer('nba-stats-1950', 'Minneapolis Lakers', 'George Mikan'), ['George Mikan', 'C', 99]);
+  assert.deepEqual(squadPlayer('nba-stats-1959', 'St. Louis Hawks', 'Bob Pettit'), ['Bob Pettit', 'PF/C', 98]);
+});
+
+test('a club that folded during a season leaves its players to the club they played the most for, or keeps them out', () => {
+  const stint = (team, minutes, games) => ({ team, minutes, games });
+  const records = [
+    { season: 1955, id: 'a', team: 'BLB', stints: [stint('BLB', 300, 14), stint('NYK', 900, 40), stint('BOS', 400, 20)] },
+    { season: 1955, id: 'b', team: 'BLB', stints: [stint('BLB', 400, 14)] },
+    { season: 1954, id: 'c', team: 'BLB', stints: [stint('BLB', 2000, 70)] },
+  ];
+  const moved = reassignFolded(records, { 1955: ['BLB'] });
+  assert.deepEqual(moved.map(record => record.team), ['NYK', 'BLB', 'BLB'], 'one who played elsewhere plays for that club; one who did not keeps his');
+  assert.deepEqual(moved[0].stints, records[0].stints, 'his season is his whole season');
+  assert.equal(moved[2], records[2], 'another season is untouched');
+  // A folded club Basketball-Reference keeps no record for takes its games from its players.
+  const games = clubGamesOf([{ season: '1955', team: 'Baltimore Bullets', abbreviation: 'BLB', w: 'NA', l: 'NA' },
+    { season: '1955', team: 'New York Knicks', abbreviation: 'NYK', w: '38', l: '34' }], records);
+  assert.deepEqual([...games], [['1955|NYK', 72], ['1955|BLB', 14]]);
+});
+
+test('the ABA\'s seasons are computed by the NBA\'s score, put on its scale through the players who moved, and say so', () => {
+  const audit = JSON.parse(read('docs/design/basketball-seasons-audit.json'));
+  const { link } = audit.aba;
+  // The link, fitted again, is the manifest's: the ABA's scores ran high at first, then drew level with the NBA's.
+  assert.deepEqual([link.intercept, link.slope, link.centre], [MANIFEST.aba.link.intercept, MANIFEST.aba.link.slope, MANIFEST.aba.link.centre]);
+  assert.equal(link.movers, 87);
+  const inflation = year => link.intercept + link.slope * (year - link.centre);
+  assert.ok(inflation(1968) > 0.5 && inflation(1972) > 0.25 && inflation(1976) > 0 && inflation(1976) < 0.1, `${inflation(1968)} → ${inflation(1976)}`);
+  assert.equal(link.bySeason['1975/76'].toNba, 56, 'the merger\'s players, the most of any season');
+  assert.ok(audit.aba.marginSigma.seasons === 9 && audit.aba.marginSigma.points > 9 && audit.aba.marginSigma.points < 13, JSON.stringify(audit.aba.marginSigma));
+  assert.deepEqual(audit.aba.maps, ABA.maps.map(map => map.id));
+  for (const year of ABA.seasons) {
+    const id = `nba-aba-${year}`, doc = seasonFile(id), entry = audit.seasons.find(season => season.id === id);
+    const nba = audit.seasons.find(season => season.id === `nba-stats-${year}`);
+    assert.deepEqual([doc.label, doc.source.edition, doc.map, doc.euroleague], ['ABA (computed)', `${doc.season} ABA regular season`, `aba${year}`, undefined]);
+    assert.ok(doc.clubs.every(club => club.league === 'ABA'), `${id}: the ABA's clubs, in the ABA`);
+    assert.equal(decodeFootballSet(structuredClone(doc), id).meta.source.conversion, doc.source.conversion);
+    const rule = computedConversion(MANIFEST.computed, null, { honours: 'All-ABA', placed: 'placed' });
+    assert.ok(doc.source.conversion.startsWith(`${rule} on the NBA's scale of the season: each score less the ABA's inflation ${inflation(year).toFixed(3)} `
+      + `(${link.intercept} - ${-link.slope} * (season end - 1972), fitted on the players who moved between the leagues) takes the rating it would `
+      + 'hold among the NBA\'s players that season, given NBA 2K27\'s ratings of each club\'s 13 best, rank for rank; then each club moved toward its results'), id);
+    assert.match(doc.source.conversion, /the game-margin spread fitted to the ABA's records of its nine seasons;/);
+    assert.equal(entry.results.sigma, audit.aba.marginSigma.points);
+    assert.deepEqual(entry.leagueAverages, ABA_LEAGUE_AVERAGES[doc.season], 'played at the ABA\'s averages');
+    assert.ok(entry.population >= doc.clubs.length * 10 && entry.rated === entry.population, `${id}: every club's rotation is rated`);
+    assert.ok(entry.clubsAgainstSRS >= 0.95, `${id}: clubs against SRS ${entry.clubsAgainstSRS}`);
+    // On the NBA's scale: its first seasons well below the NBA's level, its last level with it.
+    if (year <= 1973) assert.ok(entry.results.level < nba.results.level - 2, `${id}: ${entry.results.level} against the NBA's ${nba.results.level}`);
+    if (year === 1976) assert.ok(Math.abs(entry.results.level - nba.results.level) < 1.5, `${id}: ${entry.results.level} against ${nba.results.level}`);
+  }
+  // 1975/76 lost the San Diego Sails and the Utah Stars in its first weeks: seven clubs, the four the NBA took among them.
+  assert.deepEqual(MANIFEST.aba.folded, { 1976: ['SDS', 'UTS'] });
+  assert.deepEqual(seasonFile('nba-aba-1976').clubs.map(club => club.id).sort(), ['b-denver-nuggets', 'b-indiana-pacers', 'b-kentucky-colonels',
+    'b-new-york-nets', 'b-san-antonio-spurs', 'b-spirits-of-st-louis', 'b-virginia-squires']);
+  assert.deepEqual(movesOf(audit, 'nba-aba-1976')[0][0], 'Denver Nuggets');
+  assert.deepEqual(squadPlayer('nba-aba-1976', 'New York Nets', 'Julius Erving'), ['Julius Erving', 'SF/SG', 99]);
+  assert.deepEqual(squadPlayer('nba-aba-1968', 'Pittsburgh Pipers', 'Connie Hawkins'), ['Connie Hawkins', 'C/PF', 92]);
+  // The ABA's inflation is fitted on the movers: in an invented pair of leagues whose ABA scores 3 points a game more for
+  // the same player, one who went to the ABA scores above the NBA's line from his season before, one who came back below
+  // it by the line's slope times the inflation, and the fit finds the 3.
+  let seed = 7;
+  const noise = () => (seed = (seed * 48271) % 2147483647) / 2147483647 - 0.5;
+  const nbaRecords = [], abaRecords = [];
+  const line = (records, id, season, league, talent, minutes = 2000) => records.push({ season, league, id, name: id, pos: 'C', team: league,
+    stints: [{ team: league, minutes, games: 70 }], games: 70, minutes, per: 15, ws48: 0.1, dws: 2,
+    points: 70 * (5 + 20 * talent + (league === 'ABA' ? 3 : 0) + noise()), rebounds: 0, assists: 100, allStar: 0, allNba: 0 });
+  const years = [1969, 1970, 1971, 1972];
+  for (let i = 0; i < 40; i++) for (const season of years) line(nbaRecords, `n${i}`, season, 'NBA', i / 40), line(abaRecords, `a${i}`, season, 'ABA', i / 40);
+  for (let i = 0; i < 6; i++) {
+    for (const season of [1969, 1970]) line(nbaRecords, `to-aba${i}`, season, 'NBA', (i + 1) / 8), line(abaRecords, `to-nba${i}`, season, 'ABA', (i + 1) / 8);
+    for (const season of [1971, 1972]) line(abaRecords, `to-aba${i}`, season, 'ABA', (i + 1) / 8), line(nbaRecords, `to-nba${i}`, season, 'NBA', (i + 1) / 8);
+  }
+  // One who played in both leagues in 1970/71 is no mover.
+  line(nbaRecords, 'both', 1970, 'NBA', 0.5); line(nbaRecords, 'both', 1971, 'NBA', 0.5, 600); line(abaRecords, 'both', 1971, 'ABA', 0.5, 1500);
+  const clubGames = new Map(years.flatMap(season => [[`${season}|NBA`, 70], [`${season}|ABA`, 70]]));
+  const score = { intercept: 0, coefficients: { per: 0, ppg: 1, apg: 0, dws: 0, share: 0, allStar: 0, allNba: 0 } };
+  const fitted = abaLink({ records: nbaRecords, clubGames }, { records: abaRecords, clubGames }, { score, minutes: 500, seasons: [1969, 1972], centre: 1971 });
+  assert.equal(fitted.movers, 12, 'six each way; the one in both leagues is left out');
+  assert.deepEqual([fitted.bySeason['1969/70'].toNba, fitted.bySeason['1970/71'].toAba], [6, 6]);
+  assert.ok(Math.abs(fitted.intercept - 3) < 0.5, `inflation ${fitted.intercept}`);
+  assert.ok(Math.abs(fitted.slope) < 0.6, `the same in both seasons: slope ${fitted.slope}`);
+  assert.throws(() => abaLink({ records: nbaRecords.filter(record => !/^to-/.test(record.id)), clubGames },
+    { records: abaRecords.filter(record => !/^to-/.test(record.id)), clubGames }, { score, minutes: 500, seasons: [1969, 1972], centre: 1971 }),
+  /Too few players moved/);
+  // Placed among the NBA's: k NBA scores below of N, the spread's rating at (k + 0.5) / (N + 1).
+  const spread = [70, 75, 80, 85, 90];
+  const nbaRated = [1, 2, 3, 4].map(value => ({ score: value }));
+  assert.deepEqual(rateAgainstNba([{ score: 0.5 }, { score: 2.6 }, { score: 9 }], nbaRated, spread, 0.1).map(entry => entry.rating), [70, 80, 90]);
+  assert.deepEqual(rateAgainstNba([{ score: 3.05 }], nbaRated, spread, 0.1).map(entry => entry.rating), [80], 'less its inflation, 2.95 has two below it');
 });
 
 test('the seasons before NBA 2K come from their own pinned sources: every player real, every rating the source\'s', () => {
@@ -849,7 +1031,7 @@ test('the seasons before NBA 2K come from their own pinned sources: every player
   const line = onLine(MANIFEST.extra['1999'].scale);
   for (const [raw, rating] of Object.entries(live.scale.table)) assert.equal(rating, line(Number(raw)));
   const liveDoc = seasonFile('nba-live-99');
-  assert.equal(live.scale.fives.length, liveDoc.clubs.length);
+  assert.equal(live.scale.fives.length, nbaClubs(liveDoc).length);
   for (const text of live.scale.fives) {
     const [clubName, players] = text.split(': ');
     const club = liveDoc.clubs.find(item => item.name === clubName);
@@ -906,6 +1088,15 @@ test('the loader refuses a basketball season that is not the builder\'s', () => 
   assert.throws(() => decodeFootballSet({ ...structuredClone(stats), source: silent }, 'nba-stats-1975'),
     /source conversion must say how the overalls were computed from the statistics/);
   assert.throws(() => decodeFootballSet({ ...structuredClone(stats), map: 'nba1976' }, 'nba-stats-1975'), /not a basketball map listing this season/);
+  // An ABA season's clubs play in the ABA, the league its map names, and on its own map; the NBA's seasons have none.
+  const aba = seasonFile('nba-aba-1975');
+  const abaBroken = edit => { const copy = structuredClone(aba); edit(copy); return () => decodeFootballSet(copy, 'nba-aba-1975'); };
+  assert.equal(decodeFootballSet(structuredClone(aba), 'nba-aba-1975').clubs.length, 10);
+  assert.throws(abaBroken(d => { d.clubs[0].league = 'NBA'; }), /league "NBA" is not its map's \(ABA\)/);
+  assert.throws(abaBroken(d => { d.map = 'nba1975'; }), /not a basketball map listing this season/);
+  assert.throws(abaBroken(d => { const { conversion: _gone, ...rest } = d.source; d.source = rest; }),
+    /source conversion must say how the overalls were computed from the statistics/);
+  assert.throws(broken(d => { d.clubs[0].league = 'ABA'; }), /not a built-in league/, 'no ABA club in an NBA season');
 });
 
 test('a basketball season binds the basketball sport to its clubs and map, for clubs only', () => {
@@ -971,23 +1162,28 @@ const strongest = doc => nbaClubs(doc).sort((a, b) => b.str - a.str || a.name.lo
 
 test('basketball\'s Season choice lists its own seasons on Clubs; one takes them onto its era\'s map, and Nations goes back', async () => {
   await withApp(async ({ app, time }) => {
-    // Nations: only the built-in season has them, and a season of clubs is no choice.
+    // Nations: the built-in season and FIBA's seasons of national teams; a season of clubs is no choice.
     assert.equal(app.state.setup.layer, 'nations');
-    assert.deepEqual(modelOf(app).season.options.map(option => option.name), ['2026/27']);
+    assert.deepEqual(modelOf(app).season.options.map(option => option.name), ['2026/27', ...BUILT_IN_FIBA_SEASONS.map(set => set.season)]);
     app.pickSetup('dataSet', 'nba-2k08');
     assert.deepEqual([app.state.setup.layer, app.state.setup.dataSet], ['nations', null]);
     app.pickSetup('layer', 'clubs');
     const model = modelOf(app);
     assert.deepEqual(model.season.options.map(option => option.label),
       ['2026/27 · built in', ...BUILT_IN_BASKETBALL_SEASONS.map(set => `${set.season} · ${set.label}`)]);
-    assert.equal(model.season.options.at(-1).label, '1960/61 · Basketball-Reference (computed)');
+    assert.equal(model.season.options.at(-1).label, '1946/47 · Basketball-Reference (computed)');
     assert.ok(model.season.options.some(option => option.label === '1983/84 · NBA 2K27 (Magic vs Bird era)'));
-    assert.deepEqual(model.season.options.map(option => option.name), ['2026/27', ...BUILT_IN_BASKETBALL_SEASONS.map(set => set.season)],
-      'the dropdown names each by its season alone, a computed one too');
-    assert.equal(model.season.options.at(-1).name, '1960/61');
+    assert.ok(model.season.options.some(option => option.label === '1971/72 · ABA (computed)'));
+    // The dropdown names each by its season alone, a computed one too; a season the NBA and the ABA share adds the source.
+    const shared = new Set(BUILT_IN_BASKETBALL_SEASONS.filter(set => isAba(set.id)).map(set => set.season));
+    assert.deepEqual(model.season.options.map(option => option.name), ['2026/27', ...BUILT_IN_BASKETBALL_SEASONS.map(set => (shared.has(set.season)
+      ? `${set.season} · ${isAba(set.id) ? 'ABA' : 'Basketball-Reference'}` : set.season))]);
+    assert.equal(model.season.options.at(-1).name, '1946/47');
     assert.match(model.season.note, /NBA 2K ratings of that season, as compiled by 2K Archive/);
-    assert.match(model.season.note, /seasons no game rated, back to 1960\/61, are computed from Basketball-Reference's statistics/);
-    assert.match(model.season.note, /They have clubs only: the NBA franchises of that season, on the map of their day, and from 2000\/01 the EuroLeague's clubs of that season/);
+    assert.match(model.season.note, /seasons no game rated, back to the BAA's first in 1946\/47, are computed from Basketball-Reference's statistics/);
+    assert.match(model.season.note, /the ABA's nine \(1967\/68 to 1975\/76\), each a season of its own/);
+    assert.match(model.season.note, /Clubs: the NBA franchises of that season, on the map of their day, and from 1991\/92 the EuroLeague's clubs of that season/);
+    assert.match(model.season.note, /Nations have seasons of their own, each the forty strongest by an Elo of every game at FIBA's championships/);
     assert.equal(model.season.id, null);
 
     app.pickSetup('dataSet', 'nba-2k08');
@@ -998,7 +1194,7 @@ test('basketball\'s Season choice lists its own seasons on Clubs; one takes them
     assert.match(loading.countryNote, /^The strongest clubs lead the 30 NBA clubs/, 'no club named before the season loads');
 
     app.pickSetup('layer', 'nations');
-    assert.deepEqual([app.state.setup.dataSet, app.state.setup.clubScope], [null, 'domestic:nba'], 'Nations plays the built-in season');
+    assert.equal(app.state.setup.dataSet, 'fiba-2008', 'Nations plays the same season\'s national teams');
     app.pickSetup('layer', 'clubs');
     assert.deepEqual([app.state.setup.dataSet, app.state.setup.clubScope], ['nba-2k08', 'domestic:nba2008'], 'Clubs straight back take 2007/08 again');
     app.pickSetup('dataSet', 'nba-2k15');
@@ -1140,6 +1336,47 @@ test('1960/61 launches its eight franchises on their own map, the Warriors in Ph
     // Its save holds every player as played, and resumes as it was.
     const saved = parseCampaign(items.get(SAVE_KEY));
     assert.equal(JSON.stringify(saved.teams), JSON.stringify(st.teams));
+    B.clearFootballSetCache();
+    app.continueSaved(saved);
+    assert.equal(app.state.phase, 'playing');
+    assert.equal(JSON.stringify(app.state.teams), JSON.stringify(st.teams));
+  });
+});
+
+test('1946/47 launches the BAA\'s eleven, the Huskies in Toronto; 1971/72\'s ABA its own eleven at the ABA\'s pace, and resumes', async () => {
+  await withApp(async ({ app, time, items }) => {
+    app.pickSetup('sport', 'basketball');
+    await chooseSeason(app, time, 'nba-stats-1947');
+    const baa = seasonFile('nba-stats-1947');
+    assert.deepEqual(modelOf(app).scopes.map(scope => [scope.id, scope.count]), [['domestic:nba1947', 11]]);
+    app.startCampaign();
+    assert.deepEqual([app.state.settings.dataSet, app.state.settings.dataSeason, app.state.settings.clubScope], ['nba-stats-1947', '1946/47', 'domestic:nba1947']);
+    assert.deepEqual(Object.keys(app.state.teams).sort(), nbaClubs(baa).map(club => club.id).sort());
+    for (const [id, city] of [['b-toronto-huskies', 'Toronto'], ['b-providence-steamrollers', 'Providence'], ['b-washington-capitols', 'Washington']]) {
+      assert.equal(app.territoryName(app.state.teams[id].home), city);
+    }
+    assert.equal(matchSport(app.state.settings), nbaBasketballIn('1946/47'));
+  });
+  await withApp(async ({ app, time, items }) => {
+    app.pickSetup('sport', 'basketball');
+    await chooseSeason(app, time, 'nba-aba-1972');
+    const doc = seasonFile('nba-aba-1972');
+    const model = modelOf(app);
+    assert.deepEqual(model.scopes.map(scope => [scope.id, scope.count]), [['domestic:aba1972', 11]]);
+    assert.match(model.countryNote, new RegExp(`^${strongest(doc).join(', ').replace(/, ([^,]*)$/, ' and $1')} lead the 11 ABA clubs`));
+    assert.match(model.campaignSummary, /^Basketball · Clubs · ABA · .* · 1971\/72$/);
+    app.startCampaign();
+    const st = app.state;
+    assert.deepEqual([st.settings.dataSet, st.settings.dataSeason, st.settings.clubScope], ['nba-aba-1972', '1971/72', 'domestic:aba1972']);
+    assert.deepEqual(Object.keys(st.teams).sort(), doc.clubs.map(club => club.id).sort());
+    assert.ok(Object.values(st.teams).every(team => team.conf === 'ABA'), 'every club in the ABA');
+    for (const club of doc.clubs) {
+      assert.deepEqual(st.teams[club.id].squad.map(p => [p.name, p.rating]), club.squad.map(([name, , rating]) => [name, rating]), `${club.name}'s 1971/72 five`);
+    }
+    // The ABA's pace and scoring rate, not the NBA's of that season.
+    assert.equal(matchSport(st.settings), abaBasketballIn('1971/72'));
+    assert.equal(matchSport(st.settings).prepareMatch(st.teams['b-kentucky-colonels'], st.teams['b-utah-stars']).pace, 111.9);
+    const saved = parseCampaign(items.get(SAVE_KEY));
     B.clearFootballSetCache();
     app.continueSaved(saved);
     assert.equal(app.state.phase, 'playing');

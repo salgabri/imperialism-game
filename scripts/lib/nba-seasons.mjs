@@ -18,7 +18,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { hashStr, makeRng, selectLineup } from '../../src/data/teams.js';
 import { colourFor, contentHash, makeCode, serializeFootballSet } from '../../src/data/footballSetBuild.js';
-import { nbaBasketballIn, prepareMatch, sampleResult } from '../../src/sports/basketball.js';
+import { abaBasketballIn, nbaBasketballIn, prepareMatch, sampleResult } from '../../src/sports/basketball.js';
 import { clubMoveOf, mean, perPointOf, pooled, priorFromReliability, replacementRate, resultsTargets, seasonReliability, shrunkRate,
   variance } from './computed-ratings.mjs';
 
@@ -37,7 +37,23 @@ export const isComputed = (manifest, year) => !!manifest?.computed?.seasons?.inc
  * else its NBA 2K edition's (`nba-2k08`).
  */
 export const setIdOf = (manifest, year) => manifest?.extra?.[String(year)]?.id
-  ?? (isComputed(manifest, year) ? `nba-stats-${year}` : seasonIdOf(year));
+  ?? (isComputed(manifest, year) ? `${manifest.computed.idPrefix ?? 'nba-stats'}-${year}` : seasonIdOf(year));
+/**
+ * The manifest as the ABA's seasons read it (its `aba`: 1967/68 to 1975/76, computed, each a season of its own beside
+ * the NBA's of that year): its teams, maps and seasons in place of the NBA's, its clubs in league 'ABA', its seasons'
+ * ids `nba-aba-<season end year>`. Null without an `aba`.
+ */
+export function abaManifest(manifest) {
+  const aba = manifest?.aba;
+  if (!aba) return null;
+  return { ...manifest, league: aba.league, extra: {}, teams: aba.teams, maps: aba.maps, seasons: aba.seasons,
+    computed: { ...manifest.computed, label: aba.label, idPrefix: aba.idPrefix, seasons: aba.seasons, early: undefined } };
+}
+
+/** The league a season's clubs played in, as Basketball-Reference names it: the ABA's, the BAA's before 1949/50, else the NBA's. */
+const leagueOf = (manifest, year) => manifest.league ?? (year <= LAST_BAA_SEASON ? 'BAA' : 'NBA');
+const LAST_BAA_SEASON = 1949;
+
 /** The name the season ending `year` goes by: its `extra` source's label, a computed season's, else its NBA 2K edition. */
 export const labelOf = (manifest, year) => manifest?.extra?.[String(year)]?.label
   ?? (isComputed(manifest, year) ? manifest.computed.label : editionOf(year));
@@ -552,7 +568,8 @@ export function nbaSeasonClubs(years, year, manifest, { arenas, builtIn = [] }) 
     if (squad.length < FIVE) throw new Error(`${label}: ${team.name} has ${squad.length} players`);
     outOfPosition.push(...offPosition.map(note => `${team.name}: ${note}`));
     const club = known.get(team.id);
-    return { id: team.id, name: team.name, code: club ? club.code : makeCode(team.name, taken), league: 'NBA', country: '840',
+    // The BAA's clubs are the NBA's history, in its league; the ABA's are in their own.
+    return { id: team.id, name: team.name, code: club ? club.code : makeCode(team.name, taken), league: manifest.league ?? 'NBA', country: '840',
       col: club ? club.col : colourFor(team.id), str: Math.round(squad.reduce((sum, p) => sum + p.rating, 0) / squad.length),
       squad: squad.map(p => [p.name, p.positions.join('/'), p.rating]) };
   }).sort((a, b) => b.str - a.str || a.name.localeCompare(b.name));
@@ -574,12 +591,12 @@ export function buildNbaSeason(years, year, manifest, { arenas, builtIn = [], ar
   const extra = manifest.extra?.[String(year)];
   const computed = !extra && isComputed(manifest, year) ? manifest.computed : null;
   const compiled = extra ?? computed ?? manifest.source;
-  const edition = extra?.edition ?? (computed ? `${seasonOf(year)} NBA regular season` : editionOf(year));
+  const edition = extra?.edition ?? (computed ? `${seasonOf(year)} ${leagueOf(manifest, year)} regular season` : editionOf(year));
   // Another game's overalls put on NBA 2K's scale (NBA Live 99's) say so, with the line; a computed season says how.
   const scale = extra?.scale;
   const conversion = scale ? { conversion: `round(${scale.intercept} + ${scale.slope} * raw): the least-squares line of ${scale.edition}'s overall `
     + `(${seasonOf(scale.year)}) on ${edition}'s, through the players both rate` }
-    : computed ? { method: 'computed', conversion: computedConversion(computed, source?.move) } : {};
+    : computed ? { method: 'computed', conversion: source?.conversion ?? computedConversion(computed, source?.move) } : {};
   const doc = { format: 1, kind: 'nba2k', id: setIdOf(manifest, year), version: '', year, season: seasonOf(year), label: labelOf(manifest, year), local: false,
     source: { provider: extra?.provider ?? computed?.provider ?? '2K Sports', edition, compiler: compiled.name, url: compiled.url, rawScale: 99, ...conversion },
     map: mapOf(manifest, year), clubs, coverage: { players: clubs.length * FIVE, clubs: clubs.length } };
@@ -648,17 +665,21 @@ export function readTable(text, required = [], name = 'The table') {
  * per club and a total row ('2TM', '3TM'...): his record is the total, `stints` each club in the order he played for
  * it, and `team` the club he played the most minutes for (then the most games, then the earlier). `allStar` is 1 if
  * he was picked for the All-Star Game, `allNba` the points `allNbaPoints` gives his All-NBA team ({ '1st': 3, ... }).
+ * `leagues` are the leagues read (Basketball-Reference's `lg`: the NBA, the BAA it was before 1949/50, the ABA), each
+ * with its own All-Star Game and All-League teams (All-NBA, All-BAA, All-ABA); `league` is a record's. The NBA alone
+ * unless named. A season before 1951/52 has no minutes (nor PER or WS/48): `minutes` is null and each stint's 0.
  */
-export function brefPlayerSeasons({ advanced, totals, allStar, endOfSeason }, allNbaPoints) {
+export function brefPlayerSeasons({ advanced, totals, allStar, endOfSeason }, allNbaPoints, { leagues = ['NBA'] } = {}) {
+  const read = new Set(leagues);
   const rows = readTable(advanced, ['season', 'lg', 'player', 'player_id', 'team', 'pos', 'g', 'mp', 'per', 'dws', 'ws_48'], 'Advanced.csv')
-    .filter(row => row.lg === 'NBA');
+    .filter(row => read.has(row.lg));
   const lines = new Map(readTable(totals, ['season', 'lg', 'player_id', 'team', 'pts', 'trb', 'ast'], 'Player Totals.csv')
-    .filter(row => row.lg === 'NBA').map(row => [`${row.season}|${row.player_id}|${row.team}`, row]));
+    .filter(row => read.has(row.lg)).map(row => [`${row.season}|${row.player_id}|${row.team}`, row]));
   const stars = new Set(readTable(allStar, ['season', 'lg', 'player_id'], 'All-Star Selections.csv')
-    .filter(row => row.lg === 'NBA').map(row => `${row.season}|${row.player_id}`));
+    .filter(row => read.has(row.lg)).map(row => `${row.season}|${row.player_id}`));
   const allNba = new Map();
   for (const row of readTable(endOfSeason, ['season', 'lg', 'type', 'number_tm', 'player_id'], 'End of Season Teams.csv')) {
-    if (row.lg !== 'NBA' || row.type !== 'All-NBA') continue;
+    if (!read.has(row.lg) || row.type !== `All-${row.lg}`) continue;
     if (!Object.hasOwn(allNbaPoints, row.number_tm)) throw new Error(`End of Season Teams.csv: an All-NBA team "${row.number_tm}"`);
     const key = `${row.season}|${row.player_id}`;
     allNba.set(key, Math.max(allNba.get(key) ?? 0, allNbaPoints[row.number_tm]));
@@ -676,7 +697,7 @@ export function brefPlayerSeasons({ advanced, totals, allStar, endOfSeason }, al
     const stints = list.filter(row => !isTotal(row.team)).map(row => ({ team: row.team, minutes: number(row.mp) ?? 0, games: number(row.g) ?? 0 }));
     const main = stints.reduce((best, s) => (!best || s.minutes > best.minutes || (s.minutes === best.minutes && s.games > best.games) ? s : best), null);
     const line = lines.get(`${whole.season}|${whole.player_id}|${whole.team}`);
-    return { season: Number(whole.season), id: whole.player_id, name: whole.player.trim(), pos: POSITIONS.includes(whole.pos) ? whole.pos : null,
+    return { season: Number(whole.season), league: whole.lg, id: whole.player_id, name: whole.player.trim(), pos: POSITIONS.includes(whole.pos) ? whole.pos : null,
       team: main.team, stints, games: number(whole.g), minutes: number(whole.mp), per: number(whole.per), ws48: number(whole.ws_48),
       dws: number(whole.dws), points: line ? number(line.pts) : null, rebounds: line ? number(line.trb) : null, assists: line ? number(line.ast) : null,
       allStar: stars.has(key) ? 1 : 0, allNba: allNba.get(key) ?? 0 };
@@ -685,11 +706,22 @@ export function brefPlayerSeasons({ advanced, totals, allStar, endOfSeason }, al
 
 /**
  * Each club's games a season, from Basketball-Reference's team summaries (`[{ season, abbreviation, w, l }]`, readTable's
- * rows of Team Summaries.csv, its League Average row left out): a Map '<season>|<team>' → wins plus losses.
+ * rows of Team Summaries.csv, its League Average row left out): a Map '<season>|<team>' → wins plus losses. A club that
+ * folded during a season Basketball-Reference keeps no record for (the Baltimore Bullets of 1954/55: 'NA') takes the
+ * most games any of its players played for it, when `records` (brefPlayerSeasons') are given.
  */
-export function clubGamesOf(summaries) {
-  return new Map(summaries.filter(row => row.team !== 'League Average')
+export function clubGamesOf(summaries, records = []) {
+  const games = new Map(summaries.filter(row => row.team !== 'League Average' && Number.isFinite(Number(row.w) + Number(row.l)))
     .map(row => [`${row.season}|${row.abbreviation}`, Number(row.w) + Number(row.l)]));
+  const unrecorded = new Set(summaries.filter(row => row.team !== 'League Average' && !games.has(`${row.season}|${row.abbreviation}`))
+    .map(row => `${row.season}|${row.abbreviation}`));
+  for (const record of records) {
+    for (const stint of record.stints) {
+      const key = `${record.season}|${stint.team}`;
+      if (unrecorded.has(key)) games.set(key, Math.max(games.get(key) ?? 0, stint.games));
+    }
+  }
+  return games;
 }
 
 /**
@@ -703,6 +735,10 @@ const RATES = Object.freeze({
   dws: record => (record.games > 0 && record.dws != null ? { exposure: record.games, events: record.dws } : null),
 });
 const MINUTES_A_GAME = 48;
+// The fewest regulars a rate's reliability is measured on between two seasons (valueInputs).
+const MIN_REGULARS = 20;
+// Basketball-Reference's leagues of the NBA's own history: the BAA of 1946/47 to 1948/49, then the NBA.
+export const NBA_LEAGUES = Object.freeze(['BAA', 'NBA']);
 
 /**
  * Every player season's score inputs, by the design doc's step 3 (docs/design/computed-ratings.md, "Each player's
@@ -719,11 +755,16 @@ const MINUTES_A_GAME = 48;
  *   alone is shrunk as exactly one season's record;
  * - `share`, the selection: his minutes over his club's (48 a game), pooled over the window, not shrunk;
  * - All-Star (1 if picked) and All-NBA (the manifest's points), the season's own.
- * Returns `{ inputsOf(record), priorsOf(season) }`: a record's inputs by SCORE_INPUTS, null when its own season lacks a
- * rate; a season's `{ [rate]: { replacement, prior, reliability, typical, regulars } }`.
+ * `inputs` are the inputs taken (SCORE_INPUTS unless named; the early score's leave out what the seasons before 1951/52
+ * did not keep). A season whose rate cannot be measured against the season before (a league's first season, or one
+ * before it that did not keep the rate: no minutes, so no PER, before 1951/52), on fewer than MIN_REGULARS players,
+ * measures it against the season after instead (`against`).
+ * Returns `{ inputsOf(record), priorsOf(season) }`: a record's inputs by `inputs`, null when its own season lacks a
+ * rate; a season's `{ [rate]: { replacement, prior, reliability, typical, regulars, against? } }`.
  */
-export function valueInputs(records, { window, clubGames }) {
+export function valueInputs(records, { window, clubGames, inputs: taken = SCORE_INPUTS }) {
   if (!Array.isArray(window) || !window.length || window.some(weight => !(weight > 0))) throw new Error('The window needs positive weights');
+  const rates = Object.entries(RATES).filter(([name]) => taken.includes(name));
   const byId = new Map(), bySeason = new Map(), length = new Map();
   for (const record of records) {
     if (!byId.has(record.id)) byId.set(record.id, new Map());
@@ -747,41 +788,59 @@ export function valueInputs(records, { window, clubGames }) {
   const priorsOf = season => {
     if (priors.has(season)) return priors.get(season);
     const players = (bySeason.get(season) ?? []).filter(record => record.games > 0);
-    if (!players.length || !length.has(season) || !length.has(season - 1)) throw new Error(`No players or schedule to measure ${season}'s priors`);
+    if (!players.length || !length.has(season)) throw new Error(`No players or schedule to measure ${season}'s priors`);
     const regular = (record, year) => record.games >= length.get(year) / 4;
-    const measured = {};
-    for (const [name, rate] of Object.entries(RATES)) {
+    // The pairs of a rate between the season and another (`other`, the season before or after): each player's rate in
+    // both, his own season's first, and his exposure in the season.
+    const pairsWith = (rate, other) => {
       const latest = [], before = [], exposure = [];
+      if (!length.has(other)) return { latest, before, exposure };
       for (const record of players) {
-        const previous = byId.get(record.id).get(season - 1);
-        const now = rate(record), then = previous ? rate(previous) : null;
-        if (!now || !then || !regular(record, season) || !regular(previous, season - 1)) continue;
-        latest.push(now.events / now.exposure);
-        before.push(then.events / then.exposure);
+        const then = byId.get(record.id).get(other);
+        const now = rate(record), was = then ? rate(then) : null;
+        if (!now || !was || !regular(record, season) || !regular(then, other)) continue;
+        const [later, earlier] = other < season ? [now, was] : [was, now];
+        latest.push(later.events / later.exposure);
+        before.push(earlier.events / earlier.exposure);
         exposure.push(now.exposure);
       }
+      return { latest, before, exposure };
+    };
+    const measured = {};
+    for (const [name, rate] of rates) {
+      let pairs = pairsWith(rate, season - 1), against = null;
+      if (pairs.latest.length < MIN_REGULARS) {
+        pairs = pairsWith(rate, season + 1);
+        against = season + 1;
+        if (pairs.latest.length < MIN_REGULARS) throw new Error(`${season}: too few regulars to measure ${name}'s reliability`);
+      }
+      const { latest, before, exposure } = pairs;
       const reliability = seasonReliability(latest, before);
       const typical = mean(exposure);
       measured[name] = { replacement: replacementRate(players.map(record => pooledOf(windowOf(record), rate))),
-        prior: priorFromReliability(reliability, typical) * window[0], reliability, typical, regulars: latest.length };
+        prior: priorFromReliability(reliability, typical) * window[0], reliability, typical, regulars: latest.length,
+        ...(against ? { against } : {}) };
     }
     priors.set(season, measured);
     return measured;
   };
   const inputsOf = record => {
-    if (!(record.games > 0) || Object.values(RATES).some(rate => !rate(record))) return null;
+    if (!(record.games > 0) || rates.some(([, rate]) => !rate(record)) || (taken.includes('share') && !selection(record))) return null;
     const seasons = windowOf(record), measured = priorsOf(record.season);
     const inputs = {};
-    for (const [name, rate] of Object.entries(RATES)) inputs[name] = shrunkRate(pooledOf(seasons, rate), measured[name].prior, measured[name].replacement);
-    const share = pooledOf(seasons, selection);
-    return Object.fromEntries(SCORE_INPUTS.map(name => [name, name === 'share' ? share.x / share.n
+    for (const [name, rate] of rates) inputs[name] = shrunkRate(pooledOf(seasons, rate), measured[name].prior, measured[name].replacement);
+    const share = taken.includes('share') ? pooledOf(seasons, selection) : null;
+    return Object.fromEntries(taken.map(name => [name, name === 'share' ? share.x / share.n
       : name === 'allStar' ? record.allStar : name === 'allNba' ? record.allNba : inputs[name]]));
   };
   return { inputsOf, priorsOf };
 }
 
-/** The manifest's score (`{ intercept, coefficients }`) of a player's inputs, summed in SCORE_INPUTS' order. */
-export const scoreOf = ({ intercept, coefficients }) => inputs => SCORE_INPUTS.reduce((sum, name) => sum + coefficients[name] * inputs[name], intercept);
+/**
+ * The manifest's score (`{ intercept, coefficients }`) of a player's inputs, summed in its inputs' order (SCORE_INPUTS,
+ * or the early score's `inputs`).
+ */
+export const scoreOf = ({ intercept, coefficients, inputs = SCORE_INPUTS }) => values => inputs.reduce((sum, name) => sum + coefficients[name] * values[name], intercept);
 
 /**
  * The least-squares coefficients of `targets` on `rows` (each row starting with 1 for the intercept): the normal
@@ -876,13 +935,16 @@ const three = v => Math.round(v * 1000) / 1000;
 /**
  * Fit the score again on the training pairs and check it is the manifest's `score`, every coefficient to six
  * significant figures, as NBA Live 99's line is checked (liveScale): the ratings use the manifest's coefficients, so a
- * later copy of a source cannot move them unseen. Returns how the fit does on its pairs.
+ * later copy of a source cannot move them unseen. Returns how the fit does on its pairs. The early score (one with its
+ * own `inputs`, fewer than SCORE_INPUTS) is checked the same way, on the same pairs' inputs it takes.
  */
 export function checkScore(pairs, score) {
-  const names = Object.keys(score.coefficients);
-  if (names.join() !== SCORE_INPUTS.join()) throw new Error(`The score's inputs must be ${SCORE_INPUTS.join(', ')}, in that order`);
-  const beta = leastSquares(pairs.map(pair => [1, ...SCORE_INPUTS.map(name => pair.inputs[name])]), pairs.map(pair => pair.z));
-  const fitted = [['intercept', beta[0], score.intercept], ...SCORE_INPUTS.map((name, i) => [name, beta[i + 1], score.coefficients[name]])];
+  const names = Object.keys(score.coefficients), taken = score.inputs ?? SCORE_INPUTS;
+  if (names.join() !== taken.join() || taken.some(name => !SCORE_INPUTS.includes(name))) {
+    throw new Error(`The score's inputs must be ${taken.join(', ')}, in that order, each one of ${SCORE_INPUTS.join(', ')}`);
+  }
+  const beta = leastSquares(pairs.map(pair => [1, ...taken.map(name => pair.inputs[name])]), pairs.map(pair => pair.z));
+  const fitted = [['intercept', beta[0], score.intercept], ...taken.map((name, i) => [name, beta[i + 1], score.coefficients[name]])];
   const differ = fitted.filter(([, value, fixed]) => Number(value.toPrecision(6)) !== fixed);
   if (differ.length) {
     throw new Error(`The score fitted on the ${pairs.length} pairs is not the manifest's: ${differ.map(([name, value, fixed]) => `${name} ${Number(value.toPrecision(6))}, not ${fixed}`).join('; ')}`);
@@ -891,7 +953,7 @@ export function checkScore(pairs, score) {
   return { pairs: pairs.length, editions: new Set(pairs.map(pair => pair.edition)).size,
     coefficients: Object.fromEntries(fitted.map(([name, value]) => [name, Number(value.toPrecision(6))])),
     correlation: three(correlation(predicted, z)), rankCorrelation: three(rankCorrelation(predicted, z)),
-    leaveOneEditionOut: leaveOneEditionOut(pairs) };
+    leaveOneEditionOut: leaveOneEditionOut(pairs, taken) };
 }
 
 /**
@@ -900,8 +962,8 @@ export function checkScore(pairs, score) {
  * with its z-score) is taken within the edition. → `{ editions, rankCorrelation, correlation, weakest }`, the means over
  * the editions and the three weakest by rank.
  */
-export function leaveOneEditionOut(pairs) {
-  const row = pair => [1, ...SCORE_INPUTS.map(name => pair.inputs[name])];
+export function leaveOneEditionOut(pairs, inputs = SCORE_INPUTS) {
+  const row = pair => [1, ...inputs.map(name => pair.inputs[name])];
   const editions = [...new Set(pairs.map(pair => pair.edition))].sort((a, b) => a - b);
   const each = editions.map(edition => {
     const fit = pairs.filter(pair => pair.edition !== edition), held = pairs.filter(pair => pair.edition === edition);
@@ -961,8 +1023,10 @@ export function rateComputedSeason(records, season, { roster, inputsOf, scoreFor
     if (!clubs.has(record.team)) clubs.set(record.team, []);
     clubs.get(record.team).push(record);
   }
+  // Before 1951/52 no minutes were kept: a club's most-used players are then those who scored the most points.
+  const played = record => record.minutes ?? record.points ?? 0;
   const population = [...clubs.keys()].sort().flatMap(team => clubs.get(team).slice()
-    .sort((a, b) => b.minutes - a.minutes || byText(a.id, b.id)).slice(0, roster));
+    .sort((a, b) => played(b) - played(a) || byText(a.id, b.id)).slice(0, roster));
   const rated = [], unscored = [];
   for (const record of population) {
     const inputs = inputsOf(record);
@@ -1020,7 +1084,7 @@ export function computedSeasonPlayers(rated, { listed, career, careerPositions, 
   for (const { record, score, rating } of rated) {
     const t = codeOf(record.team);
     if (record.stints.length > 1) {
-      traded.push(`${record.name} (${record.stints.map(s => `${codeOf(s.team)} ${s.minutes} min`).join(', ')}): ${t}`);
+      traded.push(`${record.name} (${record.stints.map(s => `${codeOf(s.team)} ${record.minutes == null ? `${s.games} g` : `${s.minutes} min`}`).join(', ')}): ${t}`);
     }
     const positions = brefPositions(record, listed, career.get(record.id), careerPositions);
     if (!positions) {
@@ -1028,7 +1092,7 @@ export function computedSeasonPlayers(rated, { listed, career, careerPositions, 
       continue;
     }
     if (scores.has(`${t}|${record.name}`)) {
-      namesakes.push(`${record.name} (${t}, ${rating}, ${record.minutes} min; Basketball-Reference's ${record.id})`);
+      namesakes.push(`${record.name} (${t}, ${rating}, ${record.minutes == null ? `${record.points} pts` : `${record.minutes} min`}; Basketball-Reference's ${record.id})`);
       continue;
     }
     scores.set(`${t}|${record.name}`, score);
@@ -1101,11 +1165,12 @@ export const engineStrengthOf = five => ENGINE_LEVEL + netEfficiency(engineSide(
 /**
  * The engine's margin, in points a game, for a lineup point (perPointOf): two fives of 80s, one `delta` points better on
  * every slot, play `games` games at each gap of perPointOf's under season `season`'s NBA rules (its pace and offensive
- * rating, nbaBasketballIn) at a neutral venue, Balanced drama, on a generator seeded by the season.
+ * rating, nbaBasketballIn) at a neutral venue, Balanced drama, on a generator seeded by the season. The ABA's seasons
+ * play its own rules (`league` 'ABA': abaBasketballIn), on a generator seeded by the league and season.
  */
-export function enginePerPoint(season, { games = 20000 } = {}) {
-  const sport = nbaBasketballIn(season), side = evenFive(80);
-  return perPointOf({ rng: makeRng(hashStr(`nba-stats margin per point ${season}`)), games,
+export function enginePerPoint(season, { games = 20000, league = 'NBA' } = {}) {
+  const sport = league === 'ABA' ? abaBasketballIn(season) : nbaBasketballIn(season), side = evenFive(80);
+  return perPointOf({ rng: makeRng(hashStr(`${league === 'ABA' ? 'aba' : 'nba'}-stats margin per point ${season}`)), games,
     play: (delta, rng) => { const result = sampleResult(rng, sport.prepareMatch(side, side, 80 + delta, 80)); return result.ga - result.gd; } });
 }
 
@@ -1119,11 +1184,12 @@ export function enginePerPoint(season, { games = 20000 } = {}) {
  * gives them by '<code>|<name>', then minutes), whichever brings the five the engine plays (selectLineup's,
  * engineStrengthOf) nearest its target; no player passes a teammate he was rated or scored below. Returns `{ players,
  * move }`: the moved players in their order and the season's constants with each club's `[code, srs, target, before,
- * after, shift, plus]`, best target first.
+ * after, shift, plus]`, best target first. An ABA season (`league` 'ABA') measures m under the ABA's rules; μ is its
+ * own clubs' mean, as each league's SRS is measured against its own.
  */
-export function resultsMove(players, clubs, season, sigma, scores = null) {
+export function resultsMove(players, clubs, season, sigma, scores = null, { league = 'NBA' } = {}) {
   const rows = [...clubs.values()];
-  const reliability = srsReliabilityOf(rows, sigma), perPoint = enginePerPoint(season);
+  const reliability = srsReliabilityOf(rows, sigma), perPoint = enginePerPoint(season, { league });
   const pools = new Map();
   players.forEach((player, index) => {
     if (!clubs.has(player.t)) throw new Error(`${season}: no record for ${player.t}`);
@@ -1152,25 +1218,181 @@ export function resultsMove(players, clubs, season, sigma, scores = null) {
 /**
  * What a computed season's source says of how its ratings were made: the score, how it was fitted, the rule that puts it
  * on NBA 2K's scale and, for a completed season, its clubs' move toward their results with the season's own constants
- * (`move`, resultsMove's).
+ * (`move`, resultsMove's). A season whose score, honours, playing time, placing or margins are another's says so:
+ * `score` (the early score of the seasons before 1951/52, with its own `inputs`), `honours` (its league's All-League
+ * teams: 'All-BAA', 'All-ABA'), `used` (how a club's most-used players are found: by points before minutes were kept),
+ * `placed` (how the scores become ratings: the ABA's, through the NBA's of that season) and `margins` (the records σ
+ * was fitted to).
  */
-export function computedConversion({ score, roster, spread }, move = null) {
-  const c = score.coefficients, points = Object.entries(score.allNba);
-  const terms = SCORE_INPUTS.map(name => `${c[name] < 0 ? '-' : '+'} ${Math.abs(c[name])} * ${INPUT_NAMES[name]}`).join(' ');
-  const before = ['', 'the season before', 'the two before it', 'the three before it'][score.window.length - 1] ?? `the ${score.window.length - 1} before it`;
-  const rated = `computed: score = ${score.intercept} ${terms}; PER, PPG, APG and DWS/G pooled over the season${before ? ` and ${before}` : ''}, `
-    + `weighted ${score.window.join(':')}, and shrunk toward the season's replacement level by a prior from their reliability between seasons; `
-    + `minutes share = minutes / (48 * the club's games), pooled the same way; All-NBA ${points.map(([, value]) => value).join(', ')} for the `
+export function computedConversion({ score: main, roster, spread }, move = null,
+  { score = main, honours = 'All-NBA', used = 'the most minutes', placed = null, margins = 'every computed season\'s records' } = {}) {
+  const c = score.coefficients, points = Object.entries(main.allNba), inputs = score.inputs ?? SCORE_INPUTS;
+  const terms = inputs.map(name => `${c[name] < 0 ? '-' : '+'} ${Math.abs(c[name])} * ${INPUT_NAMES[name]}`).join(' ');
+  const rates = ['per', 'ppg', 'apg', 'dws'].filter(name => inputs.includes(name)).map(name => INPUT_NAMES[name]);
+  const before = ['', 'the season before', 'the two before it', 'the three before it'][main.window.length - 1] ?? `the ${main.window.length - 1} before it`;
+  const rated = `computed: score = ${score.intercept} ${terms}; ${rates.slice(0, -1).join(', ')} and ${rates.at(-1)} pooled over the season${before ? ` and ${before}` : ''}, `
+    + `weighted ${main.window.join(':')}, and shrunk toward the season's replacement level by a prior from their reliability between seasons; `
+    + `${inputs.includes('share') ? 'minutes share = minutes / (48 * the club\'s games), pooled the same way; ' : ''}`
+    + `${honours} ${points.map(([, value]) => value).join(', ')} for the `
     + `${points.map(([team]) => team).join(', ')} team; fitted by least squares on NBA 2K's overall (a z-score within each edition, `
-    + `${editionOf(score.training.editions[0])} to ${editionOf(score.training.editions[1])}, 2K Archive) against each player's seasons before; `
-    + `each club's ${roster} players with the most minutes ranked by score and given ${editionOf(spread.edition)}'s ratings of each club's `
-    + `${spread.perClub} best, rank for rank`;
+    + `${editionOf(main.training.editions[0])} to ${editionOf(main.training.editions[1])}, 2K Archive) against each player's seasons before; `
+    + `each club's ${roster} players with ${used} ranked by score and `
+    + (placed ?? `given ${editionOf(spread.edition)}'s ratings of each club's ${spread.perClub} best, rank for rank`);
   if (!move) return rated;
   const f = (value, digits) => value.toFixed(digits);
   return `${rated}; then each club moved toward its results: target = ${f(move.level, 2)} + sqrt(${f(move.reliability, 3)}) * SRS / ${f(move.perPoint, 3)} `
     + `(the season's mean strength before the move; SRS's reliability 1 - (${f(move.sigma, 2)}^2 / ${f(move.games, 0)}) / Var(SRS), the game-margin `
-    + `spread fitted to every computed season's records; the engine's margin a lineup point at the season's pace and offensive rating), every player `
+    + `spread fitted to ${margins}; the engine's margin a lineup point at the season's pace and offensive rating), every player `
     + `shifted by a whole number and the best few one more, whichever brings the five the engine plays nearest its target`;
+}
+
+/**
+ * Check that Basketball-Reference's teams of season `year` (`summaries`, Team Summaries.csv's rows; the clubs `folded`
+ * during it left out) are the manifest's (`teams`, teamsOf's), by code (`back` maps Basketball-Reference's to ours) and
+ * name.
+ */
+function checkTeams(summaries, year, teams, { back = {}, folded = new Set(), label }) {
+  const ours = new Map(teams.map(team => [team.code, team.name]));
+  const named = summaries.filter(row => Number(row.season) === year && row.team !== 'League Average' && !folded.has(row.abbreviation))
+    .map(row => [back[row.abbreviation] ?? row.abbreviation, row.team]);
+  const differ = named.filter(([code, name]) => ours.get(code) !== name);
+  if (differ.length || named.length !== ours.size) {
+    throw new Error(`${label}: Basketball-Reference's teams (${named.map(([code, name]) => `${code} ${name}`).join(', ')}) are not the manifest's`);
+  }
+}
+
+/** One decimal place, as Basketball-Reference gives its league averages. */
+const tenth = value => Math.round(value * 10) / 10;
+
+/**
+ * The possessions a game of a season before Basketball-Reference gives its pace (1946/47 to 1949/50): its shooting
+ * count, field-goal attempts plus 0.44 free-throw attempts a game (Team Stats Per Game.csv's League Average), times the
+ * mean of Basketball-Reference's pace over that count in the seasons `from` (`paceRatio`'s), the first it gives a pace
+ * for, all before the shot clock: no offensive rebounds or turnovers were kept, which its own estimate counts.
+ */
+const shootingCount = points => Number(points.fga_per_game) + 0.44 * Number(points.fta_per_game);
+export function paceRatio(summaries, perGame, from) {
+  return average(from.map(year => {
+    const league = summaries.find(row => Number(row.season) === year && row.team === 'League Average');
+    const points = perGame.find(row => Number(row.season) === year && row.team === 'League Average');
+    if (!league || !points || number(league.pace) == null) throw new Error(`${seasonOf(year)}: no pace to estimate the earlier seasons' from`);
+    return Number(league.pace) / shootingCount(points);
+  }));
+}
+
+/**
+ * A season's league averages from Basketball-Reference's League Average rows (`summaries`' pace and ORtg, `perGame`'s
+ * points), `{ pace, rating, points }`; a season it gives no pace for takes `estimate` (`{ ratio }`, the manifest's
+ * paceRatio): pace = ratio × shootingCount, rating = 100 × points ÷ that pace, each to one decimal. Null without them.
+ */
+export function leagueAveragesOf(summaries, perGame, year, estimate = null) {
+  const league = summaries.find(row => Number(row.season) === year && row.team === 'League Average');
+  const points = perGame.find(row => Number(row.season) === year && row.team === 'League Average');
+  if (!league || !points) return null;
+  if (number(league.pace) != null) return { pace: Number(league.pace), rating: Number(league.o_rtg), points: Number(points.pts_per_game) };
+  if (!estimate) return null;
+  const pace = estimate.ratio * shootingCount(points);
+  return { pace: tenth(pace), rating: tenth((100 * Number(points.pts_per_game)) / pace), points: Number(points.pts_per_game) };
+}
+
+/**
+ * The player seasons with the clubs that folded during a season (`folded`: { [season]: [Basketball-Reference's code] })
+ * left behind: a player who also played for another club that season counts for it, the one he played the most minutes
+ * (then games) for; one who played for the folded club alone keeps it, so his season still counts in his later seasons'
+ * windows, and rateFolded leaves him out of the season's ratings.
+ */
+export function reassignFolded(records, folded = {}) {
+  return records.map(record => {
+    const gone = new Set(folded[String(record.season)] ?? []);
+    if (!gone.has(record.team)) return record;
+    const main = record.stints.filter(stint => !gone.has(stint.team))
+      .reduce((best, s) => (!best || s.minutes > best.minutes || (s.minutes === best.minutes && s.games > best.games) ? s : best), null);
+    return main ? { ...record, team: main.team } : record;
+  });
+}
+
+/** A season's priors as the audit gives them, each figure to four significant figures or three decimals. */
+const priorsAudit = priors => Object.fromEntries(Object.entries(priors).map(([name, prior]) => [name, { replacement: Number(prior.replacement.toPrecision(4)),
+  prior: Number(prior.prior.toPrecision(4)), reliability: three(prior.reliability), regulars: prior.regulars,
+  ...(prior.against ? { against: seasonOf(prior.against) } : {}) }]));
+
+/**
+ * The ABA's level against the NBA's, measured on the players who moved between them (docs/design/football-years.md):
+ * each player season of either league from `seasons` [first, last] with at least `minutes` minutes is scored by
+ * `score` on its own season (window [1]) within its own league (`nba`, `aba`: `{ records, clubGames }`). From one season
+ * to the next, a player who stayed in the NBA gives the NBA's line y = a + b·x for that step (least squares, on at least
+ * `least` such players). A player who went from the NBA to the ABA then scores y − (a + b·x) above it, which is the ABA's
+ * inflation g of the season he went to; one who went from the ABA to the NBA scores −b·g of the season he left. A player
+ * who played in both leagues in either season is left out. g is fitted on every mover as a line in the season, g =
+ * intercept + slope × (season − `centre`) (least squares, each mover's residual against his weight 1 or −b). Returns
+ * `{ intercept, slope, centre, movers, bySeason, lines }`.
+ */
+export function abaLink(nba, aba, { score, minutes, seasons: [first, last], centre, least = 10 }) {
+  const scoreFor = scoreOf(score);
+  const scored = side => {
+    const { inputsOf } = valueInputs(side.records, { window: [1], clubGames: side.clubGames });
+    const list = new Map();
+    for (const record of side.records) {
+      if (record.season < first || record.season > last || !(record.minutes >= minutes)) continue;
+      const inputs = inputsOf(record);
+      if (inputs) list.set(`${record.season}|${record.id}`, scoreFor(inputs));
+    }
+    return list;
+  };
+  const leagues = { N: scored(nba), A: scored(aba) };
+  const inAba = new Set(aba.records.map(record => `${record.season}|${record.id}`));
+  const both = new Set(nba.records.map(record => `${record.season}|${record.id}`).filter(key => inAba.has(key)));
+  const steps = [];
+  for (const from of ['N', 'A']) {
+    for (const to of ['N', 'A']) {
+      for (const [key, x] of leagues[from]) {
+        const [season, id] = key.split('|'), t = Number(season), next = `${t + 1}|${id}`;
+        const y = leagues[to].get(next);
+        if (y == null || both.has(key) || both.has(next)) continue;
+        steps.push({ kind: from + to, t, x, y });
+      }
+    }
+  }
+  const lines = {};
+  for (let t = first; t < last; t++) {
+    const stayed = steps.filter(step => step.kind === 'NN' && step.t === t);
+    if (stayed.length < least) continue;
+    const [a, b] = leastSquares(stayed.map(step => [1, step.x]), stayed.map(step => step.y));
+    lines[t] = { a, b, players: stayed.length };
+  }
+  const movers = [];
+  for (const step of steps) {
+    const line = lines[step.t];
+    if (!line || step.kind === 'NN' || step.kind === 'AA') continue;
+    const residual = step.y - (line.a + line.b * step.x);
+    movers.push(step.kind === 'NA' ? { season: step.t + 1, weight: 1, residual, kind: 'toAba' } : { season: step.t, weight: -line.b, residual, kind: 'toNba' });
+  }
+  if (movers.length < 2) throw new Error('Too few players moved between the NBA and the ABA to link them');
+  const [intercept, slope] = leastSquares(movers.map(mover => [mover.weight, mover.weight * (mover.season - centre)]), movers.map(mover => mover.residual));
+  const bySeason = {};
+  for (const season of [...new Set(movers.map(mover => mover.season))].sort((a, b) => a - b)) {
+    const list = movers.filter(mover => mover.season === season);
+    const g = list.reduce((sum, mover) => sum + mover.weight * mover.residual, 0) / list.reduce((sum, mover) => sum + mover.weight ** 2, 0);
+    bySeason[seasonOf(season)] = { inflation: three(g), toAba: list.filter(mover => mover.kind === 'toAba').length,
+      toNba: list.filter(mover => mover.kind === 'toNba').length };
+  }
+  return { intercept, slope, centre, movers: movers.length, bySeason,
+    lines: Object.fromEntries(Object.entries(lines).map(([t, line]) => [`${seasonOf(Number(t))} to ${seasonOf(Number(t) + 1)}`,
+      { a: three(line.a), b: three(line.b), players: line.players }])) };
+}
+
+/**
+ * The ABA's players of a season rated on the NBA's scale of that season: each ABA score less the season's inflation
+ * (`inflation`, abaLink's line) is placed among the NBA's scores that season (`nbaRated`, rateComputedSeason's), and
+ * takes the spread's rating at the rank quantile it would hold there: k NBA players below it of N, q = (k + 0.5) ÷
+ * (N + 1). Scores are compared in millionths, as rateComputedSeason ranks them.
+ */
+export function rateAgainstNba(rated, nbaRated, spread, inflation) {
+  const micro = score => Math.round(score * 1e6);
+  const nba = nbaRated.map(entry => micro(entry.score)).sort((a, b) => a - b);
+  const below = value => { let low = 0, high = nba.length; while (low < high) { const mid = (low + high) >> 1; if (nba[mid] < value) low = mid + 1; else high = mid; } return low; };
+  return rated.map(entry => ({ ...entry,
+    rating: spread[Math.floor(((2 * below(micro(entry.score - inflation)) + 1) * spread.length) / (2 * (nba.length + 1)))] }));
 }
 
 /**
@@ -1184,17 +1406,22 @@ export function computedConversion({ score, roster, spread }, move = null) {
  * The audit's checks rate the MyNBA Eras seasons by the same score and spread, unmoved, and compare with 2K's own ratings
  * (`sources`, readSeasonSources'). Returns `{ seasons: { [year]: source }, summary }`, or null without a `computed`.
  */
-export async function readComputedSources(root, manifest, years, { arenas = {}, sources = {}, leagueAverages = {} } = {}) {
+export async function readComputedSources(root, manifest, years, { arenas = {}, sources = {}, leagueAverages = {}, abaLeagueAverages = {} } = {}) {
   const computed = manifest.computed;
   if (!computed) return null;
   const text = async name => (await pinnedFile(root, computed.folder, computed, computed.files[name].file, computed.files[name].sha256)).toString('utf8');
-  const records = brefPlayerSeasons({ advanced: await text('advanced'), totals: await text('totals'), allStar: await text('allStar'),
-    endOfSeason: await text('endOfSeason') }, computed.score.allNba);
+  // The NBA's seasons and the BAA's before it (1946/47 to 1948/49), one league; the clubs that folded during a season
+  // left behind (`early.folded`).
+  const early = computed.early ?? { seasons: [], folded: {} };
+  const tables = { advanced: await text('advanced'), totals: await text('totals'), allStar: await text('allStar'), endOfSeason: await text('endOfSeason') };
+  const records = reassignFolded(brefPlayerSeasons(tables, computed.score.allNba, { leagues: NBA_LEAGUES }), early.folded);
   const career = new Map(readTable(await text('career'), ['player_id', 'pos'], 'Player Career Info.csv').map(row => [row.player_id, row.pos]));
-  const summaries = readTable(await text('summaries'), ['season', 'lg', 'team', 'abbreviation', 'w', 'l', 'srs', 'pace', 'o_rtg'], 'Team Summaries.csv')
-    .filter(row => row.lg === 'NBA');
-  const perGame = readTable(await text('perGame'), ['season', 'lg', 'team', 'pts_per_game'], 'Team Stats Per Game.csv').filter(row => row.lg === 'NBA');
-  const { inputsOf, priorsOf } = valueInputs(records, { window: computed.score.window, clubGames: clubGamesOf(summaries) });
+  const allSummaries = readTable(await text('summaries'), ['season', 'lg', 'team', 'abbreviation', 'w', 'l', 'srs', 'pace', 'o_rtg'], 'Team Summaries.csv');
+  const allPerGame = readTable(await text('perGame'), ['season', 'lg', 'team', 'pts_per_game', 'fga_per_game', 'fta_per_game'], 'Team Stats Per Game.csv');
+  const summaries = allSummaries.filter(row => NBA_LEAGUES.includes(row.lg));
+  const perGame = allPerGame.filter(row => NBA_LEAGUES.includes(row.lg));
+  const clubGames = clubGamesOf(summaries, records);
+  const { inputsOf, priorsOf } = valueInputs(records, { window: computed.score.window, clubGames });
   const scoreFor = scoreOf(computed.score);
   const fit = checkScore(trainingPairs(years, records, computed.score.training, inputsOf), computed.score);
   const spread = checkSpread(ratingSpread(years[String(computed.spread.edition)] || [], computed.spread.perClub), computed.spread.counts);
@@ -1203,41 +1430,52 @@ export async function readComputedSources(root, manifest, years, { arenas = {}, 
   const codes = manifest.check?.codes ?? {};
   const back = Object.fromEntries(Object.entries(codes).map(([ours, theirs]) => [theirs, ours]));
 
-  // Each season's records, by the manifest's codes, and the game-margin spread of them all.
-  const recordsOf = year => new Map(summaries.filter(row => Number(row.season) === year && row.team !== 'League Average')
-    .map(row => [back[row.abbreviation] ?? row.abbreviation, { srs: Number(row.srs), w: Number(row.w), l: Number(row.l) }]));
-  const sigma = marginSigmaOf(computed.seasons.map(year => [...recordsOf(year).values()]));
+  // The seasons before 1960/61 (`early`): the clubs that folded during a season left out, the seasons before 1951/52
+  // scored without minutes (the early score, fitted on the same pairs and checked the same way), and their own σ.
+  const foldedIn = year => new Set(early.folded?.[String(year)] ?? []);
+  const stayed = (list, year) => list.filter(record => record.season !== year || !foldedIn(year).has(record.team));
+  let ratio = null;
+  if (early.pace) {
+    ratio = paceRatio(summaries, perGame, early.pace.from);
+    if (Number(ratio.toFixed(4)) !== early.pace.ratio) throw new Error(`The pace ratio is ${ratio.toFixed(4)}, not the manifest's ${early.pace.ratio}`);
+  }
+  const earlyValues = early.score ? valueInputs(records, { window: computed.score.window, clubGames, inputs: early.score.inputs }) : null;
+  const earlyFit = early.score ? checkScore(trainingPairs(years, records, computed.score.training, earlyValues.inputsOf), early.score) : null;
+  const earlyOptions = early.score ? { ...options, inputsOf: earlyValues.inputsOf, scoreFor: scoreOf(early.score) } : null;
 
-  const seasons = {};
+  // Each season's records, by the manifest's codes, and the game-margin spread of each run of seasons: those from
+  // 1960/61 (one σ, as before the early seasons came) and the early ones.
+  const recordsOf = year => new Map(summaries.filter(row => Number(row.season) === year && row.team !== 'League Average' && !foldedIn(year).has(row.abbreviation))
+    .map(row => [back[row.abbreviation] ?? row.abbreviation, { srs: Number(row.srs), w: Number(row.w), l: Number(row.l) }]));
+  const later = computed.seasons.filter(year => !early.seasons.includes(year));
+  const sigma = marginSigmaOf(later.map(year => [...recordsOf(year).values()]));
+  const earlySigma = early.seasons.length ? marginSigmaOf(early.seasons.map(year => [...recordsOf(year).values()])) : null;
+  const run = list => `the records of the seasons from ${seasonOf(list[0])} to ${seasonOf(list.at(-1))}`;
+
+  const seasons = {}, nbaRated = new Map();
   for (const year of computed.seasons) {
-    const label = seasonOf(year);
-    // The franchises of the season are Basketball-Reference's teams, by name.
-    const teams = summaries.filter(row => Number(row.season) === year && row.team !== 'League Average');
-    const ours = new Map(teamsOf(manifest, year, arenas).map(team => [team.code, team.name]));
-    const named = teams.map(row => [back[row.abbreviation] ?? row.abbreviation, row.team]);
-    const differ = named.filter(([code, name]) => ours.get(code) !== name);
-    if (differ.length || named.length !== ours.size) {
-      throw new Error(`${label}: Basketball-Reference's teams (${named.map(([code, name]) => `${code} ${name}`).join(', ')}) are not the manifest's`);
-    }
+    const label = seasonOf(year), isEarly = early.seasons.includes(year), scoredEarly = !!early.score?.seasons.includes(year);
+    checkTeams(summaries, year, teamsOf(manifest, year, arenas), { back, folded: foldedIn(year), label });
     // Its league averages are the game's.
-    const league = summaries.find(row => Number(row.season) === year && row.team === 'League Average');
-    const points = perGame.find(row => Number(row.season) === year && row.team === 'League Average');
-    const averages = league && points && { pace: Number(league.pace), rating: Number(league.o_rtg), points: Number(points.pts_per_game) };
+    const averages = leagueAveragesOf(summaries, perGame, year, early.pace?.seasons.includes(year) ? { ratio: early.pace.ratio } : null);
     const game = leagueAverages[label];
     if (!averages || !game || ['pace', 'rating', 'points'].some(key => game[key] !== averages[key])) {
       throw new Error(`${label}: src/data/nbaLeagueAverages.js has ${JSON.stringify(game ?? null)}, Basketball-Reference ${JSON.stringify(averages ?? null)}`);
     }
-    const { rated, unscored } = rateComputedSeason(records, year, options);
+    const { rated, unscored } = rateComputedSeason(foldedIn(year).size ? stayed(records, year) : records, year, scoredEarly ? earlyOptions : options);
+    nbaRated.set(year, rated);
     const { players: ranked, noPosition, namesakes, traded, scores } = computedSeasonPlayers(rated, { listed, career, careerPositions: computed.positions, codes });
     // Every computed season is a completed one: its clubs move toward their real results.
     const results = recordsOf(year);
-    const { players, move } = resultsMove(ranked, results, label, sigma, scores);
-    const priors = priorsOf(year);
-    seasons[year] = { computed: true, players, ranked, move, rows: rated.length + unscored.length, rated: rated.length,
+    const { players, move } = resultsMove(ranked, results, label, isEarly ? earlySigma : sigma, scores);
+    const priors = (scoredEarly ? earlyValues.priorsOf : priorsOf)(year);
+    const conversion = computedConversion(computed, move, !isEarly ? {} : {
+      ...(scoredEarly ? { score: early.score, used: 'the most points (no minutes were kept before 1951/52)' } : {}),
+      ...(year <= LAST_BAA_SEASON ? { honours: 'All-BAA' } : {}), margins: run(early.seasons) });
+    seasons[year] = { computed: true, players, ranked, move, conversion, rows: rated.length + unscored.length, rated: rated.length,
       unscored: unscored.map(record => `${record.name} (${back[record.team] ?? record.team})`), noPosition, namesakes, traded, scores,
-      srs: new Map([...results].map(([code, club]) => [code, club.srs])), averages,
-      priors: Object.fromEntries(Object.entries(priors).map(([name, prior]) => [name, { replacement: Number(prior.replacement.toPrecision(4)),
-        prior: Number(prior.prior.toPrecision(4)), reliability: three(prior.reliability), regulars: prior.regulars }])) };
+      srs: new Map([...results].map(([code, club]) => [code, club.srs])), averages, priors: priorsAudit(priors),
+      ...(scoredEarly ? { score: 'early' } : {}), ...(foldedIn(year).size ? { folded: [...foldedIn(year)] } : {}) };
   }
 
   // The same rule on the seasons NBA 2K27's MyNBA Eras rate, against 2K's own ratings of them.
@@ -1266,11 +1504,77 @@ export async function readComputedSources(root, manifest, years, { arenas = {}, 
       rankCorrelation: two(rankCorrelation(hits.map(([hit]) => hit.score), hits.map(([, theirs]) => theirs))),
       meanError: two(average(errors.map(Math.abs))), bias: two(average(errors)) };
   }
+  const aba = manifest.aba ? abaSources(manifest, { tables, career, allSummaries, allPerGame, records, summaries, clubGames, nbaRated, spread, arenas,
+    leagueAverages: abaLeagueAverages, scoreFor, roster: computed.roster }) : null;
   return {
     seasons,
     summary: { fit, spreadRatings: { edition: editionOf(computed.spread.edition), ratings: spread.length, quantiles: spreadQuantiles(spread) }, checks,
-      marginSigma: { points: two(sigma), seasons: computed.seasons.length } },
+      marginSigma: { points: two(sigma), seasons: later.length },
+      ...(early.seasons.length ? { early: { seasons: `${seasonOf(early.seasons[0])} to ${seasonOf(early.seasons.at(-1))}`,
+        ...(earlyFit ? { fit: earlyFit } : {}), ...(ratio != null ? { paceRatio: Number(ratio.toFixed(6)) } : {}),
+        marginSigma: { points: two(earlySigma), seasons: early.seasons.length } } } : {}) },
+    ...(aba ? { aba } : {}),
   };
+}
+
+/**
+ * The ABA's seasons (the manifest's `aba`, 1967/68 to 1975/76), computed as the NBA's are and put on the NBA's scale:
+ * its player seasons (Basketball-Reference's lg 'ABA') take the NBA's score over the same window, with priors measured
+ * within the ABA; its level against the NBA's is abaLink's line, fitted again and checked against the manifest's `link`
+ * (six significant figures); each season's scores, less the line's inflation, are rated among the NBA's of that season
+ * (rateAgainstNba), and its clubs move toward their results within the ABA, by its own σ and under its own pace and
+ * offensive rating (src/data/abaLeagueAverages.js, `leagueAverages`). Returns `{ seasons, summary }` as the NBA's.
+ */
+function abaSources(manifest, { tables, career, allSummaries, allPerGame, records: nbaRecords, summaries: nbaSummaries, clubGames: nbaGames, nbaRated,
+  spread, arenas, leagueAverages, scoreFor, roster }) {
+  const { computed } = manifest, aba = manifest.aba, view = abaManifest(manifest);
+  const foldedIn = year => new Set(aba.folded?.[String(year)] ?? []);
+  const records = reassignFolded(brefPlayerSeasons(tables, computed.score.allNba, { leagues: ['ABA'] }), aba.folded);
+  const summaries = allSummaries.filter(row => row.lg === 'ABA'), perGame = allPerGame.filter(row => row.lg === 'ABA');
+  const clubGames = clubGamesOf(summaries, records);
+  const { inputsOf, priorsOf } = valueInputs(records, { window: computed.score.window, clubGames });
+  // A player's positions over both leagues' seasons.
+  const listed = listedPositions([...nbaRecords, ...records]);
+
+  const link = abaLink({ records: nbaRecords.filter(record => record.season >= aba.link.seasons[0] - 1 && record.season <= aba.link.seasons[1] + 1),
+    clubGames: nbaGames }, { records, clubGames }, { score: computed.score, minutes: aba.link.minutes, seasons: aba.link.seasons, centre: aba.link.centre });
+  const differ = [['intercept', link.intercept], ['slope', link.slope]].filter(([name, value]) => Number(value.toPrecision(6)) !== aba.link[name]);
+  if (differ.length) {
+    throw new Error(`The ABA's link fitted on ${link.movers} movers is not the manifest's: ${differ.map(([name, value]) => `${name} ${Number(value.toPrecision(6))}, not ${aba.link[name]}`).join('; ')}`);
+  }
+  const inflationOf = year => aba.link.intercept + aba.link.slope * (year - aba.link.centre);
+
+  const recordsOf = year => new Map(summaries.filter(row => Number(row.season) === year && row.team !== 'League Average' && !foldedIn(year).has(row.abbreviation))
+    .map(row => [row.abbreviation, { srs: Number(row.srs), w: Number(row.w), l: Number(row.l) }]));
+  const sigma = marginSigmaOf(aba.seasons.map(year => [...recordsOf(year).values()]));
+  const seasons = {};
+  for (const year of aba.seasons) {
+    const label = seasonOf(year);
+    checkTeams(summaries, year, teamsOf(view, year, arenas), { folded: foldedIn(year), label: `ABA ${label}` });
+    const averages = leagueAveragesOf(summaries, perGame, year);
+    const game = leagueAverages[label];
+    if (!averages || !game || ['pace', 'rating', 'points'].some(key => game[key] !== averages[key])) {
+      throw new Error(`ABA ${label}: src/data/abaLeagueAverages.js has ${JSON.stringify(game ?? null)}, Basketball-Reference ${JSON.stringify(averages ?? null)}`);
+    }
+    if (!nbaRated.has(year)) throw new Error(`ABA ${label}: no NBA season to rate it against`);
+    const scored = rateComputedSeason(records.filter(record => record.season !== year || !foldedIn(year).has(record.team)), year,
+      { roster, inputsOf, scoreFor, spread });
+    const rated = rateAgainstNba(scored.rated, nbaRated.get(year), spread, inflationOf(year));
+    const { players: ranked, noPosition, namesakes, traded, scores } = computedSeasonPlayers(rated, { listed, career, careerPositions: computed.positions });
+    const results = recordsOf(year);
+    const { players, move } = resultsMove(ranked, results, label, sigma, scores, { league: 'ABA' });
+    const g = inflationOf(year);
+    const conversion = computedConversion(computed, move, { honours: 'All-ABA', margins: `the ABA's records of its nine seasons`,
+      placed: `placed on the NBA's scale of the season: each score less the ABA's inflation ${g.toFixed(3)} (${aba.link.intercept} ${aba.link.slope < 0 ? '-' : '+'} `
+        + `${Math.abs(aba.link.slope)} * (season end - ${aba.link.centre}), fitted on the players who moved between the leagues) takes the rating it would hold among `
+        + `the NBA's players that season, given ${editionOf(computed.spread.edition)}'s ratings of each club's ${computed.spread.perClub} best, rank for rank` });
+    seasons[year] = { computed: true, players, ranked, move, conversion, rows: scored.rated.length + scored.unscored.length, rated: scored.rated.length,
+      unscored: scored.unscored.map(record => `${record.name} (${record.team})`), noPosition, namesakes, traded, scores,
+      srs: new Map([...results].map(([code, club]) => [code, club.srs])), averages, priors: priorsAudit(priorsOf(year)), inflation: three(g),
+      ...(foldedIn(year).size ? { folded: [...foldedIn(year)] } : {}) };
+  }
+  return { seasons, summary: { link: { intercept: Number(link.intercept.toPrecision(6)), slope: Number(link.slope.toPrecision(6)), centre: link.centre,
+    movers: link.movers, bySeason: link.bySeason, lines: link.lines }, marginSigma: { points: two(sigma), seasons: aba.seasons.length } } };
 }
 
 /** The sample standard deviation of a list. */

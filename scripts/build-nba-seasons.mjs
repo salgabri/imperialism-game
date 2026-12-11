@@ -21,7 +21,8 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { CLUBS } from '../src/data/clubs.basketball.js';
 import { NBA_LEAGUE_AVERAGES } from '../src/data/nbaLeagueAverages.js';
-import { buildNbaSeason, readArchive, readComputedSources, readSeasonSources } from './lib/nba-seasons.mjs';
+import { ABA_LEAGUE_AVERAGES } from '../src/data/abaLeagueAverages.js';
+import { abaManifest, buildNbaSeason, readArchive, readComputedSources, readSeasonSources } from './lib/nba-seasons.mjs';
 import { euroleagueSeasons, gameYearOf } from './lib/euroleague-seasons.mjs';
 import { contentHash, serializeFootballSet } from '../src/data/footballSetBuild.js';
 
@@ -62,11 +63,12 @@ function listingModule(docs, manifest) {
   `, and ${source.edition} from ${source.name}, SHA-256 ${source.sha256.slice(0, 12)}…`).join('')}${extras.filter(([, source]) => source.format).map(([year, source]) =>
   `\n// ${Number(year) - 1}/${year.slice(2)}: ${source.label}, from ${source.name}, SHA-256 ${(source.sha256 ?? source.files.players.sha256).slice(0, 12)}…`).join('')}${computed ? `
 // ${computed.seasons.length} seasons from ${season(computed.seasons[0])} to ${season(computed.seasons.at(-1))}: ${computed.label}, from ${computed.name},
-// Advanced.csv SHA-256 ${computed.files.advanced.sha256.slice(0, 12)}…` : ''}
+// Advanced.csv SHA-256 ${computed.files.advanced.sha256.slice(0, 12)}…` : ''}${manifest.aba ? `
+// ${manifest.aba.seasons.length} seasons from ${season(manifest.aba.seasons[0])} to ${season(manifest.aba.seasons.at(-1))}: ${manifest.aba.label}, the ABA's clubs, from the same copy` : ''}
 // The built-in earlier basketball seasons, newest first: clubs only, the NBA's and, from 2000/01, the EuroLeague's of
-// that season too. Each is public/basketball/<id>.json, loaded when a setup chooses it (src/engine/footballSets.js); its
-// NBA clubs play on its era's map (\`map\`, public/domestic/<map>.json), its EuroLeague clubs on theirs (the file's
-// \`euroleague\`, src/data/europeMaps.js).
+// that season too${manifest.aba ? ', and the ABA\'s seasons, each a set of its own' : ''}. Each is public/basketball/<id>.json, loaded when a setup chooses
+// it (src/engine/footballSets.js); its NBA (or ABA) clubs play on its era's map (\`map\`, public/domestic/<map>.json), its
+// EuroLeague clubs on theirs (the file's \`euroleague\`, src/data/europeMaps.js).
 export const BUILT_IN_BASKETBALL_SEASONS = Object.freeze([
 ${rows.join('\n')}
 ]);
@@ -80,15 +82,23 @@ async function main() {
   const { manifest, arenas, years, archived } = await readArchive(root);
   const sources = await readSeasonSources(root, manifest, years);
   // The score is fitted on 2K Archive's own table, its NBA 2K12 included.
-  const computed = await readComputedSources(root, manifest, { ...years, ...archived }, { arenas, sources, leagueAverages: NBA_LEAGUE_AVERAGES });
-  // Each season from 2000/01 carries the EuroLeague's clubs of that season too (scripts/lib/euroleague-seasons.mjs).
+  const computed = await readComputedSources(root, manifest, { ...years, ...archived },
+    { arenas, sources, leagueAverages: NBA_LEAGUE_AVERAGES, abaLeagueAverages: ABA_LEAGUE_AVERAGES });
+  // Each season from 1991/92 carries the EuroLeague's clubs of that season too (scripts/lib/euroleague-seasons.mjs).
   const euroleague = new Map(euroleagueSeasons(root).seasons.map(season => [gameYearOf(season.year), season]));
-  const results = manifest.seasons.map(year => {
+  const nba = manifest.seasons.map(year => {
     const source = sources[String(year)] ?? computed?.seasons[String(year)];
     // A season from another source is built from its own players alone; the NBA 2K editions from 2K Archive's table.
     return withEuroleague(buildNbaSeason(source ? { [year]: source.players } : years, year, manifest, { arenas, builtIn: CLUBS, archived, source }),
       euroleague.get(year));
-  }).sort((a, b) => b.doc.year - a.doc.year);
+  });
+  // The ABA's seasons (the manifest's `aba`), each a set of its own after the NBA's of its year.
+  const aba = abaManifest(manifest);
+  const abaResults = aba ? aba.seasons.map(year => {
+    const source = computed.aba.seasons[String(year)];
+    return buildNbaSeason({ [year]: source.players }, year, aba, { arenas, builtIn: CLUBS, source });
+  }) : [];
+  const results = [...nba, ...abaResults].sort((a, b) => b.doc.year - a.doc.year);
   for (const { doc, text, audit } of results) {
     console.log(`${doc.id} ${doc.season} ${doc.label} on ${doc.map}: ${doc.clubs.length} clubs from ${audit.rows} players, `
       + `${audit.filledPositions.length} positions filled, ${Math.round(Buffer.byteLength(text) / 1024)} KB; strongest ${doc.clubs.slice(0, 3).map(c => `${c.name} ${c.str}`).join(', ')}`);
@@ -109,9 +119,23 @@ async function main() {
       + `Spearman ${fit.leaveOneEditionOut.rankCorrelation}); `
       + Object.entries(checks).map(([id, check]) => `${id} ${check.matched} players, Spearman ${check.rankCorrelation}, mean error ${check.meanError}`).join('; ')
       + `; game margins spread ${marginSigma.points} points over ${marginSigma.seasons} seasons' records`);
+    const { early } = computed.summary;
+    if (early) {
+      console.log(`Seasons ${early.seasons}: ${early.fit ? `the early score refits on ${early.fit.pairs} pairs (r = ${early.fit.correlation}; each edition left out, `
+        + `Spearman ${early.fit.leaveOneEditionOut.rankCorrelation}); ` : ''}${early.paceRatio != null ? `pace ratio ${early.paceRatio}; ` : ''}`
+        + `game margins spread ${early.marginSigma.points} points over ${early.marginSigma.seasons} seasons' records`);
+    }
+    if (computed.aba) {
+      const { link, marginSigma: abaSigma } = computed.aba.summary;
+      console.log(`ABA: inflation ${link.intercept} ${link.slope < 0 ? '-' : '+'} ${Math.abs(link.slope)} × (season − ${link.centre}) from ${link.movers} movers; `
+        + `game margins spread ${abaSigma.points} points over ${abaSigma.seasons} seasons' records`);
+    }
   }
+  const { teams: abaTeams, maps: abaMaps, ...abaRules } = manifest.aba ?? {};
   const audit = { generatedBy: 'scripts/build-nba-seasons.mjs', source: manifest.source, extra: manifest.extra, check: manifest.check,
-    ...(computed ? { computed: { ...manifest.computed, ...computed.summary } } : {}), skipped: manifest.skipped, seasons: results.map(result => result.audit) };
+    ...(computed ? { computed: { ...manifest.computed, ...computed.summary } } : {}),
+    ...(computed?.aba ? { aba: { ...abaRules, maps: abaMaps.map(map => map.id), ...computed.aba.summary } } : {}),
+    skipped: manifest.skipped, seasons: results.map(result => result.audit) };
   const outputs = [
     ...results.map(({ doc, text }) => [path.join(root, 'public/basketball', `${doc.id}.json`), text]),
     [path.join(root, 'src/data/basketballSeasons.js'), listingModule(results.map(result => result.doc), manifest)],

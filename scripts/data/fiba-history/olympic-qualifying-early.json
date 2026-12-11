@@ -1,0 +1,47 @@
+{
+ "about": "Olympic Qualifying Tournament: every edition FIBA's history pages show, read by scripts/sync-fiba-history.mjs (scripts/data/fiba-history-sources.json). An edition lists its teams [FIBA team id, organisation id, code, name, slug], its players [team id, player id, name, born, position, games, then the totals of playerColumns, null where FIBA keeps none], and its games [game id, date, round, team A, team B, A's points, B's points]. Each page is [cache path, SHA-256 (first 16 hex digits), bytes].",
+ "source": {"provider":"FIBA","url":"https://www.fiba.basketball/en/history","terms":"robots.txt (https://www.fiba.basketball/robots.txt, read 2026-12-11) disallows only its sign-in routes for every agent, ClaudeBot and anthropic-ai among them; pages read through scripts/lib/polite-fetch.mjs one at a time, 2 s apart. The results and box scores are facts."},
+ "competition": {"key":"olympic-qualifying-early","slug":"324-olympic-qualifying-tournament","kind":"nations","name":"Olympic Qualifying Tournament","url":"https://www.fiba.basketball/en/history/324-olympic-qualifying-tournament"},
+ "playerColumns": ["team","player","name","born","position","games","gp","sec","pts","reb","oreb","dreb","ast","stl","blk","tov","pf","eff","fgm","fga","tpm","tpa","ftm","fta"],
+ "editions": [
+  {"event": 2356, "season": 1995, "name": "Oceania Olympic Qualification - Men", "code": "OMOQM", "start": "1995-01-01", "end": "1995-12-31", "hosts": ["AUS"],
+   "teams": [
+    [247,11,"ASA","American Samoa","american-samoa"],
+    [1112,16,"AUS","Australia","australia"],
+    [15416,113,"NZL","New Zealand","new-zealand"]
+   ],
+   "players": [
+   ],
+   "games": [
+    [20204,null,"PR",1112,247,141,49],
+    [20205,null,"PR",15416,247,137,66],
+    [20206,null,"PR",1112,15416,107,88],
+    [20207,null,"F",1112,15416,102,62]
+   ]
+  },
+  {"event": 2357, "season": 1995, "name": "Oceania Olympic Qualification - Women", "code": "OMOQW", "start": "1995-01-01", "end": "1995-12-31", "hosts": ["AUS"],
+   "teams": [
+    [1113,16,"AUS","Australia","australia"],
+    [15417,113,"NZL","New Zealand","new-zealand"]
+   ],
+   "players": [
+   ],
+   "games": [
+    [20208,null,"FR",1113,15417,89,44],
+    [20209,null,"FR",1113,15417,78,45]
+   ]
+  }
+ ],
+ "pages": [
+  ["324/sitemap_index.xml.gz","44d80722bb9aea62",741],
+  ["324/2356/teams.html.gz","b5707212391ff644",262784],
+  ["324/2356/games.html.gz","04ec31b26d12075a",281465],
+  ["324/2356/teams--american-samoa.html.gz","7a5d8d49e0366f91",316212],
+  ["324/2356/teams--australia.html.gz","21877c15ff673259",320741],
+  ["324/2356/teams--new-zealand.html.gz","85d5e9a8a0fd8b18",320715],
+  ["324/2357/teams.html.gz","2db647a17c1a535f",261298],
+  ["324/2357/games.html.gz","3dd9873e88d631eb",273710],
+  ["324/2357/teams--australia.html.gz","ae8b335b47726829",320659],
+  ["324/2357/teams--new-zealand.html.gz","30cb8da590bfdb49",320590]
+ ]
+}

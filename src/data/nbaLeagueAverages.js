@@ -3,10 +3,28 @@
 // 1998/99 read 2026-11-08): `pace` is possessions per 48 minutes, `rating` points per 100 possessions (ORtg) and
 // `points` points a game. The computed seasons' (1960/61 to 1997/98 but 1983/84 and 1991/92) come from Sumitro
 // Datta's CC0 copy of Basketball-Reference, version 57 (Team Summaries.csv's League Average pace and ORtg, Team Stats
-// Per Game.csv's points), pinned in scripts/data/nba-seasons.json; npm run build:nba-seasons checks them. Club
+// Per Game.csv's points), pinned in scripts/data/nba-seasons.json; npm run build:nba-seasons checks them. So do the
+// seasons computed from 1946/47 to 1959/60, the BAA's three among them; Basketball-Reference gives no pace or ORtg before
+// 1950/51, so those four seasons' are estimated: pace = 0.9958 × (FGA + 0.44 × FTA) a game, the mean ratio of
+// Basketball-Reference's pace to that count over 1950/51 to 1953/54 (the first seasons it gives one for, all before the
+// shot clock), and rating = 100 × points ÷ pace (scripts/lib/nba-seasons.mjs leagueAveragesOf). Club
 // basketball plays each season at its own pace and scoring rate (src/sports/basketball.js); `points` is what the tests
 // hold it to. 2026/27 is left out until it has a full season behind it.
 export const NBA_LEAGUE_AVERAGES = Object.freeze({
+  '1946/47': Object.freeze({ pace: 103.4, rating: 65.6, points: 67.8 }),
+  '1947/48': Object.freeze({ pace: 107.4, rating: 67.7, points: 72.7 }),
+  '1948/49': Object.freeze({ pace: 102.0, rating: 78.4, points: 80.0 }),
+  '1949/50': Object.freeze({ pace: 97.2, rating: 82.3, points: 80.0 }),
+  '1950/51': Object.freeze({ pace: 97.4, rating: 85.1, points: 84.1 }),
+  '1951/52': Object.freeze({ pace: 95.1, rating: 86.9, points: 83.7 }),
+  '1952/53': Object.freeze({ pace: 92.4, rating: 88.0, points: 82.7 }),
+  '1953/54': Object.freeze({ pace: 90.0, rating: 87.5, points: 79.5 }),
+  '1954/55': Object.freeze({ pace: 102.9, rating: 89.8, points: 93.1 }),
+  '1955/56': Object.freeze({ pace: 108.8, rating: 90.3, points: 99.0 }),
+  '1956/57': Object.freeze({ pace: 111.1, rating: 88.9, points: 99.6 }),
+  '1957/58': Object.freeze({ pace: 119.7, rating: 88.8, points: 106.6 }),
+  '1958/59': Object.freeze({ pace: 118.9, rating: 90.2, points: 108.2 }),
+  '1959/60': Object.freeze({ pace: 126.1, rating: 91.1, points: 115.3 }),
   '1960/61': Object.freeze({ pace: 127.7, rating: 92.1, points: 118.1 }),
   '1961/62': Object.freeze({ pace: 126.2, rating: 93.6, points: 118.8 }),
   '1962/63': Object.freeze({ pace: 119.6, rating: 95.9, points: 115.3 }),

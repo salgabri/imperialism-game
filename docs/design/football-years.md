@@ -2356,10 +2356,12 @@ name where an EA player's is led by its id: a full FIFA 08 campaign, the season 
 
 ## Earlier basketball seasons
 
-Basketball has 66 earlier seasons, every one from 1960/61 to 2025/26. The 36
-that no game rated, 1960/61 to 1997/98 but 1983/84 and 1991/92, are computed
+Basketball has 89 earlier seasons: the NBA's every one from the BAA's first,
+1946/47, to 2025/26, and the ABA's nine, 1967/68 to 1975/76. The 36 NBA seasons
+that no game rated from 1960/61 to 1997/98, all but 1983/84 and 1991/92, are computed
 from Basketball-Reference's statistics
-([below](#computed-seasons-196061-to-199798)); 1983/84, 1991/92 and 1998/99
+([below](#computed-seasons-196061-to-199798)), and so are the 14 before them
+and the ABA's ([below](#the-baa-the-1950s-and-the-aba-194647-to-195960-and-196768-to-197576)); 1983/84, 1991/92 and 1998/99
 come from NBA 2K27's MyNBA Eras and NBA Live 99
 ([below](#before-nba-2k-198384-199192-and-199899)); then every one from 1999/00
 to 2025/26: the NBA
@@ -2513,8 +2515,9 @@ give one to four teams a season. So, by the user's decision of 2026-11-09
 seasons 1960/61 to 1982/83, 1984/85 to 1990/91 and 1992/93 to 1997/98 are
 computed from Basketball-Reference's player seasons, `nba-stats-<season end
 year>`, labelled 'Basketball-Reference (computed)'. 1983/84, 1991/92 and 1998/99
-keep their games' ratings (Claude's decision). No BAA, no ABA, no 1959/60.
-Claude's decisions here and below were taken that day under the user's request
+keep their games' ratings (Claude's decision). No BAA, no ABA, no 1959/60 then:
+the user's request of 2026-12-11 to complete basketball's history took the
+floor back to 1946/47 and added the ABA (next section). Claude's decisions here and below were taken that day under the user's request
 to cover every missing season; the user approved them with the release of 2026-11-10.
 On 2026-11-17 the 36 seasons were re-rated by the method the user adopted that
 day ([computed-ratings.md](computed-ratings.md)): each player's value pooled
@@ -2716,6 +2719,107 @@ each club moved toward its real results (step 5, **Toward results** below).
   games' seasons run from 2.1 under to 1.9 over. The match engine is unchanged
   (Claude's decision): see [Known limits](#known-limits).
 
+### The BAA, the 1950s and the ABA: 1946/47 to 1959/60 and 1967/68 to 1975/76
+
+On 2026-12-11 the user asked to "complete the history of basketball clubs and
+national teams as much as possible, while not adding pointless small teams".
+For the clubs that is the 14 NBA seasons before 1960/61, the BAA's three
+(1946/47 to 1948/49) among them, and the ABA's nine: every league season of
+the NBA's history and of the league it merged with, and no other league
+(Claude's decision; the NBL, the Eastern League and the barnstormers stay out).
+A season's clubs are its league's own, small towns too (1949/50's 17 include
+Sheboygan, Waterloo, Anderson and the Tri-Cities: they were the NBA), but a club
+that folded during the season is left out, its players counted for the club
+they played the most for (`computed.early.folded`, `aba.folded`,
+`reassignFolded`): the Washington Capitols in January 1951, the Baltimore
+Bullets in November 1954, and the San Diego Sails and the Utah Stars early in
+1975/76. Every one is computed from the same CC0 copy by the rule above, the
+score's window, its priors and its move toward results, with these changes;
+the 36 seasons from 1960/61 rebuild byte for byte.
+
+- **BAA and early NBA (`nba-stats-1947` to `nba-stats-1960`).** No minutes
+  were kept before 1951/52, so neither PER nor the minutes share exists. For
+  1946/47 to 1950/51 an early score (`computed.early.score`) takes the other
+  inputs, fitted again the same way on the same 9,971 pairs of NBA 2K's
+  editions: score = −1.64167 + 0.119088 × PPG + 0.070992 × APG + 23.871 ×
+  DWS/G + 0.215532 × All-Star + 0.058411 × All-NBA, in sample 0.905 (Spearman
+  0.881), left out one edition at a time Spearman 0.888 (the main score's
+  0.896). Each club's 13 with the most points are rated (most minutes from
+  1951/52), and the BAA's honours are the All-BAA teams. 1951/52 to 1959/60
+  take the main score. A rate the season before cannot measure (1946/47's, and
+  PER in 1951/52, the first season with minutes) is measured against the
+  season after; the audit's `priors` say `against`. The 14 seasons' own
+  game-margin spread is σ = 11.14 points (the 36 later seasons keep their
+  10.9). Basketball-Reference gives no pace before 1950/51: 1946/47 to
+  1949/50 play at 0.9958 × (FGA + 0.44 × FTA) a game, the ratio fitted on
+  1950/51 to 1953/54, when both exist (0.991 to 1.001 a season), which the
+  build checks to four figures (`computed.early.pace`, `leagueAveragesOf`):
+  103.4 possessions and 67.8 points a game in 1946/47, 126.1 and 115.3 in
+  1959/60. Each season's source names the BAA or the NBA, and its
+  `conversion` states its own rule.
+  - **Figures.** 135 clubs and 1,613 rated players over the 14 seasons (8 to
+    17 clubs a season). The club with the season's best SRS plays strongest:
+    the 1946/47 Washington Capitols (90), the 1947/48 Baltimore Bullets, the
+    Minneapolis Lakers of 1948/49 to 1952/53 (89 in 1949/50: George Mikan
+    99), the 1953/54 Nationals, the 1954/55 Pistons, the 1955/56 Warriors and
+    the Celtics from 1956/57 (Bill Russell 85 as a rookie, 1959/60's 87);
+    Bob Pettit is 98 in 1958/59. Before the move clubs follow SRS at 0.51 to
+    0.93, after it at 0.95 to 1.00 but for 1954/55 (0.78) and 1955/56
+    (0.91), whose records were so close (SRS's reliability 0.12 and 0.45)
+    that the move keeps their clubs within a point of one another, as their
+    results say they were. One five plays a player out of position: the
+    1948/49 Fort Wayne Pistons start John Mahnken, a centre, at point guard
+    (the audit's `outOfPosition`); no other five of these 23 seasons plays
+    anyone out of position.
+- **ABA (`nba-aba-1968` to `nba-aba-1976`).** Each season is a set of its own,
+  labelled 'ABA (computed)', its clubs in league 'ABA' on a map of its own, as
+  the AFL's 1960s are beside the NFL's (Claude's decision: one season of both
+  leagues would put two leagues' clubs on one map of one country, which the
+  game has no rule for). The manifest's `aba` holds its teams, maps and link
+  (`abaManifest` gives the builder an NBA-shaped view of it). Its players are
+  scored by the NBA's main score, the All-ABA teams as honours, and their
+  scores are put on the NBA's scale through the players who moved between the
+  leagues (`abaLink`): over 1965/66 to 1977/78, a line from each NBA season to
+  the next fitted on the players who stayed (500 minutes in both), and each
+  mover's residual from it (to the ABA, his ABA score over the line; back, his
+  NBA score under it, weighted by the line's slope) fitted as the ABA's
+  inflation g = 0.316855 − 0.0647696 × (season end − 1972): 87 movers, 0.58
+  score points in 1967/68 falling to 0.06 in 1975/76, whose 56 who went to the
+  NBA after the merger weigh most. One who played in both leagues that season
+  is no mover. Each ABA score less g takes the rating it would hold among that
+  season's NBA players (`rateAgainstNba`), so an ABA season's level is the
+  NBA's scale. The build fits the link again and stops if it differs at six
+  figures. ABA seasons move toward their results by their own σ = 11.43 over
+  the nine seasons and play the NBA's rules at the ABA's pace and offensive
+  rating (`abaBasketballIn`, from `src/data/abaLeagueAverages.js`, chosen by
+  the map: `isAbaScope`). The match engine itself is unchanged (Claude's
+  decision): the seasons before the shot clock (1954/55) and the ABA with its
+  three-point line differ from the later NBA's only by their pace and scoring
+  rate.
+  - **Figures.** 92 clubs and 1,147 rated players (7 to 11 clubs a season).
+    Its level, the mean strength, runs from 78.5 in 1967/68 (the NBA's 83.5)
+    to 84.6 in 1975/76 (83.7): the ABA's first seasons well below the NBA,
+    its last level with it. Before the move clubs follow SRS at 0.31 (1970/71)
+    to 0.90, after it at 0.98 to 1.00. The strongest: the 1967/68 New Orleans
+    Buccaneers (81; Connie Hawkins 92 for the Pittsburgh Pipers), the Kentucky
+    Colonels of 1971/72 and 1972/73, the Denver Nuggets of 1974/75 and
+    1975/76 (87), with Julius Erving 99 and Artis Gilmore 97.
+- **Teams and arenas.** The manifest gives every new franchise and era its
+  arena from Basketball-Reference's team summaries, with the point and the
+  article's revision from English Wikipedia (the State Fair Coliseum of
+  1949/50 and 1950/51 from its revision 1362308915; San Diego's Golden Hall is
+  placed at the Civic Theatre of the same Community Concourse). A franchise
+  that has since moved, or folded, has its own id
+  (`b-baltimore-bullets-1948`, `b-denver-nuggets-1950`,
+  `b-washington-capitols-1970` for the ABA's) so it never takes today's crest.
+  A franchise with a picture in the game wears the nearest, its own earliest
+  dated crest (the Celtics' of 1960/61, the Pacers their NBA crest of 1976/77); the
+  nine under an earlier name (the Minneapolis Lakers, the Denver Rockets, the
+  Chaparrals and the rest) wear their own of the day, the Tri-Cities Blackhawks
+  their monogram. Of the 36 that folded with none, 25 wear their own logo from
+  Wikipedia and 11 their monogram
+  ([period-marks.md](period-marks.md#no-club-without-a-crest)).
+
 ### Era maps
 
 A season plays on the map of its own era: the franchises of that season, each
@@ -2776,6 +2880,22 @@ Kansas City-Omaha Kings as Sacramento, the St. Louis Hawks as Atlanta, the
 Packers, Zephyrs, Baltimore and Capital Bullets as Washington, the San Diego
 Rockets as Houston, the Buffalo Braves as the Clippers, the New Orleans Jazz as
 Utah and the New York Nets as Brooklyn.
+
+Since 2026-12-11 the era maps reach back to 1946/47: `nba1947` to `nba1955`,
+one a season, `nba1956` (1955/56, 1956/57), `nba1958` (1957/58, 1958/59) and
+`nba1960`, 12 more (54 era maps). `LINEAGE` ranks the Minneapolis Lakers as Los
+Angeles, the Rochester Royals as Sacramento, the Fort Wayne Pistons as Detroit,
+and the Tri-Cities Blackhawks and Milwaukee Hawks as Atlanta; the franchises
+that folded (`DEFUNCT`: the Stags, Rebels, Falcons, Ironmen, Steamrollers,
+Bombers, Huskies, Capitols, the Bullets of 1947/48 to 1954/55, the Jets and
+Olympians, the Packers, the Nuggets of 1949/50, the Red Skins and the Hawks of
+Waterloo) rank after all of today's. The ABA's seasons have maps of their own,
+`aba1968` to `aba1976` (league 'ABA'; `npm run build:club-maps --
+--league=aba` builds them, as a plain `build:club-maps` does with every league), ranked by `ABA_LINEAGE` (the Pacers, the Rockets and Nuggets as
+Denver, the Nets as Brooklyn, the Chaparrals and Spurs as San Antonio) and the
+ABA's folded clubs after. A map of a league other than the built-in ones names
+its league, and the loader requires its clubs to be that league's
+(`validateBasketballClubs`, as the AFL's maps do for American football).
 
 An era map's file and index entry have `seasons` (the set ids it serves). Its
 club rows name their franchise and carry no code, strength or squad: those come

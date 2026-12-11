@@ -464,7 +464,7 @@ test('basketball clubs choose the EuroLeague: its map loads, its 20 clubs launch
     assert.doesNotThrow(() => parseCampaign(JSON.stringify({ v: 2, ...checkpoint(state) })), 'a save of it passes the checks');
 
     // An earlier season offers its NBA era's map and its own EuroLeague's, and keeps the EuroLeague; the built-in season
-    // again offers both, and a season before 2000/01 its NBA map alone.
+    // again offers both, and a season before 1991/92 its NBA map alone.
     app.openSetup();
     app.pickSetup('dataSet', 'nba-2k08');
     assert.equal(app.state.setup.clubScope, 'domestic:el2008');
@@ -472,7 +472,9 @@ test('basketball clubs choose the EuroLeague: its map loads, its 20 clubs launch
     app.pickSetup('dataSet', null);
     assert.equal(app.state.setup.clubScope, EUROLEAGUE_SCOPE);
     app.pickSetup('dataSet', 'nba-live-99');
-    assert.equal(app.state.setup.clubScope, 'domestic:nba1999');
+    assert.equal(app.state.setup.clubScope, 'domestic:el1999', 'FIBA\'s EuroLeague of 1998/99');
+    app.pickSetup('dataSet', 'nba-stats-1991');
+    assert.equal(app.state.setup.clubScope, 'domestic:nba1991');
     app.pickSetup('dataSet', null);
     app.pickSetup('clubScope', 'domestic:nba');
     assert.equal(app.state.setup.clubScope, 'domestic:nba');
@@ -487,19 +489,21 @@ test('the setup and a challenge link keep the EuroLeague; another sport has none
   const clubs = over => ({ sport: 'basketball', layer: 'clubs', dataSet: null, ...over });
   assert.equal(setClubScope(clubs({ clubScope: EUROLEAGUE_SCOPE })), EUROLEAGUE_SCOPE);
   assert.equal(setClubScope(clubs({ clubScope: 'all' })), 'domestic:nba');
-  // An earlier season keeps the EuroLeague, its own; the NBA, its era's; and before 2000/01 has the NBA alone.
+  // An earlier season keeps the EuroLeague, its own; the NBA, its era's; and before 1991/92 has the NBA alone.
   assert.equal(setClubScope(clubs({ clubScope: EUROLEAGUE_SCOPE, dataSet: 'nba-2k20' })), 'domestic:el2020');
   assert.equal(setClubScope(clubs({ clubScope: 'domestic:el2010', dataSet: 'nba-2k21' })), 'domestic:el2020', '2019/20 and 2020/21 share a map');
   assert.equal(setClubScope(clubs({ clubScope: 'domestic:nba', dataSet: 'nba-2k20' })), 'domestic:nba');
   assert.equal(setClubScope(clubs({ clubScope: 'domestic:el2010', dataSet: 'nba-2k10' })), 'domestic:el2010');
   assert.equal(setClubScope(clubs({ clubScope: 'domestic:el2010', dataSet: null })), EUROLEAGUE_SCOPE, 'back to the built-in EuroLeague');
-  assert.equal(setClubScope(clubs({ clubScope: EUROLEAGUE_SCOPE, dataSet: 'nba-live-99' })), 'domestic:nba1999');
+  assert.equal(setClubScope(clubs({ clubScope: EUROLEAGUE_SCOPE, dataSet: 'nba-live-99' })), 'domestic:el1999');
+  assert.equal(setClubScope(clubs({ clubScope: EUROLEAGUE_SCOPE, dataSet: 'nba-stats-1991' })), 'domestic:nba1991');
   assert.equal(setClubScope(clubs({ clubScope: 'all', dataSet: 'nba-2k10' })), 'domestic:nba2009', 'no theatre chosen: the season\'s NBA map');
   assert.equal(setClubScope({ sport: 'hockey', layer: 'clubs', clubScope: EUROLEAGUE_SCOPE }), 'domestic:nhl');
   assert.deepEqual(theatreMapsOf('basketball').map(map => map.id), ['nba', 'euroleague']);
   assert.deepEqual(theatreMapsOf('basketball', 'nba-2k08').map(map => map.id), ['nba2008', 'el2008'], 'an earlier season: its era\'s NBA map and its EuroLeague');
   assert.deepEqual(theatreMapsOf('basketball', 'nba-2k20').map(map => map.id), ['nba', 'el2020'], 'a season on today\'s NBA map');
-  assert.deepEqual(theatreMapsOf('basketball', 'nba-2k00').map(map => map.id), ['nba2000'], '1999/00: the NBA alone');
+  assert.deepEqual(theatreMapsOf('basketball', 'nba-2k00').map(map => map.id), ['nba2000', 'el2000'], '1999/00: FIBA\'s European League');
+  assert.deepEqual(theatreMapsOf('basketball', 'nba-stats-1991').map(map => map.id), ['nba1991'], '1990/91: the NBA alone');
   assert.deepEqual([clubMapOf('hockey')?.id, theatreMapsOf('hockey')], ['nhl', []]);
   const query = challengeQuery(clubs({ clubScope: EUROLEAGUE_SCOPE, seed: '9' }), 9);
   assert.match(query, /theatre=domestic:euroleague/);
@@ -516,11 +520,14 @@ const nbaSeasonOf = year => BUILT_IN_BASKETBALL_SEASONS.find(set => set.year ===
 const mean = list => list.reduce((sum, value) => sum + value, 0) / list.length;
 const regularShare = club => club.regular[0] / club.regular[1];
 
-test('every season from 2000/01 to 2025/26 has its EuroLeague: the API\'s clubs, each with its best five of estimates', () => {
-  assert.deepEqual(EARLIER.seasons.map(season => season.season), Array.from({ length: 26 }, (_, i) => `${2000 + i}/${String(2001 + i).slice(2)}`));
-  assert.deepEqual(EARLIER.seasons.map(season => season.clubs.length),
-    [24, 32, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 16, 16, 16, 18, 18, 18, 18, 18, 18, 20]);
-  let stretched = 0;
+test('every season from 1991/92 to 2025/26 has its EuroLeague: the API\'s clubs or FIBA\'s group stage, each with its best five of estimates', () => {
+  assert.deepEqual(EARLIER.seasons.map(season => season.season), Array.from({ length: 35 }, (_, i) => `${1991 + i}/${String(1992 + i).slice(2)}`));
+  // FIBA's European League's group stage of sixteen to 1995/96 (fifteen in 1992/93) and its EuroLeague's of twenty-four.
+  assert.deepEqual(EARLIER.seasons.map(season => season.clubs.length), [16, 15, 16, 16, 16, 24, 24, 24, 24,
+    24, 32, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 16, 16, 16, 18, 18, 18, 18, 18, 18, 20]);
+  assert.deepEqual(EARLIER.seasons.map(season => EARLIER.snapshots[season.year].source.provider ?? 'EuroLeague'),
+    [...Array(9).fill('FIBA'), ...Array(26).fill('EuroLeague')]);
+  const stretched = { api: 0, fiba: 0 };
   for (const season of EARLIER.seasons) {
     const snapshot = EARLIER.snapshots[season.year];
     assert.deepEqual(season.clubs.map(club => club.source).sort(), snapshot.clubs.map(club => club.code).sort(), `${season.season}: the API's clubs`);
@@ -538,11 +545,12 @@ test('every season from 2000/01 to 2025/26 has its EuroLeague: the API\'s clubs,
         assert.ok(rating >= 50 && rating <= 99, `${season.season} ${name}: ${rating}`);
       }
     }
-    stretched += season.warnings.filter(warning => /out of position/.test(warning)).length;
+    stretched[season.year < 2000 ? 'fiba' : 'api'] += season.warnings.filter(warning => /out of position/.test(warning)).length;
     assert.deepEqual(season.warnings.filter(warning => !/out of position/.test(warning)), [], season.season);
   }
   // Assists counted sparingly in the 2000s would leave many fives with no point guard; on 2025/26's level, few do.
-  assert.ok(stretched <= 10, `${stretched} fives play someone out of position`);
+  // FIBA's seasons name a guard, a forward or a centre at most, so a few more of their fives stretch a player.
+  assert.ok(stretched.api <= 10 && stretched.fiba <= 15, `${JSON.stringify(stretched)} fives play someone out of position`);
 });
 
 test('earlier seasons are rated by the built-in season\'s rule on 2025/26\'s level, then moved toward their results', () => {
@@ -560,11 +568,12 @@ test('earlier seasons are rated by the built-in season\'s rule on 2025/26\'s lev
     // As far apart as the season's clubs were: 8 points in 2021/22, 25 in 2001/02, when the EuroLeague had 32.
     assert.ok(Math.max(...strengths) - Math.min(...strengths) >= 7 && Math.max(...strengths) - Math.min(...strengths) <= 26, season.season);
     const { srs, perPoint } = season.results;
-    assert.ok(srs.reliability > 0.7 && srs.reliability < 0.95, `${season.season}: SRS reliability ${srs.reliability}`);
+    // FIBA's seasons play fewer games between their clubs, in groups of unequal strength: 1992/93's results say least.
+    assert.ok(srs.reliability > (season.year < 2000 ? 0.6 : 0.7) && srs.reliability < 0.95, `${season.season}: SRS reliability ${srs.reliability}`);
     assert.ok(perPoint > 1.25 && perPoint < 1.6, `${season.season}: ${perPoint} points a game a lineup point`);
     for (const club of season.clubs) {
       assert.ok(Math.abs(club.move.after - club.move.target) < 0.15, `${season.season} ${club.name} reaches its target`);
-      assert.ok(Math.abs(club.move.shift) <= 13, `${season.season} ${club.name}: moved ${club.move.shift}`);
+      assert.ok(Math.abs(club.move.shift) <= 14, `${season.season} ${club.name}: moved ${club.move.shift}`);
       const ratings = club.squad.map(p => p[2]);
       assert.deepEqual(ratings, ratings.slice().sort((a, b) => b - a), `${season.season} ${club.name}: the five keeps its order`);
     }
@@ -573,19 +582,26 @@ test('earlier seasons are rated by the built-in season\'s rule on 2025/26\'s lev
   }
   // The box scores alone rank the clubs as their regular seasons did at a median 0.65; moved, at 0.89. The record is the
   // regular season's and the move follows every game's SRS, so the lowest stays 0.66 (2000/01: groups of unequal strength).
-  rhos.sort((a, b) => a - b);
-  before.sort((a, b) => a - b);
-  const median = list => (list[12] + list[13]) / 2;
-  assert.ok(median(before) > 0.6 && median(rhos) > 0.85 && rhos[0] > 0.6,
-    `Spearman against the regular seasons' records: median ${median(before).toFixed(2)} before the move, ${median(rhos).toFixed(2)} after, lowest ${rhos[0].toFixed(2)}`);
+  // FIBA's seasons' box scores say less (a median 0.53, from 0.27 in 1996/97), and the move takes them to 0.64-0.91.
+  const median = list => (list.sort((a, b) => a - b).length % 2 ? list[(list.length - 1) / 2] : (list[list.length / 2 - 1] + list[list.length / 2]) / 2);
+  const api = EARLIER.seasons.map((season, i) => season.year >= 2000 && i).filter(i => i !== false);
+  const fiba = EARLIER.seasons.map((season, i) => season.year < 2000 && i).filter(i => i !== false);
+  const of = (list, at) => at.map(i => list[i]);
+  assert.ok(median(of(before, api)) > 0.6 && median(of(rhos, api)) > 0.85 && Math.min(...of(rhos, api)) > 0.6,
+    `Spearman against the regular seasons' records: median ${median(of(before, api)).toFixed(2)} before the move, ${median(of(rhos, api)).toFixed(2)} after, lowest ${Math.min(...of(rhos, api)).toFixed(2)}`);
+  assert.ok(median(of(before, fiba)) > 0.45 && median(of(rhos, fiba)) > 0.75 && Math.min(...of(rhos, fiba)) > 0.6,
+    `FIBA's seasons: median ${median(of(before, fiba)).toFixed(2)} before the move, ${median(of(rhos, fiba)).toFixed(2)} after, lowest ${Math.min(...of(rhos, fiba)).toFixed(2)}`);
   // A player who played for two clubs counts for the one he played the most minutes for.
   const gabriel = EARLIER.snapshots[2024].players.find(row => row[1] === 'GABRIEL, WENYEN');
   assert.deepEqual([gabriel[2], gabriel[7].clubs], ['PAN', { TEL: [9, 136], PAN: [23, 393] }]);
   // EuroLeague files Ülkerspor (2001/02 to 2005/06) under the code Fenerbahçe has played under since.
   assert.ok(seasonOfYear(2005).clubs.some(club => club.id === 'el-ulkerspor' && club.name === 'Ülkerspor'));
   assert.ok(seasonOfYear(2006).clubs.some(club => club.id === 'el-fenerbahce') && !seasonOfYear(2006).clubs.some(club => club.id === 'el-ulkerspor'));
-  // Today's clubs keep their identity in every season: Baskonia, never Tau Cerámica.
-  assert.ok(EARLIER.seasons.every(season => season.clubs.some(club => club.id === 'el-baskonia' && club.name === 'Baskonia')));
+  // Today's clubs keep their identity in every season: Baskonia, never Tau Cerámica (in every season from 2000/01, and
+  // in FIBA's of 1998/99).
+  const baskonia = EARLIER.seasons.filter(season => season.clubs.some(club => club.id === 'el-baskonia'));
+  assert.deepEqual(baskonia.map(season => season.year), [1998, ...EARLIER.seasons.filter(season => season.year >= 2000).map(season => season.year)]);
+  assert.ok(baskonia.every(season => season.clubs.some(club => club.id === 'el-baskonia' && club.name === 'Baskonia')));
 });
 
 test('each season\'s file carries its EuroLeague clubs after the NBA\'s, every one of their ratings marked as an estimate', async () => {
@@ -599,8 +615,8 @@ test('each season\'s file carries its EuroLeague clubs after the NBA\'s, every o
     assert.deepEqual(clubs, season.clubs.map(({ id, name, code, league, country, col, str, squad }) => ({ id, name, code, league, country, col, str, squad })));
     assert.ok(doc.clubs.slice(0, doc.clubs.length - clubs.length).every(club => club.league === 'NBA'), 'the NBA\'s first');
   }
-  for (const set of BUILT_IN_BASKETBALL_SEASONS.filter(entry => entry.year <= 2000)) {
-    assert.equal(JSON.parse(read(`public/basketball/${set.id}.json`)).euroleague, undefined, `${set.season}: no EuroLeague before 2000/01`);
+  for (const set of BUILT_IN_BASKETBALL_SEASONS.filter(entry => entry.year <= 1991)) {
+    assert.equal(JSON.parse(read(`public/basketball/${set.id}.json`)).euroleague, undefined, `${set.season}: no EuroLeague before 1991/92`);
   }
   const sport = seasonSport(decodeFootballSet(JSON.parse(read('public/basketball/nba-2k10.json')), 'nba-2k10'));
   const cska = buildClub(sport.clubs.find(club => club.id === 'el-cska-moscow'), sport);
@@ -610,7 +626,8 @@ test('each season\'s file carries its EuroLeague clubs after the NBA\'s, every o
 });
 
 test('each run of seasons with the same clubs plays on a map of Europe of its own, Russia\'s clubs on its European part', () => {
-  assert.deepEqual(EARLIER.maps.map(map => [map.id, map.years.length]), [['el2001', 1], ['el2002', 1], ['el2003', 1], ['el2004', 1], ['el2005', 1],
+  assert.deepEqual(EARLIER.maps.map(map => [map.id, map.years.length]), [['el1992', 1], ['el1993', 1], ['el1994', 1], ['el1995', 1], ['el1996', 1],
+    ['el1997', 1], ['el1998', 1], ['el1999', 1], ['el2000', 1], ['el2001', 1], ['el2002', 1], ['el2003', 1], ['el2004', 1], ['el2005', 1],
     ['el2006', 1], ['el2007', 1], ['el2008', 1], ['el2009', 1], ['el2010', 1], ['el2011', 1], ['el2012', 1], ['el2013', 1], ['el2014', 1],
     ['el2015', 1], ['el2016', 1], ['el2017', 1], ['el2018', 1], ['el2019', 1], ['el2020', 2], ['el2022', 1], ['el2023', 2], ['el2025', 1], ['el2026', 1]]);
   for (const map of EARLIER.maps) {
@@ -660,7 +677,8 @@ test('an earlier season\'s EuroLeague plays FIBA\'s forty minutes at that season
   assert.equal(sport, euroleagueBasketballIn('2010/11'));
   assert.equal(matchSport(settings({ clubScope: 'domestic:nba2009', dataSeason: '2010/11' })), nbaBasketballIn('2010/11'));
   assert.equal(matchSport(settings({ clubScope: EUROLEAGUE_SCOPE })), euroleagueBasketball, 'the built-in season plays its own');
-  assert.equal(euroleagueBasketballIn('1998/99'), euroleagueBasketball, 'a season without league figures plays the built-in\'s');
+  assert.equal(euroleagueBasketballIn('1990/91'), euroleagueBasketball, 'a season without league figures plays the built-in\'s');
+  assert.notEqual(euroleagueBasketballIn('1998/99'), euroleagueBasketball, 'FIBA\'s 1998/99 plays its own');
   assert.ok(isEuroleagueScope('domestic:el2001') && isEuroleagueScope(EUROLEAGUE_SCOPE) && !isEuroleagueScope('domestic:nba2009') && !isEuroleagueScope(`domestic:${TODAY_TOP}`));
   const [a, d] = seasonOfYear(2010).clubs.slice(0, 2).map(club => buildClub(club, sport));
   const { pace, rules } = sport.prepareMatch(a, d);
@@ -718,7 +736,8 @@ test('a challenge link carries an earlier season\'s EuroLeague; another season\'
   const back = readChallenge(`?${query}`);
   assert.deepEqual([back.setup.dataSet, back.setup.layer, back.setup.clubScope, back.ignored], ['nba-2k10', 'clubs', 'domestic:el2010', []]);
   assert.equal(readChallenge('?sport=basketball&teams=clubs&season=nba-2k20&theatre=domestic:el2010').setup.clubScope, 'domestic:el2020');
-  assert.equal(readChallenge('?sport=basketball&teams=clubs&season=nba-2k00&theatre=domestic:el2010').setup.clubScope, 'domestic:nba2000', '1999/00 has no EuroLeague');
+  assert.equal(readChallenge('?sport=basketball&teams=clubs&season=nba-2k00&theatre=domestic:el2010').setup.clubScope, 'domestic:el2000', '1999/00\'s is FIBA\'s');
+  assert.equal(readChallenge('?sport=basketball&teams=clubs&season=nba-stats-1991&theatre=domestic:el2010').setup.clubScope, 'domestic:nba1991', '1990/91 has no EuroLeague');
 });
 
 // ---------- EuroBasket ----------

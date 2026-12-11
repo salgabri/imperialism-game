@@ -594,6 +594,42 @@ identity's crest (the MetroStars the Red Bulls', Delhi Dynamos Odisha's), as the
 has it everywhere else, until a pass reads their articles' archived infoboxes season by season
 as the UK clubs' were read.
 
+Basketball's seasons added on 11 December 2026 (the BAA's and the NBA's of 1946/47 to
+1959/60, the ABA's of 1967/68 to 1975/76; football-years.md) came with no crest research.
+Their franchises with a picture take the nearest one by the reach-back rule, the club's
+earliest dated crest: the Celtics, Knicks, Pistons, Nationals, Hawks and Royals their crests
+of 1960/61, the Pacers, Nuggets, Spurs and Nets their NBA crests of 1976/77. A franchise
+under the id it had before it moved or was renamed wore its successor's at first, lettered
+with the later city or name, so the nine were researched the same day and wear their own,
+dated by he.wikipedia's galleries (from sportslogos.net) where English has none: the
+Minneapolis Lakers' MPLS. ball of 1947-60, the Rochester Royals' shield (Commons, public
+domain), the Fort Wayne Pistons' piston man (sr.wikipedia, undated, the only picture of
+one), the Milwaukee Hawks' of 1951-55, the Denver Rockets' two (1967-71 and 1971-74), the
+Chaparrals' two (the roadrunner of 1967-70, the Texas outline of 1970-73, worn by the Texas
+Chaparrals of 1970/71 too) and the New Jersey Americans' shield of 1967/68. The Tri-Cities
+Blackhawks' logo of 1949-51 is a head in a feathered headdress, so they keep their monogram
+with the caricatures; so do the Philadelphia Warriors, whose caricature reaches back to
+1946/47. The 36 franchises that folded with no picture in the game (the BAA's Stags, Capitols,
+Huskies, the first Bullets and the like; the ABA's Colonels, Squires, Stars, Spirits and the
+rest) were researched the same day, each article's infobox and file page in English (and
+Spanish and Italian where English had none) and its Commons category:
+
+- **25 wear their logo**, 24 files: 22 from English Wikipedia (non-free, but for one public
+  domain in the US by the file page), the Indianapolis Olympians' and the Waterloo Hawks'
+  from Commons. None is dated to a season, so each covers all its franchise's seasons. The
+  Anaheim Amigos and the Los Angeles Stars share one file, the Amigos' logo over the Stars';
+  each is cut from it by an `inset` that paints the other's rows as paper. The Kentucky
+  Colonels wear the cartoon colonel of their article's body, from nba.com's vintage logos,
+  not the infobox's "KC", a redraw of 2010.
+- **The Anderson Packers keep their monogram**: their one picture, from their 1947-48 media
+  guide, is a chief in a war bonnet, so it joins the caricatures above. No page pictures the
+  Philadelphia Warriors' logo of 1946-62, so theirs stays a monogram too.
+- **10 have no picture anywhere** and are in `NO_PICTURE`: the BAA's Detroit Falcons,
+  Pittsburgh Ironmen and Indianapolis Jets (kit drawings only), the Cleveland Rebels (only a
+  fan's drawing of 2021), the Sheboygan Red Skins, and the ABA's Pittsburgh and Minnesota
+  Pipers, The Floridians of 1970-72, the Memphis Pros and the Memphis Tams (their articles
+  picture only the Condors', the Miami Floridians' and the Sounds' logos).
+
 ### A club is its country and id
 
 The same day a bug hunt found five clubs of the earlier seasons wearing a namesake's crest in

@@ -149,9 +149,12 @@ npm run build:world-cup-seasons # rebuild the computed World Cup seasons 1961/62
 npm run sync:national-team-seasons # read the pinned Wikidata answers (via QLever), results and Ballon d'Or pages in data-src/ into scripts/data/national-team-seasons/ (--fetch downloads what is missing)
 npm run build:national-team-seasons # rebuild the computed seasons before and between those World Cups, 1960/61 and 1962/63 to 1992/93, from those facts (offline; --check to verify)
 npm run build:football-set -- --cm0102=data-src/cm0102/<folder> # local season from your own CM 01/02 database
-npm run build:nba-seasons # rebuild the earlier basketball seasons from the pinned 2K Archive page and sources in data-src/, with each season's EuroLeague from 2000/01
+npm run build:nba-seasons # rebuild the earlier basketball seasons from the pinned 2K Archive page and sources in data-src/, with each season's EuroLeague from 1991/92
 npm run sync:euroleague  # snapshot the EuroLeague's rosters and box scores from its public API into scripts/data/euroleague-2026-27.json (network, cached)
 npm run sync:euroleague-seasons # snapshot its seasons 2000/01 to 2025/26 (clubs, every player's box score) into scripts/data/euroleague-seasons/ (network, cached)
+npm run sync:fiba-history # read FIBA's history pages (championships, every game and player line, cached in data-src/fiba-history/) into scripts/data/fiba-history/ (--fetch downloads what is missing)
+npm run build:european-cup-snapshots # rebuild the EuroLeague's seasons 1991/92 to 1999/2000 (FIBA's European League) from those facts into scripts/data/euroleague-seasons/ (--check to verify)
+npm run build:fiba-seasons # rebuild basketball's national-team seasons 1946/47 to 2025/26 from those facts (--check compares byte for byte)
 npm run build:euroleague # rebuild the EuroLeague's clubs, every rating an estimate from that snapshot, and the earlier seasons' league figures and audit (--check compares byte for byte)
 npm run sync:madden      # snapshot Madden NFL ratings from EA's site into scripts/data/madden-nfl-27.json (network, cached)
 npm run build-nfl        # rebuild the NFL clubs from that snapshot (--check compares byte for byte)
@@ -451,8 +454,11 @@ manager of the theatre's favourite, with decisions from the first match.
    CM 01/02 season built on this computer. Basketball's lists the built-in
    2026/27, then its [earlier seasons](#basketball-seasons) 2025/26 back to
    1999/00 (NBA 2K ratings of each), then 1998/99 (NBA Live 99), 1991/92 and
-   1983/84 (NBA 2K27's MyNBA Eras) and every other season back to 1960/61
-   (computed from Basketball-Reference's statistics), which play NBA clubs on the map of their era. American
+   1983/84 (NBA 2K27's MyNBA Eras) and every other season back to the BAA's
+   first, 1946/47, with the ABA's of 1967/68 to 1975/76 (computed from
+   Basketball-Reference's statistics), which play NBA or ABA clubs on the map of their era (and from
+   1991/92 the EuroLeague's on a map of Europe); with Nations, its seasons of national teams 2025/26 back to
+   1946/47 (computed from FIBA's championships). American
    football's lists its built-in 2026 season (Madden NFL 27), then its
    [earlier seasons](#american-football-seasons) 2025 back to 2001 (Madden ratings
    of each launch), then 1995 to 1992 and 1990 (Tecmo Super Bowl, the overall
@@ -1302,8 +1308,8 @@ with its best five. No game or dataset rates EuroLeague players, so every rating
 an estimate on NBA 2K's scale from the player's EuroLeague box scores (his PIR a
 game over three seasons), marked as one wherever it is shown; the rosters and box
 scores come from the EuroLeague's public API (`npm run sync:euroleague`). Its earlier
-seasons, 2000/01 to 2025/26, are rated the same way, each season's box scores put on
-2025/26's level ([Basketball seasons](#basketball-seasons)). See the
+seasons, 1991/92 to 2025/26 (FIBA's European League to 1999/2000), are rated the same way,
+each season's box scores put on 2025/26's level ([Basketball seasons](#basketball-seasons)). See the
 [design notes](docs/design/euroleague.md).
 
 Basketball positions are fluid, so most players list two neighbouring positions,
@@ -1638,9 +1644,11 @@ Each [earlier season](#basketball-seasons) plays on a map of its own era, drawn
 the same way from the arenas of that season: the Grizzlies hold British Columbia
 until 2000/01, the SuperSonics Washington until 2007/08 and the Nets New Jersey
 until 2010/11; in 1960/61 the Warriors hold Pennsylvania and the Syracuse
-Nationals share New York with the Knicks. 42 era maps
-(`public/domestic/nba1961.json` to `nba2014.json`) cover 1960/61 to 2013/14;
-later seasons have today's franchises and play on this map.
+Nationals share New York with the Knicks. 54 era maps
+(`public/domestic/nba1947.json` to `nba2014.json`) cover 1946/47 to 2013/14;
+later seasons have today's franchises and play on this map. The ABA's nine
+seasons have maps of their own, `aba1968.json` to `aba1976.json`
+(`npm run build:club-maps -- --league=aba`).
 
 ```bash
 npm run build:nba-map                      # boundaries + arenas → public/domestic/nba*.json, src/data/clubMaps.js (about 12 minutes)
@@ -1663,8 +1671,8 @@ the United Arab Emirates); clubs that share a country split it along its regiona
 country with no club stays grey. Its games are FIBA's forty minutes at the EuroLeague's pace and
 scoring rate, with its larger home edge. The map is `public/domestic/euroleague.json`
 (`node scripts/build-europe-maps.mjs --only=euroleague`), the built-in season's. Each earlier
-season from 2000/01 has the EuroLeague of its own year on a map of its own (`el2001` to `el2026`,
-one for each run of seasons with the same clubs, 24 in all): CSKA Moscow and Russia's other clubs
+season from 1991/92 has the EuroLeague of its own year on a map of its own (`el1992` to `el2026`,
+one for each run of seasons with the same clubs, 33 in all): CSKA Moscow and Russia's other clubs
 hold European Russia, the rest of it grey, and Croatia, Slovenia and Lithuania are shared
 when two of their clubs played. See the [design notes](docs/design/euroleague.md#earlier-seasons-200001-to-202526).
 
@@ -2187,30 +2195,47 @@ runtime, the saves and the known limits.
 
 ## Basketball seasons
 
-Basketball can be played on 66 earlier seasons as well as the built-in 2026/27:
+Basketball can be played on 89 earlier seasons as well as the built-in 2026/27:
 every season from 1999/00 to 2025/26, each from that season's NBA 2K (NBA 2K to
 NBA 2K26), three before them from other games (below: 1998/99 from NBA Live 99,
-1991/92 and 1983/84 from NBA 2K27's MyNBA Eras), and the 36 others back to
-1960/61, which no game rated, computed from Basketball-Reference's statistics
-(below). Choose
-**Clubs** and pick one under **Season** in setup (with Nations it lists only the
-built-in season): it plays clubs only, the NBA's of that season and, from
-2000/01, the EuroLeague's. Each season
+1991/92 and 1983/84 from NBA 2K27's MyNBA Eras), the 50 others back to the
+BAA's first, 1946/47, and the ABA's nine, 1967/68 to 1975/76, which no game
+rated, computed from Basketball-Reference's statistics (below). Choose
+**Clubs** and pick one under **Season** in setup: it plays clubs only, the NBA's
+of that season (or the ABA's) and, from 1991/92, the EuroLeague's. With **Nations**,
+Season lists the national teams' own seasons, 2025/26 back to 1946/47 (below). Each season
 is a file in `public/basketball/` (3 to 20 KB) that loads only when chosen, with
 the map of its era.
 
-- **The EuroLeague, 2000/01 to 2025/26:** each season's clubs as the EuroLeague's
-  API lists them (16 to 32), every player who played for them that season, each
+- **The EuroLeague, 1991/92 to 2025/26:** each season's clubs as the EuroLeague's
+  API lists them (16 to 32) from 2000/01, and before it the group stage of FIBA's
+  European League (15 to 24 clubs, from FIBA's history pages, the first seasons whose
+  pages list players), every player who played for them that season, each
   club with its best five, on a map of Europe of its own. No game rates EuroLeague
   players, so every rating is an estimate from the box scores, by the built-in
   season's rule, each season's PIR, assists, rebounds and threes first put on
   2025/26's level (league scoring rose from 74 to 86 points a team). Each season
   plays at its own pace and scoring rate. Every club wears its crest of the day,
-  the 69 not in today's EuroLeague (CSKA Moscow, Siena, Benetton Treviso…) too;
+  the 90 not in today's EuroLeague (CSKA Moscow, Siena, Benetton Treviso…) too;
   where no allowed source pictures it, the club shows its nearest picture (since
-  21 November 2026; only the one-season Saint Petersburg Lions of 2000/01, pictured
-  nowhere, keep their code). See the
+  21 November 2026; only the one-season Saint Petersburg Lions of 2000/01 and five
+  clubs of the 1990s whose articles picture only a later club's crest, Kalev, Den
+  Helder, Juvecaserta, Samara and Sevilla, keep their code). See the
   [design notes](docs/design/euroleague.md#earlier-seasons-200001-to-202526).
+
+- **National teams, 1946/47 to 2025/26:** 79 seasons of their own (`fiba-1947` to
+  `fiba-2026`; 1949/50 had too few), each the championships of the summer that
+  ends it and the one before, from FIBA's history pages (the Olympics, World Cups,
+  every continental championship and the Olympic qualifiers). Each fields at most
+  the forty strongest nations by an Elo of every game since 1932, so no minnows:
+  52 seasons field every nation that played, the most crowded (2011/12, 84) drop
+  the weakest 44. A nation's five are the players who played most for it then: an
+  NBA player (from 1989/90) at his NBA rating of that season, a EuroLeague player
+  (from 1991/92) at his estimate, anyone else estimated from his minutes and
+  efficiency around his nation's level, marked as such (2,522 fives: 786 NBA, 1,226
+  EuroLeague, 10,598 estimated). Each season plays FIBA's rules at its
+  championships' scoring, about 43 points a team in the late 1940s to 80 today. See
+  the [design notes](docs/design/basketball-nations-history.md).
 
 - **What a season holds:** the franchises of that season, each with the best
   five its players' positions allow. Ratings are 2K's overalls, unchanged.
@@ -2254,8 +2279,18 @@ the map of its era.
   0.94 (about 2 points out). Specialists rate low (Dennis Rodman does not start
   for the 1995/96 Bulls), and the engine plays every season with today's rules
   at that season's pace.
-- **What is missing:** any national team (NBA 2K rates NBA players only), and
-  any season before 1960/61 (no BAA or ABA).
+- **The BAA, the 1950s and the ABA (computed):** 1946/47 to 1959/60 by the
+  same score, with an early score of points, assists, defensive win shares and
+  honours where no minutes were kept (to 1950/51) and an estimated pace before
+  1950/51; the ABA's nine seasons each a season of their own, 'ABA (computed)',
+  on maps of their own, put on the NBA's scale through the 87 players who moved
+  between the leagues (its scores ran higher, by less each year to the merger).
+  A club that folded during a season is left out; 25 of the 36 franchises
+  since folded wear their own logo from Wikipedia, the other 11 their monogram
+  (ten with no picture anywhere, and the Anderson Packers' chief in a war bonnet).
+  See the [design notes](docs/design/football-years.md#the-baa-the-1950s-and-the-aba-194647-to-195960-and-196768-to-197576).
+- **What is missing:** national teams of 1949/50 and before 1946/47, and EuroLeague
+  clubs before 1991/92 (FIBA's pages list no players for its earlier seasons).
 - **Source:** [2K Archive](https://2karchive.com/), a fan compilation of every
   edition's ratings that names no licence (2K's own rights are not cleared).
   2011/12 comes from [The Real 2K Insider](https://thereal2kinsider.blogspot.com/2011/09/official-nba-2k12-ratings-released.html)'s

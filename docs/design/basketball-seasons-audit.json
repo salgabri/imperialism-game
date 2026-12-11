@@ -309,8 +309,22 @@
       }
     },
     "retrieved": "2026-11-09",
-    "terms": "CC0: Public Domain (Kaggle's metadata), Sumitro Datta's copy of Basketball-Reference's regular seasons, dataset version 57 (updated 1 November 2026), downloaded anonymously from Kaggle's API; nothing was fetched from basketball-reference.com. PER, defensive win shares and SRS are Basketball-Reference's own calculations; Sports-Reference's data-use terms forbid scraping that harms its sites, building a competing database and AI training with its data, and say facts are not copyrightable. Advanced.csv gives each player season's position, games, minutes, PER and DWS; Player Totals.csv points and assists (the same file `check` pins); All-Star Selections.csv and End of Season Teams.csv the All-Star and All-NBA picks; Player Career Info.csv the career position (G, F-C...), for a player a season lists no position for and for a second position his other seasons do not give; Team Summaries.csv each team's name (checked against `teams`), its games (the minutes share's), its record and SRS (each club's move toward its results) and the league's pace and offensive rating, and Team Stats Per Game.csv its points a game (both checked against src/data/nbaLeagueAverages.js).",
+    "terms": "CC0: Public Domain (Kaggle's metadata), Sumitro Datta's copy of Basketball-Reference's regular seasons, dataset version 57 (updated 1 November 2026), downloaded anonymously from Kaggle's API; nothing was fetched from basketball-reference.com. PER, defensive win shares and SRS are Basketball-Reference's own calculations; Sports-Reference's data-use terms forbid scraping that harms its sites, building a competing database and AI training with its data, and say facts are not copyrightable. Advanced.csv gives each player season's position, games, minutes, PER and DWS; Player Totals.csv points and assists (the same file `check` pins); All-Star Selections.csv and End of Season Teams.csv the All-Star and All-NBA picks; Player Career Info.csv the career position (G, F-C...), for a player a season lists no position for and for a second position his other seasons do not give; Team Summaries.csv each team's name (checked against `teams`), its games (the minutes share's), its record and SRS (each club's move toward its results) and the league's pace and offensive rating, and Team Stats Per Game.csv its points a game (both checked against src/data/nbaLeagueAverages.js) and its field-goal and free-throw attempts (the pace of the seasons before 1950/51, `early.pace`). The ABA's rows of the same tables make its seasons (`aba`).",
     "seasons": [
+      1947,
+      1948,
+      1949,
+      1950,
+      1951,
+      1952,
+      1953,
+      1954,
+      1955,
+      1956,
+      1957,
+      1958,
+      1959,
+      1960,
       1961,
       1962,
       1963,
@@ -442,7 +456,39 @@
         "PF"
       ]
     },
-    "rule": "Each season, each club's 13 players with the most minutes are rated (a traded player counts once, for the club he played the most minutes for). The league is ranked by score, and the player at rank quantile (rank - 0.5) / N takes NBA 2K27's rating at that quantile of its ratings of each club's 13 best (2K Archive, 390 ratings from 69 to 97, `spread.counts`; the build stops if the page's differ): no player passes another. A player's positions are the season's, else the first his career position implies (`positions`); the second is the neighbouring one he was listed at in other seasons with the most minutes, else the one his career position implies. A player with no position is left out. Then, by the user's decision of 2026-11-17 (docs/design/computed-ratings.md, step 5), each club moves toward its real results: its target is μ + √r × SRS / m, μ the season's mean strength before the move (the engine's strength of each club's five, selectLineup's), SRS Basketball-Reference's, r = 1 - (σ² / games) / Var(SRS) its reliability (an approximation: the copy keeps no games; σ, the game-margin spread, is fitted to the records of all the computed seasons at once), and m the match engine's margin a lineup point under the season's rules, measured by simulation on a generator seeded by the season. Every player of the club moves by one whole number and its best few (by rating, then score) one more, whichever brings its five nearest the target; no player passes a teammate.",
+    "rule": "Each season, each club's 13 players with the most minutes are rated (a traded player counts once, for the club he played the most minutes for; before 1951/52, which kept no minutes, the 13 who scored the most points, a traded player counting for the club he played the most games for). The league is ranked by score, and the player at rank quantile (rank - 0.5) / N takes NBA 2K27's rating at that quantile of its ratings of each club's 13 best (2K Archive, 390 ratings from 69 to 97, `spread.counts`; the build stops if the page's differ): no player passes another. A player's positions are the season's, else the first his career position implies (`positions`); the second is the neighbouring one he was listed at in other seasons with the most minutes, else the one his career position implies. A player with no position is left out. Then, by the user's decision of 2026-11-17 (docs/design/computed-ratings.md, step 5), each club moves toward its real results: its target is μ + √r × SRS / m, μ the season's mean strength before the move (the engine's strength of each club's five, selectLineup's), SRS Basketball-Reference's, r = 1 - (σ² / games) / Var(SRS) its reliability (an approximation: the copy keeps no games; σ, the game-margin spread, is fitted to the records of all the computed seasons at once), and m the match engine's margin a lineup point under the season's rules, measured by simulation on a generator seeded by the season. Every player of the club moves by one whole number and its best few (by rating, then score) one more, whichever brings its five nearest the target; no player passes a teammate.",
+    "early": {
+      "seasons": "1946/47 to 1959/60",
+      "fit": {
+        "pairs": 9971,
+        "editions": 27,
+        "coefficients": {
+          "intercept": -1.64167,
+          "ppg": 0.119088,
+          "apg": 0.070992,
+          "dws": 23.871,
+          "allStar": 0.215532,
+          "allNba": 0.058411
+        },
+        "correlation": 0.905,
+        "rankCorrelation": 0.881,
+        "leaveOneEditionOut": {
+          "editions": 27,
+          "rankCorrelation": 0.888,
+          "correlation": 0.909,
+          "weakest": [
+            "NBA 2K26 (2025/26) 0.83",
+            "NBA 2K2 (2001/02) 0.83",
+            "NBA 2K5 (2004/05) 0.84"
+          ]
+        }
+      },
+      "paceRatio": 0.995802,
+      "marginSigma": {
+        "points": 11.14,
+        "seasons": 14
+      }
+    },
     "fit": {
       "pairs": 9970,
       "editions": 27,
@@ -503,6 +549,159 @@
     "marginSigma": {
       "points": 10.9,
       "seasons": 36
+    }
+  },
+  "aba": {
+    "label": "ABA (computed)",
+    "idPrefix": "nba-aba",
+    "league": "ABA",
+    "seasons": [
+      1968,
+      1969,
+      1970,
+      1971,
+      1972,
+      1973,
+      1974,
+      1975,
+      1976
+    ],
+    "folded": {
+      "1976": [
+        "SDS",
+        "UTS"
+      ]
+    },
+    "link": {
+      "intercept": 0.316855,
+      "slope": -0.0647696,
+      "centre": 1972,
+      "movers": 87,
+      "bySeason": {
+        "1967/68": {
+          "inflation": 0.948,
+          "toAba": 3,
+          "toNba": 0
+        },
+        "1968/69": {
+          "inflation": 0.444,
+          "toAba": 0,
+          "toNba": 1
+        },
+        "1969/70": {
+          "inflation": 0.365,
+          "toAba": 3,
+          "toNba": 1
+        },
+        "1970/71": {
+          "inflation": 0.1,
+          "toAba": 2,
+          "toNba": 0
+        },
+        "1971/72": {
+          "inflation": 0.02,
+          "toAba": 4,
+          "toNba": 3
+        },
+        "1972/73": {
+          "inflation": 0.124,
+          "toAba": 1,
+          "toNba": 1
+        },
+        "1973/74": {
+          "inflation": 0.522,
+          "toAba": 1,
+          "toNba": 6
+        },
+        "1974/75": {
+          "inflation": 0.369,
+          "toAba": 0,
+          "toNba": 3
+        },
+        "1975/76": {
+          "inflation": 0.047,
+          "toAba": 2,
+          "toNba": 56
+        }
+      },
+      "lines": {
+        "1965/66 to 1966/67": {
+          "a": 0.197,
+          "b": 0.806,
+          "players": 81
+        },
+        "1966/67 to 1967/68": {
+          "a": 0.185,
+          "b": 0.706,
+          "players": 86
+        },
+        "1967/68 to 1968/69": {
+          "a": 0.276,
+          "b": 0.783,
+          "players": 105
+        },
+        "1968/69 to 1969/70": {
+          "a": 0.169,
+          "b": 0.858,
+          "players": 110
+        },
+        "1969/70 to 1970/71": {
+          "a": -0.068,
+          "b": 0.802,
+          "players": 124
+        },
+        "1970/71 to 1971/72": {
+          "a": 0.069,
+          "b": 0.973,
+          "players": 128
+        },
+        "1971/72 to 1972/73": {
+          "a": 0.048,
+          "b": 0.859,
+          "players": 132
+        },
+        "1972/73 to 1973/74": {
+          "a": 0.069,
+          "b": 0.729,
+          "players": 141
+        },
+        "1973/74 to 1974/75": {
+          "a": 0.07,
+          "b": 0.836,
+          "players": 140
+        },
+        "1974/75 to 1975/76": {
+          "a": -0.034,
+          "b": 0.842,
+          "players": 145
+        },
+        "1975/76 to 1976/77": {
+          "a": -0.037,
+          "b": 0.81,
+          "players": 143
+        },
+        "1976/77 to 1977/78": {
+          "a": 0.002,
+          "b": 0.86,
+          "players": 189
+        }
+      }
+    },
+    "note": "The American Basketball Association's nine seasons, 1967/68 to 1975/76, each a set of its own (`nba-aba-<season end year>`, labelled ABA (computed)) on its own era map (`maps`: aba<season end year>, the ABA's clubs alone on it, as the AFL's 1960s are beside the NFL's), computed from the same copy of Basketball-Reference's tables as the NBA's seasons: the rows of lg ABA of Advanced.csv, Player Totals.csv, All-Star Selections.csv (the ABA's All-Star Game) and End of Season Teams.csv (its All-ABA 1st and 2nd teams, worth the All-NBA points), and Team Summaries.csv's teams (checked against `teams`), records, SRS, pace and ORtg (checked, with Team Stats Per Game.csv's points, against src/data/abaLeagueAverages.js). Each player is scored by the NBA's score over the same window, his rates shrunk by priors measured within the ABA (1967/68's against 1968/69); a player's positions are those he was listed at in either league. The scores are put on the NBA's scale by `link`; each season's clubs then move toward their results within the ABA, by the ABA's own σ (fitted to its nine seasons' records) and the engine's margin a point under the ABA's pace and offensive rating. A club that folded during a season (`folded`: the San Diego Sails and the Utah Stars, in November and December 1975) is left out, as the NBA's are. Its clubs play the NBA's rules at the ABA's pace and scoring rate (src/sports/basketball.js abaBasketballIn): the engine models runs, not three-pointers, so the ABA's three-point line is in its points per 100 possessions. The Pacers, Nuggets and Spurs keep today's ids, and the New York Nets that of their first NBA season (1976/77).",
+    "maps": [
+      "aba1968",
+      "aba1969",
+      "aba1970",
+      "aba1971",
+      "aba1972",
+      "aba1973",
+      "aba1974",
+      "aba1975",
+      "aba1976"
+    ],
+    "marginSigma": {
+      "points": 11.43,
+      "seasons": 9
     }
   },
   "seasons": [
@@ -1088,7 +1287,7 @@
     },
     {
       "id": "nba-2k00",
-      "version": "nba-2k00-9515de6e",
+      "version": "nba-2k00-ddd93aec",
       "edition": "NBA 2K",
       "rows": 402,
       "map": "nba2000",
@@ -1104,11 +1303,15 @@
         "Toronto Raptors: Vince Carter (SG) at PG",
         "Washington Wizards: Richard Hamilton (SG) at PF"
       ],
-      "warnings": []
+      "warnings": [],
+      "euroleague": {
+        "map": "el2000",
+        "clubs": 24
+      }
     },
     {
       "id": "nba-live-99",
-      "version": "nba-live-99-1c9e1372",
+      "version": "nba-live-99-c8f5ecfd",
       "edition": "NBA Live 99",
       "rows": 394,
       "map": "nba1999",
@@ -1241,11 +1444,15 @@
           "Toronto Raptors: Doug Christie 54→79, Tracy McGrady 53→78, Charles Oakley 50→75, Chauncey Billups 50→75, John Wallace 50→75"
         ]
       },
-      "warnings": []
+      "warnings": [],
+      "euroleague": {
+        "map": "el1999",
+        "clubs": 24
+      }
     },
     {
       "id": "nba-stats-1998",
-      "version": "nba-stats-1998-90f07dc6",
+      "version": "nba-stats-1998-8c9a81e7",
       "edition": "1997/98 NBA regular season",
       "rows": 377,
       "map": "nba1998",
@@ -1416,11 +1623,15 @@
         "Golden State Warriors 78: Latrell Sprewell SG/SF 83 (1.085), Donyell Marshall SF/PF 79 (0.656), Joe Smith PF/C 78 (0.603), Erick Dampier C 76 (0.246), Muggsy Bogues PG/SG 75 (-0.068)",
         "Denver Nuggets 77: LaPhonso Ellis SF/PF 78 (0.531), Bobby Jackson PG/SG 77 (0.176), Johnny Newman SF/SG 77 (0.055), Cory Alexander PG/SG 76 (-0.066), Danny Fortson PF/C 76 (-0.173)"
       ],
-      "warnings": []
+      "warnings": [],
+      "euroleague": {
+        "map": "el1998",
+        "clubs": 24
+      }
     },
     {
       "id": "nba-stats-1997",
-      "version": "nba-stats-1997-0e45b171",
+      "version": "nba-stats-1997-edfde4cc",
       "edition": "1996/97 NBA regular season",
       "rows": 375,
       "map": "nba1997",
@@ -1590,11 +1801,15 @@
         "San Antonio Spurs 79: David Robinson C 86 (1.800), Avery Johnson PG/SG 78 (0.543), Dominique Wilkins SF/SG 78 (0.667), Sean Elliott SF/PF 78 (0.572), Vernon Maxwell SG/PG 76 (0.117)",
         "Vancouver Grizzlies 78: Shareef Abdur-Rahim PF/SF 82 (0.879), Bryant Reeves C 79 (0.520), Greg Anthony PG/SG 79 (0.557), Anthony Peeler SG/PG 76 (0.279), Blue Edwards SF/SG 74 (-0.267)"
       ],
-      "warnings": []
+      "warnings": [],
+      "euroleague": {
+        "map": "el1997",
+        "clubs": 24
+      }
     },
     {
       "id": "nba-stats-1996",
-      "version": "nba-stats-1996-6c7dfa5c",
+      "version": "nba-stats-1996-7c6f3048",
       "edition": "1995/96 NBA regular season",
       "rows": 375,
       "map": "nba1996",
@@ -1766,11 +1981,15 @@
         "Philadelphia 76ers 79: Clarence Weatherspoon SF/PF 83 (1.089), Jerry Stackhouse SG/SF 80 (0.755), Vernon Maxwell PG/SG 78 (0.529), Sharone Wright C/PF 77 (0.076), Trevor Ruffin PG/SG 75 (-0.028)",
         "Vancouver Grizzlies 78: Greg Anthony PG/SG 81 (0.800), Bryant Reeves C 79 (0.420), Eric Murdock PG/SG 79 (0.517), Blue Edwards SF/SG 78 (0.246), Ashraf Amaya PF/SF 74 (-0.482)"
       ],
-      "warnings": []
+      "warnings": [],
+      "euroleague": {
+        "map": "el1996",
+        "clubs": 16
+      }
     },
     {
       "id": "nba-stats-1995",
-      "version": "nba-stats-1995-09635603",
+      "version": "nba-stats-1995-2ab48a65",
       "edition": "1994/95 NBA regular season",
       "rows": 351,
       "map": "nba1995",
@@ -1906,11 +2125,15 @@
         "Los Angeles Clippers 79: Loy Vaught PF/SF 84 (0.929), Pooh Richardson PG/SG 80 (0.453), Lamond Murray SF/PF 78 (0.187), Malik Sealy SG/SF 78 (0.083), Tony Massenburg C/PF 76 (-0.184)",
         "Minnesota Timberwolves 79: Christian Laettner C/PF 85 (1.109), Isaiah Rider SG/PG 82 (0.801), Doug West SG/SF 78 (0.148), Sean Rooks C 77 (-0.012), Winston Garland PG/SG 75 (-0.425)"
       ],
-      "warnings": []
+      "warnings": [],
+      "euroleague": {
+        "map": "el1995",
+        "clubs": 16
+      }
     },
     {
       "id": "nba-stats-1994",
-      "version": "nba-stats-1994-9e184bba",
+      "version": "nba-stats-1994-78cb36db",
       "edition": "1993/94 NBA regular season",
       "rows": 351,
       "map": "nba1994",
@@ -2058,11 +2281,15 @@
         "Washington Bullets 80: Tom Gugliotta PF/SF 85 (1.152), Don MacLean SF/PF 79 (0.493), Michael Adams PG/SG 79 (0.490), Rex Chapman SG/PG 79 (0.453), Pervis Ellison C/PF 77 (-0.124)",
         "Dallas Mavericks 79: Jamal Mashburn SF/PF 82 (0.741), Jim Jackson SG/SF 82 (0.801), Sean Rooks C 78 (0.048), Doug Smith PF/SF 77 (-0.123), Fat Lever PG/SG 77 (-0.088)"
       ],
-      "warnings": []
+      "warnings": [],
+      "euroleague": {
+        "map": "el1994",
+        "clubs": 16
+      }
     },
     {
       "id": "nba-stats-1993",
-      "version": "nba-stats-1993-23fc9cbe",
+      "version": "nba-stats-1993-fc5b5a6e",
       "edition": "1992/93 NBA regular season",
       "rows": 349,
       "map": "nba1993",
@@ -2201,11 +2428,15 @@
         "Washington Bullets 80: Pervis Ellison C/PF 83 (1.223), Harvey Grant SF/PF 82 (0.966), Michael Adams PG/SG 82 (1.049), Tom Gugliotta PF/SF 80 (0.882), Rex Chapman SG/PG 75 (0.035)",
         "Dallas Mavericks 76: Derek Harper SG/PG 79 (0.788), Jim Jackson SF/SG 76 (0.076), Sean Rooks C 76 (0.206), Terry Davis PF/C 75 (0.004), Doug Smith PF/SF 73 (-0.219)"
       ],
-      "warnings": []
+      "warnings": [],
+      "euroleague": {
+        "map": "el1993",
+        "clubs": 15
+      }
     },
     {
       "id": "nba-eras-1992",
-      "version": "nba-eras-1992-c77363f5",
+      "version": "nba-eras-1992-e9aae17d",
       "edition": "NBA 2K27",
       "rows": 318,
       "map": "nba1992",
@@ -2291,7 +2522,11 @@
         "PHI Charles Shackleford (1399 min)",
         "SAS Vinnie Johnson (1350 min)"
       ],
-      "warnings": []
+      "warnings": [],
+      "euroleague": {
+        "map": "el1992",
+        "clubs": 16
+      }
     },
     {
       "id": "nba-stats-1991",
@@ -4533,6 +4768,109 @@
       "warnings": []
     },
     {
+      "id": "nba-aba-1976",
+      "version": "nba-aba-1976-8950cb38",
+      "edition": "1975/76 ABA regular season",
+      "rows": 89,
+      "map": "aba1976",
+      "clubs": 7,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "ABA (computed)",
+      "population": 89,
+      "rated": 89,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Gus Gerard (SSL 542 min, DNA 1185 min): DNA",
+        "Dave Robisch (SDS 374 min, INA 2415 min): INA",
+        "Bo Lamar (SDS 222 min, INA 908 min): INA",
+        "Travis Grant (KEN 261 min, INA 567 min): INA",
+        "Maurice Lucas (SSL 1065 min, KEN 1796 min): KEN",
+        "Ted McClain (KEN 1231 min, NYA 696 min): KEN",
+        "Johnny Neumann (VIR 777 min, KEN 812 min): KEN",
+        "Marv Roberts (KEN 1003 min, VIR 556 min): KEN",
+        "Kevin Joyce (SDS 266 min, KEN 650 min): KEN",
+        "Swen Nater (NYA 1016 min, VIR 774 min): NYA",
+        "Mark Olberding (SDS 434 min, SAA 1621 min): SAA",
+        "Tom Owens (KEN 326 min, INA 243 min, SAA 538 min): SAA",
+        "Stew Johnson (SDS 227 min, SAA 123 min): SAA",
+        "Ron Boone (UTS 636 min, SSL 2325 min): SSL",
+        "Caldwell Jones (SDS 407 min, KEN 457 min, SSL 1810 min): SSL",
+        "Randy Denton (UTS 591 min, SSL 949 min): SSL",
+        "Steve Green (UTS 534 min, SSL 534 min): SSL",
+        "Jan van Breda Kolff (VIR 1117 min, KEN 861 min): VIR",
+        "Jim Eakins (UTS 568 min, VIR 636 min, NYA 463 min): VIR",
+        "Billy Schaeffer (NYA 119 min, VIR 518 min): VIR",
+        "Joby Wright (SDS 105 min, VIR 200 min): VIR"
+      ],
+      "leagueAverages": {
+        "pace": 106.9,
+        "rating": 104.1,
+        "points": 112.5
+      },
+      "priors": {
+        "per": {
+          "replacement": 11.93,
+          "prior": 2222,
+          "reliability": 0.727,
+          "regulars": 60
+        },
+        "ppg": {
+          "replacement": 5.861,
+          "prior": 72.11,
+          "reliability": 0.748,
+          "regulars": 60
+        },
+        "apg": {
+          "replacement": 1.133,
+          "prior": 46.25,
+          "reliability": 0.822,
+          "regulars": 60
+        },
+        "dws": {
+          "replacement": 0.01306,
+          "prior": 84.21,
+          "reliability": 0.718,
+          "regulars": 60
+        }
+      },
+      "results": {
+        "sigma": 11.43,
+        "games": 83.85714285714286,
+        "reliability": 0.919,
+        "perPoint": 1.935,
+        "level": 84.55,
+        "pointsPerSrs": 0.4956
+      },
+      "clubsAgainstSRS": 0.99,
+      "clubsAgainstSRSBeforeMove": 0.88,
+      "strengthSd": {
+        "beforeMove": 2.56,
+        "afterMove": 2.37
+      },
+      "moves": [
+        "Denver Nuggets: SRS +5.45, target 87.25; plays 87.59 → 87.21 (-1, 3 best +1 more)",
+        "San Antonio Spurs: SRS +3.82, target 86.44; plays 86.84 → 86.47 (-1, 3 best +1 more)",
+        "New York Nets: SRS +2.56, target 85.81; plays 83.65 → 85.86 (+2, 2 best +1 more)",
+        "Kentucky Colonels: SRS +0.50, target 84.79; plays 84.94 → 84.74 (-1, 4 best +1 more)",
+        "Indiana Pacers: SRS +0.29, target 84.69; plays 84.03 → 84.62 (+0, 3 best +1 more)",
+        "Spirits of St. Louis: SRS -3.10, target 83.01; plays 84.31 → 83.10 (-2, 5 best +1 more)",
+        "Virginia Squires: SRS -8.62, target 80.27; plays 80.45 → 80.27 (-1, 4 best +1 more)"
+      ],
+      "fives": [
+        "Denver Nuggets 87: David Thompson SF/SG 93 (2.124), Dan Issel C/PF 91 (1.991), Ralph Simpson SG/SF 87 (1.650), Bobby Jones PF/SF 86 (1.643), Chuck Williams PG/SG 79 (0.590)",
+        "New York Nets 86: Julius Erving SF/SG 99 (3.516), Brian Taylor PG/SG 87 (1.193), Al Skinner SG/PG 81 (0.247), Kim Hughes C 81 (0.315), Rich Jones PF/SF 81 (0.497)",
+        "San Antonio Spurs 86: James Silas PG/SG 91 (2.008), George Gervin SF/SG 89 (1.898), Billy Paultz C/PF 87 (1.632), Larry Kenon PF/SF 86 (1.512), Mark Olberding PF/SF 78 (0.133)",
+        "Indiana Pacers 85: Billy Knight SF/SG 94 (2.040), Don Buse PG/SG 86 (1.297), Dave Robisch C/PF 82 (0.725), Darnell Hillman PF/C 81 (0.642), Bo Lamar SG/PG 80 (0.600)",
+        "Kentucky Colonels 85: Artis Gilmore C 96 (2.782), Maurice Lucas PF/C 85 (1.245), Bird Averitt SG/PG 82 (0.841), Louie Dampier PG/SG 81 (0.760), Wil Jones PF/SF 80 (0.714)",
+        "Spirits of St. Louis 83: Marvin Barnes PF/C 92 (2.127), Ron Boone SG/SF 86 (1.714), Caldwell Jones C/PF 82 (1.063), Freddie Lewis PG/SG 80 (0.731), M.L. Carr SF/SG 77 (0.499)",
+        "Virginia Squires 80: Mack Calvin PG/SG 82 (0.922), Mike Green C/PF 82 (0.909), Ticky Burden SG/PG 80 (0.603), Mike Jackson PF/SF 79 (0.136), Willie Wise SF/PF 78 (0.136)"
+      ],
+      "warnings": []
+    },
+    {
       "id": "nba-stats-1975",
       "version": "nba-stats-1975-6740d5b5",
       "edition": "1974/75 NBA regular season",
@@ -4656,6 +4994,101 @@
       "warnings": []
     },
     {
+      "id": "nba-aba-1975",
+      "version": "nba-aba-1975-681a8935",
+      "edition": "1974/75 ABA regular season",
+      "rows": 121,
+      "map": "aba1975",
+      "clubs": 10,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "ABA (computed)",
+      "population": 121,
+      "rated": 121,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Johnny Neumann (VIR 96 min, INA 835 min): INA",
+        "Stew Johnson (SDA 253 min, MMS 2559 min): MMS",
+        "Tom Owens (SSL 89 min, MMS 2558 min): MMS",
+        "Freddie Lewis (MMS 227 min, SSL 2563 min): SSL",
+        "John Roche (KEN 258 min, UTS 1129 min): UTS",
+        "Roger Brown (MMS 209 min, UTS 930 min, INA 133 min): UTS",
+        "Red Robbins (KEN 29 min, VIR 1748 min): VIR"
+      ],
+      "leagueAverages": {
+        "pace": 103.1,
+        "rating": 104.7,
+        "points": 108.8
+      },
+      "priors": {
+        "per": {
+          "replacement": 10.39,
+          "prior": 2373,
+          "reliability": 0.712,
+          "regulars": 83
+        },
+        "ppg": {
+          "replacement": 6.628,
+          "prior": 60.12,
+          "reliability": 0.781,
+          "regulars": 83
+        },
+        "apg": {
+          "replacement": 1.598,
+          "prior": 41.58,
+          "reliability": 0.838,
+          "regulars": 83
+        },
+        "dws": {
+          "replacement": 0.01438,
+          "prior": 31.9,
+          "reliability": 0.871,
+          "regulars": 83
+        }
+      },
+      "results": {
+        "sigma": 11.43,
+        "games": 84,
+        "reliability": 0.948,
+        "perPoint": 1.856,
+        "level": 83.63,
+        "pointsPerSrs": 0.5244
+      },
+      "clubsAgainstSRS": 0.99,
+      "clubsAgainstSRSBeforeMove": 0.9,
+      "strengthSd": {
+        "beforeMove": 2.3,
+        "afterMove": 2.97
+      },
+      "moves": [
+        "Denver Nuggets: SRS +6.63, target 87.11; plays 85.04 → 87.04 (+1, 5 best +1 more)",
+        "New York Nets: SRS +6.58, target 87.08; plays 86.89 → 87.09 (+0, 1 best +1 more)",
+        "Kentucky Colonels: SRS +6.24, target 86.91; plays 86.48 → 86.86 (+0, 2 best +1 more)",
+        "San Antonio Spurs: SRS +3.89, target 85.67; plays 85.16 → 85.77 (+0, 3 best +1 more)",
+        "Indiana Pacers: SRS +1.14, target 84.23; plays 83.01 → 84.19 (+1, 1 best +1 more)",
+        "Utah Stars: SRS -1.24, target 82.98; plays 82.57 → 82.95 (+0, 2 best +1 more)",
+        "Spirits of St. Louis: SRS -4.02, target 81.53; plays 83.39 → 81.56 (-2, 1 best +1 more)",
+        "San Diego Conquistadors: SRS -4.74, target 81.15; plays 82.48 → 81.07 (-2, 3 best +1 more)",
+        "Memphis Sounds: SRS -4.92, target 81.05; plays 81.34 → 81.14 (-1, 5 best +1 more)",
+        "Virginia Squires: SRS -9.46, target 78.67; plays 79.99 → 78.60 (-2, 3 best +1 more)"
+      ],
+      "fives": [
+        "Denver Nuggets 87: Mack Calvin PG/SG 89 (1.762), Ralph Simpson SG/SF 89 (1.673), Bobby Jones PF/SF 87 (1.401), Mike Green C/PF 87 (1.355), Dave Robisch C/PF 83 (0.775)",
+        "Kentucky Colonels 87: Artis Gilmore C 97 (3.073), Dan Issel PF/C 90 (1.876), Louie Dampier PG/SG 86 (1.588), Wil Jones SF/PF 82 (0.899), Bird Averitt SG/PG 80 (0.474)",
+        "New York Nets 87: Julius Erving SF/SG 98 (3.670), Billy Paultz C/PF 87 (1.662), Larry Kenon PF/SF 87 (1.762), Brian Taylor PG/SG 85 (1.332), John Williamson SG/PG 79 (0.398)",
+        "San Antonio Spurs 86: George Gervin SF/SG 93 (2.159), Swen Nater C 87 (1.566), James Silas PG/SG 86 (1.465), Rich Jones PF/SF 84 (1.168), Donnie Freeman SG/PG 79 (0.444)",
+        "Indiana Pacers 85: George McGinnis PF/SF 98 (3.268), Billy Knight SF/SG 85 (1.014), Darnell Hillman C/PF 81 (0.679), Kevin Joyce SG/PG 80 (0.242), Bill Keller PG/SG 79 (0.182)",
+        "Utah Stars 83: Ron Boone SG/SF 92 (1.972), Moses Malone C/PF 89 (1.858), Jim Eakins PF/C 80 (0.751), John Roche SG/PG 78 (0.151), Al Smith PG/SG 77 (-0.009)",
+        "Spirits of St. Louis 82: Marvin Barnes PF/C 91 (2.245), Freddie Lewis SG/PG 83 (1.301), Maurice Lucas C/PF 79 (0.770), Gus Gerard SF/SG 78 (0.655), Joe Caldwell SF/SG 78 (0.582)",
+        "Memphis Sounds 81: Stew Johnson PF/C 84 (0.985), Tom Owens C/PF 84 (0.985), George Carter SF/SG 82 (0.900), Chuck Williams PG/SG 80 (0.709), Collis Jones SF/PF 76 (-0.006)",
+        "San Diego Conquistadors 81: Caldwell Jones C/PF 86 (1.706), Bo Lamar PG/SG 83 (1.023), Travis Grant SF/PF 83 (1.050), Warren Jabali SG/PG 78 (0.568), Lee Davis PF/C 76 (0.146)",
+        "Virginia Squires 79: Willie Wise SF/PF 83 (1.038), Dave Twardzik PG/SG 79 (0.638), David Vaughn C 79 (0.535), Red Robbins C/PF 77 (0.264), George Irvine SF/SG 75 (0.056)"
+      ],
+      "warnings": []
+    },
+    {
       "id": "nba-stats-1974",
       "version": "nba-stats-1974-dae1b7af",
       "edition": "1973/74 NBA regular season",
@@ -4765,6 +5198,116 @@
         "Portland Trail Blazers 82: Sidney Wicks PF/C 87 (1.732), Geoff Petrie PG/SG 85 (1.488), John Johnson SF/PF 80 (0.767), Rick Roberson C/PF 79 (0.484), Larry Steele SG/SF 77 (0.037)",
         "Cleveland Cavaliers 81: Austin Carr SG/PG 86 (1.401), Lenny Wilkens PG/SG 86 (1.359), Bingo Smith SF/SG 79 (0.393), Dwight Davis PF/SF 79 (0.351), Steve Patterson C 77 (-0.177)",
         "Philadelphia 76ers 81: Fred Carter SG/PG 85 (1.317), Steve Mix PF/SF 83 (0.990), Tom Van Arsdale SF/SG 80 (0.663), Leroy Ellis C/PF 78 (0.376), Larry Jones PG/SG 77 (0.051)"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "nba-aba-1974",
+      "version": "nba-aba-1974-36729a11",
+      "edition": "1973/74 ABA regular season",
+      "rows": 122,
+      "map": "aba1974",
+      "clubs": 10,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "ABA (computed)",
+      "population": 122,
+      "rated": 122,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Marv Roberts (DNR 645 min, CAR 954 min): CAR",
+        "Ollie Taylor (NYA 76 min, CAR 443 min): CAR",
+        "Steve Jones (CAR 935 min, DNR 1157 min): DNR",
+        "Bob Netolicky (SAA 488 min, INA 1157 min): INA",
+        "Mike Gale (KEN 1591 min, NYA 904 min): KEN",
+        "Wendell Ladner (KEN 928 min, NYA 637 min): KEN",
+        "Jimmy O'Brien (KEN 761 min, SDA 559 min): KEN",
+        "Johnny Neumann (MMT 1300 min, UTS 756 min): MMT",
+        "Glen Combs (UTS 617 min, MMT 1369 min): MMT",
+        "Mike Jackson (UTS 677 min, MMT 797 min): MMT",
+        "Johnny Baum (MMT 1106 min, INA 113 min): MMT",
+        "Ronnie Robinson (UTS 308 min, MMT 862 min): MMT",
+        "John Roche (NYA 1254 min, KEN 926 min): NYA",
+        "Swen Nater (VIR 374 min, SAA 2001 min): SAA",
+        "Joe Hamilton (SAA 1415 min, KEN 546 min): SAA",
+        "Bob Warren (UTS 313 min, SAA 486 min): SAA",
+        "Chuck Williams (SDA 1954 min, KEN 922 min): SDA",
+        "Red Robbins (SDA 1012 min, KEN 615 min): SDA",
+        "Rick Mount (KEN 276 min, UTS 477 min): UTS",
+        "George Gervin (VIR 1728 min, SAA 783 min): VIR",
+        "Larry Miller (SDA 68 min, VIR 1900 min): VIR",
+        "Roger Brown (SAA 26 min, VIR 964 min): VIR"
+      ],
+      "leagueAverages": {
+        "pace": 102.6,
+        "rating": 103,
+        "points": 106.4
+      },
+      "priors": {
+        "per": {
+          "replacement": 11.76,
+          "prior": 2720,
+          "reliability": 0.682,
+          "regulars": 85
+        },
+        "ppg": {
+          "replacement": 8.282,
+          "prior": 53.93,
+          "reliability": 0.8,
+          "regulars": 85
+        },
+        "apg": {
+          "replacement": 1.809,
+          "prior": 50.85,
+          "reliability": 0.809,
+          "regulars": 85
+        },
+        "dws": {
+          "replacement": 0.01686,
+          "prior": 330.1,
+          "reliability": 0.395,
+          "regulars": 85
+        }
+      },
+      "results": {
+        "sigma": 11.43,
+        "games": 84,
+        "reliability": 0.859,
+        "perPoint": 1.854,
+        "level": 81.98,
+        "pointsPerSrs": 0.5
+      },
+      "clubsAgainstSRS": 0.98,
+      "clubsAgainstSRSBeforeMove": 0.84,
+      "strengthSd": {
+        "beforeMove": 1.37,
+        "afterMove": 1.73
+      },
+      "moves": [
+        "New York Nets: SRS +4.80, target 84.39; plays 84.14 → 84.34 (+0, 1 best +1 more)",
+        "Kentucky Colonels: SRS +3.71, target 83.84; plays 84.20 → 83.79 (-1, 3 best +1 more)",
+        "Carolina Cougars: SRS +3.10, target 83.54; plays 81.94 → 83.54 (+1, 3 best +1 more)",
+        "San Antonio Spurs: SRS +0.74, target 82.36; plays 81.04 → 82.44 (+1, 2 best +1 more)",
+        "Indiana Pacers: SRS +0.68, target 82.33; plays 82.81 → 82.28 (-1, 4 best +1 more)",
+        "Utah Stars: SRS +0.28, target 82.13; plays 82.25 → 82.04 (-1, 4 best +1 more)",
+        "Denver Rockets: SRS -0.49, target 81.74; plays 81.41 → 81.82 (+0, 2 best +1 more)",
+        "San Diego Conquistadors: SRS -2.28, target 80.84; plays 80.92 → 80.92 (+0)",
+        "Virginia Squires: SRS -4.38, target 79.79; plays 81.07 → 79.86 (-2, 4 best +1 more)",
+        "Memphis Tams: SRS -6.17, target 78.90; plays 80.08 → 78.90 (-2, 4 best +1 more)"
+      ],
+      "fives": [
+        "Carolina Cougars 84: Billy Cunningham SF/PF 87 (1.664), Mack Calvin PG/SG 86 (1.413), Ted McClain SG/PG 83 (0.924), Joe Caldwell SF/SG 82 (0.891), Jim Chones C/PF 80 (0.578)",
+        "Kentucky Colonels 84: Artis Gilmore C 91 (2.404), Dan Issel PF/C 91 (2.386), Louie Dampier PG/SG 84 (1.458), Mike Gale SG/PG 78 (0.356), Walt Simon SF/SG 76 (0.046)",
+        "New York Nets 84: Julius Erving SF/SG 98 (3.124), Billy Paultz C/PF 84 (1.373), Larry Kenon PF/SF 82 (1.058), Brian Taylor PG/SG 79 (0.482), John Roche SG/PG 79 (0.404)",
+        "Indiana Pacers 83: George McGinnis PF/SF 93 (2.591), Mel Daniels C 84 (1.308), Donnie Freeman SG/PG 79 (0.485), Roger Brown SF/SG 79 (0.475), Bill Keller PG/SG 78 (0.276)",
+        "Denver Rockets 82: Ralph Simpson SF/SG 85 (1.302), Warren Jabali SG/PG 85 (1.350), Dave Robisch C/PF 81 (0.969), Al Smith PG/SG 79 (0.520), Byron Beck C/PF 79 (0.415)",
+        "San Antonio Spurs 82: Rich Jones PF/SF 86 (1.237), Swen Nater C 86 (1.226), James Silas PG/SG 81 (0.844), Joe Hamilton PG/SG 80 (0.273), Coby Dietrick PF/C 79 (0.052)",
+        "Utah Stars 82: Willie Wise SF/PF 87 (1.874), Jimmy Jones PG/SG 84 (1.406), Ron Boone SG/SF 84 (1.378), Zelmo Beaty PF/C 80 (0.743), Rick Mount SG/PG 76 (0.016)",
+        "San Diego Conquistadors 81: Stew Johnson PF/C 84 (1.299), Bo Lamar SG/PG 81 (1.004), Caldwell Jones C/PF 81 (0.988), Chuck Williams PG/SG 80 (0.756), Travis Grant SF/PF 79 (0.552)",
+        "Virginia Squires 80: George Gervin SF/SG 84 (1.687), Jim Eakins C/PF 81 (1.153), George Carter SF/SG 79 (0.819), Cincy Powell PF/SF 78 (0.475), Fatty Taylor PG/SG 77 (0.297)",
+        "Memphis Tams 79: George Thompson SG/PG 83 (1.440), Randy Denton C 79 (0.704), Johnny Neumann SF/SG 78 (0.532), Wil Jones PF/SF 78 (0.418), Charles Edge SF/PF 76 (0.189)"
       ],
       "warnings": []
     },
@@ -4898,6 +5441,104 @@
       "warnings": []
     },
     {
+      "id": "nba-aba-1973",
+      "version": "nba-aba-1973-642209b2",
+      "edition": "1972/73 ABA regular season",
+      "rows": 125,
+      "map": "aba1973",
+      "clubs": 10,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "ABA (computed)",
+      "population": 125,
+      "rated": 125,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Steve Jones (DLC 459 min, CAR 1670 min): CAR",
+        "Larry Jones (UTS 447 min, DLC 1254 min): DLC",
+        "Ron Franz (MMT 403 min, DLC 511 min): DLC",
+        "Art Becker (NYA 46 min, DLC 50 min): DLC",
+        "Wendell Ladner (MMT 273 min, KEN 659 min): KEN",
+        "Bill Chamberlain (MMT 99 min, KEN 566 min): KEN",
+        "Charlie Williams (MMT 219 min, UTS 151 min): MMT",
+        "Craig Raymond (SDA 135 min, INA 33 min): SDA",
+        "Bob Warren (CAR 353 min, DLC 172 min, UTS 1046 min): UTS",
+        "Ira Harge (UTS 100 min, CAR 77 min): UTS"
+      ],
+      "leagueAverages": {
+        "pace": 109.3,
+        "rating": 101.8,
+        "points": 111.6
+      },
+      "priors": {
+        "per": {
+          "replacement": 8.513,
+          "prior": 3272,
+          "reliability": 0.655,
+          "regulars": 81
+        },
+        "ppg": {
+          "replacement": 5.432,
+          "prior": 97.39,
+          "reliability": 0.69,
+          "regulars": 81
+        },
+        "apg": {
+          "replacement": 1.132,
+          "prior": 61.7,
+          "reliability": 0.778,
+          "regulars": 81
+        },
+        "dws": {
+          "replacement": 0.01067,
+          "prior": 234.6,
+          "reliability": 0.48,
+          "regulars": 81
+        }
+      },
+      "results": {
+        "sigma": 11.43,
+        "games": 84,
+        "reliability": 0.916,
+        "perPoint": 1.927,
+        "level": 80.56,
+        "pointsPerSrs": 0.4966
+      },
+      "clubsAgainstSRS": 0.99,
+      "clubsAgainstSRSBeforeMove": 0.84,
+      "strengthSd": {
+        "beforeMove": 2,
+        "afterMove": 2.25
+      },
+      "moves": [
+        "Kentucky Colonels: SRS +5.63, target 83.35; plays 84.93 → 83.31 (-2, 2 best +1 more)",
+        "Utah Stars: SRS +5.04, target 83.06; plays 81.23 → 83.06 (+1, 4 best +1 more)",
+        "Carolina Cougars: SRS +4.26, target 82.67; plays 80.63 → 82.63 (+1, 6 best +1 more)",
+        "Denver Rockets: SRS +2.80, target 81.95; plays 81.82 → 82.02 (+0, 1 best +1 more)",
+        "Indiana Pacers: SRS +1.97, target 81.53; plays 81.45 → 81.45 (+0)",
+        "Virginia Squires: SRS -0.38, target 80.37; plays 80.13 → 80.34 (+0, 1 best +1 more)",
+        "San Diego Conquistadors: SRS -3.71, target 78.71; plays 79.58 → 78.75 (-1, 1 best +1 more)",
+        "Dallas Chaparrals: SRS -3.79, target 78.67; plays 79.00 → 78.61 (-1, 3 best +1 more)",
+        "New York Nets: SRS -5.80, target 77.68; plays 77.96 → 77.76 (-1, 5 best +1 more)",
+        "Memphis Tams: SRS -5.96, target 77.60; plays 78.82 → 77.61 (-2, 4 best +1 more)"
+      ],
+      "fives": [
+        "Kentucky Colonels 84: Artis Gilmore C 92 (2.690), Dan Issel PF/C 92 (2.636), Louie Dampier PG/SG 80 (1.329), Rick Mount SG/PG 77 (0.380), Walt Simon SF/SG 77 (0.490)",
+        "Carolina Cougars 83: Billy Cunningham PF/SF 89 (2.306), Mack Calvin PG/SG 83 (1.183), Joe Caldwell SF/SG 82 (0.960), Gene Littles PG/SG 80 (0.102), Tom Owens C/PF 80 (0.062)",
+        "Utah Stars 83: Willie Wise SF/PF 87 (1.603), Jimmy Jones PG/SG 83 (1.099), Zelmo Beaty PF/C 83 (1.229), Ron Boone SG/SF 82 (0.854), Cincy Powell SF/PF 80 (0.275)",
+        "Denver Rockets 82: Ralph Simpson SG/SF 86 (1.707), Warren Jabali PG/SG 85 (1.645), Dave Robisch C/PF 81 (1.090), Al Smith PG/SG 79 (0.275), Byron Beck C/PF 79 (0.551)",
+        "Indiana Pacers 82: George McGinnis PF/SF 86 (2.064), Mel Daniels C 85 (1.673), Bill Keller PG/SG 79 (0.484), Donnie Freeman SG/PG 79 (0.668), Roger Brown SF/SG 79 (0.604)",
+        "Virginia Squires 80: Julius Erving SF/SG 94 (2.658), Jim Eakins C/PF 79 (0.692), Fatty Taylor PG/SG 78 (0.087), George Irvine SF/SG 76 (-0.093), Neil Johnson PF/C 74 (-0.366)",
+        "Dallas Chaparrals 79: Rich Jones SF/PF 81 (1.155), Bob Netolicky C/PF 80 (0.832), James Silas SG/PG 78 (0.212), Goo Kennedy PF/SF 77 (0.057), Joe Hamilton PG/SG 77 (0.099)",
+        "San Diego Conquistadors 79: Stew Johnson PF/C 81 (1.070), Chuck Williams PG/SG 80 (1.056), Gene Moore C/PF 78 (0.277), Larry Miller SG/SF 78 (0.551), Ollie Taylor SG/SF 77 (0.199)",
+        "Memphis Tams 78: George Thompson PG/SG 81 (1.295), Johnny Neumann SG/SF 78 (0.779), Randy Denton C 78 (0.531), Wil Jones PF/SF 77 (0.117), George Lehmann PG/SG 74 (-0.077)",
+        "New York Nets 78: Billy Paultz C/PF 80 (0.877), Bill Melchionni PG/SG 79 (0.694), George Carter SF/SG 79 (0.514), John Roche SG/PG 78 (0.109), Jim Chones PF/C 73 (-0.312)"
+      ],
+      "warnings": []
+    },
+    {
       "id": "nba-stats-1972",
       "version": "nba-stats-1972-286bf417",
       "edition": "1971/72 NBA regular season",
@@ -5024,6 +5665,117 @@
       "warnings": []
     },
     {
+      "id": "nba-aba-1972",
+      "version": "nba-aba-1972-537d98b0",
+      "edition": "1971/72 ABA regular season",
+      "rows": 139,
+      "map": "aba1972",
+      "clubs": 11,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "ABA (computed)",
+      "population": 139,
+      "rated": 139,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Warren Davis (CAR 1348 min, MMP 983 min): CAR",
+        "George Lehmann (CAR 1399 min, MMP 522 min): CAR",
+        "Stew Johnson (PTC 409 min, CAR 1125 min): CAR",
+        "George Stone (UTS 142 min, CAR 239 min): CAR",
+        "Frank Card (CAR 141 min, DNR 1443 min): DNR",
+        "Ira Harge (FLO 1809 min, UTS 455 min): FLO",
+        "Manny Leaks (NYA 142 min, UTS 575 min, FLO 726 min): FLO",
+        "Jimmy O'Brien (PTC 354 min, KEN 1424 min): KEN",
+        "Wendell Ladner (MMP 1263 min, CAR 1183 min): MMP",
+        "Randy Denton (CAR 710 min, MMP 1329 min): MMP",
+        "Bob Warren (MMP 1300 min, CAR 501 min): MMP",
+        "Larry Cannon (MMP 693 min, INA 478 min): MMP",
+        "Tom Owens (MMP 617 min, CAR 501 min): MMP",
+        "Don Sidle (INA 394 min, MMP 566 min): MMP",
+        "Elnardo Webster (NYA 14 min, MMP 223 min): MMP",
+        "Gene Moore (DLC 263 min, NYA 1149 min): NYA",
+        "George Carter (PTC 1885 min, CAR 738 min): PTC",
+        "Goose Ligon (KEN 400 min, PTC 1941 min): PTC",
+        "Bob Verga (CAR 127 min, PTC 1902 min): PTC",
+        "John Beasley (DLC 268 min, UTS 617 min): UTS",
+        "Rick Fisher (UTS 59 min, FLO 7 min): UTS"
+      ],
+      "leagueAverages": {
+        "pace": 111.9,
+        "rating": 100.6,
+        "points": 113.5
+      },
+      "priors": {
+        "per": {
+          "replacement": 10.67,
+          "prior": 4552,
+          "reliability": 0.576,
+          "regulars": 82
+        },
+        "ppg": {
+          "replacement": 5.119,
+          "prior": 84.78,
+          "reliability": 0.716,
+          "regulars": 82
+        },
+        "apg": {
+          "replacement": 0.9173,
+          "prior": 27.17,
+          "reliability": 0.887,
+          "regulars": 82
+        },
+        "dws": {
+          "replacement": 0.01098,
+          "prior": 248.9,
+          "reliability": 0.461,
+          "regulars": 82
+        }
+      },
+      "results": {
+        "sigma": 11.43,
+        "games": 84,
+        "reliability": 0.903,
+        "perPoint": 1.941,
+        "level": 80.66,
+        "pointsPerSrs": 0.4895
+      },
+      "clubsAgainstSRS": 1,
+      "clubsAgainstSRSBeforeMove": 0.79,
+      "strengthSd": {
+        "beforeMove": 1.6,
+        "afterMove": 2.25
+      },
+      "moves": [
+        "Kentucky Colonels: SRS +7.99, target 84.57; plays 83.89 → 84.48 (+0, 3 best +1 more)",
+        "Utah Stars: SRS +5.16, target 83.18; plays 81.49 → 83.29 (+1, 4 best +1 more)",
+        "Indiana Pacers: SRS +2.72, target 81.99; plays 80.85 → 82.05 (+1, 1 best +1 more)",
+        "Virginia Squires: SRS +0.56, target 80.93; plays 82.89 → 80.89 (-2)",
+        "Dallas Chaparrals: SRS +0.26, target 80.78; plays 79.65 → 80.86 (+1, 1 best +1 more)",
+        "New York Nets: SRS +0.21, target 80.76; plays 80.62 → 80.82 (+0, 1 best +1 more)",
+        "Denver Rockets: SRS -0.93, target 80.20; plays 79.82 → 80.21 (+0, 2 best +1 more)",
+        "The Floridians: SRS -1.67, target 79.84; plays 78.74 → 79.74 (+0, 6 best +1 more)",
+        "Carolina Cougars: SRS -3.03, target 79.17; plays 80.25 → 79.25 (-1)",
+        "Memphis Pros: SRS -4.73, target 78.34; plays 79.38 → 78.38 (-1)",
+        "Pittsburgh Condors: SRS -6.54, target 77.46; plays 79.65 → 77.45 (-3, 6 best +1 more)"
+      ],
+      "fives": [
+        "Kentucky Colonels 85: Dan Issel PF/C 94 (2.575), Artis Gilmore C 92 (2.449), Louie Dampier PG/SG 82 (1.156), Cincy Powell SF/PF 80 (0.819), Darel Carrier SG/PG 76 (0.041)",
+        "Utah Stars 83: Zelmo Beaty C/PF 87 (2.033), Willie Wise SF/PF 86 (1.717), Glen Combs SG/PG 82 (0.960), Jimmy Jones PG/SG 82 (1.020), Red Robbins PF/C 80 (0.495)",
+        "Indiana Pacers 82: Mel Daniels C 86 (1.718), Roger Brown SF/SG 83 (1.380), Freddie Lewis PG/SG 81 (1.056), Bob Netolicky PF/C 80 (0.686), George McGinnis SF/PF 80 (0.655)",
+        "Dallas Chaparrals 81: Donnie Freeman SG/PG 87 (1.826), Steve Jones SG/SF 82 (1.152), Rich Jones SF/PF 80 (0.621), Joe Hamilton PG/SG 79 (0.295), Len Chappell PF/C 76 (-0.246)",
+        "New York Nets 81: Rick Barry SF/PF 88 (2.312), Bill Melchionni PG/SG 83 (1.563), Billy Paultz C/PF 79 (0.522), John Roche SG/PG 77 (0.065), Trooper Washington PF/C 77 (0.101)",
+        "Virginia Squires 81: Charlie Scott SG/PG 89 (2.454), Julius Erving SF/SG 89 (2.408), Jim Eakins C/PF 77 (0.426), Neil Johnson PF/C 75 (0.079), Fatty Taylor PG/SG 74 (-0.085)",
+        "Denver Rockets 80: Ralph Simpson SG/SF 85 (1.641), Dave Robisch C/PF 81 (0.849), Byron Beck C/PF 79 (0.449), Art Becker PF/SF 78 (0.358), Larry Brown PG/SG 78 (0.229)",
+        "The Floridians 80: Mack Calvin PG/SG 85 (1.658), Warren Jabali SG/PG 82 (1.173), Al Tucker PF/SF 77 (-0.070), Ira Harge C 77 (0.042), Ron Franz SF/PF 77 (-0.018)",
+        "Carolina Cougars 79: Jim McDaniels C/PF 83 (1.614), George Lehmann SG/PG 79 (0.762), Joe Caldwell SF/SG 79 (0.770), Larry Miller SG/SF 78 (0.651), Warren Davis PF/SF 77 (0.188)",
+        "Memphis Pros 78: Wendell Ladner SF/PF 79 (0.797), Wil Jones SF/PF 79 (0.953), Gerald Govan PF/C 78 (0.605), Johnny Neumann SG/SF 78 (0.564), Larry Cannon SG/PG 78 (0.499)",
+        "Pittsburgh Condors 77: John Brisker SF/SG 82 (1.631), George Thompson SG/PG 80 (1.360), Bob Verga PG/SG 77 (0.487), Mike Lewis C/PF 76 (0.335), Dave Lattin PF/C 72 (-0.168)"
+      ],
+      "warnings": []
+    },
+    {
       "id": "nba-stats-1971",
       "version": "nba-stats-1971-ea5cf2a1",
       "edition": "1970/71 NBA regular season",
@@ -5140,6 +5892,126 @@
       "warnings": []
     },
     {
+      "id": "nba-aba-1971",
+      "version": "nba-aba-1971-3cbe3f25",
+      "edition": "1970/71 ABA regular season",
+      "rows": 132,
+      "map": "aba1971",
+      "clubs": 11,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "ABA (computed)",
+      "population": 132,
+      "rated": 132,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Frank Card (VIR 70 min, CAR 1795 min): CAR",
+        "Rich Johnson (FLO 117 min, CAR 395 min, PTC 30 min): CAR",
+        "Don Sidle (DNR 1623 min, INA 528 min): DNR",
+        "Lonnie Wright (DNR 769 min, FLO 629 min): DNR",
+        "Larry Brown (VIR 530 min, DNR 813 min): DNR",
+        "John Barnhill (INA 619 min, DNR 684 min): DNR",
+        "Wayne Chapman (DNR 1049 min, INA 192 min): DNR",
+        "Tom Workman (UTS 190 min, DNR 489 min): DNR",
+        "Dan Hester (DNR 462 min, KEN 93 min): DNR",
+        "Ira Harge (CAR 892 min, FLO 2042 min): FLO",
+        "Greg Wittman (FLO 40 min, TEX 30 min): FLO",
+        "Art Becker (INA 840 min, DNR 803 min): INA",
+        "Les Hunter (NYA 110 min, KEN 1415 min): KEN",
+        "Sam Smith (KEN 259 min, UTS 43 min): KEN",
+        "Charlie Williams (PTC 973 min, MMP 1269 min): MMP",
+        "Manny Leaks (TEX 1187 min, NYA 1427 min): NYA",
+        "Levern Tart (NYA 985 min, TEX 821 min): NYA",
+        "Bill Bunting (NYA 687 min, VIR 436 min): NYA",
+        "Ed Johnson (NYA 592 min, TEX 159 min): NYA",
+        "Skeeter Swift (MMP 507 min, PTC 1627 min): PTC",
+        "Arvesta Kelly (PTC 135 min, CAR 45 min): PTC",
+        "Glen Combs (TEX 1605 min, UTS 1599 min): TEX",
+        "Ron Boone (TEX 1313 min, UTS 1163 min): TEX",
+        "Donnie Freeman (UTS 801 min, TEX 1613 min): TEX",
+        "Wayne Hightower (UTS 1135 min, TEX 1220 min): TEX",
+        "Bobby Croft (TEX 517 min, KEN 222 min): TEX",
+        "Tom Hagan (TEX 656 min, KEN 34 min): TEX",
+        "Charlie Beasley (TEX 486 min, FLO 23 min): TEX",
+        "Gary Bradds (CAR 114 min, TEX 207 min): TEX",
+        "Jeff Congdon (UTS 983 min, NYA 579 min): UTS"
+      ],
+      "leagueAverages": {
+        "pace": 111.1,
+        "rating": 105,
+        "points": 117.5
+      },
+      "priors": {
+        "per": {
+          "replacement": 10.01,
+          "prior": 4116,
+          "reliability": 0.605,
+          "regulars": 81
+        },
+        "ppg": {
+          "replacement": 4.817,
+          "prior": 112.2,
+          "reliability": 0.661,
+          "regulars": 81
+        },
+        "apg": {
+          "replacement": 0.8385,
+          "prior": 74.88,
+          "reliability": 0.745,
+          "regulars": 81
+        },
+        "dws": {
+          "replacement": 0.01021,
+          "prior": 541.9,
+          "reliability": 0.288,
+          "regulars": 81
+        }
+      },
+      "results": {
+        "sigma": 11.43,
+        "games": 84,
+        "reliability": 0.862,
+        "perPoint": 2.043,
+        "level": 80.18,
+        "pointsPerSrs": 0.4544
+      },
+      "clubsAgainstSRS": 0.99,
+      "clubsAgainstSRSBeforeMove": 0.31,
+      "strengthSd": {
+        "beforeMove": 1.14,
+        "afterMove": 1.64
+      },
+      "moves": [
+        "Utah Stars: SRS +6.60, target 83.18; plays 78.99 → 83.17 (+4, 1 best +1 more)",
+        "Indiana Pacers: SRS +5.63, target 82.73; plays 81.77 → 82.77 (+0, 5 best +1 more)",
+        "Virginia Squires: SRS +2.79, target 81.44; plays 80.27 → 81.48 (+1, 1 best +1 more)",
+        "Kentucky Colonels: SRS -0.17, target 80.10; plays 81.24 → 80.04 (-2, 4 best +1 more)",
+        "Memphis Pros: SRS -0.36, target 80.01; plays 80.53 → 79.95 (-1, 2 best +1 more)",
+        "New York Nets: SRS -0.86, target 79.79; plays 80.62 → 79.82 (-1, 1 best +1 more)",
+        "The Floridians: SRS -1.65, target 79.43; plays 80.39 → 79.39 (-1)",
+        "Texas Chaparrals: SRS -2.21, target 79.17; plays 81.10 → 79.10 (-2)",
+        "Pittsburgh Condors: SRS -2.74, target 78.93; plays 79.75 → 78.95 (-1, 1 best +1 more)",
+        "Denver Rockets: SRS -3.15, target 78.74; plays 78.80 → 78.80 (+0)",
+        "Carolina Cougars: SRS -3.88, target 78.41; plays 78.47 → 78.47 (+0)"
+      ],
+      "fives": [
+        "Indiana Pacers 83: Mel Daniels C 86 (1.597), Roger Brown SF/SG 85 (1.508), Bob Netolicky PF/C 82 (1.072), Freddie Lewis SG/PG 81 (0.848), Bill Keller PG/SG 80 (0.380)",
+        "Utah Stars 83: Zelmo Beaty C/PF 90 (1.721), Red Robbins PF/C 84 (0.891), Willie Wise SF/PF 84 (0.760), Merv Jackson PG/SG 80 (0.057), Mike Butler SG/PG 79 (-0.152)",
+        "Virginia Squires 81: Charlie Scott SG/PG 87 (1.686), George Carter SF/SG 81 (0.761), Doug Moe SF/SG 80 (0.389), Neil Johnson PF/C 80 (0.445), Ray Scott C/PF 79 (0.238)",
+        "Kentucky Colonels 80: Dan Issel C/PF 86 (1.960), Cincy Powell SF/PF 80 (1.004), Louie Dampier PG/SG 80 (0.975), Darel Carrier SG/PG 78 (0.522), Goose Ligon PF/C 77 (0.483)",
+        "Memphis Pros 80: Jimmy Jones PG/SG 84 (1.377), Steve Jones SG/SF 82 (1.244), Wendell Ladner SF/PF 79 (0.840), Gerald Govan C/PF 78 (0.386), Wil Jones PF/SF 76 (0.160)",
+        "New York Nets 80: Rick Barry SF/PF 85 (1.763), Bill Melchionni PG/SG 80 (0.992), Billy Paultz C/PF 78 (0.398), Levern Tart SG/SF 78 (0.489), Manny Leaks C/PF 78 (0.637)",
+        "Denver Rockets 79: Larry Cannon SG/PG 82 (1.202), Byron Beck PF/C 79 (0.400), Don Sidle PF/C 79 (0.508), Julian Hammond SF/PF 78 (0.284), Ralph Simpson SG/SF 76 (0.070)",
+        "Pittsburgh Condors 79: John Brisker SF/SG 85 (1.764), Mike Lewis C/PF 79 (0.861), George Thompson SG/PG 78 (0.501), Stew Johnson PF/C 78 (0.350), Skeeter Swift SG/PG 75 (0.010)",
+        "Texas Chaparrals 79: Donnie Freeman SG/PG 83 (1.635), Glen Combs SG/PG 80 (1.169), Ron Boone SG/SF 78 (0.800), Gene Moore C/PF 77 (0.375), John Beasley PF/C 77 (0.680)",
+        "The Floridians 79: Larry Jones SG/PG 84 (1.624), Mack Calvin PG/SG 84 (1.746), Ira Harge C 77 (0.313), Warren Davis PF/SF 76 (0.153), Ron Franz SF/PF 75 (-0.064)",
+        "Carolina Cougars 78: Joe Caldwell SF/SG 81 (1.080), Bob Verga SG/PG 80 (0.921), George Lehmann PG/SG 79 (0.475), George Peeples C/PF 76 (0.029), Randy Mahaffey PF/SF 76 (-0.052)"
+      ],
+      "warnings": []
+    },
+    {
       "id": "nba-stats-1970",
       "version": "nba-stats-1970-0bc67312",
       "edition": "1969/70 NBA regular season",
@@ -5247,6 +6119,117 @@
         "Detroit Pistons 82: Dave Bing PG/SG 87 (1.648), Jimmy Walker SG/PG 84 (1.056), Walt Bellamy C 81 (0.559), Otto Moore C/PF 79 (0.117), Terry Dischinger SF/SG 79 (0.051)",
         "San Francisco Warriors 82: Nate Thurmond C/PF 88 (1.987), Jeff Mullins SG/SF 85 (1.883), Jerry Lucas PF/C 81 (1.212), Ron Williams PG/SG 78 (0.667), Joe Ellis SF/PF 77 (0.591)",
         "Seattle SuperSonics 82: Lenny Wilkens PG/SG 87 (1.732), Bob Rule C/PF 86 (1.680), Bob Boozer PF/SF 81 (0.848), Dick Snyder SG/SF 79 (0.408), Tom Meschery SF/PF 79 (0.345)"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "nba-aba-1970",
+      "version": "nba-aba-1970-4a2aaf24",
+      "edition": "1969/70 ABA regular season",
+      "rows": 141,
+      "map": "aba1970",
+      "clubs": 11,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "ABA (computed)",
+      "population": 141,
+      "rated": 141,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Larry Miller (LAS 654 min, CAR 1383 min): CAR",
+        "George Sutor (CAR 135 min, MMF 12 min): CAR",
+        "John Smith (DLC 966 min, PTP 59 min, NYA 165 min): DLC",
+        "Steve Chubin (NYA 232 min, PTP 306 min, INA 381 min, KEN 139 min): INA",
+        "George Tinsley (WSA 27 min, KEN 1419 min): KEN",
+        "Ollie Darden (KEN 531 min, INA 288 min): KEN",
+        "John Fairchild (INA 26 min, KEN 52 min): KEN",
+        "Warren Davis (LAS 1502 min, PTP 1145 min): LAS",
+        "Craig Raymond (PTP 789 min, LAS 1567 min): LAS",
+        "Andy Anderson (MMF 617 min, LAS 1533 min): LAS",
+        "Billy McGill (LAS 492 min, PTP 157 min, DLC 181 min): LAS",
+        "George Lehmann (LAS 237 min, NYA 679 min, MMF 1078 min): MMF",
+        "Willie Murrell (MMF 1321 min, KEN 438 min): MMF",
+        "Simmie Hill (LAS 41 min, MMF 1458 min): MMF",
+        "Art Heyman (PTP 4 min, MMF 306 min): MMF",
+        "Ron Perry (CAR 221 min, NOB 301 min): NOB",
+        "Ron Taylor (NYA 873 min, WSA 37 min): NYA",
+        "Trooper Washington (PTP 1249 min, LAS 1104 min): PTP",
+        "Barry Orms (INA 143 min, PTP 1948 min): PTP",
+        "Maurice McHartley (MMF 319 min, PTP 380 min, DLC 293 min): PTP",
+        "Lonnie Lynn (DNR 140 min, PTP 639 min): PTP"
+      ],
+      "leagueAverages": {
+        "pace": 109.2,
+        "rating": 102.7,
+        "points": 113
+      },
+      "priors": {
+        "per": {
+          "replacement": 10.28,
+          "prior": 2279,
+          "reliability": 0.732,
+          "regulars": 77
+        },
+        "ppg": {
+          "replacement": 5.753,
+          "prior": 132.1,
+          "reliability": 0.618,
+          "regulars": 77
+        },
+        "apg": {
+          "replacement": 0.9541,
+          "prior": 102,
+          "reliability": 0.677,
+          "regulars": 77
+        },
+        "dws": {
+          "replacement": 0.01236,
+          "prior": 219.3,
+          "reliability": 0.494,
+          "regulars": 77
+        }
+      },
+      "results": {
+        "sigma": 11.43,
+        "games": 84,
+        "reliability": 0.777,
+        "perPoint": 1.948,
+        "level": 79.11,
+        "pointsPerSrs": 0.4523
+      },
+      "clubsAgainstSRS": 0.98,
+      "clubsAgainstSRSBeforeMove": 0.8,
+      "strengthSd": {
+        "beforeMove": 1.34,
+        "afterMove": 1.22
+      },
+      "moves": [
+        "Denver Rockets: SRS +4.32, target 81.07; plays 81.16 → 81.16 (+0)",
+        "Indiana Pacers: SRS +2.67, target 80.32; plays 80.59 → 80.39 (-1, 4 best +1 more)",
+        "Dallas Chaparrals: SRS +2.13, target 80.08; plays 79.17 → 80.17 (+0, 5 best +1 more)",
+        "New Orleans Buccaneers: SRS +1.16, target 79.64; plays 80.41 → 79.62 (-1, 1 best +1 more)",
+        "Kentucky Colonels: SRS +0.50, target 79.34; plays 80.06 → 79.27 (-1, 1 best +1 more)",
+        "Los Angeles Stars: SRS +0.28, target 79.24; plays 77.55 → 79.14 (+1, 3 best +1 more)",
+        "Washington Capitols: SRS -0.29, target 78.98; plays 78.45 → 79.07 (+0, 3 best +1 more)",
+        "Carolina Cougars: SRS -0.41, target 78.93; plays 78.52 → 78.93 (+0, 2 best +1 more)",
+        "New York Nets: SRS -1.02, target 78.65; plays 78.82 → 78.62 (-1, 4 best +1 more)",
+        "Pittsburgh Pipers: SRS -4.37, target 77.14; plays 77.11 → 77.11 (+0)",
+        "Miami Floridians: SRS -4.92, target 76.89; plays 78.40 → 76.99 (-2, 3 best +1 more)"
+      ],
+      "fives": [
+        "Denver Rockets 81: Spencer Haywood C/PF 91 (2.929), Larry Jones SG/PG 86 (2.175), Byron Beck C/PF 79 (0.655), Julian Hammond SF/PF 76 (0.304), Jeff Congdon PG/SG 75 (0.068)",
+        "Dallas Chaparrals 80: Cincy Powell SF/PF 81 (1.175), Glen Combs PG/SG 81 (1.103), John Beasley PF/C 81 (1.189), Manny Leaks C/PF 80 (0.796), Ron Boone SG/SF 78 (0.367)",
+        "Indiana Pacers 80: Roger Brown SF/SG 84 (1.860), Mel Daniels C 83 (1.671), Bob Netolicky PF/C 82 (1.426), Freddie Lewis PG/SG 79 (0.740), Art Becker PF/SF 74 (0.014)",
+        "New Orleans Buccaneers 80: Jimmy Jones PG/SG 84 (1.743), Red Robbins PF/C 81 (1.605), Steve Jones SG/SF 80 (1.266), Gerald Govan C/PF 78 (0.908), Ron Franz SF/PF 75 (0.197)",
+        "Carolina Cougars 79: Bob Verga SG/PG 85 (1.770), Doug Moe SF/SG 81 (1.196), Gene Littles PG/SG 77 (0.422), Rich Niemann C 76 (0.215), Randy Mahaffey PF/SF 75 (0.134)",
+        "Kentucky Colonels 79: Louie Dampier PG/SG 85 (1.999), Darel Carrier SG/PG 80 (1.361), Gene Moore C/PF 79 (1.174), Goose Ligon PF/C 78 (0.996), Sam Smith SF/PF 74 (0.042)",
+        "Los Angeles Stars 79: Mack Calvin PG/SG 81 (0.814), Warren Davis PF/SF 81 (0.847), Willie Wise PF/SF 81 (0.755), Wayne Hightower PF/C 77 (0.331), Andy Anderson SG/PG 76 (0.011)",
+        "New York Nets 79: Levern Tart SG/SF 82 (1.461), Les Hunter PF/C 79 (0.638), Walt Simon SF/SG 79 (0.636), Bill Melchionni PG/SG 78 (0.608), Ed Johnson C 75 (0.353)",
+        "Washington Capitols 79: Rick Barry SF/PF 85 (1.734), Warren Jabali SG/PG 80 (0.974), Larry Brown PG/SG 79 (0.569), Gary Bradds PF/SF 76 (0.327), Ira Harge C 75 (0.107)",
+        "Miami Floridians 77: Donnie Freeman PG/SG 84 (2.005), Don Sidle PF/C 79 (1.061), Skip Thoren C 77 (0.485), George Lehmann PG/SG 73 (-0.007), Art Heyman SG/SF 72 (-0.090)",
+        "Pittsburgh Pipers 77: John Brisker SF/SG 79 (0.971), Mike Lewis C/PF 79 (1.049), Stew Johnson PF/C 78 (0.502), Charlie Williams SG/PG 76 (0.346), Arvesta Kelly PG/SG 74 (-0.018)"
       ],
       "warnings": []
     },
@@ -5366,6 +6349,123 @@
       "warnings": []
     },
     {
+      "id": "nba-aba-1969",
+      "version": "nba-aba-1969-424ac4d0",
+      "edition": "1968/69 ABA regular season",
+      "rows": 138,
+      "map": "aba1969",
+      "clubs": 11,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "ABA (computed)",
+      "population": 138,
+      "rated": 138,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Spider Bennett (DLC 823 min, HSM 170 min): DLC",
+        "Larry Bunce (DNR 225 min, DLC 423 min, HSM 156 min): DLC",
+        "Elton McGriff (DLC 377 min, NOB 11 min, KEN 107 min): DLC",
+        "Nick Jones (DLC 60 min, MMF 21 min): DLC",
+        "Ken Wilburn (NYA 22 min, DNR 409 min, MNP 34 min): DNR",
+        "Willie Somerset (HSM 1793 min, NYA 1325 min): HSM",
+        "Stew Johnson (NYA 205 min, HSM 2279 min): HSM",
+        "Bob Verga (DNR 150 min, NYA 521 min, HSM 1133 min): HSM",
+        "Tony Jackson (NYA 20 min, MNP 10 min, HSM 1423 min): HSM",
+        "Leary Lentz (HSM 687 min, NYA 442 min): HSM",
+        "Tom Kondla (MNP 11 min, HSM 342 min): HSM",
+        "Ron Perry (MMF 708 min, NYA 812 min, INA 865 min): INA",
+        "Jay Miller (LAS 248 min, INA 494 min): INA",
+        "John Fairchild (DNR 135 min, INA 582 min): INA",
+        "Ollie Darden (NYA 726 min, KEN 1221 min): KEN",
+        "Jim Jarvis (MNP 134 min, LAS 777 min): LAS",
+        "Maurice McHartley (NYA 645 min, MMF 1503 min): MMF",
+        "Andy Anderson (OAK 24 min, MMF 718 min): MMF",
+        "Mike Lewis (INA 457 min, MNP 1160 min): MNP",
+        "Willie Porter (MNP 137 min, HSM 11 min): MNP",
+        "Randy Mahaffey (KEN 759 min, NYA 1594 min): NYA",
+        "Steve Chubin (LAS 490 min, MNP 54 min, INA 725 min, NYA 828 min): NYA",
+        "Manny Leaks (KEN 674 min, NYA 713 min, DLC 702 min): NYA",
+        "Tom Hoover (HSM 80 min, MNP 83 min, NYA 1256 min): NYA",
+        "Levern Tart (NYA 920 min, HSM 138 min, DNR 345 min): NYA",
+        "Dan Anderson (NYA 677 min, KEN 94 min, MNP 628 min): NYA",
+        "Hank Whitney (NYA 643 min, HSM 249 min): NYA"
+      ],
+      "leagueAverages": {
+        "pace": 109.4,
+        "rating": 104,
+        "points": 114.8
+      },
+      "priors": {
+        "per": {
+          "replacement": 10.65,
+          "prior": 2718,
+          "reliability": 0.676,
+          "regulars": 76
+        },
+        "ppg": {
+          "replacement": 8.048,
+          "prior": 80.11,
+          "reliability": 0.712,
+          "regulars": 76
+        },
+        "apg": {
+          "replacement": 1.546,
+          "prior": 49.22,
+          "reliability": 0.801,
+          "regulars": 76
+        },
+        "dws": {
+          "replacement": 0.0155,
+          "prior": 181.1,
+          "reliability": 0.522,
+          "regulars": 76
+        }
+      },
+      "results": {
+        "sigma": 11.43,
+        "games": 78,
+        "reliability": 0.893,
+        "perPoint": 2,
+        "level": 80.14,
+        "pointsPerSrs": 0.4725
+      },
+      "clubsAgainstSRS": 0.98,
+      "clubsAgainstSRSBeforeMove": 0.6,
+      "strengthSd": {
+        "beforeMove": 1.54,
+        "afterMove": 2.09
+      },
+      "moves": [
+        "Oakland Oaks: SRS +7.60, target 83.73; plays 81.04 → 83.66 (+2, 3 best +1 more)",
+        "Indiana Pacers: SRS +3.35, target 81.73; plays 81.76 → 81.76 (+0)",
+        "New Orleans Buccaneers: SRS +3.13, target 81.62; plays 81.11 → 81.52 (+0, 2 best +1 more)",
+        "Denver Rockets: SRS +1.41, target 80.81; plays 79.66 → 80.87 (+1, 1 best +1 more)",
+        "Miami Floridians: SRS +0.09, target 80.19; plays 80.21 → 80.21 (+0)",
+        "Minnesota Pipers: SRS -0.05, target 80.12; plays 82.62 → 80.20 (-3, 3 best +1 more)",
+        "Kentucky Colonels: SRS -0.06, target 80.12; plays 80.48 → 80.08 (-1, 3 best +1 more)",
+        "Dallas Chaparrals: SRS -0.31, target 80.00; plays 79.16 → 79.95 (+0, 4 best +1 more)",
+        "Los Angeles Stars: SRS -2.43, target 79.00; plays 77.98 → 78.98 (+0, 8 best +1 more)",
+        "Houston Mavericks: SRS -4.80, target 77.88; plays 79.66 → 77.88 (-2, 1 best +1 more)",
+        "New York Nets: SRS -7.89, target 76.42; plays 77.87 → 76.50 (-2, 3 best +1 more)"
+      ],
+      "fives": [
+        "Oakland Oaks 84: Rick Barry SF/PF 89 (2.158), Doug Moe SF/SG 85 (1.488), Warren Jabali SG/PG 83 (1.228), Gary Bradds PF/SF 81 (0.872), Jim Eakins C/PF 80 (0.509)",
+        "Indiana Pacers 82: Mel Daniels C 87 (2.313), Roger Brown SF/SG 83 (1.600), Bob Netolicky PF/C 81 (1.376), Freddie Lewis SG/PG 81 (1.303), Ron Perry PG/SG 77 (0.380)",
+        "Denver Rockets 81: Larry Jones PG/SG 89 (2.418), Byron Beck C/PF 80 (0.912), Wayne Hightower PF/C 80 (0.988), Lonnie Wright SG/PG 78 (0.398), Julian Hammond SF/PF 77 (0.259)",
+        "Minnesota Pipers 81: Connie Hawkins C/PF 94 (2.881), Trooper Washington C/PF 79 (1.272), Art Heyman SF/SG 78 (1.205), Charlie Williams PG/SG 76 (0.982), Chico Vaughn SG/PG 76 (0.653)",
+        "New Orleans Buccaneers 81: Jimmy Jones PG/SG 88 (2.354), Red Robbins C/PF 83 (1.510), Jackie Moreland PF/SF 79 (0.776), Steve Jones SG/SF 79 (0.813), Ron Franz SF/PF 78 (0.579)",
+        "Dallas Chaparrals 80: John Beasley PF/C 83 (1.472), Cincy Powell SF/PF 81 (1.118), Ron Boone SG/SF 80 (0.852), Cliff Hagan SF/SG 79 (0.582), Glen Combs PG/SG 77 (0.406)",
+        "Kentucky Colonels 80: Louie Dampier PG/SG 85 (2.080), Darel Carrier SG/PG 83 (1.598), Goose Ligon PF/C 80 (1.206), Gene Moore C/PF 78 (0.727), Sam Smith SF/PF 74 (0.006)",
+        "Miami Floridians 80: Donnie Freeman SG/PG 85 (1.912), Skip Thoren C 81 (1.284), Les Hunter PF/C 80 (1.235), Willie Murrell SF/PF 79 (0.716), Maurice McHartley PG/SG 76 (0.268)",
+        "Los Angeles Stars 79: Larry Miller SG/SF 80 (0.692), Merv Jackson PG/SG 80 (0.688), Warren Davis PF/SF 80 (0.685), George Lehmann PG/SG 79 (0.519), Ed Johnson C 76 (0.030)",
+        "Houston Mavericks 78: Willie Somerset PG/SG 82 (1.635), Art Becker SF/PF 77 (0.671), Bob Verga SG/PG 77 (0.840), Stew Johnson PF/C 77 (0.790), Keith Swagerty PF/SF 76 (0.450)",
+        "New York Nets 76: Walt Simon SF/SG 79 (1.171), Steve Chubin SG/PG 78 (0.678), Levern Tart SG/SF 77 (0.478), Dan Anderson C 74 (0.313), Manny Leaks C/PF 74 (0.148)"
+      ],
+      "warnings": []
+    },
+    {
       "id": "nba-stats-1968",
       "version": "nba-stats-1968-4d945748",
       "edition": "1967/68 NBA regular season",
@@ -5467,6 +6567,113 @@
         "Chicago Bulls 82: Bob Boozer PF/SF 87 (1.423), Jerry Sloan SG/SF 82 (0.570), Flynn Robinson PG/SG 81 (0.408), Jim Washington C/PF 80 (0.245), Keith Erickson SF/SG 79 (0.142)",
         "Seattle SuperSonics 81: Walt Hazzard PG/SG 85 (1.350), Bob Rule C/PF 82 (0.602), Rod Thorn SG/PG 79 (0.255), Tom Meschery SF/PF 79 (0.304), Al Tucker PF/SF 78 (-0.017)",
         "San Diego Rockets 80: Don Kojis SF/PF 83 (0.889), John Block C/PF 81 (0.466), Art Williams PG/SG 79 (-0.080), Dave Gambee PF/SF 79 (0.113), John Barnhill PG/SG 77 (-0.174)"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "nba-aba-1968",
+      "version": "nba-aba-1968-672ee4da",
+      "edition": "1967/68 ABA regular season",
+      "rows": 140,
+      "map": "aba1968",
+      "clubs": 11,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "ABA (computed)",
+      "population": 140,
+      "rated": 140,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Jeff Congdon (ANA 622 min, DNR 398 min): ANA",
+        "Herschell Turner (PTP 65 min, ANA 435 min): ANA",
+        "Willis Thomas (DNR 542 min, ANA 525 min): DNR",
+        "Wayne Molis (OAK 46 min, HSM 489 min): HSM",
+        "Jim Caldwell (NJA 261 min, KEN 1582 min): KEN",
+        "Stew Johnson (KEN 279 min, NJA 1196 min): NJA",
+        "Levern Tart (OAK 1768 min, NJA 1085 min): OAK",
+        "Barry Leibowitz (PTP 447 min, NJA 707 min, OAK 1014 min): OAK",
+        "Willie Porter (OAK 1123 min, PTP 171 min): OAK",
+        "Gene Wiley (OAK 64 min, DLC 21 min): OAK",
+        "Ira Harge (PTP 1652 min, OAK 1047 min): PTP",
+        "Art Heyman (NJA 439 min, PTP 2116 min): PTP",
+        "Dexter Westbrook (NJA 59 min, PTP 68 min): PTP"
+      ],
+      "leagueAverages": {
+        "pace": 107,
+        "rating": 101.3,
+        "points": 109
+      },
+      "priors": {
+        "per": {
+          "replacement": 7.377,
+          "prior": 2914,
+          "reliability": 0.676,
+          "regulars": 76,
+          "against": "1968/69"
+        },
+        "ppg": {
+          "replacement": 3.606,
+          "prior": 82.67,
+          "reliability": 0.712,
+          "regulars": 76,
+          "against": "1968/69"
+        },
+        "apg": {
+          "replacement": 0.4005,
+          "prior": 50.8,
+          "reliability": 0.801,
+          "regulars": 76,
+          "against": "1968/69"
+        },
+        "dws": {
+          "replacement": 0.008824,
+          "prior": 186.9,
+          "reliability": 0.522,
+          "regulars": 76,
+          "against": "1968/69"
+        }
+      },
+      "results": {
+        "sigma": 11.43,
+        "games": 78,
+        "reliability": 0.858,
+        "perPoint": 1.898,
+        "level": 78.54,
+        "pointsPerSrs": 0.4881
+      },
+      "clubsAgainstSRS": 0.98,
+      "clubsAgainstSRSBeforeMove": 0.88,
+      "strengthSd": {
+        "beforeMove": 1.75,
+        "afterMove": 1.86
+      },
+      "moves": [
+        "New Orleans Buccaneers: SRS +4.16, target 80.57; plays 80.84 → 80.66 (-1, 4 best +1 more)",
+        "Minnesota Muskies: SRS +3.80, target 80.40; plays 80.12 → 80.32 (+0, 1 best +1 more)",
+        "Denver Rockets: SRS +3.53, target 80.27; plays 78.62 → 80.20 (+1, 3 best +1 more)",
+        "Pittsburgh Pipers: SRS +3.17, target 80.09; plays 80.69 → 80.07 (-1, 2 best +1 more)",
+        "Dallas Chaparrals: SRS +0.98, target 79.02; plays 78.58 → 78.99 (+0, 2 best +1 more)",
+        "Indiana Pacers: SRS +0.50, target 78.79; plays 78.16 → 78.75 (+0, 3 best +1 more)",
+        "Kentucky Colonels: SRS -0.38, target 78.36; plays 79.44 → 78.44 (-1)",
+        "New Jersey Americans: SRS -1.13, target 77.99; plays 76.82 → 78.03 (+1, 1 best +1 more)",
+        "Houston Mavericks: SRS -4.04, target 76.57; plays 77.84 → 76.63 (-2, 5 best +1 more)",
+        "Anaheim Amigos: SRS -4.27, target 76.46; plays 76.41 → 76.41 (+0)",
+        "Oakland Oaks: SRS -6.20, target 75.52; plays 76.46 → 75.48 (-2, 5 best +1 more)"
+      ],
+      "fives": [
+        "New Orleans Buccaneers 81: Doug Moe SF/SG 85 (1.833), Red Robbins C/PF 82 (1.193), Jimmy Jones SG/PG 80 (0.947), Larry Brown PG/SG 79 (0.730), Jackie Moreland PF/SF 77 (0.489)",
+        "Denver Rockets 80: Larry Jones PG/SG 87 (1.894), Wayne Hightower PF/C 81 (0.784), Willie Murrell SF/PF 81 (0.721), Byron Beck C/PF 76 (0.036), Grant Simmons PG/SG 76 (-0.104)",
+        "Minnesota Muskies 80: Mel Daniels C 88 (2.256), Les Hunter PF/C 82 (1.361), Donnie Freeman SG/PG 80 (0.995), Ervin Inniger SG/PG 76 (0.141), Sam Smith SF/PF 76 (0.193)",
+        "Pittsburgh Pipers 80: Connie Hawkins C/PF 92 (2.497), Art Heyman SG/SF 80 (0.926), Chico Vaughn SG/PG 78 (0.770), Charlie Williams PG/SG 77 (0.691), Trooper Washington PF/C 75 (0.302)",
+        "Dallas Chaparrals 79: John Beasley C/PF 83 (1.278), Cliff Hagan SF/SG 80 (0.873), Cincy Powell SF/PF 79 (0.724), Bob Verga SG/PG 77 (0.421), Charlie Beasley SG/SF 76 (0.209)",
+        "Indiana Pacers 79: Roger Brown SF/SG 83 (1.289), Freddie Lewis SG/PG 81 (1.067), Bob Netolicky PF/C 80 (0.886), Jimmy Rayl PG/SG 75 (-0.130), Ollie Darden PF/C 75 (-0.056)",
+        "Kentucky Colonels 78: Darel Carrier SG/PG 81 (1.261), Louie Dampier PG/SG 81 (1.243), Goose Ligon PF/C 79 (0.936), Randy Mahaffey SF/PF 77 (0.553), Jim Caldwell C 74 (-0.185)",
+        "New Jersey Americans 78: Tony Jackson SG/SF 82 (1.003), Dan Anderson C 79 (0.551), Hank Whitney PF/C 77 (0.175), Walt Simon SF/SG 77 (0.255), Mel Nowell PG/SG 75 (-0.352)",
+        "Houston Mavericks 77: Art Becker PF/SF 81 (1.191), Willie Somerset PG/SG 80 (1.143), Will Frazier PF/C 75 (0.255), Dewitt Menyard C 74 (-0.050), Joe Hamood SG/PG 73 (-0.212)",
+        "Anaheim Amigos 76: Ben Warley SF/PF 78 (0.603), Steve Chubin SG/PG 78 (0.677), Warren Davis PF/SF 76 (0.234), Larry Bunce C 75 (0.014), Les Selvage PG/SG 75 (-0.066)",
+        "Oakland Oaks 75: Levern Tart SG/SF 80 (1.172), Jim Hadnot C/PF 77 (0.575), Gary Bradds PF/SF 74 (-0.137), Barry Leibowitz PG/SG 73 (-0.231), Ron Franz SF/PF 73 (-0.228)"
       ],
       "warnings": []
     },
@@ -6129,6 +7336,1432 @@
         "Cincinnati Royals 82: Oscar Robertson PG/SG 90 (2.908), Jack Twyman SF/SG 84 (1.709), Wayne Embry C/PF 79 (0.509), Phil Jordon C/PF 78 (0.154), Bucky Bockhorn SG/PG 77 (0.033)",
         "Detroit Pistons 82: Bailey Howell PF/SF 86 (1.822), Gene Shue PG/SG 86 (1.835), Walter Dukes C 81 (0.724), Don Ohl SG/PG 79 (0.208), George Lee SF/SG 79 (0.150)",
         "New York Knicks 81: Richie Guerin SG/PG 84 (1.812), Willie Naulls SF/PF 84 (1.714), Dick Garmaker PG/SG 79 (0.450), Kenny Sears SF/PF 79 (0.646), Johnny Green PF/C 77 (0.026)"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "nba-stats-1960",
+      "version": "nba-stats-1960-079d90ab",
+      "edition": "1959/60 NBA regular season",
+      "rows": 96,
+      "map": "nba1960",
+      "clubs": 8,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "Basketball-Reference (computed)",
+      "population": 96,
+      "rated": 96,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Dave Piontek (CIN 1111 min, STL 722 min): CIN",
+        "Hub Reed (STL 17 min, CIN 1803 min): CIN",
+        "Larry Foust (MNL 1398 min, STL 566 min): MNL",
+        "Dick Garmaker (MNL 1187 min, NYK 745 min): MNL",
+        "Frank Selvy (SYR 217 min, MNL 1091 min): MNL",
+        "Ray Felix (NYK 186 min, MNL 696 min): MNL",
+        "Jim Palmer (CIN 400 min, NYK 1082 min): NYK",
+        "Ron Sobie (NYK 221 min, MNL 13 min): NYK",
+        "Cal Ramsey (STL 35 min, NYK 160 min): NYK",
+        "Dave Gambee (STL 445 min, CIN 211 min): STL",
+        "Chuck Share (STL 633 min, MNL 18 min): STL",
+        "Barney Cable (DET 116 min, SYR 599 min): SYR"
+      ],
+      "leagueAverages": {
+        "pace": 126.1,
+        "rating": 91.1,
+        "points": 115.3
+      },
+      "priors": {
+        "per": {
+          "replacement": 10.85,
+          "prior": 619.3,
+          "reliability": 0.896,
+          "regulars": 71
+        },
+        "ppg": {
+          "replacement": 5.65,
+          "prior": 37.13,
+          "reliability": 0.845,
+          "regulars": 71
+        },
+        "apg": {
+          "replacement": 1.212,
+          "prior": 30.15,
+          "reliability": 0.871,
+          "regulars": 71
+        },
+        "dws": {
+          "replacement": 0.0132,
+          "prior": 51.64,
+          "reliability": 0.797,
+          "regulars": 71
+        }
+      },
+      "results": {
+        "sigma": 11.14,
+        "games": 75,
+        "reliability": 0.907,
+        "perPoint": 1.98,
+        "level": 83.39,
+        "pointsPerSrs": 0.4811
+      },
+      "clubsAgainstSRS": 0.99,
+      "clubsAgainstSRSBeforeMove": 0.89,
+      "strengthSd": {
+        "beforeMove": 2.38,
+        "afterMove": 2.39
+      },
+      "moves": [
+        "Boston Celtics: SRS +7.62, target 87.06; plays 87.04 → 87.04 (+0)",
+        "Philadelphia Warriors: SRS +2.77, target 84.72; plays 86.14 → 84.75 (-2, 3 best +1 more)",
+        "Syracuse Nationals: SRS +2.77, target 84.72; plays 82.92 → 84.72 (+1, 4 best +1 more)",
+        "St. Louis Hawks: SRS +1.77, target 84.24; plays 83.89 → 84.27 (+0, 2 best +1 more)",
+        "New York Knicks: SRS -1.43, target 82.70; plays 82.18 → 82.77 (+0, 3 best +1 more)",
+        "Detroit Pistons: SRS -3.45, target 81.73; plays 81.27 → 81.68 (+0, 2 best +1 more)",
+        "Minneapolis Lakers: SRS -4.14, target 81.40; plays 83.21 → 81.41 (-2, 1 best +1 more)",
+        "Cincinnati Royals: SRS -5.92, target 80.54; plays 80.46 → 80.46 (+0)"
+      ],
+      "fives": [
+        "Boston Celtics 87: Bill Russell C 93 (2.998), Bob Cousy PG/SG 91 (2.750), Tom Heinsohn PF/SF 86 (1.903), Bill Sharman SG/PG 84 (1.602), Frank Ramsey SG/SF 81 (0.982)",
+        "Philadelphia Warriors 85: Wilt Chamberlain C 96 (4.613), Paul Arizin SF/SG 86 (2.114), Tom Gola SG/SF 84 (1.776), Guy Rodgers PG/SG 80 (0.994), Joe Graboski PF/C 77 (0.205)",
+        "St. Louis Hawks 85: Bob Pettit PF/C 93 (2.914), Cliff Hagan SF/SG 89 (2.380), Clyde Lovellette C/PF 85 (1.708), Johnny McCarthy SG/PG 78 (-0.090), Slater Martin PG/SG 78 (-0.106)",
+        "Syracuse Nationals 85: Dolph Schayes PF/C 89 (2.244), George Yardley SF/SG 86 (1.531), Larry Costello PG/SG 85 (1.337), Red Kerr C/PF 84 (1.104), Dick Barnett SG/SF 80 (0.307)",
+        "New York Knicks 83: Richie Guerin SG/PG 87 (1.932), Willie Naulls SF/PF 85 (1.431), Kenny Sears PF/SF 84 (1.385), Carl Braun PG/SG 79 (0.426), Charlie Tyra C/PF 79 (0.030)",
+        "Detroit Pistons 82: Gene Shue PG/SG 86 (1.717), Bailey Howell PF/SF 83 (1.021), Walter Dukes C 81 (0.952), Archie Dees PF/C 79 (0.004), Chuck Noble SG/PG 79 (0.224)",
+        "Minneapolis Lakers 81: Elgin Baylor SF/PF 94 (3.131), Hot Rod Hundley PG/SG 79 (0.750), Dick Garmaker SG/PG 78 (0.559), Larry Foust C/PF 78 (0.477), Rudy LaRusso PF/SF 78 (0.603)",
+        "Cincinnati Royals 80: Jack Twyman SF/SG 87 (2.369), Phil Jordon C/PF 80 (0.503), Bucky Bockhorn SG/PG 79 (-0.043), Wayne Embry C/PF 79 (0.123), Dave Piontek SF/PF 77 (-0.206)"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "nba-stats-1959",
+      "version": "nba-stats-1959-408df1d7",
+      "edition": "1958/59 NBA regular season",
+      "rows": 91,
+      "map": "nba1958",
+      "clubs": 8,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "Basketball-Reference (computed)",
+      "population": 91,
+      "rated": 91,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Med Park (STL 228 min, CIN 898 min): CIN",
+        "Si Green (CIN 666 min, STL 443 min): CIN",
+        "Vern Hatton (CIN 657 min, PHW 452 min): CIN",
+        "Phil Rollins (PHW 251 min, CIN 440 min): CIN",
+        "George Yardley (DET 1419 min, SYR 420 min): DET",
+        "Guy Sparrow (NYK 607 min, PHW 235 min): NYK",
+        "Jack George (PHW 1387 min, NYK 494 min): PHW",
+        "Ed Conlin (SYR 1601 min, DET 354 min): SYR",
+        "George Dempsey (PHW 284 min, SYR 410 min): SYR"
+      ],
+      "leagueAverages": {
+        "pace": 118.9,
+        "rating": 90.2,
+        "points": 108.2
+      },
+      "priors": {
+        "per": {
+          "replacement": 11.18,
+          "prior": 1214,
+          "reliability": 0.817,
+          "regulars": 59
+        },
+        "ppg": {
+          "replacement": 6.164,
+          "prior": 58.85,
+          "reliability": 0.77,
+          "regulars": 59
+        },
+        "apg": {
+          "replacement": 1.48,
+          "prior": 54.78,
+          "reliability": 0.782,
+          "regulars": 59
+        },
+        "dws": {
+          "replacement": 0.01821,
+          "prior": 56.09,
+          "reliability": 0.778,
+          "regulars": 59
+        }
+      },
+      "results": {
+        "sigma": 11.14,
+        "games": 72,
+        "reliability": 0.892,
+        "perPoint": 1.858,
+        "level": 83.1,
+        "pointsPerSrs": 0.5085
+      },
+      "clubsAgainstSRS": 0.99,
+      "clubsAgainstSRSBeforeMove": 0.83,
+      "strengthSd": {
+        "beforeMove": 2.33,
+        "afterMove": 2.27
+      },
+      "moves": [
+        "Boston Celtics: SRS +5.84, target 86.07; plays 88.52 → 86.14 (-3, 3 best +1 more)",
+        "Syracuse Nationals: SRS +3.74, target 85.00; plays 83.21 → 85.00 (+1, 4 best +1 more)",
+        "St. Louis Hawks: SRS +2.89, target 84.57; plays 83.97 → 84.55 (+0, 3 best +1 more)",
+        "New York Knicks: SRS +0.49, target 83.35; plays 81.82 → 83.41 (+1, 3 best +1 more)",
+        "Detroit Pistons: SRS -1.36, target 82.40; plays 82.08 → 82.49 (+0, 2 best +1 more)",
+        "Minneapolis Lakers: SRS -1.42, target 82.37; plays 82.16 → 82.36 (+0, 1 best +1 more)",
+        "Philadelphia Warriors: SRS -2.29, target 81.93; plays 82.83 → 81.83 (-1)",
+        "Cincinnati Royals: SRS -7.89, target 79.08; plays 80.19 → 78.99 (-2, 4 best +1 more)"
+      ],
+      "fives": [
+        "Boston Celtics 86: Bill Russell C 93 (2.794), Bob Cousy PG/SG 91 (2.554), Bill Sharman SG/PG 85 (1.730), Tom Heinsohn PF/SF 82 (1.552), Frank Ramsey SG/SF 79 (1.129)",
+        "St. Louis Hawks 85: Bob Pettit PF/C 98 (3.058), Cliff Hagan SF/SG 88 (2.192), Clyde Lovellette C/PF 84 (1.243), Slater Martin PG/SG 79 (0.395), Jack McMahon SG/PG 76 (-0.177)",
+        "Syracuse Nationals 85: Dolph Schayes PF/C 92 (2.277), Red Kerr C/PF 87 (1.630), Larry Costello PG/SG 86 (1.369), Ed Conlin SG/SF 81 (0.398), Hal Greer SG/PG 80 (0.090)",
+        "New York Knicks 83: Kenny Sears PF/SF 87 (1.634), Richie Guerin SG/PG 86 (1.470), Willie Naulls SF/PF 83 (0.767), Carl Braun PG/SG 81 (0.597), Ray Felix C 80 (0.127)",
+        "Detroit Pistons 82: George Yardley SF/SG 87 (1.720), Gene Shue PG/SG 84 (1.186), Dick McGuire PG/SG 82 (0.921), Walter Dukes C 80 (0.607), Phil Jordon PF/C 79 (0.580)",
+        "Minneapolis Lakers 82: Elgin Baylor SF/PF 93 (2.407), Larry Foust C/PF 81 (0.750), Dick Garmaker SG/PG 80 (0.670), Vern Mikkelsen PF/C 80 (0.707), Hot Rod Hundley PG/SG 78 (-0.102)",
+        "Philadelphia Warriors 82: Paul Arizin SF/SG 87 (2.208), Tom Gola SG/SF 83 (1.306), Woody Sauldsberry C/PF 81 (0.813), Joe Graboski PF/C 80 (0.771), Guy Rodgers PG/SG 78 (0.576)",
+        "Cincinnati Royals 79: Jack Twyman SF/SG 86 (1.795), Johnny McCarthy PG/SG 78 (0.099), Wayne Embry C/PF 78 (0.168), Bucky Bockhorn SG/PG 77 (-0.047), Jim Palmer C/PF 76 (-0.078)"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "nba-stats-1958",
+      "version": "nba-stats-1958-a9f7b1c4",
+      "edition": "1957/58 NBA regular season",
+      "rows": 95,
+      "map": "nba1958",
+      "clubs": 8,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "Basketball-Reference (computed)",
+      "population": 95,
+      "rated": 95,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Tom Marshall (DET 66 min, CIN 452 min): CIN",
+        "Phil Jordon (NYK 75 min, DET 823 min): DET",
+        "Joe Holup (SYR 133 min, DET 607 min): DET",
+        "Art Spoelstra (MNL 1098 min, NYK 207 min): MNL",
+        "Frank Selvy (STL 195 min, MNL 231 min): MNL",
+        "Walt Davis (PHW 376 min, STL 287 min): PHW"
+      ],
+      "leagueAverages": {
+        "pace": 119.7,
+        "rating": 88.8,
+        "points": 106.6
+      },
+      "priors": {
+        "per": {
+          "replacement": 9.727,
+          "prior": 900.3,
+          "reliability": 0.856,
+          "regulars": 67
+        },
+        "ppg": {
+          "replacement": 4.773,
+          "prior": 61.13,
+          "reliability": 0.763,
+          "regulars": 67
+        },
+        "apg": {
+          "replacement": 0.9783,
+          "prior": 46.51,
+          "reliability": 0.809,
+          "regulars": 67
+        },
+        "dws": {
+          "replacement": 0.01199,
+          "prior": 121.5,
+          "reliability": 0.619,
+          "regulars": 67
+        }
+      },
+      "results": {
+        "sigma": 11.14,
+        "games": 72,
+        "reliability": 0.812,
+        "perPoint": 1.866,
+        "level": 83.25,
+        "pointsPerSrs": 0.4829
+      },
+      "clubsAgainstSRS": 0.98,
+      "clubsAgainstSRSBeforeMove": 0.86,
+      "strengthSd": {
+        "beforeMove": 2.05,
+        "afterMove": 1.6
+      },
+      "moves": [
+        "Boston Celtics: SRS +5.02, target 85.67; plays 87.46 → 85.66 (-2, 1 best +1 more)",
+        "Syracuse Nationals: SRS +2.18, target 84.30; plays 83.62 → 84.21 (+0, 3 best +1 more)",
+        "New York Knicks: SRS +1.35, target 83.90; plays 82.20 → 84.00 (+1, 4 best +1 more)",
+        "St. Louis Hawks: SRS +0.82, target 83.65; plays 83.24 → 83.62 (+0, 2 best +1 more)",
+        "Philadelphia Warriors: SRS +0.21, target 83.35; plays 83.08 → 83.29 (+0, 1 best +1 more)",
+        "Cincinnati Royals: SRS -1.47, target 82.54; plays 83.73 → 82.52 (-2, 4 best +1 more)",
+        "Detroit Pistons: SRS -2.32, target 82.13; plays 82.34 → 82.14 (-1, 4 best +1 more)",
+        "Minneapolis Lakers: SRS -5.78, target 80.46; plays 80.31 → 80.49 (+0, 1 best +1 more)"
+      ],
+      "fives": [
+        "Boston Celtics 86: Bill Russell C 92 (2.362), Bob Cousy PG/SG 86 (2.102), Bill Sharman SG/PG 85 (1.828), Tom Heinsohn PF/SF 83 (1.257), Frank Ramsey SG/SF 82 (1.124)",
+        "Syracuse Nationals 85: Dolph Schayes PF/C 98 (2.564), Red Kerr C/PF 84 (0.925), Larry Costello PG/SG 83 (0.895), Ed Conlin SF/SG 80 (0.663), Togo Palazzi SF/SG 78 (-0.121)",
+        "New York Knicks 84: Kenny Sears PF/SF 87 (1.189), Carl Braun PG/SG 85 (0.931), Willie Naulls SF/PF 84 (0.890), Richie Guerin SG/PG 83 (0.837), Ray Felix C 81 (0.442)",
+        "St. Louis Hawks 84: Bob Pettit PF/C 96 (2.560), Cliff Hagan SF/SG 86 (1.337), Ed Macauley C/PF 80 (0.783), Slater Martin PG/SG 80 (0.340), Jack McMahon SG/PG 78 (-0.171)",
+        "Cincinnati Royals 83: Maurice Stokes PF/C 90 (2.173), Clyde Lovellette C/PF 86 (1.877), Jack Twyman SF/SG 84 (1.202), George King PG/SG 78 (0.285), Jim Paxson SG/SF 76 (-0.137)",
+        "Philadelphia Warriors 83: Neil Johnston C 88 (1.947), Paul Arizin SF/SG 86 (1.627), Tom Gola SG/SF 84 (1.112), Jack George PG/SG 79 (0.111), Joe Graboski PF/C 79 (0.320)",
+        "Detroit Pistons 82: George Yardley SF/SG 92 (2.223), Harry Gallatin PF/SF 82 (0.889), Gene Shue SG/PG 80 (0.704), Dick McGuire PG/SG 79 (0.335), Walter Dukes C 78 (0.253)",
+        "Minneapolis Lakers 81: Larry Foust C/PF 85 (0.999), Dick Garmaker SG/PG 81 (0.827), Vern Mikkelsen PF/C 81 (0.873), Slick Leonard PG/SG 79 (-0.062), Ed Fleming SF/SG 77 (-0.254)"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "nba-stats-1957",
+      "version": "nba-stats-1957-b95238d6",
+      "edition": "1956/57 NBA regular season",
+      "rows": 96,
+      "map": "nba1956",
+      "clubs": 8,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "Basketball-Reference (computed)",
+      "population": 96,
+      "rated": 96,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Willie Naulls (STL 438 min, NYK 1340 min): NYK",
+        "Lew Hitch (ROC 556 min, PHW 577 min): PHW",
+        "Slater Martin (NYK 426 min, STL 1975 min): STL",
+        "Alex Hannum (FTW 219 min, STL 423 min): STL",
+        "Odie Spears (FTW 21 min, STL 97 min): STL",
+        "Bob Harrison (STL 48 min, SYR 1762 min): SYR",
+        "Togo Palazzi (BOS 233 min, SYR 780 min): SYR",
+        "Larry Hennessy (PHW 25 min, SYR 348 min): SYR"
+      ],
+      "leagueAverages": {
+        "pace": 111.1,
+        "rating": 88.9,
+        "points": 99.6
+      },
+      "priors": {
+        "per": {
+          "replacement": 11.63,
+          "prior": 740.8,
+          "reliability": 0.877,
+          "regulars": 63
+        },
+        "ppg": {
+          "replacement": 6.316,
+          "prior": 62.71,
+          "reliability": 0.758,
+          "regulars": 63
+        },
+        "apg": {
+          "replacement": 1.236,
+          "prior": 68.58,
+          "reliability": 0.741,
+          "regulars": 63
+        },
+        "dws": {
+          "replacement": 0.02328,
+          "prior": 205.4,
+          "reliability": 0.489,
+          "regulars": 63
+        }
+      },
+      "results": {
+        "sigma": 11.14,
+        "games": 72,
+        "reliability": 0.619,
+        "perPoint": 1.727,
+        "level": 82.83,
+        "pointsPerSrs": 0.4557
+      },
+      "clubsAgainstSRS": 0.97,
+      "clubsAgainstSRSBeforeMove": 0.88,
+      "strengthSd": {
+        "beforeMove": 1.41,
+        "afterMove": 0.99
+      },
+      "moves": [
+        "Boston Celtics: SRS +4.78, target 85.01; plays 86.27 → 85.07 (-2, 4 best +1 more)",
+        "Philadelphia Warriors: SRS +1.54, target 83.53; plays 83.58 → 83.58 (+0)",
+        "New York Knicks: SRS +0.07, target 82.86; plays 81.78 → 82.78 (+0, 7 best +1 more)",
+        "St. Louis Hawks: SRS -0.27, target 82.71; plays 82.61 → 82.70 (-1, 6 best +1 more)",
+        "Minneapolis Lakers: SRS -0.89, target 82.42; plays 82.08 → 82.46 (+0, 2 best +1 more)",
+        "Syracuse Nationals: SRS -1.03, target 82.36; plays 82.02 → 82.40 (+0, 2 best +1 more)",
+        "Rochester Royals: SRS -2.08, target 81.88; plays 82.39 → 81.78 (-1, 2 best +1 more)",
+        "Fort Wayne Pistons: SRS -2.18, target 81.84; plays 81.88 → 81.88 (+0)"
+      ],
+      "fives": [
+        "Boston Celtics 85: Bob Cousy PG/SG 91 (2.326), Bill Sharman SG/PG 86 (1.863), Bill Russell C 85 (1.354), Tom Heinsohn PF/SF 85 (1.347), Frank Ramsey SG/SF 78 (0.403)",
+        "Philadelphia Warriors 84: Neil Johnston C 93 (2.345), Paul Arizin SF/SG 88 (2.147), Jack George SG/PG 81 (0.613), Joe Graboski PF/C 80 (0.526), Larry Costello PG/SG 76 (-0.063)",
+        "Minneapolis Lakers 83: Clyde Lovellette C/PF 88 (1.980), Vern Mikkelsen PF/C 85 (0.923), Dick Garmaker SG/PG 84 (0.904), Slick Leonard PG/SG 79 (0.123), Ed Kalafat SF/PF 77 (-0.059)",
+        "New York Knicks 83: Harry Gallatin PF/SF 86 (1.225), Carl Braun PG/SG 84 (0.820), Kenny Sears SF/PF 83 (0.736), Ray Felix C 81 (0.534), Richie Guerin SG/PG 80 (0.088)",
+        "St. Louis Hawks 83: Bob Pettit C/PF 97 (2.753), Ed Macauley PF/C 85 (1.260), Slater Martin PG/SG 81 (0.619), Jack McMahon SG/PG 78 (0.010), Cliff Hagan SF/SG 73 (-0.388)",
+        "Syracuse Nationals 83: Dolph Schayes PF/C 96 (2.438), Red Kerr C/PF 84 (0.760), Ed Conlin SG/SF 80 (0.586), Togo Palazzi SF/SG 78 (-0.025), Bob Harrison PG/SG 76 (-0.191)",
+        "Fort Wayne Pistons 82: George Yardley SF/SG 87 (1.828), Larry Foust C/PF 84 (0.853), Mel Hutchins PF/C 82 (0.704), Gene Shue PG/SG 79 (0.327), Billy Kenville SG/PG 78 (-0.021)",
+        "Rochester Royals 82: Maurice Stokes PF/C 91 (2.172), Jack Twyman SG/SF 85 (1.178), Dave Piontek SF/PF 78 (0.149), Dick Ricketts C/PF 78 (0.215), Richie Regan PG/SG 78 (0.268)"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "nba-stats-1956",
+      "version": "nba-stats-1956-c5e0eac2",
+      "edition": "1955/56 NBA regular season",
+      "rows": 92,
+      "map": "nba1956",
+      "clubs": 8,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "Basketball-Reference (computed)",
+      "population": 92,
+      "rated": 92,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Johnny Horan (FTW 43 min, MNL 50 min): MNL",
+        "Dick Ricketts (STL 777 min, ROC 1166 min): ROC",
+        "Chris Harris (STL 168 min, ROC 252 min): ROC",
+        "Jack Coleman (ROC 1369 min, STL 1369 min): STL",
+        "Jack McMahon (ROC 856 min, STL 857 min): STL",
+        "Chuck Cooper (STL 574 min, FTW 570 min): STL",
+        "Bob Schafer (PHW 82 min, STL 496 min): STL"
+      ],
+      "leagueAverages": {
+        "pace": 108.8,
+        "rating": 90.3,
+        "points": 99
+      },
+      "priors": {
+        "per": {
+          "replacement": 11.23,
+          "prior": 1582,
+          "reliability": 0.775,
+          "regulars": 57
+        },
+        "ppg": {
+          "replacement": 6.739,
+          "prior": 29.64,
+          "reliability": 0.874,
+          "regulars": 57
+        },
+        "apg": {
+          "replacement": 1.548,
+          "prior": 19.88,
+          "reliability": 0.912,
+          "regulars": 57
+        },
+        "dws": {
+          "replacement": 0.02055,
+          "prior": 132.3,
+          "reliability": 0.608,
+          "regulars": 57
+        }
+      },
+      "results": {
+        "sigma": 11.14,
+        "games": 72,
+        "reliability": 0.449,
+        "perPoint": 1.728,
+        "level": 82.91,
+        "pointsPerSrs": 0.3879
+      },
+      "clubsAgainstSRS": 0.91,
+      "clubsAgainstSRSBeforeMove": 0.63,
+      "strengthSd": {
+        "beforeMove": 1.46,
+        "afterMove": 0.53
+      },
+      "moves": [
+        "Philadelphia Warriors: SRS +3.82, target 84.39; plays 85.75 → 84.37 (-2, 3 best +1 more)",
+        "Boston Celtics: SRS +0.72, target 83.19; plays 83.67 → 83.27 (-1, 3 best +1 more)",
+        "Fort Wayne Pistons: SRS +0.45, target 83.08; plays 82.21 → 83.00 (+0, 5 best +1 more)",
+        "Syracuse Nationals: SRS +0.17, target 82.98; plays 82.52 → 82.90 (+0, 2 best +1 more)",
+        "New York Knicks: SRS -0.20, target 82.83; plays 81.11 → 82.70 (+1, 3 best +1 more)",
+        "Minneapolis Lakers: SRS -0.92, target 82.55; plays 82.68 → 82.48 (-1, 4 best +1 more)",
+        "St. Louis Hawks: SRS -1.42, target 82.36; plays 82.99 → 82.37 (-1, 3 best +1 more)",
+        "Rochester Royals: SRS -2.61, target 81.90; plays 82.35 → 81.94 (-1, 3 best +1 more)"
+      ],
+      "fives": [
+        "Philadelphia Warriors 84: Neil Johnston C 94 (2.463), Paul Arizin SF/SG 87 (2.101), Jack George PG/SG 83 (1.091), Tom Gola SG/SF 79 (0.849), Joe Graboski PF/C 78 (0.684)",
+        "Boston Celtics 83: Bob Cousy PG/SG 90 (2.191), Bill Sharman SG/PG 87 (1.614), Ed Macauley C/PF 85 (1.376), Jack Nichols PF/C 79 (0.613), Jim Loscutoff SF/PF 75 (-0.097)",
+        "Fort Wayne Pistons 83: Larry Foust C/PF 88 (1.658), George Yardley SF/SG 87 (1.574), Mel Hutchins PF/C 83 (0.863), Andy Phillip PG/SG 80 (0.356), Chuck Noble SG/PG 78 (0.168)",
+        "Minneapolis Lakers 83: Clyde Lovellette C/PF 87 (2.065), Vern Mikkelsen PF/C 85 (1.161), Slater Martin PG/SG 84 (1.102), Whitey Skoog SG/PG 79 (0.349), Dick Schnittker SF/PF 78 (0.273)",
+        "New York Knicks 83: Harry Gallatin SF/PF 87 (1.161), Carl Braun SG/PG 85 (1.026), Ray Felix C 82 (0.640), Dick McGuire PG/SG 80 (0.509), Jim Baechtold SF/SG 80 (0.314)",
+        "St. Louis Hawks 83: Bob Pettit C/PF 97 (2.962), Chuck Share C 84 (1.110), Frank Selvy SG/SF 78 (0.613), Jack Stephens SG/SF 78 (0.404), Bob Harrison PG/SG 77 (0.208)",
+        "Syracuse Nationals 83: Dolph Schayes PF/C 94 (2.452), Red Kerr C/PF 83 (0.958), Paul Seymour SG/PG 81 (0.806), George King PG/SG 80 (0.693), Earl Lloyd SF/PF 78 (0.197)",
+        "Rochester Royals 82: Maurice Stokes C/PF 92 (2.250), Jack Twyman SF/SG 82 (0.894), Ed Fleming SG/SF 81 (0.811), Bobby Wanzer PG/SG 79 (0.726), Dick Ricketts PF/C 77 (0.154)"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "nba-stats-1955",
+      "version": "nba-stats-1955-dddc4f19",
+      "edition": "1954/55 NBA regular season",
+      "rows": 96,
+      "map": "nba1955",
+      "clubs": 8,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "Basketball-Reference (computed)",
+      "population": 96,
+      "rated": 96,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Bob Houbregs (BLB 300 min, BOS 15 min, FTW 1011 min): FTW",
+        "Al Roges (BLB 159 min, FTW 42 min): FTW",
+        "Frank Selvy (BLB 432 min, MLH 2236 min): MLH",
+        "Lew Hitch (MLH 1451 min, MNL 323 min): MLH",
+        "Bobby Watson (MNL 546 min, MLH 156 min): MNL",
+        "Gene Shue (PHW 65 min, NYK 882 min): NYK",
+        "Paul Hoffman (BLB 281 min, NYK 268 min, PHW 121 min): NYK",
+        "Ken Murray (BLB 134 min, PHW 1456 min): PHW",
+        "Jackie Moore (SYR 5 min, MLH 13 min, PHW 353 min): PHW",
+        "Don Henriksen (BLB 429 min, ROC 1235 min): ROC",
+        "Connie Simmons (BLB 355 min, SYR 507 min): SYR"
+      ],
+      "leagueAverages": {
+        "pace": 102.9,
+        "rating": 89.8,
+        "points": 93.1
+      },
+      "priors": {
+        "per": {
+          "replacement": 10.29,
+          "prior": 1260,
+          "reliability": 0.816,
+          "regulars": 59
+        },
+        "ppg": {
+          "replacement": 4.373,
+          "prior": 104.4,
+          "reliability": 0.655,
+          "regulars": 59
+        },
+        "apg": {
+          "replacement": 1.322,
+          "prior": 64.17,
+          "reliability": 0.756,
+          "regulars": 59
+        },
+        "dws": {
+          "replacement": 0.01379,
+          "prior": 175.2,
+          "reliability": 0.531,
+          "regulars": 59
+        }
+      },
+      "results": {
+        "sigma": 11.14,
+        "games": 72,
+        "reliability": 0.118,
+        "perPoint": 1.612,
+        "level": 83.27,
+        "pointsPerSrs": 0.2132
+      },
+      "clubsAgainstSRS": 0.78,
+      "clubsAgainstSRSBeforeMove": 0.54,
+      "strengthSd": {
+        "beforeMove": 1.04,
+        "afterMove": 0.52
+      },
+      "moves": [
+        "Fort Wayne Pistons: SRS +2.01, target 83.69; plays 83.59 → 83.65 (-1, 5 best +1 more)",
+        "Syracuse Nationals: SRS +1.23, target 83.53; plays 83.94 → 83.54 (-1, 3 best +1 more)",
+        "Minneapolis Lakers: SRS +0.96, target 83.47; plays 83.26 → 83.44 (+0, 1 best +1 more)",
+        "New York Knicks: SRS +0.11, target 83.29; plays 83.26 → 83.26 (+0)",
+        "Boston Celtics: SRS -0.03, target 83.26; plays 84.41 → 83.23 (-2, 4 best +1 more)",
+        "Philadelphia Warriors: SRS -0.19, target 83.23; plays 83.77 → 83.17 (-1, 2 best +1 more)",
+        "Rochester Royals: SRS -1.43, target 82.96; plays 81.17 → 82.97 (+1, 4 best +1 more)",
+        "Milwaukee Hawks: SRS -2.66, target 82.70; plays 82.74 → 82.74 (+0)"
+      ],
+      "fives": [
+        "Fort Wayne Pistons 84: Larry Foust C/PF 91 (1.587), George Yardley SF/SG 85 (1.061), Andy Phillip PG/SG 84 (0.914), Mel Hutchins PF/C 80 (0.584), Max Zaslofsky SG/SF 79 (0.133)",
+        "Minneapolis Lakers 84: Vern Mikkelsen PF/C 89 (1.450), Clyde Lovellette C/PF 85 (1.138), Slater Martin PG/SG 84 (0.954), Jim Pollard SF/PF 81 (0.633), Whitey Skoog SG/PG 79 (0.171)",
+        "Syracuse Nationals 84: Dolph Schayes PF/C 95 (2.161), Paul Seymour SG/PG 87 (1.412), George King PG/SG 80 (0.433), Red Kerr C/PF 79 (0.396), Earl Lloyd SF/PF 78 (0.302)",
+        "Boston Celtics 83: Bob Cousy PG/SG 91 (1.838), Ed Macauley C/PF 85 (1.316), Bill Sharman SG/PG 84 (1.092), Frank Ramsey SF/SG 78 (0.089), Don Barksdale SF/PF 77 (-0.029)",
+        "Milwaukee Hawks 83: Bob Pettit PF/C 93 (2.047), Frank Selvy SF/SG 86 (1.188), Chuck Share C 81 (0.719), Bill Calhoun SG/SF 78 (-0.160), Bob Harrison PG/SG 77 (-0.204)",
+        "New York Knicks 83: Harry Gallatin PF/SF 87 (1.394), Ray Felix C 84 (0.925), Carl Braun SG/PG 83 (0.845), Dick McGuire PG/SG 82 (0.833), Nat Clifton PF/C 80 (0.468)",
+        "Philadelphia Warriors 83: Neil Johnston C 97 (2.357), Paul Arizin SF/SG 87 (1.448), Joe Graboski PF/C 79 (0.455), Jack George PG/SG 78 (0.388), Danny Finn PG/SG 75 (-0.381)",
+        "Rochester Royals 83: Jack Coleman PF/C 85 (0.883), Arnie Risen C/PF 84 (0.740), Bobby Wanzer SG/PG 84 (0.837), Bob Davies PG/SG 83 (0.675), Odie Spears SF/SG 79 (-0.082)"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "nba-stats-1954",
+      "version": "nba-stats-1954-c418e9d7",
+      "edition": "1953/54 NBA regular season",
+      "rows": 104,
+      "map": "nba1954",
+      "clubs": 9,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "Basketball-Reference (computed)",
+      "population": 104,
+      "rated": 104,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Leo Barnhorst (BLB 1879 min, FTW 185 min): BLB",
+        "Bob Houbregs (MLH 166 min, BLB 1804 min): BLB",
+        "Jim Fritsche (MNL 8 min, BLB 1213 min): BLB",
+        "Joe Smyth (NYK 59 min, BLB 436 min): BLB",
+        "Jack Nichols (MLH 356 min, BOS 1251 min): BOS",
+        "Max Zaslofsky (BLB 418 min, MLH 299 min, FTW 1164 min): FTW",
+        "Chuck Share (FTW 155 min, MLH 1421 min): MLH",
+        "Bob Harrison (MNL 619 min, MLH 824 min): MLH",
+        "Fred Schaus (FTW 272 min, NYK 1243 min): NYK",
+        "Bob Lavoy (MLH 125 min, SYR 1152 min): SYR",
+        "Al Masino (ROC 50 min, SYR 131 min): SYR"
+      ],
+      "leagueAverages": {
+        "pace": 90,
+        "rating": 87.5,
+        "points": 79.5
+      },
+      "priors": {
+        "per": {
+          "replacement": 7.889,
+          "prior": 2169,
+          "reliability": 0.723,
+          "regulars": 67
+        },
+        "ppg": {
+          "replacement": 4.11,
+          "prior": 98.76,
+          "reliability": 0.671,
+          "regulars": 67
+        },
+        "apg": {
+          "replacement": 0.9853,
+          "prior": 74.43,
+          "reliability": 0.73,
+          "regulars": 67
+        },
+        "dws": {
+          "replacement": 0.009485,
+          "prior": 119.1,
+          "reliability": 0.629,
+          "regulars": 67
+        }
+      },
+      "results": {
+        "sigma": 11.14,
+        "games": 72,
+        "reliability": 0.839,
+        "perPoint": 1.354,
+        "level": 83.1,
+        "pointsPerSrs": 0.6766
+      },
+      "clubsAgainstSRS": 1,
+      "clubsAgainstSRSBeforeMove": 0.93,
+      "strengthSd": {
+        "beforeMove": 1.9,
+        "afterMove": 2.37
+      },
+      "moves": [
+        "Syracuse Nationals: SRS +4.27, target 85.99; plays 84.52 → 85.93 (+1, 2 best +1 more)",
+        "Minneapolis Lakers: SRS +2.71, target 84.93; plays 85.12 → 84.91 (-1, 5 best +1 more)",
+        "Rochester Royals: SRS +2.24, target 84.61; plays 84.17 → 84.56 (+0, 2 best +1 more)",
+        "Boston Celtics: SRS +1.97, target 84.43; plays 84.94 → 84.33 (-1, 2 best +1 more)",
+        "Fort Wayne Pistons: SRS +1.45, target 84.08; plays 83.42 → 84.01 (+0, 3 best +1 more)",
+        "New York Knicks: SRS -0.16, target 82.99; plays 83.04 → 83.04 (+0)",
+        "Philadelphia Warriors: SRS -1.89, target 81.82; plays 82.92 → 81.92 (-1)",
+        "Milwaukee Hawks: SRS -4.55, target 80.02; plays 79.94 → 79.94 (+0)",
+        "Baltimore Bullets: SRS -5.98, target 79.05; plays 79.78 → 78.99 (-1, 1 best +1 more)"
+      ],
+      "fives": [
+        "Syracuse Nationals 86: Dolph Schayes C/PF 95 (2.191), Paul Seymour SG/PG 89 (1.218), George King PG/SG 84 (0.625), Earl Lloyd SF/PF 81 (0.155), Bill Gabor SG/SF 80 (-0.090)",
+        "Minneapolis Lakers 85: George Mikan C 97 (2.573), Jim Pollard SF/PF 86 (1.072), Vern Mikkelsen PF/C 84 (0.877), Slater Martin PG/SG 82 (0.543), Whitey Skoog SG/PG 76 (-0.265)",
+        "Rochester Royals 85: Arnie Risen C/PF 88 (1.155), Bobby Wanzer SG/PG 88 (1.177), Bob Davies PG/SG 85 (1.015), Jack Coleman PF/C 83 (0.627), Odie Spears SF/SG 79 (-0.006)",
+        "Boston Celtics 84: Bob Cousy PG/SG 93 (1.698), Ed Macauley C/PF 91 (1.621), Bill Sharman SG/PG 84 (0.910), Don Barksdale PF/SF 77 (-0.174), Jack Nichols PF/C 77 (-0.208)",
+        "Fort Wayne Pistons 84: Larry Foust C/PF 91 (1.468), Andy Phillip PG/SG 86 (0.891), Mel Hutchins PF/C 85 (0.882), Jack Molinas SF/PF 80 (0.139), George Yardley SF/SG 79 (0.112)",
+        "New York Knicks 83: Harry Gallatin PF/SF 88 (1.400), Carl Braun SG/PG 84 (0.846), Dick McGuire PG/SG 82 (0.507), Nat Clifton PF/C 81 (0.264), Connie Simmons C/PF 80 (0.151)",
+        "Philadelphia Warriors 82: Neil Johnston C 95 (2.244), Joe Graboski PF/C 82 (0.587), Jack George PG/SG 78 (0.117), Paul Walther SG/SF 78 (-0.138), Danny Finn PG/SG 77 (-0.166)",
+        "Milwaukee Hawks 80: George Ratkovicz PF/C 82 (0.271), Don Sunderlage SG/PG 81 (0.216), Chuck Share C 80 (0.149), Bill Calhoun SF/SG 79 (0.002), Bill Tosheff PG/SG 78 (-0.251)",
+        "Baltimore Bullets 79: Ray Felix C 85 (1.058), Eddie Miller C/PF 79 (0.129), Leo Barnhorst SF/SG 78 (-0.153), Paul Hoffman PG/SG 78 (0.029), Al Roges SF/SG 75 (-0.462)"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "nba-stats-1953",
+      "version": "nba-stats-1953-6e2d1326",
+      "edition": "1952/53 NBA regular season",
+      "rows": 118,
+      "map": "nba1953",
+      "clubs": 10,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "Basketball-Reference (computed)",
+      "population": 118,
+      "rated": 118,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Fred Scolari (BLB 1618 min, FTW 505 min): BLB",
+        "Eddie Miller (MLH 160 min, BLB 1858 min): BLB",
+        "Stan Miasek (BLB 835 min, MLH 749 min): BLB",
+        "Ray Lumpp (NYK 99 min, BLB 1323 min): BLB",
+        "Andy Phillip (PHW 543 min, FTW 2147 min): FTW",
+        "Jack Kerris (FTW 982 min, BLB 442 min): FTW",
+        "Ed Mikan (PHW 358 min, INO 569 min): INO",
+        "Ralph O'Brien (INO 526 min, FTW 50 min, BLB 182 min): INO",
+        "Kleggie Hermsen (BOS 22 min, INO 40 min): INO",
+        "George Ratkovicz (BLB 197 min, MLH 2038 min): MLH",
+        "Bill Calhoun (SYR 239 min, MLH 1909 min): MLH",
+        "Dave Minor (BLB 301 min, MLH 1309 min): MLH",
+        "Don Boven (MLH 667 min, BLB 329 min, FTW 377 min): MLH",
+        "Jim Brasco (SYR 111 min, MLH 137 min): MLH",
+        "Dick Bunt (NYK 146 min, BLB 125 min): NYK",
+        "Mark Workman (MLH 29 min, PHW 1001 min): PHW",
+        "Ralph Polson (NYK 37 min, PHW 773 min): PHW",
+        "Frank Kudelka (BLB 227 min, PHW 340 min): PHW"
+      ],
+      "leagueAverages": {
+        "pace": 92.4,
+        "rating": 88,
+        "points": 82.7
+      },
+      "priors": {
+        "per": {
+          "replacement": 10.53,
+          "prior": 1659,
+          "reliability": 0.763,
+          "regulars": 77
+        },
+        "ppg": {
+          "replacement": 4.947,
+          "prior": 59.77,
+          "reliability": 0.76,
+          "regulars": 77
+        },
+        "apg": {
+          "replacement": 1.542,
+          "prior": 57.96,
+          "reliability": 0.766,
+          "regulars": 77
+        },
+        "dws": {
+          "replacement": 0.01323,
+          "prior": 100.7,
+          "reliability": 0.653,
+          "regulars": 77
+        }
+      },
+      "results": {
+        "sigma": 11.14,
+        "games": 70.2,
+        "reliability": 0.901,
+        "perPoint": 1.423,
+        "level": 83.09,
+        "pointsPerSrs": 0.6673
+      },
+      "clubsAgainstSRS": 0.99,
+      "clubsAgainstSRSBeforeMove": 0.89,
+      "strengthSd": {
+        "beforeMove": 2.49,
+        "afterMove": 3.01
+      },
+      "moves": [
+        "Minneapolis Lakers: SRS +5.54, target 86.79; plays 86.95 → 86.74 (-1, 4 best +1 more)",
+        "New York Knicks: SRS +4.39, target 86.02; plays 83.39 → 85.98 (+2, 3 best +1 more)",
+        "Syracuse Nationals: SRS +3.62, target 85.51; plays 84.52 → 85.52 (+0, 5 best +1 more)",
+        "Rochester Royals: SRS +2.62, target 84.84; plays 84.61 → 84.82 (+0, 1 best +1 more)",
+        "Boston Celtics: SRS +1.94, target 84.39; plays 85.83 → 84.45 (-2, 3 best +1 more)",
+        "Fort Wayne Pistons: SRS +0.17, target 83.21; plays 82.64 → 83.23 (+0, 3 best +1 more)",
+        "Indianapolis Olympians: SRS -2.30, target 81.56; plays 81.76 → 81.55 (-1, 4 best +1 more)",
+        "Milwaukee Hawks: SRS -2.49, target 81.43; plays 80.82 → 81.41 (+0, 4 best +1 more)",
+        "Baltimore Bullets: SRS -5.80, target 79.22; plays 80.23 → 79.23 (-1)",
+        "Philadelphia Warriors: SRS -7.75, target 77.92; plays 80.18 → 77.98 (-3, 4 best +1 more)"
+      ],
+      "fives": [
+        "Minneapolis Lakers 87: George Mikan C 97 (3.138), Vern Mikkelsen PF/C 92 (1.918), Jim Pollard SF/PF 87 (1.261), Slater Martin PG/SG 82 (0.797), Bob Harrison SG/PG 77 (-0.155)",
+        "New York Knicks 86: Harry Gallatin PF/SF 91 (1.452), Carl Braun SG/PG 87 (1.024), Nat Clifton PF/C 86 (0.831), Connie Simmons C/PF 83 (0.595), Ernie Vandeweghe SG/SF 83 (0.594)",
+        "Syracuse Nationals 86: Dolph Schayes PF/C 97 (2.236), Paul Seymour SG/PG 85 (1.006), George King PG/SG 84 (0.804), Red Rocha C/PF 83 (0.649), Bill Gabor SG/SF 80 (0.075)",
+        "Rochester Royals 85: Bob Davies PG/SG 88 (1.269), Arnie Risen C/PF 86 (1.226), Bobby Wanzer SG/PG 86 (1.259), Jack Coleman PF/C 84 (0.879), Arnie Johnson SF/PF 80 (0.319)",
+        "Boston Celtics 84: Bob Cousy PG/SG 92 (2.139), Ed Macauley C/PF 92 (2.041), Bill Sharman SG/PG 84 (1.053), Bob Harris SF/PF 77 (-0.088), Bob Donham SG/SF 76 (-0.122)",
+        "Fort Wayne Pistons 83: Larry Foust C/PF 90 (1.478), Andy Phillip SG/PG 86 (1.043), Fred Schaus SF/PF 82 (0.598), Monk Meineke PF/C 80 (0.391), Dick Groat PG/SG 79 (0.080)",
+        "Indianapolis Olympians 82: Leo Barnhorst SF/SG 85 (1.223), Joe Graboski C/PF 84 (0.997), Bob Lavoy PF/C 80 (0.430), Paul Walther SG/SF 80 (0.451), Bill Tosheff PG/SG 79 (0.392)",
+        "Milwaukee Hawks 82: Mel Hutchins C/PF 88 (1.354), Jack Nichols PF/C 86 (1.182), Bill Calhoun SF/SG 80 (0.124), Dave Minor PG/SG 78 (-0.156), Don Boven SF/SG 76 (-0.251)",
+        "Baltimore Bullets 79: Don Barksdale PF/SF 81 (0.667), Fred Scolari PG/SG 81 (0.641), Eddie Miller C/PF 78 (0.105), Paul Hoffman SG/PG 78 (0.055), Stan Miasek SF/PF 78 (0.063)",
+        "Philadelphia Warriors 78: Neil Johnston C 89 (1.826), Danny Finn SG/PG 77 (0.049), Joe Fulks PF/C 77 (0.112), Jerry Fleishman SG/SF 74 (-0.204), Don Lofgran SF/PF 73 (-0.326)"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "nba-stats-1952",
+      "version": "nba-stats-1952-590f5ef2",
+      "edition": "1951/52 NBA regular season",
+      "rows": 110,
+      "map": "nba1952",
+      "clubs": 10,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "Basketball-Reference (computed)",
+      "population": 110,
+      "rated": 110,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Alex Hannum (BLB 958 min, ROC 550 min): BLB",
+        "Joe McNamee (ROC 118 min, BLB 577 min): BLB",
+        "Red Owens (BLB 341 min, MLH 285 min): BLB",
+        "Dike Eddleman (MLH 1616 min, FTW 288 min): MLH",
+        "Don Otten (FTW 63 min, MLH 1726 min): MLH",
+        "Kevin O'Shea (MLH 1077 min, BLB 648 min): MLH",
+        "Don Rehfeldt (BLB 194 min, MLH 594 min): MLH",
+        "Dillard Crocker (INO 23 min, MLH 760 min): MLH",
+        "Art Burris (FTW 245 min, MLH 269 min): MLH",
+        "Pep Saul (BLB 720 min, MNL 759 min): MNL"
+      ],
+      "leagueAverages": {
+        "pace": 95.1,
+        "rating": 86.9,
+        "points": 83.7
+      },
+      "priors": {
+        "per": {
+          "replacement": 8.806,
+          "prior": 1645,
+          "reliability": 0.763,
+          "regulars": 77,
+          "against": "1952/53"
+        },
+        "ppg": {
+          "replacement": 4.387,
+          "prior": 32.56,
+          "reliability": 0.848,
+          "regulars": 72
+        },
+        "apg": {
+          "replacement": 1.268,
+          "prior": 66.24,
+          "reliability": 0.733,
+          "regulars": 72
+        },
+        "dws": {
+          "replacement": 0.01334,
+          "prior": 251.9,
+          "reliability": 0.419,
+          "regulars": 72
+        }
+      },
+      "results": {
+        "sigma": 11.14,
+        "games": 66,
+        "reliability": 0.885,
+        "perPoint": 1.446,
+        "level": 82.8,
+        "pointsPerSrs": 0.6505
+      },
+      "clubsAgainstSRS": 1,
+      "clubsAgainstSRSBeforeMove": 0.78,
+      "strengthSd": {
+        "beforeMove": 2.1,
+        "afterMove": 3.07
+      },
+      "moves": [
+        "Minneapolis Lakers: SRS +5.28, target 86.23; plays 86.70 → 86.28 (-1, 3 best +1 more)",
+        "Syracuse Nationals: SRS +3.94, target 85.36; plays 82.18 → 85.36 (+3, 1 best +1 more)",
+        "Boston Celtics: SRS +3.60, target 85.14; plays 84.36 → 85.19 (+0, 4 best +1 more)",
+        "Rochester Royals: SRS +2.92, target 84.70; plays 84.38 → 84.77 (+0, 2 best +1 more)",
+        "New York Knicks: SRS +0.67, target 83.23; plays 81.82 → 83.23 (+1, 2 best +1 more)",
+        "Indianapolis Olympians: SRS +0.08, target 82.85; plays 81.94 → 82.94 (+0, 5 best +1 more)",
+        "Philadelphia Warriors: SRS -1.08, target 82.09; plays 84.18 → 82.18 (-2)",
+        "Fort Wayne Pistons: SRS -1.83, target 81.61; plays 82.87 → 81.65 (-2, 4 best +1 more)",
+        "Baltimore Bullets: SRS -6.60, target 78.50; plays 79.83 → 78.42 (-2, 3 best +1 more)",
+        "Milwaukee Hawks: SRS -7.04, target 78.22; plays 79.72 → 78.30 (-2, 3 best +1 more)"
+      ],
+      "fives": [
+        "Minneapolis Lakers 87: George Mikan C 97 (3.128), Vern Mikkelsen PF/C 93 (1.859), Jim Pollard SF/PF 88 (1.566), Slater Martin PG/SG 79 (0.358), Bob Harrison SG/PG 76 (-0.291)",
+        "Syracuse Nationals 86: Dolph Schayes PF/C 94 (1.631), Red Rocha C/PF 87 (0.870), George King PG/SG 84 (0.415), Al Cervi PG/SG 82 (0.143), Wally Osterkorn SF/PF 81 (-0.051)",
+        "Boston Celtics 85: Bob Cousy PG/SG 94 (1.986), Ed Macauley C/PF 92 (1.847), Bill Sharman SG/PG 80 (0.251), Bob Donham SG/SF 80 (0.049), Chuck Cooper SF/PF 79 (-0.004)",
+        "Rochester Royals 85: Arnie Risen C/PF 88 (1.341), Bob Davies PG/SG 88 (1.249), Bobby Wanzer SG/PG 86 (1.181), Jack Coleman PF/C 82 (0.546), Arnie Johnson SF/PF 80 (0.328)",
+        "Indianapolis Olympians 83: Joe Graboski C/PF 85 (0.862), Leo Barnhorst SF/SG 85 (0.862), Paul Walther SG/SF 84 (0.607), Bob Lavoy PF/C 81 (0.380), Bill Tosheff PG/SG 80 (0.088)",
+        "New York Knicks 83: Harry Gallatin PF/SF 87 (0.924), Dick McGuire PG/SG 85 (0.777), Max Zaslofsky SG/SF 82 (0.464), Nat Clifton PF/C 82 (0.418), Connie Simmons C/PF 80 (0.188)",
+        "Fort Wayne Pistons 82: Larry Foust C/PF 86 (1.507), Frankie Brian SG/PG 84 (1.051), Fred Schaus SF/PF 84 (0.889), Jack Kerris PF/C 80 (0.402), Ralph Johnson PG/SG 75 (-0.190)",
+        "Philadelphia Warriors 82: Paul Arizin SF/SG 94 (2.260), Andy Phillip SG/PG 84 (1.109), Joe Fulks PF/C 81 (0.625), George Senesky PG/SG 77 (0.157), Ed Mikan C/PF 75 (-0.281)",
+        "Baltimore Bullets 78: Fred Scolari PG/SG 84 (0.876), Don Barksdale PF/SF 79 (0.381), Stan Miasek PF/SF 79 (0.389), Frank Kudelka SF/SG 76 (-0.068), Alex Hannum PF/C 74 (-0.369)",
+        "Milwaukee Hawks 78: Don Otten C 81 (0.519), Mel Hutchins C/PF 81 (0.505), Dike Eddleman SF/SG 79 (0.339), Don Boven SG/SF 77 (0.052), Kevin O'Shea PG/SG 74 (-0.409)"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "nba-stats-1951",
+      "version": "nba-stats-1951-cdd52068",
+      "edition": "1950/51 NBA regular season",
+      "rows": 120,
+      "map": "nba1951",
+      "clubs": 10,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "Basketball-Reference (computed)",
+      "population": 120,
+      "rated": 120,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Ken Murray (BLB 52 g, FTW 14 g): BLB",
+        "Belus Smawley (SYR 16 g, BLB 44 g): BLB",
+        "Chick Halbert (WSC 35 g, BLB 33 g): BLB",
+        "Kenny Sailors (BOS 10 g, BLB 50 g): BLB",
+        "Brady Walker (BOS 17 g, BLB 49 g): BLB",
+        "Gene James (NYK 6 g, BLB 42 g): BLB",
+        "Frank Kudelka (WSC 35 g, BOS 27 g): BOS",
+        "Harry Boykoff (BOS 32 g, TRI 16 g): BOS",
+        "Bob Harris (FTW 12 g, BOS 44 g): BOS",
+        "John Mahnken (BOS 46 g, INO 12 g): BOS",
+        "Bones McKinney (WSC 10 g, BOS 34 g): BOS",
+        "Don Otten (WSC 16 g, BLB 2 g, FTW 49 g): FTW",
+        "Dick Mehen (BLB 16 g, BOS 7 g, FTW 43 g): FTW",
+        "Ed Beach (MNL 11 g, TRI 1 g): MNL",
+        "Ed Mikan (ROC 10 g, WSC 18 g, PHW 33 g): PHW",
+        "Fred Scolari (WSC 35 g, SYR 31 g): SYR",
+        "Noble Jorgensen (TRI 22 g, SYR 41 g): SYR",
+        "Don Lofgran (SYR 47 g, INO 14 g): SYR",
+        "Kleggie Hermsen (TRI 48 g, BOS 23 g): TRI",
+        "Ed Peterson (SYR 17 g, TRI 36 g): TRI",
+        "Bob Carpenter (FTW 21 g, TRI 35 g): TRI",
+        "Tommy Byrnes (BLB 16 g, WSC 12 g, TRI 19 g): TRI",
+        "John Hargis (FTW 14 g, TRI 15 g): TRI",
+        "Ray Corley (BLB 16 g, TRI 18 g): TRI"
+      ],
+      "leagueAverages": {
+        "pace": 97.4,
+        "rating": 85.1,
+        "points": 84.1
+      },
+      "priors": {
+        "ppg": {
+          "replacement": 5.644,
+          "prior": 83.43,
+          "reliability": 0.675,
+          "regulars": 93
+        },
+        "apg": {
+          "replacement": 1.304,
+          "prior": 84.61,
+          "reliability": 0.672,
+          "regulars": 93
+        },
+        "dws": {
+          "replacement": 0.0167,
+          "prior": 198.8,
+          "reliability": 0.466,
+          "regulars": 93
+        }
+      },
+      "results": {
+        "sigma": 11.14,
+        "games": 67.3,
+        "reliability": 0.705,
+        "perPoint": 1.424,
+        "level": 83.43,
+        "pointsPerSrs": 0.5899
+      },
+      "clubsAgainstSRS": 0.99,
+      "clubsAgainstSRSBeforeMove": 0.6,
+      "strengthSd": {
+        "beforeMove": 1.9,
+        "afterMove": 1.84
+      },
+      "moves": [
+        "Minneapolis Lakers: SRS +4.79, target 86.26; plays 86.15 → 86.35 (+0, 1 best +1 more)",
+        "Philadelphia Warriors: SRS +3.40, target 85.44; plays 87.10 → 85.50 (-2, 2 best +1 more)",
+        "Rochester Royals: SRS +2.54, target 84.93; plays 82.15 → 84.95 (+2, 4 best +1 more)",
+        "Syracuse Nationals: SRS +0.62, target 83.80; plays 83.34 → 83.73 (+0, 2 best +1 more)",
+        "New York Knicks: SRS +0.49, target 83.72; plays 82.16 → 83.75 (+1, 3 best +1 more)",
+        "Boston Celtics: SRS -0.41, target 83.19; plays 81.74 → 83.15 (+1, 2 best +1 more)",
+        "Fort Wayne Pistons: SRS -1.81, target 82.36; plays 82.49 → 82.28 (-1, 5 best +1 more)",
+        "Baltimore Bullets: SRS -1.94, target 82.29; plays 81.34 → 82.34 (+0, 5 best +1 more)",
+        "Indianapolis Olympians: SRS -2.00, target 82.25; plays 84.28 → 82.28 (-2)",
+        "Tri-Cities Blackhawks: SRS -3.22, target 81.53; plays 83.54 → 81.54 (-2)"
+      ],
+      "fives": [
+        "Minneapolis Lakers 87: George Mikan C 98 (3.247), Vern Mikkelsen PF/C 91 (1.369), Jim Pollard SF/PF 86 (1.158), Slater Martin PG/SG 80 (0.153), Bob Harrison PG/SG 78 (-0.153)",
+        "Philadelphia Warriors 85: Joe Fulks PF/C 92 (1.602), Paul Arizin SF/SG 87 (1.366), Andy Phillip SG/PG 85 (1.266), George Senesky PG/SG 83 (0.684), Bill Closs SF/PF 80 (0.416)",
+        "Rochester Royals 85: Bob Davies PG/SG 89 (1.095), Arnie Risen C/PF 88 (0.722), Jack Coleman PF/C 84 (0.297), Bobby Wanzer PG/SG 83 (0.156), Arnie Johnson SF/PF 81 (0.028)",
+        "New York Knicks 84: Harry Gallatin PF/SF 86 (0.519), Vince Boryla SF/PF 86 (0.544), Dick McGuire PG/SG 85 (0.424), Max Zaslofsky SG/SF 83 (0.383), Connie Simmons C/PF 79 (-0.083)",
+        "Syracuse Nationals 84: Dolph Schayes PF/C 94 (1.582), Fred Scolari PG/SG 84 (0.474), George Ratkovicz PF/C 82 (0.409), Al Cervi PG/SG 80 (0.138), Bill Gabor SG/SF 80 (0.164)",
+        "Boston Celtics 83: Ed Macauley C/PF 91 (1.367), Bob Cousy PG/SG 87 (0.882), Chuck Cooper SF/PF 80 (-0.050), Sonny Hertzberg PG/SG 80 (0.051), Bones McKinney SF/PF 77 (-0.322)",
+        "Baltimore Bullets 82: Red Rocha C/PF 85 (0.609), Ken Murray SG/SF 84 (0.431), Belus Smawley SG/SF 82 (0.254), Paul Hoffman SG/PG 81 (0.143), Walt Budko PF/C 80 (-0.038)",
+        "Fort Wayne Pistons 82: Fred Schaus SF/PF 87 (1.161), Larry Foust C/PF 85 (0.837), Jack Kerris PF/C 81 (0.323), Ralph Johnson PG/SG 81 (0.248), John Oldham PG/SG 78 (-0.023)",
+        "Indianapolis Olympians 82: Alex Groza C 94 (1.814), Ralph Beard PG/SG 85 (1.254), Wah Wah Jones PF/SF 78 (0.186), Leo Barnhorst SF/SG 77 (-0.005), Paul Walther SG/SF 77 (-0.048)",
+        "Tri-Cities Blackhawks 81: Frankie Brian PG/SG 90 (1.490), Dike Eddleman SF/SG 83 (0.946), Mike Todorovich PF/C 80 (0.334), Cal Christensen SF/PF 77 (-0.059), John Logan PG/SG 77 (0.053)"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "nba-stats-1950",
+      "version": "nba-stats-1950-09c9d4d9",
+      "edition": "1949/50 NBA regular season",
+      "rows": 207,
+      "map": "nba1950",
+      "clubs": 17,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "Basketball-Reference (computed)",
+      "population": 207,
+      "rated": 207,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Ralph Johnson (AND 35 g, FTW 32 g): AND",
+        "Howie Schultz (AND 35 g, FTW 32 g): AND",
+        "Red Owens (TRI 26 g, AND 35 g): AND",
+        "Ed Sadowski (PHW 17 g, BLB 52 g): BLB",
+        "Johnny Ezersky (BLB 38 g, BOS 16 g): BLB",
+        "Whitey Von Nieda (TRI 26 g, BLB 33 g): BLB",
+        "Freddie Lewis (BLB 18 g, PHW 16 g): BLB",
+        "Gene Englund (BOS 24 g, TRI 22 g): BOS",
+        "Dermie O'Connell (BOS 37 g, STB 24 g): BOS",
+        "George Nostrand (BOS 18 g, TRI 1 g, CHS 36 g): CHS",
+        "Duane Klueh (DNN 33 g, FTW 19 g): DNN",
+        "Floyd Volker (INO 17 g, DNN 37 g): DNN",
+        "Al Guokas (DNN 41 g, PHW 16 g): DNN",
+        "Jake Carter (DNN 13 g, AND 11 g): DNN",
+        "Ed Bartels (DNN 13 g, NYK 2 g): DNN",
+        "Charlie Black (FTW 36 g, AND 29 g): FTW",
+        "Jack Kerris (TRI 4 g, FTW 64 g): FTW",
+        "Richie Niemiera (FTW 31 g, AND 29 g): FTW",
+        "Bill Henry (FTW 44 g, TRI 19 g): FTW",
+        "Paul Walther (MNL 22 g, INO 31 g): INO",
+        "Billy Hassett (TRI 18 g, MNL 42 g): MNL",
+        "Ron Livingstone (BLB 16 g, PHW 38 g): PHW",
+        "Mike Novak (ROC 5 g, PHW 55 g): PHW",
+        "Ed Mikan (CHS 21 g, ROC 44 g): ROC",
+        "Jack Phelan (WAT 15 g, SHE 40 g): SHE",
+        "Dick Schulz (WSC 13 g, TRI 8 g, SHE 29 g): SHE",
+        "John Chaney (TRI 6 g, SHE 10 g): SHE",
+        "Mac Otten (TRI 12 g, STB 47 g): STB",
+        "Johnny Orr (STB 21 g, WAT 13 g): STB",
+        "Mike McCarron (BLB 3 g, STB 5 g): STB",
+        "Don Otten (TRI 46 g, WSC 18 g): TRI",
+        "Mike Todorovich (STB 14 g, TRI 51 g): TRI",
+        "Walt Kirk (AND 26 g, TRI 32 g): TRI",
+        "John Mahnken (FTW 2 g, TRI 36 g, BOS 24 g): TRI",
+        "Jack Smiley (AND 12 g, WAT 47 g): WAT",
+        "Stan Patrick (WAT 34 g, SHE 19 g): WAT",
+        "Johnny Payak (PHW 17 g, WAT 35 g): WAT",
+        "Hoot Gibson (BOS 2 g, WAT 30 g): WAT",
+        "Gene Stump (MNL 23 g, WAT 26 g): WAT",
+        "Bob Tough (BLB 8 g, WAT 21 g): WAT",
+        "Jack Nichols (WSC 49 g, TRI 18 g): WSC",
+        "John Mandic (WSC 22 g, BLB 3 g): WSC"
+      ],
+      "leagueAverages": {
+        "pace": 97.2,
+        "rating": 82.3,
+        "points": 80
+      },
+      "priors": {
+        "ppg": {
+          "replacement": 3.946,
+          "prior": 109.2,
+          "reliability": 0.624,
+          "regulars": 89
+        },
+        "apg": {
+          "replacement": 1.211,
+          "prior": 64.65,
+          "reliability": 0.737,
+          "regulars": 89
+        },
+        "dws": {
+          "replacement": 0.01004,
+          "prior": 160.4,
+          "reliability": 0.531,
+          "regulars": 89
+        }
+      },
+      "results": {
+        "sigma": 11.14,
+        "games": 66,
+        "reliability": 0.925,
+        "perPoint": 1.382,
+        "level": 82.9,
+        "pointsPerSrs": 0.6959
+      },
+      "clubsAgainstSRS": 1,
+      "clubsAgainstSRSBeforeMove": 0.76,
+      "strengthSd": {
+        "beforeMove": 3.81,
+        "afterMove": 3.61
+      },
+      "moves": [
+        "Minneapolis Lakers: SRS +8.25, target 88.64; plays 86.63 → 88.63 (+1, 7 best +1 more)",
+        "Rochester Royals: SRS +7.72, target 88.27; plays 83.67 → 88.27 (+4, 3 best +1 more)",
+        "Syracuse Nationals: SRS +6.48, target 87.41; plays 85.34 → 87.34 (+1, 5 best +1 more)",
+        "Indianapolis Olympians: SRS +2.59, target 84.70; plays 83.82 → 84.62 (+0, 4 best +1 more)",
+        "New York Knicks: SRS +2.53, target 84.66; plays 82.31 → 84.72 (+2, 2 best +1 more)",
+        "Anderson Packers: SRS +2.42, target 84.58; plays 89.68 → 84.48 (-6, 4 best +1 more)",
+        "Chicago Stags: SRS +2.06, target 84.33; plays 88.22 → 84.43 (-4, 1 best +1 more)",
+        "Fort Wayne Pistons: SRS +1.84, target 84.18; plays 84.83 → 84.21 (-1, 2 best +1 more)",
+        "Washington Capitols: SRS -0.28, target 82.70; plays 83.21 → 82.62 (-1, 2 best +1 more)",
+        "Tri-Cities Blackhawks: SRS -1.43, target 81.90; plays 82.56 → 81.94 (-1, 2 best +1 more)",
+        "Boston Celtics: SRS -1.73, target 81.69; plays 79.81 → 81.61 (+1, 4 best +1 more)",
+        "St. Louis Bombers: SRS -2.01, target 81.50; plays 81.35 → 81.53 (+0, 1 best +1 more)",
+        "Philadelphia Warriors: SRS -2.27, target 81.32; plays 85.06 → 81.24 (-4, 1 best +1 more)",
+        "Baltimore Bullets: SRS -4.55, target 79.73; plays 81.62 → 79.82 (-2, 1 best +1 more)",
+        "Sheboygan Red Skins: SRS -5.85, target 78.83; plays 76.91 → 78.91 (+1, 7 best +1 more)",
+        "Waterloo Hawks: SRS -5.96, target 78.75; plays 77.15 → 78.74 (+1, 3 best +1 more)",
+        "Denver Nuggets: SRS -11.31, target 75.03; plays 77.06 → 75.06 (-2)"
+      ],
+      "fives": [
+        "Minneapolis Lakers 89: George Mikan C 99 (2.439), Jim Pollard SF/PF 95 (1.037), Vern Mikkelsen PF/C 89 (0.356), Arnie Ferrin SF/SG 81 (-0.328), Bob Harrison PG/SG 80 (-0.352)",
+        "Rochester Royals 88: Bob Davies PG/SG 96 (0.830), Arnie Risen C/PF 89 (0.122), Bobby Wanzer PG/SG 89 (0.106), Jack Coleman PF/C 84 (-0.066), Arnie Johnson SF/PF 83 (-0.187)",
+        "Syracuse Nationals 88: Dolph Schayes PF/C 97 (1.075), Al Cervi PG/SG 89 (0.523), Bill Gabor SG/SF 87 (0.179), Alex Hannum PF/C 83 (-0.012), Paul Seymour SG/PG 82 (-0.040)",
+        "Indianapolis Olympians 85: Alex Groza C 94 (1.028), Ralph Beard PG/SG 87 (0.349), Wah Wah Jones PF/SF 84 (0.063), Bruce Hale SG/SF 82 (-0.024), Joe Holland SF/PF 76 (-0.549)",
+        "New York Knicks 85: Carl Braun SG/PG 91 (0.542), Connie Simmons C/PF 85 (0.001), Dick McGuire PG/SG 84 (-0.006), Harry Gallatin PF/SF 82 (-0.087), Ernie Vandeweghe SF/SG 81 (-0.308)",
+        "Anderson Packers 84: Frankie Brian PG/SG 92 (1.421), Bill Closs SF/PF 85 (0.680), Milo Komenich PF/C 83 (0.571), Ralph Johnson PG/SG 82 (0.359), Howie Schultz PF/C 80 (0.336)",
+        "Chicago Stags 84: Max Zaslofsky SG/SF 93 (1.178), Andy Phillip SG/PG 89 (0.950), Odie Spears SF/SG 83 (0.376), Kleggie Hermsen C/PF 80 (0.175), Stan Miasek C/PF 76 (-0.077)",
+        "Fort Wayne Pistons 84: Fred Schaus SF/PF 91 (0.858), Charlie Black PF/C 89 (0.617), Curly Armstrong SG/SF 83 (0.135), Bob Carpenter PF/C 81 (0.002), John Oldham PG/SG 78 (-0.198)",
+        "Washington Capitols 83: Fred Scolari PG/SG 86 (0.332), Jack Nichols PF/C 85 (0.240), Bones McKinney SF/PF 82 (0.040), Bob Feerick SF/SG 80 (-0.035), Chick Reiser SG/SF 80 (-0.034)",
+        "Boston Celtics 82: Bob Kinney C/PF 84 (0.002), Sonny Hertzberg PG/SG 82 (-0.050), George Kaftan SF/PF 81 (-0.163), Howie Shannon SG/SF 81 (-0.199), Ed Leede SF/SG 80 (-0.291)",
+        "St. Louis Bombers 82: Ed Macauley C/PF 86 (0.235), Belus Smawley SG/SF 84 (0.104), John Logan PG/SG 82 (0.038), Red Rocha C/PF 80 (-0.158), Ariel Maughan SF/PF 76 (-0.547)",
+        "Tri-Cities Blackhawks 82: Dike Eddleman SF/SG 85 (0.184), Mike Todorovich PF/C 84 (0.159), Don Otten C 82 (0.079), Gene Vance SG/SF 81 (0.037), Walt Kirk PG/SG 78 (-0.253)",
+        "Philadelphia Warriors 81: Joe Fulks PF/C 89 (0.893), Vern Gardner SG 83 (0.522), George Senesky PG/SG 81 (0.292), Ron Livingstone C 80 (0.125), Jerry Fleishman SG/SF 74 (-0.420)",
+        "Baltimore Bullets 80: Ed Sadowski C 86 (0.440), Paul Hoffman SG/PG 83 (0.323), Blackie Towery PF/C 79 (-0.015), Joe Dolhon PG/SG 76 (-0.361), Johnny Ezersky SF/SG 75 (-0.433)",
+        "Sheboygan Red Skins 79: Max Morris PF/C 81 (-0.307), Bob Brannum PF/C 80 (-0.361), Bobby Cook SG/SF 80 (-0.412), Jack Burmaster PG/SG 78 (-0.530), Danny Wagner PG/SG 76 (-0.812)",
+        "Waterloo Hawks 79: Dick Mehen PF/C 81 (-0.238), Harry Boykoff C 80 (-0.397), Leo Kubiak PG/SG 79 (-0.470), Don Boven SF/SG 77 (-0.569), Jack Smiley SF/SG 77 (-0.553)",
+        "Denver Nuggets 75: Kenny Sailors PG/SG 80 (0.012), Dillard Crocker PF/SF 75 (-0.447), Bob Brown SF/PF 74 (-0.585), Duane Klueh PG/SG 74 (-0.506), Floyd Volker PF/C 72 (-0.769)"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "nba-stats-1949",
+      "version": "nba-stats-1949-45a8c137",
+      "edition": "1948/49 BAA regular season",
+      "rows": 150,
+      "map": "nba1949",
+      "clubs": 12,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "outOfPosition": [
+        "Fort Wayne Pistons: John Mahnken (C) at PG"
+      ],
+      "label": "Basketball-Reference (computed)",
+      "population": 150,
+      "rated": 150,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Freddie Lewis (INJ 8 g, BLB 53 g): BLB",
+        "Jake Pelkington (FTW 14 g, BLB 40 g): BLB",
+        "Hal Tidrick (INJ 8 g, BLB 53 g): BLB",
+        "Johnny Ezersky (PRO 11 g, BLB 27 g, BOS 18 g): BLB",
+        "Irv Torgoff (BLB 29 g, PHW 13 g): BLB",
+        "Jack Toomay (WSC 13 g, BLB 23 g): BLB",
+        "Chick Halbert (BOS 33 g, PRO 27 g): BOS",
+        "Mel Riebe (BOS 33 g, PRO 10 g): BOS",
+        "Bill Roberts (CHS 2 g, BOS 26 g, STB 22 g): BOS",
+        "Whitey Kachan (CHS 33 g, MNL 19 g): CHS",
+        "Bill Miller (CHS 14 g, STB 14 g): CHS",
+        "Bruce Hale (INJ 18 g, FTW 34 g): FTW",
+        "John Mahnken (BLB 7 g, INJ 13 g, FTW 37 g): FTW",
+        "Leo Mogus (BLB 13 g, FTW 20 g, INJ 19 g): FTW",
+        "Bob Kinney (FTW 37 g, BOS 21 g): FTW",
+        "Ray Lumpp (INJ 37 g, NYK 24 g): INJ",
+        "Blackie Towery (FTW 22 g, INJ 38 g): INJ",
+        "Charlie Black (INJ 41 g, FTW 17 g): INJ",
+        "Walt Kirk (FTW 14 g, INJ 35 g): INJ",
+        "Ralph Hamilton (FTW 10 g, INJ 38 g): INJ",
+        "Lionel Malamed (INJ 35 g, ROC 9 g): INJ",
+        "Jack Eskridge (CHS 3 g, INJ 20 g): INJ",
+        "Mike Bloom (MNL 24 g, CHS 21 g): MNL",
+        "Tommy Byrnes (NYK 35 g, INJ 22 g): NYK",
+        "Sid Tanenbaum (NYK 32 g, BLB 14 g): NYK",
+        "Phil Farbman (PHW 27 g, BOS 21 g): PHW",
+        "Bob O'Brien (PHW 16 g, STB 8 g): PHW",
+        "George Nostrand (PRO 33 g, BOS 27 g): PRO",
+        "Otto Schnellbacher (PRO 23 g, STB 20 g): PRO",
+        "Carl Meinhold (CHS 15 g, PRO 35 g): PRO",
+        "Earl Shannon (PRO 27 g, BOS 5 g): PRO",
+        "Giff Roux (STB 19 g, PRO 26 g): PRO",
+        "Buddy O'Grady (STB 30 g, PRO 17 g): STB",
+        "Don Martin (STB 37 g, BLB 7 g): STB"
+      ],
+      "leagueAverages": {
+        "pace": 102,
+        "rating": 78.4,
+        "points": 80
+      },
+      "priors": {
+        "ppg": {
+          "replacement": 4.242,
+          "prior": 56.48,
+          "reliability": 0.734,
+          "regulars": 62
+        },
+        "apg": {
+          "replacement": 0.9337,
+          "prior": 62.64,
+          "reliability": 0.713,
+          "regulars": 62
+        },
+        "dws": {
+          "replacement": 0.01467,
+          "prior": 204.2,
+          "reliability": 0.433,
+          "regulars": 62
+        }
+      },
+      "results": {
+        "sigma": 11.14,
+        "games": 60,
+        "reliability": 0.887,
+        "perPoint": 1.4,
+        "level": 83.03,
+        "pointsPerSrs": 0.6728
+      },
+      "clubsAgainstSRS": 0.95,
+      "clubsAgainstSRSBeforeMove": 0.51,
+      "strengthSd": {
+        "beforeMove": 2.86,
+        "afterMove": 3.05
+      },
+      "moves": [
+        "Minneapolis Lakers: SRS +6.80, target 87.60; plays 84.82 → 87.62 (+2, 8 best +1 more)",
+        "Rochester Royals: SRS +6.12, target 87.14; plays 82.14 → 87.14 (+4, 6 best +1 more)",
+        "Chicago Stags: SRS +3.73, target 85.54; plays 88.00 → 85.62 (-3, 4 best +1 more)",
+        "Washington Capitols: SRS +2.11, target 84.45; plays 87.45 → 84.45 (-3)",
+        "New York Knicks: SRS +1.24, target 83.86; plays 82.94 → 83.94 (+0, 5 best +1 more)",
+        "Baltimore Bullets: SRS +1.15, target 83.80; plays 80.14 → 83.72 (+3, 3 best +1 more)",
+        "Philadelphia Warriors: SRS +0.21, target 83.17; plays 86.46 → 83.25 (-4, 5 best +1 more)",
+        "Boston Celtics: SRS -2.76, target 81.17; plays 81.81 → 81.22 (-1, 2 best +1 more)",
+        "Fort Wayne Pistons: SRS -2.85, target 81.11; plays 79.51 → 81.11 (+1, 3 best +1 more)",
+        "St. Louis Bombers: SRS -3.21, target 80.87; plays 80.66 → 80.87 (+0, 1 best +1 more)",
+        "Indianapolis Jets: SRS -4.20, target 80.20; plays 82.75 → 80.14 (-3, 2 best +1 more)",
+        "Providence Steamrollers: SRS -8.44, target 77.35; plays 79.65 → 77.45 (-3, 4 best +1 more)"
+      ],
+      "fives": [
+        "Minneapolis Lakers 88: George Mikan C 99 (2.211), Jim Pollard SF/PF 91 (0.693), Herm Schaefer SG/SF 86 (0.110), Don Carlson SG/SF 85 (0.065), Donnie Forman PG/SG 78 (-0.644)",
+        "Rochester Royals 87: Bob Davies PG/SG 96 (0.785), Arnie Risen C/PF 92 (0.614), Bobby Wanzer PG/SG 84 (-0.061), Arnie Johnson SF/PF 83 (-0.289), Andy Duncan PF/C 81 (-0.442)",
+        "Chicago Stags 85: Max Zaslofsky SG/SF 93 (1.587), Andy Phillip SG/PG 90 (0.841), Gene Vance SG/SF 84 (0.405), Ed Mikan C/PF 81 (0.137), Stan Miasek C/PF 79 (0.105)",
+        "Baltimore Bullets 84: Connie Simmons C/PF 86 (0.063), Chick Reiser SG/SF 85 (0.010), Jake Pelkington C/PF 85 (0.057), Freddie Lewis SF/SG 83 (-0.026), Buddy Jeannette PG/SG 80 (-0.436)",
+        "Fort Wayne Pistons 84: Bruce Hale SG/SF 86 (0.198), John Mahnken C 86 (0.186), Leo Mogus PF/C 84 (0.065), Bill Henry C 81 (-0.016), Bob Tough SG/SF 81 (-0.012)",
+        "New York Knicks 84: Carl Braun SG/PG 91 (0.698), Bud Palmer PF/C 88 (0.460), Lee Knorek C 81 (-0.022), Harry Gallatin PF/SF 80 (-0.201), Sid Tanenbaum PG/SG 80 (-0.089)",
+        "Philadelphia Warriors 84: Joe Fulks PF/C 93 (2.060), Ed Sadowski C 90 (0.876), Howie Dallmar SF/PF 82 (0.243), George Senesky PG/SG 78 (0.027), Angelo Musi PG/SG 75 (-0.174)",
+        "Washington Capitols 84: Bob Feerick SF/SG 90 (0.849), Bones McKinney SF/PF 85 (0.677), Kleggie Hermsen C/PF 84 (0.421), Fred Scolari PG/SG 83 (0.399), Jack Nichols PF/C 80 (0.118)",
+        "Boston Celtics 81: Jim Seminoff SG/SF 84 (0.156), George Kaftan SF/PF 83 (0.125), Chick Halbert C 81 (0.064), Bob Doll PF/C 80 (0.030), Dermie O'Connell PG/SG 78 (-0.141)",
+        "St. Louis Bombers 81: John Logan PG/SG 88 (0.459), Belus Smawley SG/SF 85 (0.245), Red Rocha C/PF 79 (-0.032), Ariel Maughan SF/PF 77 (-0.338), Coulby Gunther SF/PF 74 (-0.773)",
+        "Indianapolis Jets 80: Ray Lumpp PG/SG 84 (0.419), Blackie Towery PF/C 83 (0.299), Charlie Black PF/C 82 (0.224), Price Brookfield SF/SG 76 (-0.074), Walt Kirk PG/SG 76 (-0.047)",
+        "Providence Steamrollers 77: Kenny Sailors PG/SG 83 (0.291), Howie Shannon SG/SF 78 (-0.016), George Nostrand C/PF 77 (-0.175), Ernie Calverley PG/SG 76 (-0.274), Brady Walker PF/C 73 (-0.522)"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "nba-stats-1948",
+      "version": "nba-stats-1948-8add254b",
+      "edition": "1947/48 BAA regular season",
+      "rows": 96,
+      "map": "nba1948",
+      "clubs": 8,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "Basketball-Reference (computed)",
+      "population": 96,
+      "rated": 96,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Mike Bloom (BLB 34 g, BOS 14 g): BLB",
+        "Johnny Jorgensen (CHS 1 g, BLB 2 g): BLB",
+        "John Abramovic (STB 4 g, BLB 5 g): BLB",
+        "Connie Simmons (BOS 32 g, BLB 13 g): BOS",
+        "Jack Toomay (CHS 19 g, PRO 14 g): CHS",
+        "Chick Halbert (CHS 6 g, PHW 40 g): PHW",
+        "Hank Beenders (PRO 21 g, PHW 24 g): PHW",
+        "Kenny Sailors (CHS 1 g, PHW 2 g, PRO 41 g): PRO",
+        "John Janisch (BOS 3 g, PRO 7 g): PRO",
+        "Grady Lewis (STB 24 g, BLB 21 g): STB",
+        "Irv Rothenberg (WSC 11 g, BLB 14 g, STB 24 g): STB",
+        "Ariel Maughan (PRO 14 g, STB 28 g): STB",
+        "Wyndol Gray (PRO 1 g, STB 11 g): STB",
+        "Sonny Hertzberg (NYK 4 g, WSC 37 g): WSC"
+      ],
+      "leagueAverages": {
+        "pace": 107.4,
+        "rating": 67.7,
+        "points": 72.7
+      },
+      "priors": {
+        "ppg": {
+          "replacement": 4.505,
+          "prior": 64.7,
+          "reliability": 0.664,
+          "regulars": 54
+        },
+        "apg": {
+          "replacement": 0.4397,
+          "prior": 83.71,
+          "reliability": 0.604,
+          "regulars": 54
+        },
+        "dws": {
+          "replacement": 0.01012,
+          "prior": 49.16,
+          "reliability": 0.722,
+          "regulars": 54
+        }
+      },
+      "results": {
+        "sigma": 11.14,
+        "games": 48,
+        "reliability": 0.869,
+        "perPoint": 1.291,
+        "level": 82.93,
+        "pointsPerSrs": 0.7221
+      },
+      "clubsAgainstSRS": 1,
+      "clubsAgainstSRSBeforeMove": 0.66,
+      "strengthSd": {
+        "beforeMove": 4.07,
+        "afterMove": 3.7
+      },
+      "moves": [
+        "Baltimore Bullets: SRS +3.69, target 85.60; plays 79.98 → 85.56 (+5, 3 best +1 more)",
+        "Chicago Stags: SRS +2.66, target 84.85; plays 83.75 → 84.75 (+0, 5 best +1 more)",
+        "Washington Capitols: SRS +2.57, target 84.79; plays 88.57 → 84.78 (-4, 1 best +1 more)",
+        "New York Knicks: SRS +2.30, target 84.59; plays 83.17 → 84.56 (+1, 2 best +1 more)",
+        "St. Louis Bombers: SRS +2.12, target 84.46; plays 84.83 → 84.42 (-1, 3 best +1 more)",
+        "Philadelphia Warriors: SRS +0.69, target 83.43; plays 87.26 → 83.43 (-4, 1 best +1 more)",
+        "Boston Celtics: SRS -3.76, target 80.22; plays 79.00 → 80.20 (+1, 1 best +1 more)",
+        "Providence Steamrollers: SRS -10.31, target 75.49; plays 76.91 → 75.53 (-2, 3 best +1 more)"
+      ],
+      "fives": [
+        "Baltimore Bullets 86: Buddy Jeannette PG/SG 87 (0.113), Kleggie Hermsen C/PF 87 (0.089), Chick Reiser SG/SF 86 (0.031), Mike Bloom PF/C 84 (-0.201), Paul Hoffman SG/PG 84 (-0.185)",
+        "Chicago Stags 85: Max Zaslofsky SG/SF 89 (1.137), Stan Miasek C/PF 88 (1.130), Andy Phillip SG/PG 83 (0.169), Chuck Gilmur PF/C 83 (0.129), Gene Vance SG/SF 81 (0.036)",
+        "New York Knicks 85: Carl Braun SG/PG 89 (0.845), Bud Palmer PF/C 87 (0.572), Dick Holub C 85 (0.385), Sid Tanenbaum PG/SG 81 (0.060), Stan Stutz SG/SF 81 (0.042)",
+        "Washington Capitols 85: Bob Feerick SF/SG 92 (1.549), Fred Scolari PG/SG 87 (1.186), Bones McKinney SF/PF 83 (0.995), Johnny Norlander SF/PF 81 (0.451), John Mahnken C 80 (0.380)",
+        "Philadelphia Warriors 84: Joe Fulks PF/C 94 (2.218), Howie Dallmar SF/PF 89 (1.441), Chick Halbert C 81 (0.506), George Senesky PG/SG 78 (0.225), Jerry Fleishman SG/SF 77 (0.116)",
+        "St. Louis Bombers 84: John Logan PG/SG 92 (1.261), Red Rocha C/PF 86 (0.829), Bob Doll PF/C 84 (0.431), Belus Smawley SG/SF 82 (0.255), Ariel Maughan SF/PF 78 (-0.273)",
+        "Boston Celtics 80: Ed Sadowski C 88 (0.700), Mel Riebe SG/SF 80 (-0.270), Connie Simmons C/PF 79 (-0.366), Bulbs Ehlers SF/SG 77 (-0.687), George Munroe PG/SG 77 (-0.616)",
+        "Providence Steamrollers 75: John Janisch SF/SG 78 (-0.021), Ernie Calverley PG/SG 77 (-0.409), Kenny Sailors PG/SG 77 (-0.401), George Nostrand C/PF 74 (-0.554), Lee Robbins SF/PF 71 (-0.974)"
+      ],
+      "warnings": []
+    },
+    {
+      "id": "nba-stats-1947",
+      "version": "nba-stats-1947-34283c90",
+      "edition": "1946/47 BAA regular season",
+      "rows": 142,
+      "map": "nba1947",
+      "clubs": 11,
+      "filledPositions": [],
+      "droppedNoPosition": [],
+      "narrowedPositions": 0,
+      "label": "Basketball-Reference (computed)",
+      "population": 142,
+      "rated": 142,
+      "unscored": [],
+      "noPosition": [],
+      "traded": [
+        "Charlie Hoefer (TRH 23 g, BOS 35 g): BOS",
+        "Bob Duffy (CHS 11 g, BOS 6 g): CHS",
+        "Ed Sadowski (TRH 10 g, CLR 43 g): CLR",
+        "George Nostrand (TRH 13 g, CLR 48 g): CLR",
+        "Ray Wertis (TRH 18 g, CLR 43 g): CLR",
+        "Moe Becker (PIT 17 g, BOS 6 g, DTF 20 g): DTF",
+        "Hank Rosenstein (NYK 31 g, PRO 29 g): NYK",
+        "Nat Militzok (NYK 36 g, TRH 21 g): NYK",
+        "Dick Murphy (NYK 24 g, BOS 7 g): NYK",
+        "Ralph Kaplowitz (NYK 27 g, PHW 30 g): PHW",
+        "John Murphy (NYK 9 g, PHW 11 g): PHW",
+        "Tony Kappen (PIT 41 g, BOS 18 g): PIT",
+        "Jake Weber (NYK 11 g, PRO 39 g): PRO",
+        "Leo Mogus (CLR 17 g, TRH 41 g): TRH",
+        "Red Wallace (BOS 24 g, TRH 37 g): TRH",
+        "Dick Schulz (CLR 16 g, TRH 41 g): TRH",
+        "Bob Mullens (NYK 26 g, TRH 28 g): TRH",
+        "Kleggie Hermsen (CLR 11 g, TRH 21 g): TRH",
+        "Bob Fitzgerald (TRH 31 g, NYK 29 g): TRH",
+        "Ralph Siewert (STB 7 g, TRH 14 g): TRH",
+        "Ken Keller (PRO 3 g, WSC 25 g): WSC"
+      ],
+      "leagueAverages": {
+        "pace": 103.4,
+        "rating": 65.6,
+        "points": 67.8
+      },
+      "priors": {
+        "ppg": {
+          "replacement": 1.946,
+          "prior": 82.5,
+          "reliability": 0.664,
+          "regulars": 54,
+          "against": "1947/48"
+        },
+        "apg": {
+          "replacement": 0.2325,
+          "prior": 106.7,
+          "reliability": 0.604,
+          "regulars": 54,
+          "against": "1947/48"
+        },
+        "dws": {
+          "replacement": 0.009029,
+          "prior": 62.67,
+          "reliability": 0.722,
+          "regulars": 54,
+          "against": "1947/48"
+        }
+      },
+      "results": {
+        "sigma": 11.14,
+        "games": 60.18181818181818,
+        "reliability": 0.877,
+        "perPoint": 1.173,
+        "level": 83.01,
+        "pointsPerSrs": 0.7982
+      },
+      "clubsAgainstSRS": 0.99,
+      "clubsAgainstSRSBeforeMove": 0.8,
+      "strengthSd": {
+        "beforeMove": 4.47,
+        "afterMove": 3.52
+      },
+      "moves": [
+        "Washington Capitols: SRS +8.99, target 90.18; plays 91.53 → 90.15 (-2, 3 best +1 more)",
+        "Chicago Stags: SRS +3.34, target 85.67; plays 84.14 → 85.75 (+1, 3 best +1 more)",
+        "Philadelphia Warriors: SRS +3.16, target 85.53; plays 84.68 → 85.48 (+0, 4 best +1 more)",
+        "St. Louis Bombers: SRS +2.34, target 84.88; plays 86.85 → 84.85 (-2)",
+        "New York Knicks: SRS +0.58, target 83.47; plays 80.61 → 83.41 (+2, 4 best +1 more)",
+        "Cleveland Rebels: SRS -0.86, target 82.32; plays 82.49 → 82.31 (-1, 4 best +1 more)",
+        "Providence Steamrollers: SRS -1.54, target 81.78; plays 79.34 → 81.76 (+2, 2 best +1 more)",
+        "Detroit Falcons: SRS -1.83, target 81.55; plays 88.15 → 81.54 (-7, 2 best +1 more)",
+        "Toronto Huskies: SRS -4.02, target 79.80; plays 80.92 → 79.72 (-2, 5 best +1 more)",
+        "Boston Celtics: SRS -4.45, target 79.46; plays 78.60 → 79.42 (+0, 4 best +1 more)",
+        "Pittsburgh Ironmen: SRS -5.81, target 78.37; plays 75.78 → 78.36 (+2, 3 best +1 more)"
+      ],
+      "fives": [
+        "Washington Capitols 90: Bob Feerick SF/SG 94 (1.483), Bones McKinney SF/PF 92 (1.174), Fred Scolari PG/SG 90 (1.063), John Mahnken C 89 (0.712), Irv Torgoff SF/PF 85 (0.382)",
+        "Chicago Stags 86: Max Zaslofsky SG/SF 89 (0.459), Chick Halbert C 88 (0.324), Don Carlson SG/SF 87 (0.123), Mickey Rottner PG/SG 84 (-0.142), Chet Carlisle PF/C 80 (-0.657)",
+        "Philadelphia Warriors 86: Joe Fulks PF/C 97 (1.551), Howie Dallmar SF/PF 87 (0.204), Angelo Musi PG/SG 85 (-0.133), Ralph Kaplowitz SG/SF 81 (-0.384), Art Hillhouse C 79 (-0.396)",
+        "St. Louis Bombers 85: John Logan PG/SG 91 (1.247), Bob Doll PF/C 85 (0.341), John Barr SF/PF 84 (0.219), Belus Smawley SG/SF 82 (-0.087), Don Putman PG/SG 82 (-0.044)",
+        "New York Knicks 83: Ossie Schectman PG/SG 86 (-0.137), Bud Palmer PF/C 84 (-0.259), Sonny Hertzberg PG/SG 83 (-0.320), Stan Stutz SG/SF 83 (-0.349), Lee Knorek C 81 (-0.571)",
+        "Cleveland Rebels 82: Ed Sadowski C 85 (0.162), Frankie Baumholtz PG/SG 85 (-0.024), Mel Riebe SG/SF 82 (-0.206), Kenny Sailors PG/SG 81 (-0.266), George Nostrand C/PF 78 (-0.604)",
+        "Detroit Falcons 82: Stan Miasek C/PF 91 (1.637), John Janisch SF/SG 84 (0.599), Ariel Maughan SF/PF 81 (0.584), Grady Lewis PF/C 78 (-0.014), Art Stolkey PG/SG 75 (-0.192)",
+        "Providence Steamrollers 82: Ernie Calverley PG/SG 87 (-0.074), Dino Martin PG/SG 82 (-0.466), Earl Shannon SG/SF 81 (-0.469), Hank Beenders C/PF 81 (-0.483), George Mearns SF/PF 77 (-0.937)",
+        "Toronto Huskies 80: Leo Mogus PF/C 84 (0.032), Mike McCarron PG/SG 82 (-0.167), Red Wallace PG/SG 79 (-0.368), Kleggie Hermsen C/PF 78 (-0.549), Dick Schulz SF/SG 76 (-0.684)",
+        "Boston Celtics 79: Connie Simmons C/PF 81 (-0.352), Al Brightman SF/PF 80 (-0.396), Charlie Hoefer PG/SG 79 (-0.748), Wyndol Gray SG/SF 79 (-0.736), Art Spector SF/PF 78 (-0.767)",
+        "Pittsburgh Ironmen 78: Coulby Gunther SF/PF 82 (-0.531), John Abramovic SF/PF 79 (-0.821), Stan Noszka PG/SG 78 (-0.950), Tony Kappen PG/SG 77 (-1.015), Harry Zeller C/PF 76 (-1.061)"
       ],
       "warnings": []
     }

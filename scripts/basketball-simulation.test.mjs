@@ -4,8 +4,10 @@ import { readFileSync } from 'node:fs';
 import { buildClub, makeRng } from '../src/data/teams.js';
 import { BUILT_IN_BASKETBALL_SEASONS } from '../src/data/basketballSeasons.js';
 import { LATEST_NBA_SEASON, NBA_LEAGUE_AVERAGES } from '../src/data/nbaLeagueAverages.js';
-import { BENCH, basketball, euroleagueBasketball, euroleagueBasketballIn, nbaBasketball, nbaBasketballIn } from '../src/sports/basketball.js';
+import { abaBasketballIn, BENCH, basketball, euroleagueBasketball, euroleagueBasketballIn, fibaBasketballIn, isAbaScope, nbaBasketball,
+  nbaBasketballIn } from '../src/sports/basketball.js';
 import { EUROLEAGUE_LEAGUE_AVERAGES } from '../src/data/euroleagueLeagueAverages.js';
+import { ABA_LEAGUE_AVERAGES } from '../src/data/abaLeagueAverages.js';
 import { matchSport } from '../src/sports/index.js';
 
 const side = (id, ratings = 74) => ({
@@ -122,7 +124,10 @@ test('club campaigns play NBA rules at their season\'s pace, nation campaigns FI
   assert.equal(LATEST_NBA_SEASON, '2025/26');
   assert.equal(nbaBasketballIn('2003/04').prepareMatch(side('A'), side('D')).pace, 90.1);
   assert.equal(nbaBasketball.prepareMatch(side('A'), side('D')).pace, 99.4);
-  assert.equal(matchSport({ sport: 'basketball', layer: 'nations', dataSeason: '2003/04' }), basketball);
+  // An earlier season's nations play FIBA's rules at its championships' scoring; the built-in season's, as they are.
+  assert.equal(matchSport({ sport: 'basketball', layer: 'nations', dataSeason: '2003/04' }), fibaBasketballIn('2003/04'));
+  assert.notEqual(fibaBasketballIn('2003/04'), basketball);
+  assert.equal(fibaBasketballIn('2026/27'), basketball);
   assert.equal(matchSport({ sport: 'basketball', layer: 'nations' }), basketball);
   assert.equal(matchSport({ sport: 'basketball' }), basketball);
   assert.equal(matchSport({ sport: 'football', layer: 'clubs' }).id, 'football');
@@ -222,19 +227,39 @@ function clubScoring(sport, clubs) {
   return points / sides;
 }
 
-test('every NBA season scores like its league: 93 a side in 2003/04, 114 in 2023/24', () => {
+test('every NBA and ABA season scores like its league: 68 a side in 1946/47, 93 in 2003/04, 114 in 2023/24', () => {
   const root = new URL('../', import.meta.url);
   for (const season of BUILT_IN_BASKETBALL_SEASONS) {
-    const league = NBA_LEAGUE_AVERAGES[season.season];
-    assert.ok(league, `${season.season} has league averages`);
+    // An ABA season (nba-aba-<year>) plays the ABA's pace and scoring rate on its own map.
+    const aba = season.id.startsWith('nba-aba-');
+    const league = (aba ? ABA_LEAGUE_AVERAGES : NBA_LEAGUE_AVERAGES)[season.season];
+    assert.ok(league, `${season.id} has league averages`);
     const set = JSON.parse(readFileSync(new URL(`public/basketball/${season.id}.json`, root), 'utf8'));
-    // Its NBA franchises; the EuroLeague's clubs of the season (2000/01 on) are the next test's.
-    const clubs = set.clubs.filter(club => club.league === 'NBA').map(club => buildClub(club, basketball));
-    const sport = matchSport({ sport: 'basketball', layer: 'clubs', dataSeason: season.season });
+    // Its NBA (or ABA) franchises; the EuroLeague's clubs of the season (1991/92 on) are the next test's.
+    const clubs = set.clubs.filter(club => club.league === (aba ? 'ABA' : 'NBA')).map(club => buildClub(club, basketball));
+    const sport = matchSport({ sport: 'basketball', layer: 'clubs', clubScope: `domestic:${set.map}`, dataSeason: season.season });
+    if (aba) assert.equal(sport, abaBasketballIn(season.season));
     assert.equal(sport.prepareMatch(clubs[0], clubs[1]).pace, league.pace);
     const points = clubScoring(sport, clubs);
     assert.ok(Math.abs(points - league.points) < 2.5, `${season.season}: ${points.toFixed(1)} against the league's ${league.points}`);
   }
+});
+
+test('the ABA\'s clubs play the NBA\'s rules at the ABA\'s own pace and scoring rate', () => {
+  assert.ok(isAbaScope('domestic:aba1972') && !isAbaScope('domestic:nba1972') && !isAbaScope('domestic:euroleague') && !isAbaScope(null));
+  assert.equal(Object.keys(ABA_LEAGUE_AVERAGES).length, 9, 'its nine seasons, 1967/68 to 1975/76');
+  for (const [season, league] of Object.entries(ABA_LEAGUE_AVERAGES)) {
+    const sport = matchSport({ sport: 'basketball', layer: 'clubs', clubScope: `domestic:aba${Number(season.slice(0, 4)) + 1}`, dataSeason: season });
+    assert.equal(sport, abaBasketballIn(season));
+    const pairing = sport.prepareMatch(side('A'), side('D'));
+    assert.deepEqual([pairing.pace, pairing.rules.minutes], [league.pace, 48]);
+  }
+  // The NBA's clubs of the same season play the NBA's, and a year the ABA did not play is the NBA's.
+  assert.equal(matchSport({ sport: 'basketball', layer: 'clubs', clubScope: 'domestic:nba1972', dataSeason: '1971/72' }), nbaBasketballIn('1971/72'));
+  assert.notEqual(abaBasketballIn('1971/72'), nbaBasketballIn('1971/72'));
+  assert.equal(abaBasketballIn('1980/81'), nbaBasketballIn('1980/81'));
+  // Nations play FIBA's whatever the map, at their own season's scoring (fibaBasketballIn).
+  assert.equal(matchSport({ sport: 'basketball', layer: 'nations', clubScope: 'domestic:aba1972', dataSeason: '1971/72' }), fibaBasketballIn('1971/72'));
 });
 
 test('every earlier EuroLeague season scores like its league: 74 a side in 2010/11, 86 in 2025/26', () => {
@@ -254,7 +279,7 @@ test('every earlier EuroLeague season scores like its league: 74 a side in 2010/
     const points = clubScoring(sport, clubs);
     assert.ok(Math.abs(points - league.points) < 2.5, `${season.season}: ${points.toFixed(1)} against the league's ${league.points}`);
   }
-  assert.equal(seasons, 26, 'the EuroLeague of every season from 2000/01 to 2025/26');
+  assert.equal(seasons, 35, 'the EuroLeague of every season from 1991/92 to 2025/26, FIBA\'s to 1999/2000');
   // 2025/26, the level the others are put on, plays the built-in season's rules.
   const reference = euroleagueBasketballIn('2025/26').prepareMatch(...['A', 'D'].map(id => side(id)));
   const builtIn = euroleagueBasketball.prepareMatch(...['A', 'D'].map(id => side(id)));

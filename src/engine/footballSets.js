@@ -16,6 +16,7 @@ import { EA_ROLES, EA_SCALE, eaTupleOf, expandEaTuple } from '../data/eaPlayers.
 import { SWOS_CONVERSION, SWOS_ROLES, SWOS_SCALE, expandSwosTuple, swosTupleOf } from '../data/swosPlayers.js';
 import { BUILT_IN_SEASONS } from '../data/footballSeasons.js';
 import { BUILT_IN_BASKETBALL_SEASONS } from '../data/basketballSeasons.js';
+import { BUILT_IN_FIBA_SEASONS } from '../data/fibaSeasons.js';
 import { BUILT_IN_BASEBALL_SEASONS } from '../data/baseballSeasons.js';
 import { BUILT_IN_WOMENS_SEASONS } from '../data/womensFootballSeasons.js';
 import { BUILT_IN_AMERICAN_FOOTBALL_SEASONS } from '../data/americanFootballSeasons.js';
@@ -103,8 +104,13 @@ const SET_KINDS = Object.freeze({
   // `nba-2k<nn>`: an NBA 2K edition, the NBA's clubs only.
   // Also, by the season they rate: NBA 2K's MyNBA Eras leagues (`nba-eras-<season end year>`), NBA 2K's classic teams
   // of one season (`nba-classic-<season end year>`), EA's NBA Live editions (`nba-live-<nn>`) and the seasons no game
-  // rated, computed from the players' season statistics (`nba-stats-<season end year>`, source.conversion says how).
-  nba2k: { prefix: 'nba-', id: /^nba-(?:2k\d{2}|eras-\d{4}|classic-\d{4}|live-\d{2}|stats-\d{4})$/, sport: 'basketball', nations: false, mapped: true },
+  // rated, computed from the players' season statistics (`nba-stats-<season end year>`, source.conversion says how), and
+  // the ABA's seasons of 1967/68 to 1975/76, computed the same way and on the NBA's scale (`nba-aba-<season end year>`).
+  nba2k: { prefix: 'nba-', id: /^nba-(?:2k\d{2}|eras-\d{4}|classic-\d{4}|live-\d{2}|stats-\d{4}|aba-\d{4})$/, sport: 'basketball', nations: false, mapped: true },
+  // `fiba-<season end year>`: basketball's national teams of a season no game rated, from FIBA's championships of its
+  // summer and the one before (source.conversion says how), nations only. `fiba-1976` is 1975/76, with the Olympic
+  // tournament of 1976 and the EuroBasket of 1975.
+  fiba: { prefix: 'fiba-', id: /^fiba-\d{4}$/, sport: 'basketball', nationsOnly: /^fiba-/ },
   // `mlb-the-show-<nn>`: an MLB The Show edition, its nations by birthplace and the MLB's clubs. `mlb-war-<year>`: a
   // season no game rated, computed from the players' WAR (source.computed, source.conversion), the same shape.
   show: { prefix: 'mlb-', id: /^mlb-(?:the-show-\d{2}|war-\d{4})$/, sport: 'baseball', mapped: true, calendar: true },
@@ -176,8 +182,8 @@ export const setSportOf = id => kindRecord(id).sport;
  * early NHL seasons, when fewer than three nations fielded a real side. */
 export const setHasNations = id => kindRecord(id).nations !== false && !kindRecord(id).clubsOnly?.test(String(id));
 /** Whether a set has clubs: every one but those with nations only (the EA editions before FIFA 07, the 1989/90 fan database,
- * the computed World Cup and national-team seasons, tennis's), and an esport's season whose listing names no map of its
- * clubs (`clubsListed`). */
+ * the computed World Cup and national-team seasons, tennis's, basketball's FIBA seasons), and an esport's season whose
+ * listing names no map of its clubs (`clubsListed`). */
 export const setHasClubs = id => (kindRecord(id).clubsListed ? seasonMapOf(id) != null : !kindRecord(id).nationsOnly?.test(String(id)));
 /** Whether a set fields the teams of a layer: its clubs for 'clubs', else its nations. */
 export const setHasLayer = (id, layer) => (layer === 'clubs' ? setHasClubs(id) : setHasNations(id));
@@ -329,7 +335,7 @@ export const isSeasonTheatreMap = (mapId, id) => [...EUROPE_MAPS, ...CLUB_MAPS]
   .some(entry => entry.id === mapId && entry.sport === setSportOf(id) && !setIsMapped(id) && !!entry.seasons?.includes(id));
 
 /** The built-in earlier seasons of every sport, newest first, as the index lists them. */
-export const BUILT_IN_SETS = listing([...BUILT_IN_SEASONS, ...BUILT_IN_WOMENS_SEASONS, ...BUILT_IN_BASKETBALL_SEASONS,
+export const BUILT_IN_SETS = listing([...BUILT_IN_SEASONS, ...BUILT_IN_WOMENS_SEASONS, ...BUILT_IN_BASKETBALL_SEASONS, ...BUILT_IN_FIBA_SEASONS,
   ...BUILT_IN_AMERICAN_FOOTBALL_SEASONS, ...BUILT_IN_COLLEGE_FOOTBALL_SEASONS, ...BUILT_IN_BASEBALL_SEASONS, ...BUILT_IN_HOCKEY_SEASONS, ...BUILT_IN_TENNIS_SEASONS,
   ...BUILT_IN_WOMENS_TENNIS_SEASONS, ...BUILT_IN_RUGBY_LEAGUE_SEASONS, ...BUILT_IN_ROCKET_LEAGUE_SEASONS, ...BUILT_IN_COUNTER_STRIKE_SEASONS,
   ...BUILT_IN_VALORANT_SEASONS, ...BUILT_IN_LEAGUE_OF_LEGENDS_SEASONS]);
@@ -495,6 +501,18 @@ export function decodeFootballSet(data, id = data?.id) {
     const playerOf = club => (club.league === EUROLEAGUE && setKindOf(data.id) === 'nba2k' ? player => [...player, euroleagueEstimate()] : player => [...player]);
     return { meta, rosters: null, clubs: clubs.map(club => ({ ...club, squad: club.squad.map(playerOf(club)) })), territory: NO_TERRITORY };
   }
+  // Basketball's FIBA seasons: nations only, each player `[name, positions, rating]` as the built-in national teams hold
+  // them, or with a fourth element when his rating is an estimate (src/data/estimates.js).
+  if (setKindOf(data.id) === 'fiba') {
+    const { nations, clubs, territory, ...meta } = data;
+    return {
+      meta,
+      rosters: Object.fromEntries(Object.entries(nations).map(([nation, [str, real, players]]) => [nation, [str, real,
+        players.map(player => (player.length > 3 ? [player[0], player[1], player[2], { ...player[3] }] : [...player]))]])),
+      clubs: [],
+      territory: { merged: { ...territory.merged }, inactive: [...territory.inactive] },
+    };
+  }
   // Tennis's seasons, Rocket League's, Counter-Strike's, Valorant's and League of Legends': nations, each player
   // `[name, position, rating, source]`, and an esport's clubs where its season has them, their players the same.
   if (['elo', 'wta', 'rl', 'cs', 'val', 'lol'].includes(setKindOf(data.id))) {
@@ -605,7 +623,7 @@ const KINDS = {
       : src.rawScale !== NBA_SCALE ? `source rawScale must be ${NBA_SCALE}`
         : /^nba-live-/.test(id) ? (typeof src.conversion === 'string' && src.conversion.trim() ? ''
           : 'source conversion must say how NBA Live\'s overalls were put on NBA 2K\'s scale')
-          : /^nba-stats-/.test(id) ? (typeof src.conversion === 'string' && src.conversion.trim() ? ''
+          : /^nba-(?:stats|aba)-/.test(id) ? (typeof src.conversion === 'string' && src.conversion.trim() ? ''
             : 'source conversion must say how the overalls were computed from the statistics')
             : src.conversion !== undefined ? 'NBA 2K ratings are not converted' : '') },
   // Nations and clubs, each player `[name, positions, rating]` as the built-in baseball teams hold them. A season no
@@ -645,6 +663,13 @@ KINDS.rl = KINDS.elo;
 KINDS.cs = KINDS.elo;
 KINDS.val = KINDS.elo;
 KINDS.lol = KINDS.elo;
+// Basketball's FIBA seasons: nations only, each player `[name, positions, rating]` (an estimate's with its source as a
+// fourth element). Every rating is computed (method 'computed'), by a rule its source states (conversion).
+KINDS.fiba = { size: 3,
+  source: src => (!['edition', 'compiler', 'conversion'].every(key => typeof src[key] === 'string' && src[key].trim())
+    ? 'source must name the championships, who compiled their records and how the ratings were computed'
+    : src.method !== 'computed' ? 'source method must be "computed"'
+      : src.rawScale !== NBA_SCALE ? `source rawScale must be ${NBA_SCALE}` : '') };
 // A computed World Cup season: nations only, each its XI as `[name, position, rating, source]`, the built-in rosters'
 // shape. Its source says the ratings are computed (method 'computed'), from Elo of which day, by what rule
 // (conversion), and under which licence.
@@ -723,7 +748,7 @@ function validateFootballSet(data, id) {
   const rating = v => typeof v === 'number' && Number.isFinite(v) && v >= 1 && v <= 99;
   const nation = v => typeof v === 'string' && Object.hasOwn(NATIONS, v);
 
-  if (!isFootballSetId(id)) fail('id must look like "cm0102-<yyyy>-<mm>", "cm-<yyyy>", "swos-<yyyy>", "wc-<yyyy>", "nt-<yyyy>", "ea-fifa-<nn>", "eaw-fifa-<nn>", "wwc-<yyyy>", "wol-<yyyy>", "nba-2k<nn>", "nba-stats-<yyyy>", "mlb-the-show-<nn>", "mlb-war-<yyyy>", "madden-<yyyy>", "pfa-<yyyy>", "cfb-<yyyy>", "nhl-<yyyy>", "nrl-<yyyy>", "nrl-sl-<yyyy>", "tennis-<yyyy>", "wta-<yyyy>", "rl-<yyyy>", "cs-<yyyy>", "val-<yyyy>" or "lol-<yyyy>"');
+  if (!isFootballSetId(id)) fail('id must look like "cm0102-<yyyy>-<mm>", "cm-<yyyy>", "swos-<yyyy>", "wc-<yyyy>", "nt-<yyyy>", "ea-fifa-<nn>", "eaw-fifa-<nn>", "wwc-<yyyy>", "wol-<yyyy>", "nba-2k<nn>", "nba-stats-<yyyy>", "nba-aba-<yyyy>", "fiba-<yyyy>", "mlb-the-show-<nn>", "mlb-war-<yyyy>", "madden-<yyyy>", "pfa-<yyyy>", "cfb-<yyyy>", "nhl-<yyyy>", "nrl-<yyyy>", "nrl-sl-<yyyy>", "tennis-<yyyy>", "wta-<yyyy>", "rl-<yyyy>", "cs-<yyyy>", "val-<yyyy>" or "lol-<yyyy>"');
   if (!isObject(data)) fail('file is not a JSON object');
   if (data.format !== FOOTBALL_SET_FORMAT) fail(`unsupported format ${JSON.stringify(data.format)} (expected ${FOOTBALL_SET_FORMAT})`);
   if (data.id !== id) fail(`file id ${JSON.stringify(data.id)} does not match the requested data set`);
@@ -748,6 +773,7 @@ function validateFootballSet(data, id) {
     || Object.values(data.coverage).some(n => !Number.isInteger(n) || n < 0))) fail('coverage must hold counts');
   if (data.identities !== undefined) validateIdentities(data, id, fail);
   if (setKindOf(id) === 'nba2k') return validateBasketballClubs(data, id, fail);
+  if (setKindOf(id) === 'fiba') return validateFibaSeason(data, id, fail);
   if (setKindOf(id) === 'show') return validateBaseballSeason(data, id, fail);
   if (setKindOf(id) === 'elo' || setKindOf(id) === 'wta') return validateTennisSeason(data, id, fail);
   if (setKindOf(id) === 'rl') return validateEsportsSeason(data, id, fail, ROCKET_LEAGUE_SEASON);
@@ -977,6 +1003,7 @@ const frozenIdentities = identities => Object.freeze(Object.fromEntries(Object.e
  * EuroLeague's, one per section of its own map of Europe (`euroleague`), each with its best five as `[name, 'PG' or
  * 'PG/SG', rating]`. Saved names resolve against them, so ids, codes and leagues follow the built-in clubs' rules: NBA
  * franchises ('b-' ids) in the NBA, the EuroLeague's clubs ('el-' ids) in the EuroLeague, codes distinct in each league.
+ * An ABA season's clubs ('b-' ids too) play in the ABA, the league its map names.
  */
 function validateBasketballClubs(data, id, fail) {
   const isObject = v => v != null && typeof v === 'object' && !Array.isArray(v);
@@ -994,8 +1021,10 @@ function validateBasketballClubs(data, id, fail) {
   if (euroleague !== (europe?.clubs ?? 0)) {
     fail(europe ? `the EuroLeague's clubs must be the ${europe.clubs} of map ${europe.id}, found ${euroleague}` : 'EuroLeague clubs need their map (euroleague)');
   }
-  // The NBA's franchises play in the NBA; the EuroLeague's clubs come after them.
-  const leagues = new Set(basketball.clubs.filter(club => BASKETBALL_CLUB_ID.test(club.id)).map(club => club.league));
+  // The NBA's franchises play in the NBA; the EuroLeague's clubs come after them. A map of another league of its day
+  // (the ABA's) names its clubs' league.
+  const builtInLeagues = new Set(basketball.clubs.filter(club => BASKETBALL_CLUB_ID.test(club.id)).map(club => club.league));
+  const leagues = map.seasons != null && typeof map.league === 'string' && !builtInLeagues.has(map.league) ? new Set([map.league]) : builtInLeagues;
   const ids = new Set(), codes = new Set();
   data.clubs.forEach((club, i) => {
     const at = `clubs[${i}] (${JSON.stringify(club?.name ?? club?.id)})`;
@@ -1011,7 +1040,9 @@ function validateBasketballClubs(data, id, fail) {
     if (typeof club.code !== 'string' || !/^[A-Z0-9]{3}$/.test(club.code)) fail(`${at} code ${JSON.stringify(club.code)} must be three capitals`);
     if (codes.has(`${club.league}|${club.code}`)) fail(`${at} code ${club.code} is duplicated`);
     codes.add(`${club.league}|${club.code}`);
-    if (!inEuroleague && !leagues.has(club.league)) fail(`${at} league ${JSON.stringify(club.league)} is not a built-in league`);
+    if (!inEuroleague && !leagues.has(club.league)) {
+      fail(`${at} league ${JSON.stringify(club.league)} is not ${leagues === builtInLeagues ? 'a built-in league' : `its map's (${map.league})`}`);
+    }
     if (typeof club.country !== 'string' || !Object.hasOwn(NATIONS, club.country)) fail(`${at} country ${JSON.stringify(club.country)} is not a nation id`);
     if (!text(club.col)) fail(`${at} has no colour`);
     if (!rating(club.str)) fail(`${at} str must be a rating 1-99`);
@@ -1033,6 +1064,83 @@ function validateBasketballClubs(data, id, fail) {
       if (!rating(value)) fail(`${where} rating must be a whole number 1-99`);
     });
   });
+}
+
+// The leagues whose estimates a FIBA season's players may carry: the EuroLeague's (a player its estimates of the season
+// rate) and international basketball's (one no game rates, src/data/estimates.js).
+const FIBA_ESTIMATE_LEAGUES = Object.freeze([EUROLEAGUE, 'International basketball']);
+// A computed international player's id: his FIBA person id.
+const FIBA_PLAYER_ID = /^fiba:\d{1,12}$/;
+
+/**
+ * A FIBA season: basketball's national teams of a season no game rated, nations only. Each nation lists its five
+ * starters strongest first as the built-in national teams do (`[name, 'PG' or 'PG/SG', rating]`), a player whose rating
+ * is an estimate with a fourth element saying so (`{ source: 'estimate', edition: 'Estimated', league }`, league the
+ * EuroLeague's or 'International basketball', the latter with his FIBA id). The home nations play as Great Britain, as
+ * in FIBA's championships; a federation of the day (the Soviet Union, Yugoslavia, Czechoslovakia) holds its republics'
+ * shapes; East Germany fields a team only in its years; every other nation the season neither lists nor merges fields
+ * no team (`territory.inactive`).
+ */
+function validateFibaSeason(data, id, fail) {
+  const isObject = v => v != null && typeof v === 'object' && !Array.isArray(v);
+  const text = v => typeof v === 'string' && v.trim().length > 0;
+  const nations = data.nations;
+  if (!isObject(nations)) fail('nations is missing');
+  if (!Array.isArray(data.clubs) || data.clubs.length) fail('a FIBA season has nations only');
+  if (Object.keys(nations).length < 2) fail('a FIBA season needs at least two nations');
+  const ids = new Set();
+  for (const [key, entry] of Object.entries(nations)) {
+    const at = `nations[${key}]`;
+    if (!Object.hasOwn(NATIONS, key)) fail(`${at} is not a nation id`);
+    if (HOME_NATIONS.includes(key)) fail(`${at} is a home nation, which plays as Great Britain`);
+    if (HISTORIC_NATIONS.includes(key) && !(data.year <= HISTORIC_THROUGH[key])) fail(`${at} has players, but ${NATIONS[key][0]} is on the map only up to ${HISTORIC_THROUGH[key]}`);
+    if (!Array.isArray(entry) || entry.length !== 3) fail(`${at} must be [strength, players, five]`);
+    const [str, real, five] = entry;
+    if (typeof str !== 'number' || !(str >= 1 && str <= 99)) fail(`${at} strength must be a rating 1-99`);
+    if (!Array.isArray(five) || five.length !== BASKETBALL_POSITIONS.length) fail(`${at} must name its five starters`);
+    if (!Number.isInteger(real) || real < five.length) fail(`${at} counts ${real} players but names ${five.length}`);
+    const names = new Set();
+    five.forEach((player, j) => {
+      const where = `${at}[${j}]`;
+      if (!Array.isArray(player) || player.length < 3 || player.length > 4) fail(`${where} is not [name, positions, rating] or [name, positions, rating, source]`);
+      const [name, positions, value, source] = player;
+      if (!text(name) || name !== name.trim() || names.has(name)) fail(`${where} has no name, or repeats one`);
+      names.add(name);
+      // One position, or two neighbouring ones (primary first), as the built-in national teams list them.
+      const [first, second, ...rest] = String(positions).split('/');
+      const at1 = BASKETBALL_POSITIONS.indexOf(first), at2 = BASKETBALL_POSITIONS.indexOf(second);
+      if (typeof positions !== 'string' || at1 < 0 || rest.length || (second !== undefined && (at2 < 0 || Math.abs(at1 - at2) !== 1))) {
+        fail(`${where} positions ${JSON.stringify(positions)} must be one position or two neighbouring ones`);
+      }
+      if (!Number.isInteger(value) || value < 1 || value > 99) fail(`${where} rating must be a whole number 1-99`);
+      if (j && value > five[j - 1][2]) fail(`${at} must run strongest first`);
+      if (player.length === 4) {
+        if (!isObject(source) || source.source !== 'estimate' || source.edition !== 'Estimated' || !FIBA_ESTIMATE_LEAGUES.includes(source.league)) {
+          fail(`${where} source must mark an estimate of the EuroLeague's or international basketball's`);
+        }
+        if (source.league !== EUROLEAGUE && !(typeof source.id === 'string' && FIBA_PLAYER_ID.test(source.id))) fail(`${where} source must name his FIBA id`);
+        if (source.id !== undefined) {
+          if (ids.has(source.id)) fail(`${where} repeats player ${source.id}`);
+          ids.add(source.id);
+        }
+      }
+    });
+  }
+  const territory = data.territory;
+  if (!isObject(territory) || !isObject(territory.merged) || !Array.isArray(territory.inactive)) {
+    fail('territory must be { merged: { shape: holder }, inactive: [shape] }');
+  }
+  // The home nations play as Great Britain, as in FIBA's championships (its land inactive in a season it fields no team);
+  // a federation of the day holds its members' shapes where it fields a team.
+  if (HOME_NATIONS.some(home => territory.merged[home] !== '826')) fail('territory.merged must put the home nations in the United Kingdom, as Great Britain plays');
+  for (const [shape, holder] of Object.entries(territory.merged)) {
+    if (!Object.hasOwn(NATIONS, shape) || shape === holder || (!Object.hasOwn(nations, holder) && holder !== '826')) fail(`territory.merged ${shape} names no nation of this season as its holder`);
+    if (Object.hasOwn(nations, shape)) fail(`territory.merged ${shape} fields a team of its own`);
+  }
+  // Every other nation on the map of its year fields no team: East Germany is on it only up to 1990.
+  const onMap = key => !HISTORIC_NATIONS.includes(key) || data.year <= HISTORIC_THROUGH[key];
+  const inactive = Object.keys(NATIONS).filter(key => onMap(key) && !Object.hasOwn(territory.merged, key) && !Object.hasOwn(nations, key));
+  if (JSON.stringify(territory.inactive) !== JSON.stringify(inactive)) fail('territory.inactive must be every nation the season neither lists nor merges');
 }
 
 // What a nations-only season of Elo ratings holds: tennis's (two to five singles players a cup team) and Rocket League's
@@ -1621,6 +1729,8 @@ export function seasonSport(set) {
     const { meta, rosters, clubs, territory } = set;
     const identity = { dataSet: meta.id, dataVersion: meta.version, dataYear: meta.year, dataSeason: meta.season, dataLabel: meta.label };
     sport = setKindOf(meta.id) === 'nba2k' ? { ...basketball, clubs, clubMap: meta.map, ...identity }
+      // A FIBA season's nations play FIBA's rules, as the built-in national teams do.
+      : setKindOf(meta.id) === 'fiba' ? { ...basketball, rosters, territory, ...identity }
       : setKindOf(meta.id) === 'show' ? { ...baseball, rosters, clubs, territory, clubMap: meta.map, ...identity }
       : ['madden', 'tecmo', 'pfa'].includes(setKindOf(meta.id)) ? { ...americanFootball, clubs, clubMap: meta.map, ...identity }
       : setKindOf(meta.id) === 'cfb' ? { ...collegeFootball, clubs, clubMap: meta.map, ...identity }

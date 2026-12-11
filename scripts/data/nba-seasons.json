@@ -1,5 +1,5 @@
 {
-  "note": "The built-in earlier basketball seasons: each NBA 2K edition's ratings, team and position per player, as compiled by 2K Archive, for NBA clubs only. npm run build:nba-seasons reads the page from data-src/bball-2karchive/ (ignored) and checks it against sha256; npm run build:nba-map builds each era's map from these teams and arenas. The built-in season (builtIn) comes from the same page: npm run build-clubs writes its NBA clubs and npm run build-basketball rates its national fives' NBA players. A season of `extra` comes from its own pinned source instead: NBA 2K12 from The Real 2K Insider's list, and, with a `format`, the seasons before NBA 2K: NBA 2K27's MyNBA Eras leagues as 2kratings.com lists them (1983/84, 1991/92) and NBA Live 99's own roster files (1998/99), each player checked against Basketball-Reference's seasons (`check`). The seasons no game rated, from 1960/61 to 1997/98 but 1983/84 and 1991/92, are computed from Basketball-Reference's player seasons in Sumitro Datta's CC0 copy (`computed`): one score fitted to NBA 2K's overalls, each season ranked onto NBA 2K27's ratings. `teams` lists each franchise's eras from 1960/61, before 1999/00 each with the arena it played in (`source` names the Wikipedia article and revision an arena's point was read from, where it is not one the manifest already had). See docs/design/football-years.md, 'Earlier basketball seasons'.",
+  "note": "The built-in earlier basketball seasons: each NBA 2K edition's ratings, team and position per player, as compiled by 2K Archive, for NBA clubs only. npm run build:nba-seasons reads the page from data-src/bball-2karchive/ (ignored) and checks it against sha256; npm run build:nba-map builds each era's map from these teams and arenas. The built-in season (builtIn) comes from the same page: npm run build-clubs writes its NBA clubs and npm run build-basketball rates its national fives' NBA players. A season of `extra` comes from its own pinned source instead: NBA 2K12 from The Real 2K Insider's list, and, with a `format`, the seasons before NBA 2K: NBA 2K27's MyNBA Eras leagues as 2kratings.com lists them (1983/84, 1991/92) and NBA Live 99's own roster files (1998/99), each player checked against Basketball-Reference's seasons (`check`). The seasons no game rated, from 1946/47 (the BAA's first) to 1997/98 but 1983/84 and 1991/92, are computed from Basketball-Reference's player seasons in Sumitro Datta's CC0 copy (`computed`, the seasons before 1960/61 with the rules of its `early`): one score fitted to NBA 2K's overalls, each season ranked onto NBA 2K27's ratings. The ABA's seasons, 1967/68 to 1975/76, are computed from the same copy and put on the NBA's scale (`aba`, with its own teams and maps). `teams` lists each franchise's eras from 1946/47, before 1999/00 each with the arena it played in (`source` names the Wikipedia article and revision an arena's point was read from, where it is not one the manifest already had). See docs/design/football-years.md, 'Earlier basketball seasons'.",
   "source": {
     "name": "2K Archive",
     "url": "https://2karchive.com/",
@@ -140,8 +140,8 @@
       "perGame": { "file": "Team Stats Per Game.csv", "sha256": "96fbdd4df73bac716f057ac664ce9af490f8fa375c5294f4b54ed19e595915dc" }
     },
     "retrieved": "2026-11-09",
-    "terms": "CC0: Public Domain (Kaggle's metadata), Sumitro Datta's copy of Basketball-Reference's regular seasons, dataset version 57 (updated 1 November 2026), downloaded anonymously from Kaggle's API; nothing was fetched from basketball-reference.com. PER, defensive win shares and SRS are Basketball-Reference's own calculations; Sports-Reference's data-use terms forbid scraping that harms its sites, building a competing database and AI training with its data, and say facts are not copyrightable. Advanced.csv gives each player season's position, games, minutes, PER and DWS; Player Totals.csv points and assists (the same file `check` pins); All-Star Selections.csv and End of Season Teams.csv the All-Star and All-NBA picks; Player Career Info.csv the career position (G, F-C...), for a player a season lists no position for and for a second position his other seasons do not give; Team Summaries.csv each team's name (checked against `teams`), its games (the minutes share's), its record and SRS (each club's move toward its results) and the league's pace and offensive rating, and Team Stats Per Game.csv its points a game (both checked against src/data/nbaLeagueAverages.js).",
-    "seasons": [1961, 1962, 1963, 1964, 1965, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1982, 1983, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1993, 1994, 1995, 1996, 1997, 1998],
+    "terms": "CC0: Public Domain (Kaggle's metadata), Sumitro Datta's copy of Basketball-Reference's regular seasons, dataset version 57 (updated 1 November 2026), downloaded anonymously from Kaggle's API; nothing was fetched from basketball-reference.com. PER, defensive win shares and SRS are Basketball-Reference's own calculations; Sports-Reference's data-use terms forbid scraping that harms its sites, building a competing database and AI training with its data, and say facts are not copyrightable. Advanced.csv gives each player season's position, games, minutes, PER and DWS; Player Totals.csv points and assists (the same file `check` pins); All-Star Selections.csv and End of Season Teams.csv the All-Star and All-NBA picks; Player Career Info.csv the career position (G, F-C...), for a player a season lists no position for and for a second position his other seasons do not give; Team Summaries.csv each team's name (checked against `teams`), its games (the minutes share's), its record and SRS (each club's move toward its results) and the league's pace and offensive rating, and Team Stats Per Game.csv its points a game (both checked against src/data/nbaLeagueAverages.js) and its field-goal and free-throw attempts (the pace of the seasons before 1950/51, `early.pace`). The ABA's rows of the same tables make its seasons (`aba`).",
+    "seasons": [1947, 1948, 1949, 1950, 1951, 1952, 1953, 1954, 1955, 1956, 1957, 1958, 1959, 1960, 1961, 1962, 1963, 1964, 1965, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1982, 1983, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1993, 1994, 1995, 1996, 1997, 1998],
     "score": {
       "intercept": -2.23989,
       "coefficients": { "per": 0.0737916, "ppg": 0.0793501, "apg": 0.0641312, "dws": 16.1826, "share": 0.396823, "allStar": 0.19311, "allNba": 0.0159819 },
@@ -155,12 +155,26 @@
       "counts": { "69": 1, "70": 1, "71": 15, "72": 17, "73": 33, "74": 44, "75": 33, "76": 37, "77": 14, "78": 25, "79": 47, "80": 20, "81": 13, "82": 13, "83": 8,
         "84": 12, "85": 14, "86": 6, "87": 11, "88": 4, "89": 1, "90": 2, "91": 4, "92": 1, "93": 6, "94": 1, "95": 1, "96": 3, "97": 3 } },
     "positions": { "G": ["PG", "SG"], "F": ["SF", "PF"], "C": ["C"], "G-F": ["SG", "SF"], "F-G": ["SF", "SG"], "F-C": ["PF", "C"], "C-F": ["C", "PF"] },
-    "rule": "Each season, each club's 13 players with the most minutes are rated (a traded player counts once, for the club he played the most minutes for). The league is ranked by score, and the player at rank quantile (rank - 0.5) / N takes NBA 2K27's rating at that quantile of its ratings of each club's 13 best (2K Archive, 390 ratings from 69 to 97, `spread.counts`; the build stops if the page's differ): no player passes another. A player's positions are the season's, else the first his career position implies (`positions`); the second is the neighbouring one he was listed at in other seasons with the most minutes, else the one his career position implies. A player with no position is left out. Then, by the user's decision of 2026-11-17 (docs/design/computed-ratings.md, step 5), each club moves toward its real results: its target is μ + √r × SRS / m, μ the season's mean strength before the move (the engine's strength of each club's five, selectLineup's), SRS Basketball-Reference's, r = 1 - (σ² / games) / Var(SRS) its reliability (an approximation: the copy keeps no games; σ, the game-margin spread, is fitted to the records of all the computed seasons at once), and m the match engine's margin a lineup point under the season's rules, measured by simulation on a generator seeded by the season. Every player of the club moves by one whole number and its best few (by rating, then score) one more, whichever brings its five nearest the target; no player passes a teammate."
+    "rule": "Each season, each club's 13 players with the most minutes are rated (a traded player counts once, for the club he played the most minutes for; before 1951/52, which kept no minutes, the 13 who scored the most points, a traded player counting for the club he played the most games for). The league is ranked by score, and the player at rank quantile (rank - 0.5) / N takes NBA 2K27's rating at that quantile of its ratings of each club's 13 best (2K Archive, 390 ratings from 69 to 97, `spread.counts`; the build stops if the page's differ): no player passes another. A player's positions are the season's, else the first his career position implies (`positions`); the second is the neighbouring one he was listed at in other seasons with the most minutes, else the one his career position implies. A player with no position is left out. Then, by the user's decision of 2026-11-17 (docs/design/computed-ratings.md, step 5), each club moves toward its real results: its target is μ + √r × SRS / m, μ the season's mean strength before the move (the engine's strength of each club's five, selectLineup's), SRS Basketball-Reference's, r = 1 - (σ² / games) / Var(SRS) its reliability (an approximation: the copy keeps no games; σ, the game-margin spread, is fitted to the records of all the computed seasons at once), and m the match engine's margin a lineup point under the season's rules, measured by simulation on a generator seeded by the season. Every player of the club moves by one whole number and its best few (by rating, then score) one more, whichever brings its five nearest the target; no player passes a teammate.",
+    "early": {
+      "seasons": [1947, 1948, 1949, 1950, 1951, 1952, 1953, 1954, 1955, 1956, 1957, 1958, 1959, 1960],
+      "folded": { "1951": ["WSC"], "1955": ["BLB"] },
+      "score": {
+        "seasons": [1947, 1948, 1949, 1950, 1951],
+        "inputs": ["ppg", "apg", "dws", "allStar", "allNba"],
+        "intercept": -1.64167,
+        "coefficients": { "ppg": 0.119088, "apg": 0.070992, "dws": 23.871, "allStar": 0.215532, "allNba": 0.058411 },
+        "note": "The seasons before 1951/52 kept no minutes, so no PER and no minutes share: they are scored by this score of the other inputs (points, assists and defensive win shares a game, pooled over the same window and shrunk the same way, and the season's All-Star and All-League honours), fitted by least squares on the same pairs as the main score (NBA 2K's overall as a z-score within each edition, NBA 2K to NBA 2K26, against each player's inputs of the season before): 9,971 pairs, r 0.905; each edition left out, Spearman 0.888 (the main score's 0.896). Every coefficient is positive. On seasons that keep every input it ranks a season's players of 500 minutes or more as the main score does, Spearman 0.97 to 0.99 (1952/53, 1954/55, 1956/57, 1959/60, 1964/65 and 1974/75 checked). There was no All-Star Game before 1950/51 and the BAA's All-League teams were the All-BAA (1st and 2nd). A club's 13 players are those who scored the most points. The build fits it again and stops if any coefficient differs at six significant figures."
+      },
+      "pace": { "seasons": [1947, 1948, 1949, 1950], "from": [1951, 1952, 1953, 1954], "ratio": 0.9958,
+        "note": "Basketball-Reference gives no pace or offensive rating before 1950/51. Each of these seasons' pace is its field-goal attempts plus 0.44 free-throw attempts a game (Team Stats Per Game.csv's League Average) times `ratio`, the mean of Basketball-Reference's pace over that count in the seasons `from`, the first four it gives a pace for, all before the shot clock (0.9909, 0.9968, 0.9947 and 1.0009: each within 0.5% of the mean); its rating is 100 × points ÷ that pace, both to one decimal, as src/data/nbaLeagueAverages.js gives them. The build measures the ratio again and stops if it differs at four decimals." },
+      "note": "The BAA's three seasons (1946/47 to 1948/49, which the NBA counts as its own) and the NBA's to 1959/60, computed as the later seasons are but for these rules. Every club of a season is one, the 17 of 1949/50 too (Anderson, Sheboygan, Waterloo and Denver among them): they were the league. A club that folded during a season (`folded`: the Washington Capitols in January 1951, the Baltimore Bullets in November 1954) is left out, its players counting for the other club they played the most for that season, or not at all; their seasons still count in their later seasons' windows. The game-margin spread σ is fitted to these fourteen seasons' records alone (the seasons from 1960/61 keep the σ of their own thirty-six). A rate whose reliability cannot be measured against the season before (1946/47, the first; PER in 1951/52, the first with minutes) is measured against the season after. Before 1951/52 a traded player counts for the club he played the most games for. Toronto's Huskies of 1946/47 are the only club outside the USA."
+    }
   },
   "builtIn": { "year": 2027, "season": "2026/27", "edition": "NBA 2K27" },
-  "seasons": [1961, 1962, 1963, 1964, 1965, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026],
+  "seasons": [1947, 1948, 1949, 1950, 1951, 1952, 1953, 1954, 1955, 1956, 1957, 1958, 1959, 1960, 1961, 1962, 1963, 1964, 1965, 1966, 1967, 1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976, 1977, 1978, 1979, 1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994, 1995, 1996, 1997, 1998, 1999, 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026],
   "teams": {
-    "STL": [{ "from": 1961, "to": 1968, "id": "b-st-louis-hawks", "name": "St. Louis Hawks", "city": "St. Louis", "arena": "Kiel Auditorium", "home": [-90.2018, 38.628], "source": "Wikipedia: Kiel Auditorium (revision 1372210290)" }],
+    "STL": [{ "from": 1956, "to": 1968, "id": "b-st-louis-hawks", "name": "St. Louis Hawks", "city": "St. Louis", "arena": "Kiel Auditorium", "home": [-90.2018, 38.628], "source": "Wikipedia: Kiel Auditorium (revision 1372210290)" }],
     "ATL": [
       { "from": 1969, "to": 1972, "id": "b-atlanta-hawks", "name": "Atlanta Hawks", "city": "Atlanta", "arena": "Alexander Memorial Coliseum", "home": [-84.3928, 33.7808], "source": "Wikipedia: McCamish Pavilion (revision 1380055740)" },
       { "from": 1973, "to": 1997, "id": "b-atlanta-hawks", "name": "Atlanta Hawks", "city": "Atlanta", "arena": "Omni Coliseum", "home": [-84.3967, 33.7575] },
@@ -168,7 +182,7 @@
       { "from": 2000, "id": "b-atlanta-hawks", "name": "Atlanta Hawks" }
     ],
     "BOS": [
-      { "from": 1961, "to": 1995, "id": "b-boston-celtics", "name": "Boston Celtics", "city": "Boston", "arena": "Boston Garden", "home": [-71.0617, 42.3657] },
+      { "from": 1947, "to": 1995, "id": "b-boston-celtics", "name": "Boston Celtics", "city": "Boston", "arena": "Boston Garden", "home": [-71.0617, 42.3657] },
       { "from": 1996, "to": 1999, "id": "b-boston-celtics", "name": "Boston Celtics", "city": "Boston", "arena": "FleetCenter", "home": [-71.0622, 42.3664] },
       { "from": 2000, "id": "b-boston-celtics", "name": "Boston Celtics" }
     ],
@@ -206,13 +220,16 @@
       { "from": 2000, "id": "b-denver-nuggets", "name": "Denver Nuggets" }
     ],
     "DET": [
-      { "from": 1961, "to": 1961, "id": "b-detroit-pistons", "name": "Detroit Pistons", "city": "Detroit", "arena": "Detroit Olympia", "home": [-83.1006, 42.3544], "source": "Wikipedia: Detroit Olympia (revision 1372080309)" },
+      { "from": 1958, "to": 1961, "id": "b-detroit-pistons", "name": "Detroit Pistons", "city": "Detroit", "arena": "Detroit Olympia", "home": [-83.1006, 42.3544], "source": "Wikipedia: Detroit Olympia (revision 1372080309)" },
       { "from": 1962, "to": 1978, "id": "b-detroit-pistons", "name": "Detroit Pistons", "city": "Detroit", "arena": "Cobo Arena", "home": [-83.0469, 42.3261], "source": "Wikipedia: Huntington Place (revision 1382589313)" },
       { "from": 1979, "to": 1988, "id": "b-detroit-pistons", "name": "Detroit Pistons", "city": "Pontiac", "arena": "Pontiac Silverdome", "home": [-83.255, 42.6458] },
       { "from": 1989, "to": 1999, "id": "b-detroit-pistons", "name": "Detroit Pistons", "city": "Auburn Hills", "arena": "The Palace of Auburn Hills", "home": [-83.2456, 42.6969] },
       { "from": 2000, "id": "b-detroit-pistons", "name": "Detroit Pistons" }
     ],
-    "PHW": [{ "from": 1961, "to": 1962, "id": "b-philadelphia-warriors", "name": "Philadelphia Warriors", "city": "Philadelphia", "arena": "Convention Hall", "home": [-75.195, 39.9474], "source": "Wikipedia: Philadelphia Convention Hall and Civic Center (revision 1372214142)" }],
+    "PHW": [
+      { "from": 1947, "to": 1952, "id": "b-philadelphia-warriors", "name": "Philadelphia Warriors", "city": "Philadelphia", "arena": "Philadelphia Arena", "home": [-75.2117, 39.958], "source": "Wikipedia: Philadelphia Arena (revision 1386265422)" },
+      { "from": 1953, "to": 1962, "id": "b-philadelphia-warriors", "name": "Philadelphia Warriors", "city": "Philadelphia", "arena": "Convention Hall", "home": [-75.195, 39.9474], "source": "Wikipedia: Philadelphia Convention Hall and Civic Center (revision 1372214142)" }
+    ],
     "SFW": [
       { "from": 1963, "to": 1964, "id": "b-san-francisco-warriors", "name": "San Francisco Warriors", "city": "Daly City", "arena": "Cow Palace", "home": [-122.4186, 37.7067], "source": "Wikipedia: Cow Palace (revision 1382108285)" },
       { "from": 1965, "to": 1967, "id": "b-san-francisco-warriors", "name": "San Francisco Warriors", "city": "San Francisco", "arena": "San Francisco Civic Auditorium", "home": [-122.4174, 37.7785], "source": "Wikipedia: Bill Graham Civic Auditorium (revision 1379142669)" },
@@ -271,7 +288,7 @@
     ],
     "NOP": [{ "from": 2014, "id": "b-new-orleans-pelicans", "name": "New Orleans Pelicans" }],
     "NYK": [
-      { "from": 1961, "to": 1968, "id": "b-new-york-knicks", "name": "New York Knicks", "city": "New York", "arena": "Madison Square Garden (III)", "home": [-73.9877, 40.7624], "source": "Wikipedia: Madison Square Garden (1925) (revision 1381758560)" },
+      { "from": 1947, "to": 1968, "id": "b-new-york-knicks", "name": "New York Knicks", "city": "New York", "arena": "Madison Square Garden (III)", "home": [-73.9877, 40.7624], "source": "Wikipedia: Madison Square Garden (1925) (revision 1381758560)" },
       { "from": 1969, "to": 1999, "id": "b-new-york-knicks", "name": "New York Knicks", "city": "New York", "arena": "Madison Square Garden", "home": [-73.9935, 40.7505] },
       { "from": 2000, "id": "b-new-york-knicks", "name": "New York Knicks" }
     ],
@@ -287,7 +304,10 @@
       { "from": 1990, "to": 1999, "id": "b-orlando-magic", "name": "Orlando Magic", "city": "Orlando", "arena": "Orlando Arena", "home": [-81.3867, 28.5489] },
       { "from": 2000, "id": "b-orlando-magic", "name": "Orlando Magic" }
     ],
-    "SYR": [{ "from": 1961, "to": 1963, "id": "b-syracuse-nationals", "name": "Syracuse Nationals", "city": "Syracuse", "arena": "Onondaga War Memorial", "home": [-76.1483, 43.0447], "source": "Wikipedia: Upstate Medical University Arena (revision 1381712122)" }],
+    "SYR": [
+      { "from": 1950, "to": 1951, "id": "b-syracuse-nationals", "name": "Syracuse Nationals", "city": "Syracuse", "arena": "State Fair Coliseum", "home": [-76.2186, 43.0744], "source": "Wikipedia: Toyota Coliseum (revision 1362308915)" },
+      { "from": 1952, "to": 1963, "id": "b-syracuse-nationals", "name": "Syracuse Nationals", "city": "Syracuse", "arena": "Onondaga War Memorial", "home": [-76.1483, 43.0447], "source": "Wikipedia: Upstate Medical University Arena (revision 1381712122)" }
+    ],
     "PHI": [
       { "from": 1964, "to": 1967, "id": "b-philadelphia-76ers", "name": "Philadelphia 76ers", "city": "Philadelphia", "arena": "Convention Hall", "home": [-75.195, 39.9474], "source": "Wikipedia: Philadelphia Convention Hall and Civic Center (revision 1372214142)" },
       { "from": 1968, "to": 1994, "id": "b-philadelphia-76ers", "name": "Philadelphia 76ers", "city": "Philadelphia", "arena": "The Spectrum", "home": [-75.1711, 39.9042] },
@@ -306,7 +326,7 @@
       { "from": 1996, "to": 1999, "id": "b-portland-trail-blazers", "name": "Portland Trail Blazers", "city": "Portland", "arena": "Rose Garden", "home": [-122.6667, 45.5317] },
       { "from": 2000, "id": "b-portland-trail-blazers", "name": "Portland Trail Blazers" }
     ],
-    "CIN": [{ "from": 1961, "to": 1972, "id": "b-cincinnati-royals", "name": "Cincinnati Royals", "city": "Cincinnati", "arena": "Cincinnati Gardens", "home": [-84.4553, 39.1811], "source": "Wikipedia: Cincinnati Gardens (revision 1382070474)" }],
+    "CIN": [{ "from": 1958, "to": 1972, "id": "b-cincinnati-royals", "name": "Cincinnati Royals", "city": "Cincinnati", "arena": "Cincinnati Gardens", "home": [-84.4553, 39.1811], "source": "Wikipedia: Cincinnati Gardens (revision 1382070474)" }],
     "KCO": [
       { "from": 1973, "to": 1974, "id": "b-kansas-city-omaha-kings", "name": "Kansas City-Omaha Kings", "city": "Kansas City", "arena": "Municipal Auditorium (Kansas City)", "home": [-94.5864, 39.0984], "source": "Wikipedia: Municipal Auditorium (Kansas City, Missouri) (revision 1383920861)" },
       { "from": 1975, "to": 1975, "id": "b-kansas-city-omaha-kings", "name": "Kansas City-Omaha Kings", "city": "Kansas City", "arena": "Kemper Arena", "home": [-94.6058, 39.0919] }
@@ -348,9 +368,50 @@
     "WAS": [
       { "from": 1998, "to": 1999, "id": "b-washington-wizards", "name": "Washington Wizards", "city": "Washington", "arena": "MCI Center", "home": [-77.0208, 38.8981] },
       { "from": 2000, "id": "b-washington-wizards", "name": "Washington Wizards" }
-    ]
+    ],
+    "CHS": [{ "from": 1947, "to": 1950, "id": "b-chicago-stags", "name": "Chicago Stags", "city": "Chicago", "arena": "Chicago Stadium", "home": [-87.6728, 41.8817] }],
+    "CLR": [{ "from": 1947, "to": 1947, "id": "b-cleveland-rebels", "name": "Cleveland Rebels", "city": "Cleveland", "arena": "Cleveland Arena", "home": [-81.6611, 41.5039], "source": "Wikipedia: Cleveland Arena (revision 1372076382)" }],
+    "DTF": [{ "from": 1947, "to": 1947, "id": "b-detroit-falcons", "name": "Detroit Falcons", "city": "Detroit", "arena": "Detroit Olympia", "home": [-83.1006, 42.3544], "source": "Wikipedia: Detroit Olympia (revision 1372080309)" }],
+    "PIT": [{ "from": 1947, "to": 1947, "id": "b-pittsburgh-ironmen", "name": "Pittsburgh Ironmen", "city": "Pittsburgh", "arena": "Duquesne Gardens", "home": [-79.9486, 40.448], "source": "Wikipedia: Duquesne Gardens (revision 1372081879)" }],
+    "PRO": [{ "from": 1947, "to": 1949, "id": "b-providence-steamrollers", "name": "Providence Steamrollers", "city": "Providence", "arena": "Rhode Island Auditorium", "home": [-71.4018, 41.8507], "source": "Wikipedia: Rhode Island Auditorium (revision 1373848518)" }],
+    "STB": [{ "from": 1947, "to": 1950, "id": "b-st-louis-bombers", "name": "St. Louis Bombers", "city": "St. Louis", "arena": "St. Louis Arena", "home": [-90.2828, 38.6292], "source": "Wikipedia: St. Louis Arena (revision 1390040838)" }],
+    "TRH": [{ "from": 1947, "to": 1947, "id": "b-toronto-huskies", "name": "Toronto Huskies", "city": "Toronto", "arena": "Maple Leaf Gardens", "home": [-79.3803, 43.6622], "source": "Wikipedia: Maple Leaf Gardens (revision 1390698142)" }],
+    "WSC": [{ "from": 1947, "to": 1950, "id": "b-washington-capitols", "name": "Washington Capitols", "city": "Washington", "arena": "Uline Arena", "home": [-77.0031, 38.905], "source": "Wikipedia: Uline Arena (revision 1373462233)" }],
+    "BLB": [{ "from": 1948, "to": 1954, "id": "b-baltimore-bullets-1948", "name": "Baltimore Bullets", "city": "Baltimore", "arena": "Baltimore Coliseum", "home": [-76.6478, 39.3133], "source": "Wikipedia: Baltimore Coliseum (revision 1375271173)" }],
+    "FTW": [
+      { "from": 1949, "to": 1952, "id": "b-fort-wayne-pistons", "name": "Fort Wayne Pistons", "city": "Fort Wayne", "arena": "North Side High School Gym", "home": [-85.1355, 41.0972], "source": "Wikipedia: North Side High School (Fort Wayne, Indiana) (revision 1379766584)" },
+      { "from": 1953, "to": 1957, "id": "b-fort-wayne-pistons", "name": "Fort Wayne Pistons", "city": "Fort Wayne", "arena": "War Memorial Coliseum", "home": [-85.1244, 41.1156], "source": "Wikipedia: Allen County War Memorial Coliseum (revision 1389456501)" }
+    ],
+    "INJ": [{ "from": 1949, "to": 1949, "id": "b-indianapolis-jets", "name": "Indianapolis Jets", "city": "Indianapolis", "arena": "Butler Fieldhouse", "home": [-86.1672, 39.8436], "source": "Wikipedia: Hinkle Fieldhouse (revision 1390555305)" }],
+    "INO": [{ "from": 1950, "to": 1953, "id": "b-indianapolis-olympians", "name": "Indianapolis Olympians", "city": "Indianapolis", "arena": "Butler Fieldhouse", "home": [-86.1672, 39.8436], "source": "Wikipedia: Hinkle Fieldhouse (revision 1390555305)" }],
+    "MNL": [
+      { "from": 1949, "to": 1959, "id": "b-minneapolis-lakers", "name": "Minneapolis Lakers", "city": "Minneapolis", "arena": "Minneapolis Auditorium", "home": [-93.274, 44.969], "source": "Wikipedia: Minneapolis Auditorium (revision 1380186125)" },
+      { "from": 1960, "to": 1960, "id": "b-minneapolis-lakers", "name": "Minneapolis Lakers", "city": "Minneapolis", "arena": "Minneapolis Armory", "home": [-93.2633, 44.9751], "source": "Wikipedia: Minneapolis Armory (revision 1384668199)" }
+    ],
+    "ROC": [
+      { "from": 1949, "to": 1955, "id": "b-rochester-royals", "name": "Rochester Royals", "city": "Rochester", "arena": "Edgerton Park Arena", "home": [-77.6344, 43.1727], "source": "Wikipedia: Edgerton Park Arena (revision 1372082646)" },
+      { "from": 1956, "to": 1957, "id": "b-rochester-royals", "name": "Rochester Royals", "city": "Rochester", "arena": "Rochester Community War Memorial", "home": [-77.6108, 43.1537], "source": "Wikipedia: Blue Cross Arena (revision 1381707313)" }
+    ],
+    "AND": [{ "from": 1950, "to": 1950, "id": "b-anderson-packers", "name": "Anderson Packers", "city": "Anderson", "arena": "Anderson High School Wigwam", "home": [-85.6858, 40.1031], "source": "Wikipedia: Anderson High School Wigwam (revision 1382796434)" }],
+    "DNN": [{ "from": 1950, "to": 1950, "id": "b-denver-nuggets-1950", "name": "Denver Nuggets", "city": "Denver", "arena": "Denver Auditorium Arena", "home": [-104.9975, 39.7444], "source": "Wikipedia: Denver Auditorium Arena (revision 1386352252)" }],
+    "SHE": [{ "from": 1950, "to": 1950, "id": "b-sheboygan-red-skins", "name": "Sheboygan Red Skins", "city": "Sheboygan", "arena": "Sheboygan Municipal Auditorium and Armory", "home": [-87.7053, 43.7503], "source": "Wikipedia: Sheboygan Armory (revision 1364628837)" }],
+    "TRI": [{ "from": 1950, "to": 1951, "id": "b-tri-cities-blackhawks", "name": "Tri-Cities Blackhawks", "city": "Moline", "arena": "Wharton Field House", "home": [-90.5106, 41.4918], "source": "Wikipedia: Wharton Field House (revision 1390065127)" }],
+    "WAT": [{ "from": 1950, "to": 1950, "id": "b-waterloo-hawks", "name": "Waterloo Hawks", "city": "Waterloo", "arena": "McElroy Auditorium", "home": [-92.3736, 42.5097], "source": "Wikipedia: The Hippodrome (revision 1377122238)" }],
+    "MLH": [{ "from": 1952, "to": 1955, "id": "b-milwaukee-hawks", "name": "Milwaukee Hawks", "city": "Milwaukee", "arena": "Milwaukee Arena", "home": [-87.9169, 43.0422], "source": "Wikipedia: UW–Milwaukee Panther Arena (revision 1372247035)" }]
   },
   "maps": [
+    { "id": "nba1947", "seasons": [1947] },
+    { "id": "nba1948", "seasons": [1948] },
+    { "id": "nba1949", "seasons": [1949] },
+    { "id": "nba1950", "seasons": [1950] },
+    { "id": "nba1951", "seasons": [1951] },
+    { "id": "nba1952", "seasons": [1952] },
+    { "id": "nba1953", "seasons": [1953] },
+    { "id": "nba1954", "seasons": [1954] },
+    { "id": "nba1955", "seasons": [1955] },
+    { "id": "nba1956", "seasons": [1956, 1957] },
+    { "id": "nba1958", "seasons": [1958, 1959] },
+    { "id": "nba1960", "seasons": [1960] },
     { "id": "nba1961", "seasons": [1961] },
     { "id": "nba1962", "seasons": [1962] },
     { "id": "nba1963", "seasons": [1963] },
@@ -394,5 +455,86 @@
     { "id": "nba2013", "seasons": [2013] },
     { "id": "nba2014", "seasons": [2014] },
     { "id": "nba", "seasons": [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026] }
-  ]
+  ],
+  "aba": {
+    "label": "ABA (computed)",
+    "idPrefix": "nba-aba",
+    "league": "ABA",
+    "seasons": [1968, 1969, 1970, 1971, 1972, 1973, 1974, 1975, 1976],
+    "folded": { "1976": ["SDS", "UTS"] },
+    "link": { "minutes": 500, "seasons": [1966, 1978], "centre": 1972, "intercept": 0.316855, "slope": -0.0647696,
+      "note": "How the ABA is put on the NBA's scale (scripts/lib/nba-seasons.mjs abaLink). The two leagues never met in a game that counted: their only meetings were preseason exhibitions (the ABA won 15 of 25 in 1973, 16 of 23 in 1974 and 31 of 48 in 1975: Wikipedia, ABA–NBA merger, revision 1381483658), too few and too unlike a season to rate on, and they are not used. The link is the players who moved between the leagues from one season to the next, the merger's of 1976 among them: every player season of 1965/66 to 1977/78 with at least `minutes` minutes is scored by the NBA's score on its season alone, within its own league. For each step from one season to the next, the players who stayed in the NBA give the NBA's line (next season's score on this one, least squares); a player who went to the ABA then scores above the line by the ABA's inflation g of the season he went to, and one who came from the ABA below it by the line's slope times g of the season he left. A player who played in both leagues in either season is left out. g is fitted on every mover as a line in the season, g = intercept + slope × (season end year − centre): about 0.58 of a score point in 1967/68 and 0.06 in 1975/76, as the leagues' levels drew together. Each ABA season's scores, less its g, are then rated among the NBA's of that season: each takes the rating it would rank at among the NBA's players, on NBA 2K27's spread. The build fits the line again and stops if it differs at six significant figures; the audit gives each season's own fit and its movers." },
+    "note": "The American Basketball Association's nine seasons, 1967/68 to 1975/76, each a set of its own (`nba-aba-<season end year>`, labelled ABA (computed)) on its own era map (`maps`: aba<season end year>, the ABA's clubs alone on it, as the AFL's 1960s are beside the NFL's), computed from the same copy of Basketball-Reference's tables as the NBA's seasons: the rows of lg ABA of Advanced.csv, Player Totals.csv, All-Star Selections.csv (the ABA's All-Star Game) and End of Season Teams.csv (its All-ABA 1st and 2nd teams, worth the All-NBA points), and Team Summaries.csv's teams (checked against `teams`), records, SRS, pace and ORtg (checked, with Team Stats Per Game.csv's points, against src/data/abaLeagueAverages.js). Each player is scored by the NBA's score over the same window, his rates shrunk by priors measured within the ABA (1967/68's against 1968/69); a player's positions are those he was listed at in either league. The scores are put on the NBA's scale by `link`; each season's clubs then move toward their results within the ABA, by the ABA's own σ (fitted to its nine seasons' records) and the engine's margin a point under the ABA's pace and offensive rating. A club that folded during a season (`folded`: the San Diego Sails and the Utah Stars, in November and December 1975) is left out, as the NBA's are. Its clubs play the NBA's rules at the ABA's pace and scoring rate (src/sports/basketball.js abaBasketballIn): the engine models runs, not three-pointers, so the ABA's three-point line is in its points per 100 possessions. The Pacers, Nuggets and Spurs keep today's ids, and the New York Nets that of their first NBA season (1976/77).",
+    "teams": {
+      "ANA": [{ "from": 1968, "to": 1968, "id": "b-anaheim-amigos", "name": "Anaheim Amigos", "city": "Anaheim", "arena": "Anaheim Convention Center", "home": [-117.9198, 33.8025], "source": "Wikipedia: Anaheim Convention Center (revision 1360825770)" }],
+      "LAS": [{ "from": 1969, "to": 1970, "id": "b-los-angeles-stars", "name": "Los Angeles Stars", "city": "Los Angeles", "arena": "Los Angeles Memorial Sports Arena", "home": [-118.2844, 34.0131] }],
+      "UTS": [{ "from": 1971, "to": 1975, "id": "b-utah-stars", "name": "Utah Stars", "city": "Salt Lake City", "arena": "Salt Palace", "home": [-111.895, 40.7669], "source": "Wikipedia: Salt Palace (revision 1389858688)" }],
+      "DLC": [
+        { "from": 1968, "to": 1970, "id": "b-dallas-chaparrals", "name": "Dallas Chaparrals", "city": "Dallas", "arena": "Moody Coliseum", "home": [-96.7806, 32.8403], "source": "Wikipedia: Moody Coliseum (revision 1372217034)" },
+        { "from": 1972, "to": 1973, "id": "b-dallas-chaparrals", "name": "Dallas Chaparrals", "city": "Dallas", "arena": "Moody Coliseum", "home": [-96.7806, 32.8403], "source": "Wikipedia: Moody Coliseum (revision 1372217034)" }
+      ],
+      "TEX": [{ "from": 1971, "to": 1971, "id": "b-texas-chaparrals", "name": "Texas Chaparrals", "city": "Dallas", "arena": "Moody Coliseum", "home": [-96.7806, 32.8403], "source": "Wikipedia: Moody Coliseum (revision 1372217034)" }],
+      "SAA": [{ "from": 1974, "to": 1976, "id": "b-san-antonio-spurs", "name": "San Antonio Spurs", "city": "San Antonio", "arena": "HemisFair Arena", "home": [-98.4833, 29.4201] }],
+      "DNR": [{ "from": 1968, "to": 1974, "id": "b-denver-rockets", "name": "Denver Rockets", "city": "Denver", "arena": "Denver Auditorium Arena", "home": [-104.9975, 39.7444], "source": "Wikipedia: Denver Auditorium Arena (revision 1386352252)" }],
+      "DNA": [
+        { "from": 1975, "to": 1975, "id": "b-denver-nuggets", "name": "Denver Nuggets", "city": "Denver", "arena": "Denver Auditorium Arena", "home": [-104.9975, 39.7444], "source": "Wikipedia: Denver Auditorium Arena (revision 1386352252)" },
+        { "from": 1976, "to": 1976, "id": "b-denver-nuggets", "name": "Denver Nuggets", "city": "Denver", "arena": "McNichols Sports Arena", "home": [-105.0225, 39.7428] }
+      ],
+      "HSM": [{ "from": 1968, "to": 1969, "id": "b-houston-mavericks", "name": "Houston Mavericks", "city": "Houston", "arena": "Sam Houston Coliseum", "home": [-95.3695, 29.7615], "source": "Wikipedia: Sam Houston Coliseum (revision 1381121852)" }],
+      "CAR": [{ "from": 1970, "to": 1974, "id": "b-carolina-cougars", "name": "Carolina Cougars", "city": "Greensboro", "arena": "Greensboro Coliseum", "home": [-79.8256, 36.0597], "source": "Wikipedia: Greensboro Complex (revision 1372184013)" }],
+      "SSL": [{ "from": 1975, "to": 1976, "id": "b-spirits-of-st-louis", "name": "Spirits of St. Louis", "city": "St. Louis", "arena": "St. Louis Arena", "home": [-90.2828, 38.6292], "source": "Wikipedia: St. Louis Arena (revision 1390040838)" }],
+      "INA": [
+        { "from": 1968, "to": 1974, "id": "b-indiana-pacers", "name": "Indiana Pacers", "city": "Indianapolis", "arena": "Indiana State Fair Coliseum", "home": [-86.135, 39.8275], "source": "Wikipedia: Corteva Coliseum (revision 1383918079)" },
+        { "from": 1975, "to": 1976, "id": "b-indiana-pacers", "name": "Indiana Pacers", "city": "Indianapolis", "arena": "Market Square Arena", "home": [-86.1519, 39.7683] }
+      ],
+      "KEN": [
+        { "from": 1968, "to": 1970, "id": "b-kentucky-colonels", "name": "Kentucky Colonels", "city": "Louisville", "arena": "Louisville Convention Center", "home": [-85.7604, 38.2514], "source": "Wikipedia: Louisville Gardens (revision 1388970004)" },
+        { "from": 1971, "to": 1976, "id": "b-kentucky-colonels", "name": "Kentucky Colonels", "city": "Louisville", "arena": "Freedom Hall", "home": [-85.7419, 38.2003], "source": "Wikipedia: Freedom Hall (revision 1372180668)" }
+      ],
+      "MNM": [{ "from": 1968, "to": 1968, "id": "b-minnesota-muskies", "name": "Minnesota Muskies", "city": "Bloomington", "arena": "Metropolitan Sports Center", "home": [-93.24, 44.8583], "source": "Wikipedia: Met Center (revision 1386979251)" }],
+      "MMF": [{ "from": 1969, "to": 1970, "id": "b-miami-floridians", "name": "Miami Floridians", "city": "Miami Beach", "arena": "Miami Beach Auditorium", "home": [-80.1332, 25.7948], "source": "Wikipedia: Miami Beach Convention Center (revision 1381746845)" }],
+      "FLO": [{ "from": 1971, "to": 1972, "id": "b-floridians", "name": "The Floridians", "city": "Miami Beach", "arena": "Miami Beach Auditorium", "home": [-80.1332, 25.7948], "source": "Wikipedia: Miami Beach Convention Center (revision 1381746845)" }],
+      "NJA": [{ "from": 1968, "to": 1968, "id": "b-new-jersey-americans", "name": "New Jersey Americans", "city": "Teaneck", "arena": "Teaneck Armory", "home": [-73.998, 40.9102], "source": "Wikipedia: Teaneck Armory (revision 1372805067)" }],
+      "NYA": [
+        { "from": 1969, "to": 1969, "id": "b-new-york-nets", "name": "New York Nets", "city": "Commack", "arena": "Long Island Arena", "home": [-73.2833, 40.8383], "source": "Wikipedia: Long Island Arena (revision 1372214759)" },
+        { "from": 1970, "to": 1971, "id": "b-new-york-nets", "name": "New York Nets", "city": "West Hempstead", "arena": "Island Garden", "home": [-73.6567, 40.7072], "source": "Wikipedia: Island Garden (revision 1342287608)" },
+        { "from": 1972, "to": 1976, "id": "b-new-york-nets", "name": "New York Nets", "city": "Uniondale", "arena": "Nassau Veterans Memorial Coliseum", "home": [-73.5906, 40.7228], "source": "Wikipedia: Nassau Coliseum (revision 1383882689)" }
+      ],
+      "NOB": [
+        { "from": 1968, "to": 1969, "id": "b-new-orleans-buccaneers", "name": "New Orleans Buccaneers", "city": "New Orleans", "arena": "Loyola Field House", "home": [-90.1199, 29.9376], "source": "Wikipedia: Loyola Field House (revision 1315777970)" },
+        { "from": 1970, "to": 1970, "id": "b-new-orleans-buccaneers", "name": "New Orleans Buccaneers", "city": "New Orleans", "arena": "Tulane Gym", "home": [-90.1206, 29.9386], "source": "Wikipedia: Devlin Fieldhouse (revision 1389178908)" }
+      ],
+      "MMP": [{ "from": 1971, "to": 1972, "id": "b-memphis-pros", "name": "Memphis Pros", "city": "Memphis", "arena": "Mid-South Coliseum", "home": [-89.9804, 35.1184], "source": "Wikipedia: Mid-South Coliseum (revision 1388070699)" }],
+      "MMT": [{ "from": 1973, "to": 1974, "id": "b-memphis-tams", "name": "Memphis Tams", "city": "Memphis", "arena": "Mid-South Coliseum", "home": [-89.9804, 35.1184], "source": "Wikipedia: Mid-South Coliseum (revision 1388070699)" }],
+      "MMS": [{ "from": 1975, "to": 1975, "id": "b-memphis-sounds", "name": "Memphis Sounds", "city": "Memphis", "arena": "Mid-South Coliseum", "home": [-89.9804, 35.1184], "source": "Wikipedia: Mid-South Coliseum (revision 1388070699)" }],
+      "OAK": [{ "from": 1968, "to": 1969, "id": "b-oakland-oaks", "name": "Oakland Oaks", "city": "Oakland", "arena": "Oakland–Alameda County Coliseum Arena", "home": [-122.2031, 37.7503] }],
+      "WSA": [{ "from": 1970, "to": 1970, "id": "b-washington-capitols-1970", "name": "Washington Capitols", "city": "Washington", "arena": "Washington Coliseum", "home": [-77.0031, 38.905], "source": "Wikipedia: Uline Arena (revision 1373462233)" }],
+      "VIR": [
+        { "from": 1971, "to": 1971, "id": "b-virginia-squires", "name": "Virginia Squires", "city": "Norfolk", "arena": "Old Dominion University Fieldhouse", "home": [-76.3115, 36.8858], "source": "Wikipedia: Old Dominion University Fieldhouse (revision 1372222227)" },
+        { "from": 1972, "to": 1976, "id": "b-virginia-squires", "name": "Virginia Squires", "city": "Norfolk", "arena": "Norfolk Scope", "home": [-76.2867, 36.8533], "source": "Wikipedia: Norfolk Scope (revision 1372220751)" }
+      ],
+      "PTP": [
+        { "from": 1968, "to": 1968, "id": "b-pittsburgh-pipers", "name": "Pittsburgh Pipers", "city": "Pittsburgh", "arena": "Pittsburgh Civic Arena", "home": [-79.99, 40.4417], "source": "Wikipedia: Civic Arena (Pittsburgh) (revision 1388763030)" },
+        { "from": 1970, "to": 1970, "id": "b-pittsburgh-pipers", "name": "Pittsburgh Pipers", "city": "Pittsburgh", "arena": "Pittsburgh Civic Arena", "home": [-79.99, 40.4417], "source": "Wikipedia: Civic Arena (Pittsburgh) (revision 1388763030)" }
+      ],
+      "MNP": [{ "from": 1969, "to": 1969, "id": "b-minnesota-pipers", "name": "Minnesota Pipers", "city": "Bloomington", "arena": "Metropolitan Sports Center", "home": [-93.24, 44.8583], "source": "Wikipedia: Met Center (revision 1386979251)" }],
+      "PTC": [{ "from": 1971, "to": 1972, "id": "b-pittsburgh-condors", "name": "Pittsburgh Condors", "city": "Pittsburgh", "arena": "Pittsburgh Civic Arena", "home": [-79.99, 40.4417], "source": "Wikipedia: Civic Arena (Pittsburgh) (revision 1388763030)" }],
+      "SDA": [
+        { "from": 1973, "to": 1973, "id": "b-san-diego-conquistadors", "name": "San Diego Conquistadors", "city": "San Diego", "arena": "Peterson Gym", "home": [-117.0768, 32.7742], "source": "Wikipedia: Peterson Gymnasium (revision 1390045241)" },
+        { "from": 1974, "to": 1974, "id": "b-san-diego-conquistadors", "name": "San Diego Conquistadors", "city": "San Diego", "arena": "Golden Hall", "home": [-117.1625, 32.7172], "source": "Wikipedia: San Diego Civic Theatre (revision 1388646543), which shares the Community Concourse with Golden Hall: Golden Hall (arena) (revision 1372183151) gives no point" },
+        { "from": 1975, "to": 1975, "id": "b-san-diego-conquistadors", "name": "San Diego Conquistadors", "city": "San Diego", "arena": "San Diego Sports Arena", "home": [-117.2122, 32.7553] }
+      ]
+    },
+    "maps": [
+      { "id": "aba1968", "seasons": [1968] },
+      { "id": "aba1969", "seasons": [1969] },
+      { "id": "aba1970", "seasons": [1970] },
+      { "id": "aba1971", "seasons": [1971] },
+      { "id": "aba1972", "seasons": [1972] },
+      { "id": "aba1973", "seasons": [1973] },
+      { "id": "aba1974", "seasons": [1974] },
+      { "id": "aba1975", "seasons": [1975] },
+      { "id": "aba1976", "seasons": [1976] }
+    ]
+  }
 }

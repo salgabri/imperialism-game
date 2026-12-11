@@ -4,6 +4,8 @@ import { clamp, createScorerSampler, gauss } from '../engine/random.js';
 import { GREAT_BRITAIN, HOME_NATIONS, selectLineup } from '../data/teams.js';
 import { LATEST_NBA_SEASON, NBA_LEAGUE_AVERAGES } from '../data/nbaLeagueAverages.js';
 import { EUROLEAGUE_LEAGUE_AVERAGES } from '../data/euroleagueLeagueAverages.js';
+import { FIBA_LEAGUE_AVERAGES } from '../data/fibaLeagueAverages.js';
+import { ABA_LEAGUE_AVERAGES } from '../data/abaLeagueAverages.js';
 
 // Two rulebooks, one model. Nations play FIBA's four ten-minute quarters at about 73 possessions a game. Clubs are
 // NBA franchises and play the NBA's four twelve-minute quarters at their season's league pace and scoring rate:
@@ -33,6 +35,11 @@ const EUROLEAGUE = Object.freeze({ minutes: 40, quarter: 10, pace: 74.2, paceRan
 const EUROLEAGUE_REFERENCE_RATING = EUROLEAGUE_LEAGUE_AVERAGES['2025/26'].rating;
 const euroleagueRules = ({ pace, rating }) => Object.freeze({ ...EUROLEAGUE, pace, paceRange: [Math.round(pace - 18), Math.round(pace + 21)],
   scoring: Number((EUROLEAGUE.scoring * rating / EUROLEAGUE_REFERENCE_RATING).toFixed(3)) });
+// An earlier national-team season (`fiba-<year>`, 1946/47 on) plays FIBA's rules at the scoring of its championships
+// (src/data/fibaLeagueAverages.js: about 43 points a team in the late 1940s, 75 to 85 since the eighties): its fives are
+// rated on today's level, so its `scoring` is the rate that brings them to its championships' points. Pace stays FIBA's,
+// as the old box scores count no possessions.
+const fibaRules = ({ scoring }) => Object.freeze({ ...FIBA, scoring });
 const PACE_SD = 4.5;
 const OVERTIME_PACE_SD = 0.7;
 const OVERTIME = 5;
@@ -309,11 +316,13 @@ const basketballRules = {
   playsAs: { '826': GREAT_BRITAIN },
   /**
    * The rules a campaign plays (matchSport): clubs are an NBA season's franchises, at that season's pace and scoring
-   * rate (`nbaBasketballIn`), or a season's EuroLeague clubs on its map, at that season's (`euroleagueBasketballIn`);
-   * nations play FIBA's. Every rulebook below shares this.
+   * rate (`nbaBasketballIn`), a season's EuroLeague clubs on its map, at that season's (`euroleagueBasketballIn`), or an
+   * ABA season's clubs on its map, at the ABA's (`abaBasketballIn`); nations play FIBA's, an earlier season's at its
+   * championships' scoring (`fibaBasketballIn`). Every rulebook below shares this.
    */
-  rulesFor: settings => (settings.layer !== 'clubs' ? basketball
-    : isEuroleagueScope(settings.clubScope) ? euroleagueBasketballIn(settings.dataSeason) : nbaBasketballIn(settings.dataSeason)),
+  rulesFor: settings => (settings.layer !== 'clubs' ? fibaBasketballIn(settings.dataSeason)
+    : isEuroleagueScope(settings.clubScope) ? euroleagueBasketballIn(settings.dataSeason)
+      : isAbaScope(settings.clubScope) ? abaBasketballIn(settings.dataSeason) : nbaBasketballIn(settings.dataSeason)),
 
   squadSize: 5,
   formation: { PG: 1, SG: 1, SF: 1, PF: 1, C: 1 },
@@ -385,6 +394,38 @@ export function nbaBasketballIn(season) {
 /** Basketball between NBA franchises in the built-in season. */
 export const nbaBasketball = nbaBasketballIn();
 
+/**
+ * Whether a club theatre is an ABA season's map ('domestic:aba1972'): the American Basketball Association's clubs of
+ * 1967/68 to 1975/76, in seasons of their own beside the NBA's (scripts/data/nba-seasons.json `aba`).
+ */
+export const isAbaScope = scope => /^domestic:aba\d{4}$/.test(String(scope));
+
+const abaSeasons = new Map();
+
+/**
+ * Basketball between the ABA's clubs in `season` ('1971/72'): the NBA's rules (forty-eight minutes, its margins, buzzer
+ * and bench, version 5) at the ABA's own pace and scoring rate that season (src/data/abaLeagueAverages.js), its
+ * three-point line counted in its points per 100 possessions. A season without the ABA's figures plays the NBA's.
+ */
+export function abaBasketballIn(season) {
+  if (!Object.hasOwn(ABA_LEAGUE_AVERAGES, String(season))) return nbaBasketballIn(season);
+  if (!abaSeasons.has(season)) {
+    const rules = nbaRules(ABA_LEAGUE_AVERAGES[season]);
+    abaSeasons.set(season, defineSportData({
+      ...basketballRules,
+      simulationVersion: 5,
+      clock: { length: rules.minutes, msPerUnit: 79 },
+      formatEvent: eventFormat(rules),
+      prepareMatch: (attacker, defender, effA, effD, venue) => prepareMatch(attacker, defender, effA, effD, venue, rules),
+
+      simulate(rng, attacker, defender, drama, effA, effD, venue) {
+        return playMatch(rng, prepareMatch(attacker, defender, effA, effD, venue, rules), attacker, defender, drama);
+      },
+    }, { id: 'basketball' }));
+  }
+  return abaSeasons.get(season);
+}
+
 /** The map the EuroLeague's clubs play on (public/domestic/euroleague.json), and its club theatre. */
 export const EUROLEAGUE_MAP = 'euroleague';
 // engine/domestic.js's 'domestic:' prefix, spelled out: that module reads the sports, so this one cannot import it.
@@ -437,6 +478,30 @@ export function euroleagueBasketballIn(season) {
     }, { id: 'basketball' }));
   }
   return euroleagueSeasons.get(season);
+}
+
+const fibaSeasons = new Map();
+
+/**
+ * Basketball between nations in an earlier `season` ('1975/76'): FIBA's rules at that season's championships' scoring.
+ * The built-in season, and a season without FIBA's figures, plays `basketball`. Version 3, as the built-in's: the same
+ * model.
+ */
+export function fibaBasketballIn(season) {
+  if (!Object.hasOwn(FIBA_LEAGUE_AVERAGES, String(season))) return basketball;
+  if (!fibaSeasons.has(season)) {
+    const rules = fibaRules(FIBA_LEAGUE_AVERAGES[season]);
+    fibaSeasons.set(season, defineSportData({
+      ...basketballRules,
+      formatEvent: eventFormat(rules),
+      prepareMatch: (attacker, defender, effA, effD, venue) => prepareMatch(attacker, defender, effA, effD, venue, rules),
+
+      simulate(rng, attacker, defender, drama, effA, effD, venue) {
+        return playMatch(rng, prepareMatch(attacker, defender, effA, effD, venue, rules), attacker, defender, drama);
+      },
+    }, { id: 'basketball' }));
+  }
+  return fibaSeasons.get(season);
 }
 
 /** The constants the live win-probability model mirrors (src/engine/winProbability.js). */

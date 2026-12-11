@@ -89,7 +89,7 @@ test('the index lists a built-in pair of maps and one for each earlier season wi
   const leagueMaps = EUROPE_MAPS.filter(entry => !entry.theatre && entry.sport === 'basketball');
   assert.deepEqual(leagueMaps[0], EUROPE_MAPS.find(entry => entry.id === 'euroleague'));
   assert.ok(leagueMaps.every(entry => entry.league === 'EuroLeague' && /^(euroleague|el\d{4})$/.test(entry.id)));
-  assert.equal(leagueMaps.length, 25);
+  assert.equal(leagueMaps.length, 34);
   assert.deepEqual(EUROPE_MAPS.filter(entry => !entry.theatre && entry.sport !== 'basketball').map(entry => [entry.id, entry.sport, entry.league, entry.clubs, entry.seasons]),
     [['rugbyeurope', 'rugby-union', 'European clubs', 36, undefined]]);
   for (const season of seasons) {

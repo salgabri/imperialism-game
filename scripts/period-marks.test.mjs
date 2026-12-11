@@ -215,14 +215,16 @@ test('rugby league 1998 to 2007: every club wears the crest of its day, the era 
   ]) assert.equal(crestFile(id, year), file, `${id} ${year}`);
 });
 
-test('the EuroLeague of 2000/01 to 2025/26: every club wears the crest of its day, the clubs since gone too', () => {
+test('the EuroLeague of 1991/92 to 2025/26: every club wears the crest of its day, the clubs since gone too', () => {
   const files = new Set(readdirSync(new URL('public/club-logos/', root)).filter(name => name.endsWith('.webp')).map(name => name.slice(0, -5)));
   // Club-seasons whose crest no allowed source pictures or dates show the club's nearest picture since November 2026
   // (docs/design/period-marks.md, "No club without a crest"); only the Saint Petersburg Lions, pictured nowhere, keep
-  // their code.
-  const codes = { 'el-st-petersburg-lions': [2001] };
+  // their code, and the clubs of FIBA's European League whose articles picture only a later club's crest
+  // (scripts/club-crests.test.mjs, NO_PICTURE).
+  const codes = { 'el-st-petersburg-lions': [2001], 'el-caserta': [1992], 'el-den-helder': [1992], 'el-kalev': [1992],
+    'el-samara': [1999], 'el-sevilla': [1997, 2000] };
   let seasons = 0;
-  for (const name of readdirSync(new URL('public/basketball/', root)).filter(name => /^nba-2k\d\d\.json$/.test(name))) {
+  for (const name of readdirSync(new URL('public/basketball/', root)).filter(name => /^nba-.*\.json$/.test(name))) {
     const { year, clubs } = JSON.parse(read(`public/basketball/${name}`));
     const euroleague = clubs.filter(club => club.id.startsWith('el-'));
     if (!euroleague.length) continue;
@@ -233,7 +235,7 @@ test('the EuroLeague of 2000/01 to 2025/26: every club wears the crest of its da
       else assert.ok(file && files.has(file), `${id} ${year}: a crest the game ships`);
     }
   }
-  assert.equal(seasons, 26, 'the seasons 2000/01 to 2025/26');
+  assert.equal(seasons, 35, 'the seasons 1991/92 to 2025/26');
   const today = id => clubLogoFile(id);
   for (const [id, year, file] of [
     // Ülkerspor, whose code EuroLeague files Fenerbahçe under since, wears its own badge. Fenerbahçe wears the sports

@@ -3,6 +3,3748 @@
  "reference": "2025/26",
  "seasons": [
   {
+   "season": "1991/92",
+   "label": "FIBA European League 1991-92",
+   "map": "el1992",
+   "scale": {
+    "pir": 1.147,
+    "reb": 1.16,
+    "ast": 1.958,
+    "tpa": 1.847
+   },
+   "league": {
+    "season": "E1991",
+    "pace": 73.9,
+    "rating": 115.8,
+    "games": 112,
+    "points": 86.8,
+    "overtime": null,
+    "margin": 11.6,
+    "close": 0.17,
+    "blowouts": 0.205,
+    "homeWins": 0.598,
+    "clubs": 16,
+    "bestWins": 11,
+    "worstWins": 2,
+    "pir": 83,
+    "ast": 9.6,
+    "reb": 30,
+    "tpa": 14.4
+   },
+   "results": {
+    "reliability": 0.838,
+    "homeEdge": 3.9,
+    "sigma": 10.7,
+    "marginPerPoint": 1.509,
+    "pointsPerMargin": 0.607,
+    "mean": 77.34
+   },
+   "clubsAgainstRecords": 0.82,
+   "beforeTheMove": 0.3,
+   "clubs": [
+    {
+     "id": "el-joventut",
+     "name": "Joventut Badalona",
+     "str": 86,
+     "regular": "11-3",
+     "srs": 14.1,
+     "move": "+6, best 1 +7",
+     "strength": [
+      79.7,
+      85.9
+     ],
+     "five": [
+      "Harold Pressley SF/PF 92",
+      "Cornelius Allen Thompson SG/PG 90",
+      "Jordi Villacampa Amoros SF/SG 86",
+      "Jorge Pardo Lázaro SF/SG 83",
+      "Juan Antonio Morales Abrisqueta C 79"
+     ]
+    },
+    {
+     "id": "el-olimpia-milano",
+     "name": "Olimpia Milano",
+     "str": 84,
+     "regular": "10-4",
+     "srs": 10.1,
+     "move": "+3, best 1 +4",
+     "strength": [
+      80.4,
+      83.6
+     ],
+     "five": [
+      "Darryl Ricardo Dawkins C 95",
+      "John Bernard Rogers Bakker SG 85",
+      "Riccardo Pittis SF/PF 84",
+      "Davide Pessina SF/PF 81",
+      "Piero Montecchi PG/SG 73"
+     ]
+    },
+    {
+     "id": "el-partizan",
+     "name": "Partizan",
+     "str": 83,
+     "regular": "9-5",
+     "srs": 10.2,
+     "move": "+6, best 2 +7",
+     "strength": [
+      77.1,
+      83.5
+     ],
+     "five": [
+      "Predrag Danilovic SG 88",
+      "Slavisa Koprivica SF/PF 86",
+      "Aleksander Djordjevic PG 82",
+      "Dragisa Saríc SF/PF 81",
+      "Zoran Stevanovic C 80"
+     ]
+    },
+    {
+     "id": "el-leverkusen",
+     "name": "Bayer Leverkusen",
+     "str": 82,
+     "regular": "7-7",
+     "srs": 7.3,
+     "move": "+5",
+     "strength": [
+      76.8,
+      81.8
+     ],
+     "five": [
+      "Kannard Johnson SF/PF 84",
+      "Henning Harnisch SG/PG 83",
+      "Christian Welp C 82",
+      "Clinton Wheeler PG 82",
+      "Stephan Michael Baeck SF/SG 78"
+     ]
+    },
+    {
+     "id": "el-virtus-bologna",
+     "name": "Virtus Bologna",
+     "str": 81,
+     "regular": "10-4",
+     "srs": 2,
+     "move": "+6",
+     "strength": [
+      72.5,
+      78.5
+     ],
+     "five": [
+      "Augusto Binelli C 82",
+      "Roberto Brunamonti PG/SG 81",
+      "Claudio Coldebella SG 80",
+      "Jurij Zdovc SG 80",
+      "Riccardo Morandotti SF/SG 80"
+     ]
+    },
+    {
+     "id": "el-estudiantes",
+     "name": "Estudiantes",
+     "str": 80,
+     "regular": "10-4",
+     "srs": 5.1,
+     "move": "+1, best 2 +2",
+     "strength": [
+      78.9,
+      80.4
+     ],
+     "five": [
+      "Winslow Firincioglu SF/PF 89",
+      "John Gabriel Jr. Pinone SG/PG 82",
+      "Alberto Herreros Ros SG/PG 80",
+      "Alfonso Reyes Cabanas C 76",
+      "Pedro Rodríguez SF/PF 74"
+     ]
+    },
+    {
+     "id": "el-fc-barcelona",
+     "name": "FC Barcelona",
+     "str": 80,
+     "regular": "10-4",
+     "srs": 1.4,
+     "move": "+1",
+     "strength": [
+      77.2,
+      78.2
+     ],
+     "five": [
+      "Zoran Savic SG/PG 91",
+      "Benjamin Coleman C 81",
+      "Juan A. San Epifanio Ruiz SF/SG 80",
+      "Roger Esteller Juyol SF/SG 75",
+      "Francisco J. Zapata Pelayo C 74"
+     ]
+    },
+    {
+     "id": "el-cibona",
+     "name": "Cibona",
+     "str": 77,
+     "regular": "9-5",
+     "srs": -0.1,
+     "move": "-1, best 4 0",
+     "strength": [
+      77.4,
+      77.2
+     ],
+     "five": [
+      "Danko Cvjeticanin SF/SG 81",
+      "Zdravko Radulovic SG/PG 81",
+      "Goran Sobin SF/PF 76",
+      "Veljko Mrsic SG 76",
+      "Franjo Arapovic C 72"
+     ]
+    },
+    {
+     "id": "el-maccabi-tel-aviv",
+     "name": "Maccabi Tel Aviv",
+     "str": 77,
+     "regular": "10-4",
+     "srs": -0.1,
+     "move": "-2, best 4 -1",
+     "strength": [
+      78.4,
+      77.2
+     ],
+     "five": [
+      "Michael Anthony Mitchell SF/PF 88",
+      "Doron Jamchy SG 77",
+      "Guy Goodes PG 75",
+      "Nadav Henefeld SF/PF 74",
+      "José Vargas C 72"
+     ]
+    },
+    {
+     "id": "el-racing-mechelen",
+     "name": "Racing Mechelen",
+     "str": 75,
+     "regular": "4-10",
+     "srs": -4,
+     "move": "-1, best 3 0",
+     "strength": [
+      75.4,
+      75
+     ],
+     "five": [
+      "William Joseph Varner SF/PF 82",
+      "Eric Struelens C 79",
+      "Daniel Herman PG 73",
+      "Dirk Snyders SG/PG 72",
+      "Marc Deheneffe SF/SG 70"
+     ]
+    },
+    {
+     "id": "el-split",
+     "name": "Split",
+     "str": 75,
+     "regular": "7-7",
+     "srs": -3.3,
+     "move": "-4, best 3 -3",
+     "strength": [
+      78.6,
+      75.2
+     ],
+     "five": [
+      "Michael Ray Richardson PG 84",
+      "Velimir Perasovic SF/SG 79",
+      "Zan Tabak C 73",
+      "Aramis Naglic C/PF 70",
+      "Nenad Videka SF/SG 69"
+     ]
+    },
+    {
+     "id": "el-den-helder",
+     "name": "Den Helder",
+     "str": 74,
+     "regular": "2-12",
+     "srs": -5.4,
+     "move": "-2, best 4 -1",
+     "strength": [
+      75.3,
+      74.1
+     ],
+     "five": [
+      "John Elgin Jerome III SF/PF 79",
+      "Tony Worrell SF/PF 78",
+      "Marco De Waard SG/PG 73",
+      "Rolf Franke PG 72",
+      "Ricardo Alfredo Cooper C 69"
+     ]
+    },
+    {
+     "id": "el-aris",
+     "name": "Aris Thessaloniki",
+     "str": 73,
+     "regular": "3-11",
+     "srs": -10.4,
+     "move": "-8, best 2 -7",
+     "strength": [
+      78.7,
+      71.1
+     ],
+     "five": [
+      "Nikolaos Galis PG/SG 83",
+      "Walter Berry PG/SG 78",
+      "Petsarski Mylonas PG 72",
+      "Michail Romanidis SF/PF 68",
+      "Constantinos Angelidis SF/PF 65"
+     ]
+    },
+    {
+     "id": "el-antibes",
+     "name": "Antibes",
+     "str": 72,
+     "regular": "4-10",
+     "srs": -9.3,
+     "move": "-7, best 2 -6",
+     "strength": [
+      78.3,
+      71.7
+     ],
+     "five": [
+      "Lee Willie Johnson C 81",
+      "Robert Smith PG/SG 73",
+      "Hugues Thierry Occansey SG/PG 71",
+      "Jean François Evert SF/SG 67",
+      "Cecil Elwood Jr. Rucker SF/PF 66"
+     ]
+    },
+    {
+     "id": "el-kalev",
+     "name": "Kalev",
+     "str": 72,
+     "regular": "3-11",
+     "srs": -8,
+     "move": "-7, best 3 -6",
+     "strength": [
+      78.8,
+      72.5
+     ],
+     "five": [
+      "Tiit Sokk PG/SG 82",
+      "Sergei Babenko C 76",
+      "Aivar Kuusmaa PG/SG 72",
+      "Aleksandr Karavajev SF/PF 66",
+      "Ivo Saksakulm SF/PF 65"
+     ]
+    },
+    {
+     "id": "el-caserta",
+     "name": "Juvecaserta",
+     "str": 71,
+     "regular": "3-11",
+     "srs": -9.8,
+     "move": "-3, best 2 -2",
+     "strength": [
+      73.9,
+      71.3
+     ],
+     "five": [
+      "Anthony Avent C 76",
+      "Ferdinando Gentile PG/SG 75",
+      "Vincenzo Esposito SG 71",
+      "Alberto Brembilla SF/SG 67",
+      "Davide Ancillotto SF/PF 67"
+     ]
+    }
+   ],
+   "moved": [],
+   "warnings": [
+    "Aris Thessaloniki plays Petsarski Mylonas at C out of position",
+    "FC Barcelona plays Benjamin Coleman at PF out of position",
+    "Virtus Bologna plays Jurij Zdovc at PF out of position"
+   ]
+  },
+  {
+   "season": "1992/93",
+   "label": "FIBA European League 1992-93",
+   "map": "el1993",
+   "scale": {
+    "pir": 1.204,
+    "reb": 1.13,
+    "ast": 1.88,
+    "tpa": 1.847
+   },
+   "league": {
+    "season": "E1992",
+    "pace": 69.7,
+    "rating": 110.3,
+    "games": 98,
+    "points": 77.6,
+    "overtime": null,
+    "margin": 10.2,
+    "close": 0.306,
+    "blowouts": 0.112,
+    "homeWins": 0.684,
+    "clubs": 15,
+    "bestWins": 12,
+    "worstWins": 1,
+    "pir": 79.1,
+    "ast": 10,
+    "reb": 30.8,
+    "tpa": 14.4
+   },
+   "results": {
+    "reliability": 0.639,
+    "homeEdge": 5.5,
+    "sigma": 10.5,
+    "marginPerPoint": 1.354,
+    "pointsPerMargin": 0.59,
+    "mean": 77.55
+   },
+   "clubsAgainstRecords": 0.91,
+   "beforeTheMove": 0.43,
+   "clubs": [
+    {
+     "id": "el-real-madrid",
+     "name": "Real Madrid",
+     "str": 83,
+     "regular": "12-2",
+     "srs": 9.2,
+     "move": "+2, best 4 +3",
+     "strength": [
+      80.1,
+      83
+     ],
+     "five": [
+      "Arvydas-Romas Sabonis C 94",
+      "José A Biriukov Aguirregabiria SG/PG 83",
+      "José Cargol Costa SF/SG 83",
+      "José Miguel Antunez Melero PG 79",
+      "Antonio Martin Espina SF/PF 75"
+     ]
+    },
+    {
+     "id": "el-limoges",
+     "name": "Limoges CSP",
+     "str": 81,
+     "regular": "7-5",
+     "srs": 5.1,
+     "move": "+5, best 3 +6",
+     "strength": [
+      75,
+      80.6
+     ],
+     "five": [
+      "Michael Wayne Young SF/PF 87",
+      "Jim Ruddy Anicet Bilba C 80",
+      "Jurij Zdovc SG/PG 80",
+      "Richard Dacoury SF/SG 78",
+      "Willie James Redden SF/PF 78"
+     ]
+    },
+    {
+     "id": "el-paok",
+     "name": "PAOK Thessaloniki",
+     "str": 81,
+     "regular": "8-4",
+     "srs": 5.2,
+     "move": "0, best 1 +1",
+     "strength": [
+      80.4,
+      80.6
+     ],
+     "five": [
+      "Clifford Eugene Levingston SF/PF 88",
+      "Branislav Prelevits PG/SG 86",
+      "Kenneth Barlow SF/PF 79",
+      "John Anthony Korfas PG/SG 77",
+      "Panagiotis Fassoulas C 73"
+     ]
+    },
+    {
+     "id": "el-benetton-treviso",
+     "name": "Benetton Treviso",
+     "str": 80,
+     "regular": "10-4",
+     "srs": 3.7,
+     "move": "0, best 2 +1",
+     "strength": [
+      79.3,
+      79.7
+     ],
+     "five": [
+      "Toni Kukoc PG 91",
+      "Terry Michael Teagle SF/PF 80",
+      "Stefano Rusconi C 78",
+      "Alberto Vianini SF/PF 76",
+      "Marco Mian SF/SG 73"
+     ]
+    },
+    {
+     "id": "el-leverkusen",
+     "name": "Bayer Leverkusen",
+     "str": 79,
+     "regular": "8-6",
+     "srs": -0.7,
+     "move": "-3, best 1 -2",
+     "strength": [
+      79.9,
+      77.1
+     ],
+     "five": [
+      "Henning Harnisch SG/PG 85",
+      "Christian Welp SF/PF 82",
+      "Clinton Wheeler PG/SG 78",
+      "Kannard Johnson SF/PF 77",
+      "Michael Koch SG 75"
+     ]
+    },
+    {
+     "id": "el-olympiacos",
+     "name": "Olympiacos",
+     "str": 79,
+     "regular": "8-6",
+     "srs": 2.3,
+     "move": "+1",
+     "strength": [
+      78,
+      79
+     ],
+     "five": [
+      "Zarko Paspalj SF/SG 90",
+      "Walter Berry C 87",
+      "Milan Tomits SG 74",
+      "Roderick Dwayne Higgins SF/PF 73",
+      "Georgios Limniatis SG/PG 71"
+     ]
+    },
+    {
+     "id": "el-joventut",
+     "name": "Joventut Badalona",
+     "str": 78,
+     "regular": "6-6",
+     "srs": 0.3,
+     "move": "-1, best 2 0",
+     "strength": [
+      78.4,
+      77.8
+     ],
+     "five": [
+      "Cornelius Allen Thompson SG/PG 89",
+      "Harold Pressley SF/PF 82",
+      "Jordi Villacampa Amoros SG/PG 77",
+      "Fernando Martínez C 72",
+      "Daniel Perez Massip SF/SG 69"
+     ]
+    },
+    {
+     "id": "el-pesaro",
+     "name": "Pesaro",
+     "str": 78,
+     "regular": "7-5",
+     "srs": 0.5,
+     "move": "+1, best 1 +2",
+     "strength": [
+      76.6,
+      77.8
+     ],
+     "five": [
+      "Peter Eddie Myers SG/PG 85",
+      "Haywoode Wilvon Workman SG/PG 80",
+      "Walter Magnifico SF/SG 77",
+      "Ario Costa SF/PF 74",
+      "Alessandro Boni C 72"
+     ]
+    },
+    {
+     "id": "el-virtus-bologna",
+     "name": "Virtus Bologna",
+     "str": 78,
+     "regular": "6-6",
+     "srs": 1.7,
+     "move": "+2, best 1 +3",
+     "strength": [
+      76.3,
+      78.6
+     ],
+     "five": [
+      "Predrag Danilovic SG 88",
+      "Augusto Binelli C 77",
+      "Paolo Moretti SF/SG 76",
+      "Roberto Brunamonti PG/SG 76",
+      "Flavio Carera SF/PF 75"
+     ]
+    },
+    {
+     "id": "el-estudiantes",
+     "name": "Estudiantes",
+     "str": 77,
+     "regular": "4-10",
+     "srs": -0.3,
+     "move": "-1, best 4 0",
+     "strength": [
+      77.6,
+      77.4
+     ],
+     "five": [
+      "Winslow Firincioglu SF/PF 81",
+      "Alberto Herreros Ros SG/PG 80",
+      "Rafael Vecina C 79",
+      "John Gabriel Jr. Pinone SG/PG 78",
+      "Juan Antonio Aguilar SF/SG 69"
+     ]
+    },
+    {
+     "id": "el-pau-orthez",
+     "name": "Pau-Orthez",
+     "str": 77,
+     "regular": "8-6",
+     "srs": -0.8,
+     "move": "+1",
+     "strength": [
+      76.1,
+      77.1
+     ],
+     "five": [
+      "Dumitru Gheorghe Muresan C 82",
+      "Howard O'Neal Jr. Carter SF/SG 79",
+      "Didier Gadou SF/SG 75",
+      "Valéry Demory PG 75",
+      "Thierry Gadou C/PF 74"
+     ]
+    },
+    {
+     "id": "el-cibona",
+     "name": "Cibona",
+     "str": 75,
+     "regular": "5-7",
+     "srs": -4.4,
+     "move": "-1, best 1 0",
+     "strength": [
+      75.7,
+      74.9
+     ],
+     "five": [
+      "Zdravko Radulovic SG/PG 81",
+      "Goran Sobin C 75",
+      "Ivo Nakic SG/PG 75",
+      "Ivica Zuric SF/PF 73",
+      "Ivica Maric SF/SG 70"
+     ]
+    },
+    {
+     "id": "el-maccabi-tel-aviv",
+     "name": "Maccabi Tel Aviv",
+     "str": 74,
+     "regular": "3-9",
+     "srs": -5.8,
+     "move": "-2, best 1 -1",
+     "strength": [
+      76,
+      74.3
+     ],
+     "five": [
+      "Doron Jamchy SG 78",
+      "David Chalton Ancrum SF/SG 75",
+      "Nadav Henefeld SF/PF 73",
+      "Winfred Martin King PG/SG 73",
+      "Lavon Byrd Curtis C 72"
+     ]
+    },
+    {
+     "id": "el-zadar",
+     "name": "Zadar",
+     "str": 74,
+     "regular": "5-9",
+     "srs": -6.7,
+     "move": "-3",
+     "strength": [
+      76.6,
+      73.6
+     ],
+     "five": [
+      "Emilijo Kovacic C 76",
+      "Sinisa Kelecevic SF/PF 76",
+      "Petar Popovic SG/PG 74",
+      "Predrag Saric SF/PF 72",
+      "Alan Gregov SG/PG 70"
+     ]
+    },
+    {
+     "id": "el-racing-mechelen",
+     "name": "Racing Mechelen",
+     "str": 72,
+     "regular": "1-13",
+     "srs": -9.3,
+     "move": "-5",
+     "strength": [
+      77.1,
+      72.1
+     ],
+     "five": [
+      "William Joseph Varner SF/PF 77",
+      "José Waitman SF/PF 74",
+      "Eric Struelens C 71",
+      "Rik Samaey SG/PG 71",
+      "Daniel Herman PG/SG 68"
+     ]
+    }
+   ],
+   "moved": [],
+   "warnings": [
+    "Bayer Leverkusen plays Michael Koch at C out of position"
+   ]
+  },
+  {
+   "season": "1993/94",
+   "label": "FIBA European League 1993-94",
+   "map": "el1994",
+   "scale": {
+    "pir": 1.299,
+    "reb": 1.18,
+    "ast": 1.899,
+    "tpa": 1.834
+   },
+   "league": {
+    "season": "E1993",
+    "pace": 69.6,
+    "rating": 107.4,
+    "games": 112,
+    "points": 75.4,
+    "overtime": null,
+    "margin": 14.5,
+    "close": 0.098,
+    "blowouts": 0.241,
+    "homeWins": 0.616,
+    "clubs": 16,
+    "bestWins": 11,
+    "worstWins": 0,
+    "pir": 73.3,
+    "ast": 9.9,
+    "reb": 29.5,
+    "tpa": 14.5
+   },
+   "results": {
+    "reliability": 0.824,
+    "homeEdge": 5.7,
+    "sigma": 12.9,
+    "marginPerPoint": 1.319,
+    "pointsPerMargin": 0.688,
+    "mean": 77.62
+   },
+   "clubsAgainstRecords": 0.85,
+   "beforeTheMove": 0.3,
+   "clubs": [
+    {
+     "id": "el-joventut",
+     "name": "Joventut Badalona",
+     "str": 84,
+     "regular": "9-5",
+     "srs": 9.3,
+     "move": "+4, best 3 +5",
+     "strength": [
+      79.5,
+      84
+     ],
+     "five": [
+      "Jordi Villacampa Amoros SG/PG 89",
+      "Mikel Smith Gibbs SF/PF 86",
+      "Fernando Martínez SF/PF 83",
+      "Rafael Jofresa Prats PG/SG 82",
+      "Cornelius Allen Thompson C 80"
+     ]
+    },
+    {
+     "id": "el-virtus-bologna",
+     "name": "Virtus Bologna",
+     "str": 84,
+     "regular": "9-5",
+     "srs": 9.3,
+     "move": "+4, best 3 +5",
+     "strength": [
+      79.4,
+      84
+     ],
+     "five": [
+      "Predrag Danilovic SG 92",
+      "Clifford Eugene Levingston SF/PF 86",
+      "Paolo Moretti SG/PG 84",
+      "Augusto Binelli C 79",
+      "Flavio Carera SF/PF 78"
+     ]
+    },
+    {
+     "id": "el-olympiacos",
+     "name": "Olympiacos",
+     "str": 83,
+     "regular": "11-3",
+     "srs": 7.9,
+     "move": "+5",
+     "strength": [
+      78.1,
+      83.1
+     ],
+     "five": [
+      "Roy James Tarpley SF/PF 94",
+      "Zarko Paspalj SF/SG 87",
+      "Efthimios Bakatsias PG 79",
+      "Panagiotis Fassoulas C 79",
+      "Milan Tomits SG/PG 78"
+     ]
+    },
+    {
+     "id": "el-cibona",
+     "name": "Cibona",
+     "str": 82,
+     "regular": "9-5",
+     "srs": 5.8,
+     "move": "+4, best 2 +5",
+     "strength": [
+      77.2,
+      81.6
+     ],
+     "five": [
+      "Veljko Mrsic SG 85",
+      "Ivica Zuric SF/PF 84",
+      "Vladan Alanovic PG/SG 82",
+      "Emilijo Kovacic C 79",
+      "Douglas Edward Lee SF/SG 78"
+     ]
+    },
+    {
+     "id": "el-panathinaikos",
+     "name": "Panathinaikos",
+     "str": 81,
+     "regular": "9-5",
+     "srs": 5.8,
+     "move": "+1",
+     "strength": [
+      80.6,
+      81.6
+     ],
+     "five": [
+      "Alexander Volkov SG/PG 91",
+      "Nikolaos Galis PG/SG 91",
+      "Stojan Vrankovic C 80",
+      "Christos Myriounis SF/PF 73",
+      "Constantinos Patavoukas SF/SG 71"
+     ]
+    },
+    {
+     "id": "el-real-madrid",
+     "name": "Real Madrid",
+     "str": 81,
+     "regular": "9-5",
+     "srs": 5.9,
+     "move": "0",
+     "strength": [
+      81.6,
+      81.6
+     ],
+     "five": [
+      "Arvydas-Romas Sabonis C 91",
+      "Joseph John Arlauckas SG/PG 88",
+      "José A Biriukov Aguirregabiria SG/PG 81",
+      "Antonio Martin Espina SF/PF 74",
+      "José Cargol Costa SF/SG 73"
+     ]
+    },
+    {
+     "id": "el-anadolu-efes",
+     "name": "Anadolu Efes",
+     "str": 80,
+     "regular": "10-4",
+     "srs": 3.9,
+     "move": "+3, best 1 +4",
+     "strength": [
+      77.1,
+      80.3
+     ],
+     "five": [
+      "Petar Naumoski SF/SG 87",
+      "Ufuk Sarica SG 84",
+      "Larry Gene Richard C 81",
+      "Tamer Ali Oyguç SF/PF 76",
+      "Taner Korucu PG/SG 73"
+     ]
+    },
+    {
+     "id": "el-fc-barcelona",
+     "name": "FC Barcelona",
+     "str": 79,
+     "regular": "8-6",
+     "srs": 1.9,
+     "move": "+2, best 2 +3",
+     "strength": [
+      76.6,
+      79
+     ],
+     "five": [
+      "Tony Arnel Massenburg C 89",
+      "Juan A. San Epifanio Ruiz SF/SG 78",
+      "Frederick Clark Roberts SF/PF 76",
+      "José Luis Galilea Vidaurreta SG/PG 76",
+      "Salvador Diez Zapata PG 76"
+     ]
+    },
+    {
+     "id": "el-benfica",
+     "name": "Benfica",
+     "str": 78,
+     "regular": "5-9",
+     "srs": -2.6,
+     "move": "+1",
+     "strength": [
+      74.8,
+      75.8
+     ],
+     "five": [
+      "Jean-Jaques Nzadi Conceicao SF/PF 88",
+      "Michael Plowden SF/PF 77",
+      "Pedro Miguel Rodrigues Neves PG/SG 77",
+      "Carlos Lisboa Santos SF/SG 76",
+      "José De Carvalho Guimaraes SF/SG 73"
+     ]
+    },
+    {
+     "id": "el-limoges",
+     "name": "Limoges CSP",
+     "str": 78,
+     "regular": "9-5",
+     "srs": 0.2,
+     "move": "+2, best 2 +3",
+     "strength": [
+      75.4,
+      77.7
+     ],
+     "five": [
+      "Michael Wayne Young SF/PF 88",
+      "Danny Young SG/PG 79",
+      "Frédéric Forte SG 75",
+      "Richard Dacoury SF/SG 75",
+      "Jim Ruddy Anicet Bilba C 73"
+     ]
+    },
+    {
+     "id": "el-benetton-treviso",
+     "name": "Benetton Treviso",
+     "str": 77,
+     "regular": "7-7",
+     "srs": -1.4,
+     "move": "-1, best 1 0",
+     "strength": [
+      77.5,
+      76.7
+     ],
+     "five": [
+      "Riccardo Pittis SF/PF 81",
+      "Pace Shewan Mannion SG/PG 79",
+      "Winston Garland SG/PG 78",
+      "Stefano Rusconi C 73",
+      "Alberto Vianini SF/PF 72"
+     ]
+    },
+    {
+     "id": "el-leverkusen",
+     "name": "Bayer Leverkusen",
+     "str": 75,
+     "regular": "4-10",
+     "srs": -3.6,
+     "move": "-5, best 1 -4",
+     "strength": [
+      79.9,
+      75.1
+     ],
+     "five": [
+      "Henning Harnisch SG/PG 81",
+      "Thomas Shannon Garrick PG/SG 77",
+      "Abdul Rahman Shamsid-Deen C 76",
+      "Christian Welp SF/PF 75",
+      "Moritz Kleine-Brockhoff SF/PF 65"
+     ]
+    },
+    {
+     "id": "el-racing-mechelen",
+     "name": "Racing Mechelen",
+     "str": 75,
+     "regular": "8-6",
+     "srs": -4.2,
+     "move": "-1, best 1 0",
+     "strength": [
+      75.5,
+      74.7
+     ],
+     "five": [
+      "William Joseph Varner SF/PF 80",
+      "Rik Samaey SG/PG 77",
+      "Eric Struelens C 75",
+      "Daniel Herman PG/SG 72",
+      "Dirk Snyders SF/SG 70"
+     ]
+    },
+    {
+     "id": "el-pau-orthez",
+     "name": "Pau-Orthez",
+     "str": 74,
+     "regular": "3-11",
+     "srs": -4.7,
+     "move": "-3, best 1 -2",
+     "strength": [
+      77.2,
+      74.3
+     ],
+     "five": [
+      "Harold Pressley SF/PF 77",
+      "Howard O'Neal Jr. Carter SF/SG 76",
+      "Terry Catledge SG/PG 75",
+      "Brian William Shorter SG/PG 74",
+      "Thierry Gadou C/PF 70"
+     ]
+    },
+    {
+     "id": "el-cantu",
+     "name": "Cantù",
+     "str": 71,
+     "regular": "2-12",
+     "srs": -9.1,
+     "move": "-7, best 4 -6",
+     "strength": [
+      77.6,
+      71.4
+     ],
+     "five": [
+      "Alberto Tonut SF/PF 73",
+      "Gerrit Hendrik Hammink C 73",
+      "Alberto Rossini SG/PG 71",
+      "Winslow Firincioglu SF/PF 71",
+      "Piero Montecchi PG/SG 69"
+     ]
+    },
+    {
+     "id": "el-guildford-kings",
+     "name": "Guildford Kings",
+     "str": 61,
+     "regular": "0-14",
+     "srs": -24.2,
+     "move": "-14, best 4 -13",
+     "strength": [
+      74.2,
+      61
+     ],
+     "five": [
+      "Tracy Ellis Pearson SF/PF 63",
+      "Joseph Alton Byrd PG 62",
+      "Lorenzo Leroy Duncan SG/PG 61",
+      "Mark Hubbard SF/SG 60",
+      "Martin-Stephon Henlan C 59"
+     ]
+    }
+   ],
+   "moved": [],
+   "warnings": [
+    "Benfica plays José De Carvalho Guimaraes at C out of position"
+   ]
+  },
+  {
+   "season": "1994/95",
+   "label": "FIBA European League 1994-95",
+   "map": "el1995",
+   "scale": {
+    "pir": 1.297,
+    "reb": 1.192,
+    "ast": 1.79,
+    "tpa": 1.75
+   },
+   "league": {
+    "season": "E1994",
+    "pace": 69.1,
+    "rating": 107.5,
+    "games": 112,
+    "points": 74.7,
+    "overtime": null,
+    "margin": 11.3,
+    "close": 0.17,
+    "blowouts": 0.125,
+    "homeWins": 0.688,
+    "clubs": 16,
+    "bestWins": 10,
+    "worstWins": 1,
+    "pir": 73.4,
+    "ast": 10.5,
+    "reb": 29.2,
+    "tpa": 15.2
+   },
+   "results": {
+    "reliability": 0.715,
+    "homeEdge": 6.5,
+    "sigma": 11.3,
+    "marginPerPoint": 1.305,
+    "pointsPerMargin": 0.648,
+    "mean": 77.67
+   },
+   "clubsAgainstRecords": 0.78,
+   "beforeTheMove": 0.57,
+   "clubs": [
+    {
+     "id": "el-panathinaikos",
+     "name": "Panathinaikos",
+     "str": 83,
+     "regular": "10-4",
+     "srs": 7.9,
+     "move": "+2, best 4 +3",
+     "strength": [
+      80.1,
+      82.8
+     ],
+     "five": [
+      "Stojan Vrankovic C 90",
+      "Nikolaos Galis PG 84",
+      "Zarko Paspalj SF/PF 84",
+      "Nikolaos Oikonomou SF/PF 79",
+      "Panagiotis Giannakis SG/PG 77"
+     ]
+    },
+    {
+     "id": "el-real-madrid",
+     "name": "Real Madrid",
+     "str": 82,
+     "regular": "9-5",
+     "srs": 7.6,
+     "move": "0, best 4 +1",
+     "strength": [
+      81.7,
+      82.5
+     ],
+     "five": [
+      "Arvydas-Romas Sabonis C/PF 92",
+      "Joseph John Arlauckas SG/PG 91",
+      "Antonio Martin Espina SF/PF 80",
+      "José A Biriukov Aguirregabiria SG/PG 76",
+      "José Cargol Costa SF/SG 73"
+     ]
+    },
+    {
+     "id": "el-cska-moscow",
+     "name": "CSKA Moscow",
+     "str": 81,
+     "regular": "9-5",
+     "srs": 5.6,
+     "move": "-1",
+     "strength": [
+      82.2,
+      81.2
+     ],
+     "five": [
+      "Evgeny Kisurin SF/PF 86",
+      "Vasily Karasev PG 86",
+      "Sergey Panov SF/PF 82",
+      "Igor Kudelin PG/SG 79",
+      "Patrick O'Neil Eddie C 73"
+     ]
+    },
+    {
+     "id": "el-olympiacos",
+     "name": "Olympiacos",
+     "str": 81,
+     "regular": "9-5",
+     "srs": 5,
+     "move": "+2, best 4 +3",
+     "strength": [
+      78.1,
+      81
+     ],
+     "five": [
+      "Alexander Volkov SG/PG 93",
+      "Edward Arnett Johnson SF/SG 84",
+      "Dragan Tarlac C 77",
+      "Franko Nakits SF/SG 77",
+      "Anargiros Kambouris SF/PF 72"
+     ]
+    },
+    {
+     "id": "el-pesaro",
+     "name": "Pesaro",
+     "str": 81,
+     "regular": "9-5",
+     "srs": 4.7,
+     "move": "+3, best 3 +4",
+     "strength": [
+      77.1,
+      80.7
+     ],
+     "five": [
+      "Walter Magnifico SF/PF 84",
+      "Antonello Riva SF/SG 83",
+      "Dean Heath Garrett C 83",
+      "Corey Yasuto Gaines SF/SG 78",
+      "Paolo Calbini SG/PG 76"
+     ]
+    },
+    {
+     "id": "el-maccabi-tel-aviv",
+     "name": "Maccabi Tel Aviv",
+     "str": 80,
+     "regular": "8-6",
+     "srs": 3.5,
+     "move": "+2",
+     "strength": [
+      78,
+      80
+     ],
+     "five": [
+      "Norris James Coleman SF/PF 84",
+      "Doron Jamchy SG 80",
+      "Nadav Henefeld SF/PF 79",
+      "Radisav Curcic C 79",
+      "Guy Goodes PG 78"
+     ]
+    },
+    {
+     "id": "el-limoges",
+     "name": "Limoges CSP",
+     "str": 79,
+     "regular": "10-4",
+     "srs": 1.4,
+     "move": "+1, best 4 +2",
+     "strength": [
+      76.8,
+      78.6
+     ],
+     "five": [
+      "Michael Wayne Young SF/PF 87",
+      "Timothy Joseph Kempton SG/PG 80",
+      "Frédéric Forte SG/PG 76",
+      "Jim Ruddy Anicet Bilba C 76",
+      "Richard Dacoury SF/SG 75"
+     ]
+    },
+    {
+     "id": "el-olimpija",
+     "name": "Olimpija Ljubljana",
+     "str": 79,
+     "regular": "3-11",
+     "srs": -1.8,
+     "move": "+5, best 1 +6",
+     "strength": [
+      71.3,
+      76.5
+     ],
+     "five": [
+      "Vitaly Nosov C 82",
+      "Dusan Hauptman SF/SG 79",
+      "Anthony L. Reed C 78",
+      "Jaka Daneu SG 78",
+      "Marko Tusek SF/PF 78"
+     ]
+    },
+    {
+     "id": "el-paok",
+     "name": "PAOK Thessaloniki",
+     "str": 79,
+     "regular": "6-8",
+     "srs": 2.4,
+     "move": "+3, best 1 +4",
+     "strength": [
+      76,
+      79.2
+     ],
+     "five": [
+      "Branislav Prelevits PG/SG 82",
+      "Predrag Stojakovic SF/PF 81",
+      "John Anthony Korfas PG/SG 79",
+      "Zoran Savic C 79",
+      "Athanasios Galakteros SF/SG 75"
+     ]
+    },
+    {
+     "id": "el-virtus-bologna",
+     "name": "Virtus Bologna",
+     "str": 77,
+     "regular": "8-6",
+     "srs": -0.1,
+     "move": "-2, best 2 -1",
+     "strength": [
+      79.2,
+      77.6
+     ],
+     "five": [
+      "Predrag Danilovic SG 87",
+      "Joe Jr. Binion C 81",
+      "Paolo Moretti SG/PG 76",
+      "Flavio Carera SF/PF 72",
+      "Riccardo Morandotti SF/SG 71"
+     ]
+    },
+    {
+     "id": "el-fc-barcelona",
+     "name": "FC Barcelona",
+     "str": 76,
+     "regular": "8-6",
+     "srs": -2,
+     "move": "-3, best 4 -2",
+     "strength": [
+      78.6,
+      76.3
+     ],
+     "five": [
+      "Javier Fernandez Fernandez PG/SG 82",
+      "Fernando Martínez SF/PF 79",
+      "Darryl Middleton Bryant C 76",
+      "Roy Cromwell Fisher SF/SG 74",
+      "Salvador Diez Zapata PG 71"
+     ]
+    },
+    {
+     "id": "el-anadolu-efes",
+     "name": "Anadolu Efes",
+     "str": 75,
+     "regular": "8-6",
+     "srs": -3.7,
+     "move": "-2, best 4 -1",
+     "strength": [
+      76.5,
+      75.3
+     ],
+     "five": [
+      "Christopher Corchiani SG/PG 79",
+      "Gene Reginald Cross SF/PF 78",
+      "Ufuk Sarica SG 78",
+      "Mirsad Türkcan SF/PF 72",
+      "Faruk Rasna C 69"
+     ]
+    },
+    {
+     "id": "el-cibona",
+     "name": "Cibona",
+     "str": 75,
+     "regular": "8-6",
+     "srs": -3.3,
+     "move": "-2, best 4 -1",
+     "strength": [
+      76.7,
+      75.5
+     ],
+     "five": [
+      "Veljko Mrsic SG 84",
+      "Gerrod Brian Abram PG/SG 76",
+      "Dzevad Alihodzic C 74",
+      "Ivica Zuric SF/PF 74",
+      "Davor Marcelic SF/SG 69"
+     ]
+    },
+    {
+     "id": "el-benfica",
+     "name": "Benfica",
+     "str": 74,
+     "regular": "2-12",
+     "srs": -6.1,
+     "move": "-2, best 1 -1",
+     "strength": [
+      75.6,
+      73.8
+     ],
+     "five": [
+      "Jean-Jaques Nzadi Conceicao SF/PF 88",
+      "Pedro Miguel Rodrigues Neves PG/SG 72",
+      "Carlos Lisboa Santos SF/SG 71",
+      "James Joseph Havrilla C 71",
+      "António Bento Dos Reis Pires PG/SG 69"
+     ]
+    },
+    {
+     "id": "el-leverkusen",
+     "name": "Bayer Leverkusen",
+     "str": 72,
+     "regular": "4-10",
+     "srs": -8.7,
+     "move": "-7, best 4 -6",
+     "strength": [
+      78.2,
+      72.1
+     ],
+     "five": [
+      "Thomas Shannon Garrick PG/SG 76",
+      "Abdul Rahman Shamsid-Deen C 74",
+      "Christian Welp SF/PF 73",
+      "Henning Harnisch SG/PG 73",
+      "Moritz Kleine-Brockhoff SF/PF 63"
+     ]
+    },
+    {
+     "id": "el-joventut",
+     "name": "Joventut Badalona",
+     "str": 69,
+     "regular": "1-13",
+     "srs": -12.4,
+     "move": "-7",
+     "strength": [
+      76.5,
+      69.5
+     ],
+     "five": [
+      "Jordi Villacampa Amoros SG/PG 74",
+      "Mikel Smith Gibbs SF/PF 73",
+      "Rafael Jofresa Prats SG/PG 69",
+      "Howard Gregory Wright C 66",
+      "John Michael Ebeling SF/PF 65"
+     ]
+    }
+   ],
+   "moved": [],
+   "warnings": [
+    "Olimpija Ljubljana plays Vitaly Nosov at PG out of position"
+   ]
+  },
+  {
+   "season": "1995/96",
+   "label": "FIBA European League 1995-96",
+   "map": "el1996",
+   "scale": {
+    "pir": 1.202,
+    "reb": 1.247,
+    "ast": 1.541,
+    "tpa": 1.727
+   },
+   "league": {
+    "season": "E1995",
+    "pace": 69.5,
+    "rating": 111.9,
+    "games": 112,
+    "points": 78.2,
+    "overtime": null,
+    "margin": 10.2,
+    "close": 0.179,
+    "blowouts": 0.116,
+    "homeWins": 0.723,
+    "clubs": 16,
+    "bestWins": 10,
+    "worstWins": 2,
+    "pir": 79.2,
+    "ast": 12.2,
+    "reb": 27.9,
+    "tpa": 15.4
+   },
+   "results": {
+    "reliability": 0.725,
+    "homeEdge": 6,
+    "sigma": 9.9,
+    "marginPerPoint": 1.367,
+    "pointsPerMargin": 0.623,
+    "mean": 77.81
+   },
+   "clubsAgainstRecords": 0.71,
+   "beforeTheMove": 0.57,
+   "clubs": [
+    {
+     "id": "el-fc-barcelona",
+     "name": "FC Barcelona",
+     "str": 83,
+     "regular": "10-4",
+     "srs": 8.9,
+     "move": "+5, best 1 +6",
+     "strength": [
+      78.1,
+      83.3
+     ],
+     "five": [
+      "Arturas Karnisovas SF/PF 91",
+      "Daniel Joseph Godfread SF/PF 86",
+      "Javier Fernandez Fernandez PG/SG 84",
+      "Roberto Dueñas Hernandez C 79",
+      "Manuel Bosch Bifet SF/SG 77"
+     ]
+    },
+    {
+     "id": "el-panathinaikos",
+     "name": "Panathinaikos",
+     "str": 81,
+     "regular": "9-5",
+     "srs": 4.7,
+     "move": "+4, best 2 +5",
+     "strength": [
+      76.3,
+      80.7
+     ],
+     "five": [
+      "Stojan Vrankovic C 87",
+      "Jacques Dominique Wilkins SF/PF 84",
+      "Nikolaos Oikonomou SF/SG 81",
+      "Fragkiskos Alvertis SF/SG 77",
+      "Panagiotis Giannakis SG/PG 75"
+     ]
+    },
+    {
+     "id": "el-virtus-bologna",
+     "name": "Virtus Bologna",
+     "str": 81,
+     "regular": "6-8",
+     "srs": 4.9,
+     "move": "+1, best 3 +2",
+     "strength": [
+      79.2,
+      80.8
+     ],
+     "five": [
+      "Arijan Komazec SG/PG 92",
+      "Orlando Vernada Woolridge SF/PF 81",
+      "Claudio Coldebella SG/PG 79",
+      "Augusto Binelli C 77",
+      "Flavio Carera SF/PF 74"
+     ]
+    },
+    {
+     "id": "el-pau-orthez",
+     "name": "Pau-Orthez",
+     "str": 80,
+     "regular": "8-6",
+     "srs": 4.4,
+     "move": "+1",
+     "strength": [
+      79.6,
+      80.6
+     ],
+     "five": [
+      "Antoine Roger Rigaudeau SG/PG 91",
+      "Dumitru Gheorghe Muresan C 80",
+      "Darren Keefe Daye SG/PG 79",
+      "Thierry Gadou C/PF 77",
+      "Didier Gadou SF/SG 75"
+     ]
+    },
+    {
+     "id": "el-real-madrid",
+     "name": "Real Madrid",
+     "str": 80,
+     "regular": "9-5",
+     "srs": 3.7,
+     "move": "+1, best 4 +2",
+     "strength": [
+      78.4,
+      80.2
+     ],
+     "five": [
+      "Joseph John Arlauckas SF/PF 91",
+      "Zoran Savic SF/PF 84",
+      "José Miguel Antunez Melero PG/SG 78",
+      "Juan Antonio Morales Abrisqueta C 75",
+      "Pablo Laso Biurrun PG 74"
+     ]
+    },
+    {
+     "id": "el-benetton-treviso",
+     "name": "Benetton Treviso",
+     "str": 79,
+     "regular": "10-4",
+     "srs": 1.7,
+     "move": "-3",
+     "strength": [
+      81.9,
+      78.9
+     ],
+     "five": [
+      "Zeljko Rebraca C 88",
+      "Henry Jr. Williams SG 84",
+      "Davide Bonora PG/SG 75",
+      "Riccardo Pittis SF/PF 75",
+      "Davide Pessina SF/PF 72"
+     ]
+    },
+    {
+     "id": "el-cska-moscow",
+     "name": "CSKA Moscow",
+     "str": 79,
+     "regular": "10-4",
+     "srs": 2.5,
+     "move": "-2, best 1 -1",
+     "strength": [
+      81.1,
+      79.3
+     ],
+     "five": [
+      "Vasily Karasev PG 84",
+      "Igor Kudelin PG/SG 79",
+      "Sergey Panov SF/PF 79",
+      "Evgeny Kisurin SF/PF 78",
+      "Julius Nwosu C 76"
+     ]
+    },
+    {
+     "id": "el-olympiacos",
+     "name": "Olympiacos",
+     "str": 79,
+     "regular": "10-4",
+     "srs": 3,
+     "move": "+2, best 3 +3",
+     "strength": [
+      77,
+      79.6
+     ],
+     "five": [
+      "David Lee Rivers PG/SG 91",
+      "Walter Berry C 80",
+      "Franko Nakits SF/SG 77",
+      "Georgios Sigalas SG/PG 76",
+      "Dimitrios Papanikolaou SF/PF 73"
+     ]
+    },
+    {
+     "id": "el-cibona",
+     "name": "Cibona",
+     "str": 78,
+     "regular": "6-8",
+     "srs": 0.4,
+     "move": "+3",
+     "strength": [
+      75.1,
+      78.1
+     ],
+     "five": [
+      "Veljko Mrsic SG 84",
+      "Vladan Alanovic PG/SG 78",
+      "Davor Marcelic SF/SG 76",
+      "Davor Pejcinovic C 76",
+      "Ivica Zuric SF/PF 76"
+     ]
+    },
+    {
+     "id": "el-maccabi-tel-aviv",
+     "name": "Maccabi Tel Aviv",
+     "str": 78,
+     "regular": "6-8",
+     "srs": 0.6,
+     "move": "0, best 2 +1",
+     "strength": [
+      77.8,
+      78.2
+     ],
+     "five": [
+      "Radisav Curcic C 81",
+      "Bradley Jay Leaf SF/PF 80",
+      "David Oded Kattache SG/PG 78",
+      "Doron Jamchy SG 76",
+      "Nadav Henefeld SF/PF 76"
+     ]
+    },
+    {
+     "id": "el-unicaja",
+     "name": "Unicaja",
+     "str": 77,
+     "regular": "6-8",
+     "srs": -1.5,
+     "move": "-1, best 4 0",
+     "strength": [
+      77.2,
+      77
+     ],
+     "five": [
+      "Kenneth Allen Miller Tolbert C 87",
+      "Ignacio Rodriguez Marín SG/PG 80",
+      "Michael Antonio Ansley SF/PF 77",
+      "Francisco Manuel Avalos Luengo SF/SG 72",
+      "Ricardo Guillen Mendoza SF/SG 69"
+     ]
+    },
+    {
+     "id": "el-benfica",
+     "name": "Benfica",
+     "str": 75,
+     "regular": "2-12",
+     "srs": -4.1,
+     "move": "-1",
+     "strength": [
+      76.3,
+      75.3
+     ],
+     "five": [
+      "Jean-Jaques Nzadi Conceicao SF/PF 82",
+      "Mikel Roy Nahar SF/PF 78",
+      "Carlos Lisboa Santos SF/SG 74",
+      "Pedro Miguel Rodrigues Neves PG/SG 73",
+      "Luís Miguel Dias Da Silva C/PF 70"
+     ]
+    },
+    {
+     "id": "el-leverkusen",
+     "name": "Bayer Leverkusen",
+     "str": 74,
+     "regular": "5-9",
+     "srs": -5.8,
+     "move": "-4, best 4 -3",
+     "strength": [
+      77.4,
+      74.2
+     ],
+     "five": [
+      "Antonio Ray Dawson SF/PF 78",
+      "Christopher Corchiani SG/PG 76",
+      "Michael Koch SG 74",
+      "Christian Welp SF/PF 73",
+      "Hans-Jürgen Gnad C 70"
+     ]
+    },
+    {
+     "id": "el-ulkerspor",
+     "name": "Ülkerspor",
+     "str": 74,
+     "regular": "6-8",
+     "srs": -6.3,
+     "move": "-4, best 1 -3",
+     "strength": [
+      77.8,
+      74
+     ],
+     "five": [
+      "Charles Edward Shackleford SF/PF 84",
+      "Orhun Ene PG/SG 76",
+      "Hakki Harun Erdenay SG/PG 72",
+      "Aziz Alemdar C 70",
+      "Halil Serdar Apaydin SF/SG 69"
+     ]
+    },
+    {
+     "id": "el-antibes",
+     "name": "Antibes",
+     "str": 73,
+     "regular": "6-8",
+     "srs": -6.8,
+     "move": "-4, best 1 -3",
+     "strength": [
+      77.4,
+      73.6
+     ],
+     "five": [
+      "Michael Ray Richardson SG/PG 81",
+      "Tony Fitzgerald White SG/PG 78",
+      "Willie James Redden SF/PF 70",
+      "Jean Philippe Methelie SF/PF 69",
+      "Thierry Becchetti C 69"
+     ]
+    },
+    {
+     "id": "el-iraklis",
+     "name": "Iraklis",
+     "str": 71,
+     "regular": "3-11",
+     "srs": -10.4,
+     "move": "-3",
+     "strength": [
+      74.3,
+      71.3
+     ],
+     "five": [
+      "Xavier-Maurice McDaniel SF/PF 77",
+      "Ioannis-Iossif Brougkos C 72",
+      "Eleftherios Kakiousis PG 71",
+      "Jurij Zdovc SG/PG 70",
+      "Nikolaos Kouvelas SF/SG 67"
+     ]
+    }
+   ],
+   "moved": [],
+   "warnings": []
+  },
+  {
+   "season": "1996/97",
+   "label": "FIBA EuroLeague 1996-97",
+   "map": "el1997",
+   "scale": {
+    "pir": 1.28,
+    "reb": 1.234,
+    "ast": 1.757,
+    "tpa": 1.632
+   },
+   "league": {
+    "season": "E1996",
+    "pace": 68.4,
+    "rating": 109.4,
+    "games": 192,
+    "points": 75.5,
+    "overtime": null,
+    "margin": 10,
+    "close": 0.214,
+    "blowouts": 0.115,
+    "homeWins": 0.661,
+    "clubs": 24,
+    "bestWins": 13,
+    "worstWins": 1,
+    "pir": 74.4,
+    "ast": 10.7,
+    "reb": 28.2,
+    "tpa": 16.3
+   },
+   "results": {
+    "reliability": 0.734,
+    "homeEdge": 4.8,
+    "sigma": 10,
+    "marginPerPoint": 1.315,
+    "pointsPerMargin": 0.652,
+    "mean": 77.51
+   },
+   "clubsAgainstRecords": 0.64,
+   "beforeTheMove": 0.27,
+   "clubs": [
+    {
+     "id": "el-olympiacos",
+     "name": "Olympiacos",
+     "str": 83,
+     "regular": "9-7",
+     "srs": 8.2,
+     "move": "+4, best 1 +5",
+     "strength": [
+      78.6,
+      82.8
+     ],
+     "five": [
+      "David Lee Rivers PG/SG 92",
+      "Dragan Tarlac C 83",
+      "Georgios Sigalas PG/SG 81",
+      "Christian Welp SF/PF 79",
+      "Dimitrios Papanikolaou SF/PF 78"
+     ]
+    },
+    {
+     "id": "el-fc-barcelona",
+     "name": "FC Barcelona",
+     "str": 81,
+     "regular": "8-8",
+     "srs": 5,
+     "move": "+2, best 1 +3",
+     "strength": [
+      78.6,
+      80.8
+     ],
+     "five": [
+      "Arturas Karnisovas SF/PF 85",
+      "Javier Fernandez Fernandez SG/PG 83",
+      "Aleksander Djordjevic PG 81",
+      "Andres Jimenez SF/PF 80",
+      "Roberto Dueñas Hernandez C 75"
+     ]
+    },
+    {
+     "id": "el-olimpija",
+     "name": "Olimpija Ljubljana",
+     "str": 81,
+     "regular": "10-6",
+     "srs": 6,
+     "move": "+4, best 4 +5",
+     "strength": [
+      76.6,
+      81.4
+     ],
+     "five": [
+      "Ariel Rene Mc Donald SG/PG 85",
+      "Marko Milic SF/PF 84",
+      "Marko Tusek SF/PF 80",
+      "Vladimer Stepania C 80",
+      "Darren Paul Henrie SF/SG 78"
+     ]
+    },
+    {
+     "id": "el-partizan",
+     "name": "Partizan",
+     "str": 81,
+     "regular": "9-7",
+     "srs": 1.7,
+     "move": "0, best 1 +1",
+     "strength": [
+      78.4,
+      78.6
+     ],
+     "five": [
+      "Dejan Tomasevic C 91",
+      "Dejan Koturovic C 83",
+      "Miroslav Beric SG 81",
+      "Haris Brkic PG/SG 78",
+      "Aleksandar Cubrilo SF/PF 71"
+     ]
+    },
+    {
+     "id": "el-anadolu-efes",
+     "name": "Anadolu Efes",
+     "str": 80,
+     "regular": "12-4",
+     "srs": 4.5,
+     "move": "0, best 3 +1",
+     "strength": [
+      79.9,
+      80.5
+     ],
+     "five": [
+      "Petar Naumoski SF/SG 91",
+      "Vasily Karasev PG 86",
+      "Mirsad Türkcan SF/PF 78",
+      "Ufuk Sarica SG 76",
+      "Hüseyin Besok C 71"
+     ]
+    },
+    {
+     "id": "el-panathinaikos",
+     "name": "Panathinaikos",
+     "str": 80,
+     "regular": "13-3",
+     "srs": 4.5,
+     "move": "+3",
+     "strength": [
+      77.5,
+      80.5
+     ],
+     "five": [
+      "Byron Stewart Dinkins PG/SG 82",
+      "John Amaechi SF/PF 82",
+      "Nikolaos Oikonomou SF/SG 82",
+      "Fernando Martínez SF/PF 79",
+      "Julius Nwosu C 77"
+     ]
+    },
+    {
+     "id": "el-asvel",
+     "name": "ASVEL",
+     "str": 79,
+     "regular": "12-4",
+     "srs": 3.2,
+     "move": "0",
+     "strength": [
+      79.7,
+      79.7
+     ],
+     "five": [
+      "Edward Delane Rudd PG 90",
+      "Alain Digbeu SG 81",
+      "Brian Eugene Howard SF/SG 80",
+      "Jim Ruddy Anicet Bilba C 74",
+      "Rémi Rippert SF/PF 72"
+     ]
+    },
+    {
+     "id": "el-fortitudo-bologna",
+     "name": "Fortitudo Bologna",
+     "str": 79,
+     "regular": "12-4",
+     "srs": 3.1,
+     "move": "+2, best 3 +3",
+     "strength": [
+      76.8,
+      79.4
+     ],
+     "five": [
+      "Carlton Ettore Francesco Myers SG 89",
+      "Conrad Bastien McRae C 84",
+      "Eric Lloyd Murdock SG/PG 76",
+      "Massimo Ruggeri SF/SG 75",
+      "Mauro Bonaiuti SF/PF 72"
+     ]
+    },
+    {
+     "id": "el-sevilla",
+     "name": "Sevilla",
+     "str": 79,
+     "regular": "7-9",
+     "srs": 2.1,
+     "move": "0, best 2 +1",
+     "strength": [
+      78.5,
+      78.9
+     ],
+     "five": [
+      "Michael Levin Anderson PG 90",
+      "Tellis Joseph Frank SF/PF 80",
+      "Steven Bernard Carney SF/PF 77",
+      "Raul Pérez Ramos SF/SG 75",
+      "César Arranz C 72"
+     ]
+    },
+    {
+     "id": "el-split",
+     "name": "Split",
+     "str": 79,
+     "regular": "7-9",
+     "srs": -1.8,
+     "move": "+6",
+     "strength": [
+      70.3,
+      76.3
+     ],
+     "five": [
+      "Ante Grgurevic C 81",
+      "Damir Tvrdic SF/SG 79",
+      "Josip Jerko Vrankovic SG 79",
+      "Miro Juric SF/SG 79",
+      "Boris Jaman SF/PF 76"
+     ]
+    },
+    {
+     "id": "el-alba-berlin",
+     "name": "Alba Berlin",
+     "str": 78,
+     "regular": "10-6",
+     "srs": 0.6,
+     "move": "0",
+     "strength": [
+      77.8,
+      77.8
+     ],
+     "five": [
+      "Sasa Obradovic PG/SG 84",
+      "Wendell Paul Alexis SF/PF 80",
+      "Henrik Rödl PG/SG 79",
+      "Mehmet Teoman Öztürk C 76",
+      "Alexander Frisch SF/SG 70"
+     ]
+    },
+    {
+     "id": "el-cibona",
+     "name": "Cibona",
+     "str": 78,
+     "regular": "10-6",
+     "srs": 1.2,
+     "move": "+2, best 1 +3",
+     "strength": [
+      76.1,
+      78.3
+     ],
+     "five": [
+      "Evgeny Kisurin SF/PF 83",
+      "Damir Mulaomerovic PG/SG 80",
+      "Slaven Rimac SG 78",
+      "Zdravko Radulovic SF/SG 76",
+      "Ivan Grgat C 75"
+     ]
+    },
+    {
+     "id": "el-maccabi-tel-aviv",
+     "name": "Maccabi Tel Aviv",
+     "str": 78,
+     "regular": "9-7",
+     "srs": 0.3,
+     "move": "-2, best 3 -1",
+     "strength": [
+      79,
+      77.6
+     ],
+     "five": [
+      "Randy White C/PF 85",
+      "Alfonso Johnson SF/PF 78",
+      "Doron Sheffer SG/PG 77",
+      "Bradley Jay Leaf SF/PF 74",
+      "David Oded Kattache SG/PG 74"
+     ]
+    },
+    {
+     "id": "el-olimpia-milano",
+     "name": "Olimpia Milano",
+     "str": 78,
+     "regular": "11-5",
+     "srs": 0.9,
+     "move": "-1, best 1 0",
+     "strength": [
+      78.8,
+      78
+     ],
+     "five": [
+      "Warren Lynn Kidd C 91",
+      "Gregor Fucka SF/PF 81",
+      "Anthony Lee Bowie SF/SG 76",
+      "Alessandro De Pol SF/PF 73",
+      "Ferdinando Gentile PG/SG 69"
+     ]
+    },
+    {
+     "id": "el-pau-orthez",
+     "name": "Pau-Orthez",
+     "str": 78,
+     "regular": "6-10",
+     "srs": 1.2,
+     "move": "-2",
+     "strength": [
+      80.3,
+      78.3
+     ],
+     "five": [
+      "Antoine Roger Rigaudeau PG/SG 86",
+      "Lawrence Damon Funderburke SF/PF 79",
+      "Fabien Dubos SF/PF 76",
+      "Thierry Gadou C/PF 76",
+      "Laurent Foirest SG/PG 74"
+     ]
+    },
+    {
+     "id": "el-virtus-bologna",
+     "name": "Virtus Bologna",
+     "str": 78,
+     "regular": "7-9",
+     "srs": 1,
+     "move": "-2, best 3 -1",
+     "strength": [
+      79.5,
+      78.1
+     ],
+     "five": [
+      "Arijan Komazec SG/PG 90",
+      "Zoran Savic SF/PF 86",
+      "Alessandro Abbio SG 73",
+      "Augusto Binelli C 72",
+      "Constantinos Patavoukas SF/SG 70"
+     ]
+    },
+    {
+     "id": "el-estudiantes",
+     "name": "Estudiantes",
+     "str": 77,
+     "regular": "9-7",
+     "srs": -0.6,
+     "move": "-3, best 1 -2",
+     "strength": [
+      79.9,
+      77.1
+     ],
+     "five": [
+      "Harper Terry Williams SF/PF 85",
+      "John Chandler Thompson SG/PG 82",
+      "Carlos Jimenez SG/PG 77",
+      "Iñaki De Miguel C 71",
+      "Rafael Vecina SF/SG 71"
+     ]
+    },
+    {
+     "id": "el-cska-moscow",
+     "name": "CSKA Moscow",
+     "str": 76,
+     "regular": "8-8",
+     "srs": -1.9,
+     "move": "-3, best 1 -2",
+     "strength": [
+      79.1,
+      76.3
+     ],
+     "five": [
+      "Valeriy Dayneko SF/PF 80",
+      "Sergey Panov SF/PF 78",
+      "Igor Kudelin PG/SG 75",
+      "Serguei Bazarevitch PG 75",
+      "Marcus Lataives Webb C 74"
+     ]
+    },
+    {
+     "id": "el-limoges",
+     "name": "Limoges CSP",
+     "str": 76,
+     "regular": "8-8",
+     "srs": -2.1,
+     "move": "-1, best 1 0",
+     "strength": [
+      76.9,
+      76.1
+     ],
+     "five": [
+      "Jean-Jaques Nzadi Conceicao SF/PF 81",
+      "Yann Jean Claude Bonato SF/PF 78",
+      "Nenad Markovic Zoric SG/PG 76",
+      "Frédéric Forte SG/PG 74",
+      "Frédéric Weis C 72"
+     ]
+    },
+    {
+     "id": "el-ulkerspor",
+     "name": "Ülkerspor",
+     "str": 75,
+     "regular": "5-11",
+     "srs": -4.2,
+     "move": "-6, best 3 -5",
+     "strength": [
+      80.1,
+      74.8
+     ],
+     "five": [
+      "Daniel Joseph Godfread SF/PF 79",
+      "Orhun Ene PG/SG 77",
+      "Hakki Harun Erdenay SG/PG 75",
+      "Kevin Michael Rankin C/PF 73",
+      "Haluk Yildirim SF/PF 69"
+     ]
+    },
+    {
+     "id": "el-leverkusen",
+     "name": "Bayer Leverkusen",
+     "str": 74,
+     "regular": "2-14",
+     "srs": -5.5,
+     "move": "-3, best 1 -2",
+     "strength": [
+      76.7,
+      73.9
+     ],
+     "five": [
+      "Antonio Ray Dawson SF/PF 84",
+      "Kevin Lee Pritchard SG/PG 74",
+      "Hans-Jürgen Gnad C 73",
+      "Denis Wucherer SG 71",
+      "Marco Baldi SF/PF 67"
+     ]
+    },
+    {
+     "id": "el-spirou-charleroi",
+     "name": "Spirou Charleroi",
+     "str": 74,
+     "regular": "1-15",
+     "srs": -9.4,
+     "move": "-1, best 3 0",
+     "strength": [
+      71.9,
+      71.5
+     ],
+     "five": [
+      "Ronald Dwayne Ellis SF/PF 81",
+      "Adam Wojcik SF/PF 73",
+      "Erik Maria Roger Cleymans SF/SG 73",
+      "Jacques Stas SG 72",
+      "John Odell Weatherspoon C 72"
+     ]
+    },
+    {
+     "id": "el-dynamo-moscow",
+     "name": "Dynamo Moscow",
+     "str": 73,
+     "regular": "3-13",
+     "srs": -7.6,
+     "move": "-2",
+     "strength": [
+      74.6,
+      72.6
+     ],
+     "five": [
+      "Vitaly Nosov C 77",
+      "Dmitri Chakouline PG/SG 72",
+      "Oleg Melechtchenko PG 72",
+      "Igor Grachev SF/PF 71",
+      "Maxim Astanine SF/SG 71"
+     ]
+    },
+    {
+     "id": "el-panionios",
+     "name": "Panionios",
+     "str": 71,
+     "regular": "4-12",
+     "srs": -10.6,
+     "move": "-4, best 1 -3",
+     "strength": [
+      74.4,
+      70.6
+     ],
+     "five": [
+      "Gerrit Hendrik Hammink C 73",
+      "Theofanis Christodoulou PG/SG 72",
+      "Keith Larnell Gatlin SG/PG 70",
+      "Federico Pieri SF/SG 69",
+      "Georgios Karagkoutis SF/PF 69"
+     ]
+    }
+   ],
+   "moved": [],
+   "warnings": [
+    "Spirou Charleroi plays Jacques Stas at PG out of position",
+    "Partizan plays Dejan Koturovic at PF out of position",
+    "Split plays Miro Juric at PG out of position"
+   ]
+  },
+  {
+   "season": "1997/98",
+   "label": "FIBA EuroLeague 1997-98",
+   "map": "el1998",
+   "scale": {
+    "pir": 1.293,
+    "reb": 1.261,
+    "ast": 1.679,
+    "tpa": 1.727
+   },
+   "league": {
+    "season": "E1997",
+    "pace": 67.5,
+    "rating": 108.4,
+    "games": 192,
+    "points": 73.3,
+    "overtime": null,
+    "margin": 10.4,
+    "close": 0.214,
+    "blowouts": 0.109,
+    "homeWins": 0.682,
+    "clubs": 24,
+    "bestWins": 13,
+    "worstWins": 0,
+    "pir": 73.6,
+    "ast": 11.2,
+    "reb": 27.6,
+    "tpa": 15.4
+   },
+   "results": {
+    "reliability": 0.808,
+    "homeEdge": 5.3,
+    "sigma": 10.2,
+    "marginPerPoint": 1.29,
+    "pointsPerMargin": 0.697,
+    "mean": 77.63
+   },
+   "clubsAgainstRecords": 0.71,
+   "beforeTheMove": 0.55,
+   "clubs": [
+    {
+     "id": "el-virtus-bologna",
+     "name": "Virtus Bologna",
+     "str": 85,
+     "regular": "13-3",
+     "srs": 10.2,
+     "move": "+3, best 1 +4",
+     "strength": [
+      81.6,
+      84.9
+     ],
+     "five": [
+      "Antoine Roger Rigaudeau PG/SG 93",
+      "Zoran Savic SF/PF 90",
+      "Predrag Danilovic SG/PG 87",
+      "Hugo Ariel Sconochini SF/PF 78",
+      "Alessandro Frosini C 75"
+     ]
+    },
+    {
+     "id": "el-anadolu-efes",
+     "name": "Anadolu Efes",
+     "str": 84,
+     "regular": "12-4",
+     "srs": 4.6,
+     "move": "+3, best 4 +4",
+     "strength": [
+      77.2,
+      81
+     ],
+     "five": [
+      "Petar Naumoski SF/SG 90",
+      "Mirsad Türkcan SF/PF 88",
+      "Brian Eugene Howard SF/SG 83",
+      "Walter Roderick Sellers C 80",
+      "Murat Evliyaoglu SG 77"
+     ]
+    },
+    {
+     "id": "el-aek-athens",
+     "name": "AEK Athens",
+     "str": 82,
+     "regular": "11-5",
+     "srs": 6.9,
+     "move": "+6",
+     "strength": [
+      76.5,
+      82.5
+     ],
+     "five": [
+      "Victor Joe Alexander C 87",
+      "Willie Lloyd Anderson SF/PF 83",
+      "Branislav Prelevits SG/PG 82",
+      "Claudio Coldebella SG/PG 82",
+      "Mihalis Kakiouzis SF/PF 78"
+     ]
+    },
+    {
+     "id": "el-benetton-treviso",
+     "name": "Benetton Treviso",
+     "str": 80,
+     "regular": "12-4",
+     "srs": 4.1,
+     "move": "0, best 1 +1",
+     "strength": [
+      80.4,
+      80.6
+     ],
+     "five": [
+      "Zeljko Rebraca C 92",
+      "Henry Jr. Williams SG 88",
+      "Davide Bonora PG/SG 75",
+      "Riccardo Pittis SF/PF 75",
+      "Glenn Edward Sekunda SF/PF 72"
+     ]
+    },
+    {
+     "id": "el-cska-moscow",
+     "name": "CSKA Moscow",
+     "str": 80,
+     "regular": "9-7",
+     "srs": 3.4,
+     "move": "-2, best 3 -1",
+     "strength": [
+      81.5,
+      80
+     ],
+     "five": [
+      "Valeriy Dayneko SF/PF 89",
+      "Marcus Lataives Webb C 85",
+      "Sergey Panov SF/PF 81",
+      "Gundars Vetra PG/SG 74",
+      "Dmitri Chakouline SG/PG 72"
+     ]
+    },
+    {
+     "id": "el-fc-barcelona",
+     "name": "FC Barcelona",
+     "str": 80,
+     "regular": "9-7",
+     "srs": 3,
+     "move": "+2, best 1 +3",
+     "strength": [
+      77.5,
+      79.7
+     ],
+     "five": [
+      "Aleksander Djordjevic PG 84",
+      "Javier Fernandez Fernandez SG/PG 81",
+      "Roger Esteller Juyol SF/SG 78",
+      "Terrah Jerrod Mustaf C 78",
+      "Andres Jimenez SF/PF 77"
+     ]
+    },
+    {
+     "id": "el-olimpija",
+     "name": "Olimpija Ljubljana",
+     "str": 80,
+     "regular": "8-8",
+     "srs": 3.4,
+     "move": "+4",
+     "strength": [
+      75.9,
+      79.9
+     ],
+     "five": [
+      "Marko Tusek SF/PF 83",
+      "Ariel Rene Mc Donald SG/PG 82",
+      "John Richard Taylor SF/PF 82",
+      "Vladimer Stepania C 78",
+      "Dusan Hauptman SF/SG 75"
+     ]
+    },
+    {
+     "id": "el-paris-racing",
+     "name": "PSG Racing",
+     "str": 80,
+     "regular": "7-9",
+     "srs": 3.9,
+     "move": "+5, best 2 +6",
+     "strength": [
+      74.9,
+      80.3
+     ],
+     "five": [
+      "Nikola Loncar Arsenijevic SF/SG 86",
+      "Arsène François D. Ade Mensah PG/SG 81",
+      "Dejan Koturovic C 80",
+      "Frédéric Forte PG/SG 79",
+      "Aboua Serge Jean-Marc Kraidy SF/PF 75"
+     ]
+    },
+    {
+     "id": "el-cibona",
+     "name": "Cibona",
+     "str": 79,
+     "regular": "10-6",
+     "srs": 2.7,
+     "move": "+2, best 2 +3",
+     "strength": [
+      77,
+      79.4
+     ],
+     "five": [
+      "Damir Mulaomerovic PG/SG 84",
+      "Evgeny Kisurin SF/PF 82",
+      "Kenneth Lavon Atkins PG 80",
+      "Sandro Nicevic C 76",
+      "Davor Marcelic SF/SG 75"
+     ]
+    },
+    {
+     "id": "el-maccabi-tel-aviv",
+     "name": "Maccabi Tel Aviv",
+     "str": 79,
+     "regular": "11-5",
+     "srs": 2.6,
+     "move": "0, best 1 +1",
+     "strength": [
+      79.3,
+      79.5
+     ],
+     "five": [
+      "David Oded Kattache SG/PG 84",
+      "Doron Sheffer SG/PG 81",
+      "Randy White C/PF 79",
+      "Rashard Nathan Griffith C 79",
+      "Nadav Henefeld SF/SG 74"
+     ]
+    },
+    {
+     "id": "el-real-madrid",
+     "name": "Real Madrid",
+     "str": 79,
+     "regular": "7-9",
+     "srs": 1.9,
+     "move": "-1, best 2 0",
+     "strength": [
+      79.6,
+      79.1
+     ],
+     "five": [
+      "Dejan Bodiroga SG/PG 91",
+      "Joseph John Arlauckas SF/PF 82",
+      "Alberto Herreros Ros SG/PG 77",
+      "Juan Antonio Orenga Forcada SF/PF 72",
+      "Mikhail Mikhaylov C 72"
+     ]
+    },
+    {
+     "id": "el-alba-berlin",
+     "name": "Alba Berlin",
+     "str": 78,
+     "regular": "9-7",
+     "srs": 1.4,
+     "move": "0, best 1 +1",
+     "strength": [
+      78.3,
+      78.6
+     ],
+     "five": [
+      "Vasily Karasev PG/SG 86",
+      "Henrik Rödl PG/SG 79",
+      "Wendell Paul Alexis SF/PF 79",
+      "Christian Welp SF/PF 75",
+      "Gerrit Hendrik Hammink C 73"
+     ]
+    },
+    {
+     "id": "el-olympiacos",
+     "name": "Olympiacos",
+     "str": 78,
+     "regular": "12-4",
+     "srs": 0.9,
+     "move": "-2, best 3 -1",
+     "strength": [
+      79.6,
+      78.2
+     ],
+     "five": [
+      "John Bernard Rogers Bakker SG 86",
+      "Arturas Karnisovas SF/PF 81",
+      "Steve Michael Hawkins PG/SG 79",
+      "Dimitrios Papanikolaou SF/PF 72",
+      "Dragan Tarlac C 72"
+     ]
+    },
+    {
+     "id": "el-partizan",
+     "name": "Partizan",
+     "str": 78,
+     "regular": "6-10",
+     "srs": 0.6,
+     "move": "-2, best 4 -1",
+     "strength": [
+      79.3,
+      78.1
+     ],
+     "five": [
+      "Dejan Tomasevic C 89",
+      "Predrag Drobnjak SF/PF 80",
+      "Dragan Lukovski PG/SG 75",
+      "Haris Brkic PG/SG 75",
+      "Aleksandar Cubrilo SF/PF 71"
+     ]
+    },
+    {
+     "id": "el-pau-orthez",
+     "name": "Pau-Orthez",
+     "str": 78,
+     "regular": "6-10",
+     "srs": 0.1,
+     "move": "+2, best 2 +3",
+     "strength": [
+      75.3,
+      77.7
+     ],
+     "five": [
+      "Moustapha Sonko SG/PG 83",
+      "Thierry Gadou C/PF 78",
+      "Fabien Dubos SF/PF 76",
+      "Laurent Foirest SF/SG 76",
+      "Frédéric Fauthoux PG/SG 75"
+     ]
+    },
+    {
+     "id": "el-fortitudo-bologna",
+     "name": "Fortitudo Bologna",
+     "str": 77,
+     "regular": "10-6",
+     "srs": -0.2,
+     "move": "-3, best 1 -2",
+     "strength": [
+      80.3,
+      77.5
+     ],
+     "five": [
+      "David Lee Rivers SG/PG 85",
+      "Jacques Dominique Wilkins SF/PF 78",
+      "Gregor Fucka SF/PF 77",
+      "Carlton Ettore Francesco Myers SG 76",
+      "Roberto Chiacig C 71"
+     ]
+    },
+    {
+     "id": "el-ulkerspor",
+     "name": "Ülkerspor",
+     "str": 77,
+     "regular": "5-11",
+     "srs": -0.5,
+     "move": "-2, best 2 -1",
+     "strength": [
+      78.8,
+      77.2
+     ],
+     "five": [
+      "Michael Levin Anderson PG 89",
+      "Hakki Harun Erdenay SG/PG 80",
+      "Kevin Michael Rankin C/PF 74",
+      "Haluk Yildirim SF/SG 71",
+      "Kenneth Anthony Green C/PF 71"
+     ]
+    },
+    {
+     "id": "el-paok",
+     "name": "PAOK Thessaloniki",
+     "str": 76,
+     "regular": "9-7",
+     "srs": -1.6,
+     "move": "+1, best 1 +2",
+     "strength": [
+      75.3,
+      76.5
+     ],
+     "five": [
+      "Conrad Bastien McRae C 81",
+      "Predrag Stojakovic SF/SG 80",
+      "Ronald Lewis Rowan SG 79",
+      "Ioannis Giannoulis SF/PF 71",
+      "Nikolaos Bountouris SG/PG 71"
+     ]
+    },
+    {
+     "id": "el-turk-telekom",
+     "name": "Türk Telekom",
+     "str": 76,
+     "regular": "5-11",
+     "srs": -5.8,
+     "move": "-4, best 2 -3",
+     "strength": [
+      77.3,
+      73.6
+     ],
+     "five": [
+      "Richard A. Scott SF/PF 84",
+      "Muhammet/mirko Onar/milicevic SF/PF 78",
+      "Winslow Firincioglu SF/PF 77",
+      "Serguei Bazarevitch PG/SG 74",
+      "Tunç Girgin SF/SG 68"
+     ]
+    },
+    {
+     "id": "el-estudiantes",
+     "name": "Estudiantes",
+     "str": 74,
+     "regular": "8-8",
+     "srs": -4.7,
+     "move": "-4, best 4 -3",
+     "strength": [
+      77.6,
+      74.4
+     ],
+     "five": [
+      "John Chandler Thompson SG/PG 82",
+      "Glen Whisby C 75",
+      "Carlos Jimenez SG/PG 74",
+      "Rafael Vecina SF/PF 71",
+      "Enrique Barcenas SF/PF 69"
+     ]
+    },
+    {
+     "id": "el-limoges",
+     "name": "Limoges CSP",
+     "str": 74,
+     "regular": "6-10",
+     "srs": -4.9,
+     "move": "-1",
+     "strength": [
+      75.3,
+      74.3
+     ],
+     "five": [
+      "Nenad Markovic Zoric SG 77",
+      "Jean-Jaques Nzadi Conceicao SF/PF 76",
+      "Jerome Byron Allen PG/SG 76",
+      "Grant William Gondrezick SF/PF 72",
+      "Frédéric Weis C 70"
+     ]
+    },
+    {
+     "id": "el-hapoel-jerusalem",
+     "name": "Hapoel Jerusalem",
+     "str": 73,
+     "regular": "2-14",
+     "srs": -6.7,
+     "move": "-4, best 3 -3",
+     "strength": [
+      76.3,
+      72.9
+     ],
+     "five": [
+      "Radisav Curcic C 80",
+      "Kenneth Ray Williams SF/PF 76",
+      "Adi Gordon SG/PG 71",
+      "Doron Shefa SF/SG 69",
+      "H Alan Waldman SG/PG 69"
+     ]
+    },
+    {
+     "id": "el-split",
+     "name": "Split",
+     "str": 73,
+     "regular": "5-11",
+     "srs": -6.6,
+     "move": "-2, best 4 -1",
+     "strength": [
+      74.1,
+      72.9
+     ],
+     "five": [
+      "Darren Paul Henrie SF/SG 77",
+      "Damir Tvrdic SF/SG 75",
+      "Ante Grgurevic C 72",
+      "Igor Milicic SG/PG 72",
+      "Boris Jaman SF/PF 68"
+     ]
+    },
+    {
+     "id": "el-porto",
+     "name": "FC Porto",
+     "str": 65,
+     "regular": "0-16",
+     "srs": -18.6,
+     "move": "-10, best 1 -9",
+     "strength": [
+      74.4,
+      64.6
+     ],
+     "five": [
+      "Nuno Ricardo Oliveira Marçal SF/PF 68",
+      "Rogelio Legasa Perez C 67",
+      "Paulo Gómez Marques Pinto SF/PF 63",
+      "Ricardo José Lucas Dos Santos SG/PG 63",
+      "Nuno E. Reis Veiga Perdigão PG 62"
+     ]
+    }
+   ],
+   "moved": [],
+   "warnings": [
+    "Anadolu Efes plays Murat Evliyaoglu at PG out of position",
+    "Türk Telekom plays Winslow Firincioglu at C out of position"
+   ]
+  },
+  {
+   "season": "1998/99",
+   "label": "FIBA EuroLeague 1998-99",
+   "map": "el1999",
+   "scale": {
+    "pir": 1.288,
+    "reb": 1.261,
+    "ast": 1.593,
+    "tpa": 1.652
+   },
+   "league": {
+    "season": "E1998",
+    "pace": 67,
+    "rating": 108.1,
+    "games": 192,
+    "points": 72.4,
+    "overtime": null,
+    "margin": 11.1,
+    "close": 0.182,
+    "blowouts": 0.156,
+    "homeWins": 0.641,
+    "clubs": 24,
+    "bestWins": 15,
+    "worstWins": 1,
+    "pir": 73.9,
+    "ast": 11.8,
+    "reb": 27.6,
+    "tpa": 16.1
+   },
+   "results": {
+    "reliability": 0.662,
+    "homeEdge": 5.2,
+    "sigma": 11,
+    "marginPerPoint": 1.277,
+    "pointsPerMargin": 0.637,
+    "mean": 77.87
+   },
+   "clubsAgainstRecords": 0.89,
+   "beforeTheMove": 0.54,
+   "clubs": [
+    {
+     "id": "el-fortitudo-bologna",
+     "name": "Fortitudo Bologna",
+     "str": 83,
+     "regular": "9-7",
+     "srs": 7.2,
+     "move": "+4, best 2 +5",
+     "strength": [
+      78.1,
+      82.5
+     ],
+     "five": [
+      "Arturas Karnisovas SF/PF 86",
+      "Gregor Fucka SF/PF 86",
+      "Carlton Ettore Francesco Myers SG 82",
+      "Damir Mulaomerovic PG/SG 82",
+      "Roberto Chiacig C 77"
+     ]
+    },
+    {
+     "id": "el-virtus-bologna",
+     "name": "Virtus Bologna",
+     "str": 83,
+     "regular": "10-6",
+     "srs": 8.5,
+     "move": "+5, best 1 +6",
+     "strength": [
+      78.1,
+      83.3
+     ],
+     "five": [
+      "Antoine Roger Rigaudeau PG/SG 95",
+      "Predrag Danilovic SG/PG 83",
+      "Radoslav Nesterovic C 83",
+      "Hugo Ariel Sconochini SF/PF 79",
+      "Zarko Paspalj SF/PF 75"
+     ]
+    },
+    {
+     "id": "el-anadolu-efes",
+     "name": "Anadolu Efes",
+     "str": 81,
+     "regular": "11-5",
+     "srs": 0.5,
+     "move": "-1, best 2 0",
+     "strength": [
+      78.8,
+      78.2
+     ],
+     "five": [
+      "Petar Naumoski SF/SG 87",
+      "Mirsad Türkcan SF/PF 82",
+      "Predrag Drobnjak SF/PF 80",
+      "Zoran Savic SF/PF 79",
+      "Hüseyin Besok C 75"
+     ]
+    },
+    {
+     "id": "el-olimpija",
+     "name": "Olimpija Ljubljana",
+     "str": 81,
+     "regular": "13-3",
+     "srs": 4.7,
+     "move": "+4, best 4 +5",
+     "strength": [
+      76.1,
+      81
+     ],
+     "five": [
+      "Ariel Rene Mc Donald SG/PG 86",
+      "Jurij Zdovc SG 82",
+      "John Richard Taylor SF/PF 80",
+      "Vladimer Stepania C 79",
+      "Ivica Jurkovic C/PF 77"
+     ]
+    },
+    {
+     "id": "el-olympiacos",
+     "name": "Olympiacos",
+     "str": 81,
+     "regular": "11-5",
+     "srs": 4.9,
+     "move": "+2, best 2 +3",
+     "strength": [
+      78.6,
+      81
+     ],
+     "five": [
+      "Arijan Komazec SF/SG 87",
+      "Dragan Tarlac C 82",
+      "John Bernard Rogers Bakker SG 80",
+      "Anthony Lavonne Goldwire SG/PG 78",
+      "Dimitrios Papanikolaou SF/PF 78"
+     ]
+    },
+    {
+     "id": "el-panathinaikos",
+     "name": "Panathinaikos",
+     "str": 81,
+     "regular": "15-1",
+     "srs": 6.1,
+     "move": "0, best 1 +1",
+     "strength": [
+      81.5,
+      81.7
+     ],
+     "five": [
+      "Dejan Bodiroga SG/PG 92",
+      "Dino Radja C 91",
+      "Fragkiskos Alvertis SF/SG 77",
+      "Nikolaos Oikonomou SF/SG 77",
+      "Antonis Fotsis SF/PF 70"
+     ]
+    },
+    {
+     "id": "el-zalgiris",
+     "name": "Žalgiris Kaunas",
+     "str": 81,
+     "regular": "12-4",
+     "srs": 4.9,
+     "move": "-1, best 1 0",
+     "strength": [
+      81.7,
+      80.9
+     ],
+     "five": [
+      "Tyus Dwayne Edney PG 90",
+      "Anthony Lee Bowie SF/SG 80",
+      "Saulius Stombergas SF/SG 79",
+      "Tomas Masiulis SF/PF 78",
+      "Jirí Zídek C 77"
+     ]
+    },
+    {
+     "id": "el-cska-moscow",
+     "name": "CSKA Moscow",
+     "str": 79,
+     "regular": "10-6",
+     "srs": 1.7,
+     "move": "-2",
+     "strength": [
+      80.9,
+      78.9
+     ],
+     "five": [
+      "Valeriy Dayneko SF/PF 88",
+      "Sergey Panov SF/PF 85",
+      "Vasily Karasev SG/PG 78",
+      "Randy White C/PF 73",
+      "Igor Kudelin PG/SG 72"
+     ]
+    },
+    {
+     "id": "el-pau-orthez",
+     "name": "Pau-Orthez",
+     "str": 79,
+     "regular": "8-8",
+     "srs": 1.6,
+     "move": "+2, best 2 +3",
+     "strength": [
+      76.5,
+      78.9
+     ],
+     "five": [
+      "Joshua David Grant SF/PF 85",
+      "Laurent Foirest SF/SG 82",
+      "Emanuel Lavel Davis SG/PG 78",
+      "Didier Gadou SF/SG 75",
+      "Ronnie Eugène Smith C 75"
+     ]
+    },
+    {
+     "id": "el-asvel",
+     "name": "ASVEL",
+     "str": 78,
+     "regular": "9-7",
+     "srs": -0.1,
+     "move": "-1, best 1 0",
+     "strength": [
+      78.7,
+      77.9
+     ],
+     "five": [
+      "Edward Delane Rudd PG 88",
+      "Alain Digbeu SG/PG 80",
+      "Darren Paul Henrie SF/PF 78",
+      "Henry Crawford Palmer C 72",
+      "Joakim Blom C/PF 70"
+     ]
+    },
+    {
+     "id": "el-maccabi-tel-aviv",
+     "name": "Maccabi Tel Aviv",
+     "str": 78,
+     "regular": "7-9",
+     "srs": 0.9,
+     "move": "-3, best 3 -2",
+     "strength": [
+      80.8,
+      78.4
+     ],
+     "five": [
+      "Victor Joe Alexander C 89",
+      "David Oded Kattache PG/SG 83",
+      "Doron Sheffer SG/PG 77",
+      "Nadav Henefeld SF/SG 72",
+      "Willie Lloyd Anderson SF/PF 70"
+     ]
+    },
+    {
+     "id": "el-paok",
+     "name": "PAOK Thessaloniki",
+     "str": 78,
+     "regular": "7-9",
+     "srs": 1,
+     "move": "+1, best 4 +2",
+     "strength": [
+      76.8,
+      78.6
+     ],
+     "five": [
+      "Walter Berry C 89",
+      "Frankie Alexander King SG/PG 83",
+      "Ioannis Giannoulis SF/PF 75",
+      "George Ballogannis SF/SG 74",
+      "Ricardo Peral Antuñez SF/PF 71"
+     ]
+    },
+    {
+     "id": "el-real-madrid",
+     "name": "Real Madrid",
+     "str": 78,
+     "regular": "9-7",
+     "srs": 1.3,
+     "move": "0, best 3 +1",
+     "strength": [
+      78,
+      78.6
+     ],
+     "five": [
+      "Francisco A. Angulo Espinosa SG/PG 86",
+      "Tanoka Dwight Beard C 82",
+      "Alberto Herreros Ros SG 81",
+      "Iker Iturbe SF/PF 73",
+      "Hector García Blanco SF/SG 70"
+     ]
+    },
+    {
+     "id": "el-cibona",
+     "name": "Cibona",
+     "str": 77,
+     "regular": "8-8",
+     "srs": -1.8,
+     "move": "+2, best 4 +3",
+     "strength": [
+      73.9,
+      76.7
+     ],
+     "five": [
+      "Vladimir Krstic PG/SG 79",
+      "Kenneth Lavon Atkins PG/SG 78",
+      "Davor Marcelic SF/SG 76",
+      "Ivan Grgat C 76",
+      "Evric Lee Gray SF/PF 74"
+     ]
+    },
+    {
+     "id": "el-fenerbahce",
+     "name": "Fenerbahçe",
+     "str": 77,
+     "regular": "9-7",
+     "srs": -1.3,
+     "move": "0, best 1 +1",
+     "strength": [
+      76.9,
+      77.1
+     ],
+     "five": [
+      "Zan Tabak C 85",
+      "Ibrahim Kutluay SF/SG 79",
+      "Marko Milic SF/PF 79",
+      "Halil Serdar Apaydin SF/SG 73",
+      "Mahmoud Abdul-Rauf SG/PG 70"
+     ]
+    },
+    {
+     "id": "el-varese",
+     "name": "Varese",
+     "str": 77,
+     "regular": "7-9",
+     "srs": -1.4,
+     "move": "-2, best 2 -1",
+     "strength": [
+      78.4,
+      76.9
+     ],
+     "five": [
+      "Veljko Mrsic SG 86",
+      "Gianmarco Pozzecco PG 80",
+      "Daniel Gregg Santiago C 74",
+      "Giacomo Galanda SF/PF 72",
+      "Alessandro De Pol SF/PF 71"
+     ]
+    },
+    {
+     "id": "el-alba-berlin",
+     "name": "Alba Berlin",
+     "str": 76,
+     "regular": "6-10",
+     "srs": -2.8,
+     "move": "-1, best 2 0",
+     "strength": [
+      76.7,
+      76.1
+     ],
+     "five": [
+      "Wendell Paul Alexis SF/PF 82",
+      "Henrik Rödl PG 79",
+      "Kiwane Garris SG/PG 76",
+      "Gerrit Hendrik Hammink C 73",
+      "Franko Nakits SF/SG 71"
+     ]
+    },
+    {
+     "id": "el-baskonia",
+     "name": "Baskonia",
+     "str": 76,
+     "regular": "7-9",
+     "srs": -2.2,
+     "move": "-2, best 2 -1",
+     "strength": [
+      78,
+      76.4
+     ],
+     "five": [
+      "Elmer James Bennett PG 82",
+      "Lucio Angulo Espinosa SF/PF 79",
+      "Juan Alberto Espil Vanotti SF/SG 74",
+      "Miroslav Beric SG 74",
+      "Voise Lee Winters Harris C 73"
+     ]
+    },
+    {
+     "id": "el-crvena-zvezda",
+     "name": "Crvena Zvezda",
+     "str": 76,
+     "regular": "4-12",
+     "srs": -3.2,
+     "move": "-2, best 4 -1",
+     "strength": [
+      77,
+      75.8
+     ],
+     "five": [
+      "Milenko Topic SF/PF 85",
+      "Jovo Stanojevic C 75",
+      "Zlatko Bolic SG 75",
+      "Igor Rakocevic SG/PG 74",
+      "Oliver Popovic SF/SG 71"
+     ]
+    },
+    {
+     "id": "el-ulkerspor",
+     "name": "Ülkerspor",
+     "str": 76,
+     "regular": "7-9",
+     "srs": -2.4,
+     "move": "-4, best 1 -3",
+     "strength": [
+      80,
+      76.2
+     ],
+     "five": [
+      "Michael Levin Anderson PG 84",
+      "Hakki Harun Erdenay SG 80",
+      "Winslow Firincioglu SF/PF 75",
+      "Kevin Michael Rankin C/PF 71",
+      "Dejan Koturovic C 70"
+     ]
+    },
+    {
+     "id": "el-zadar",
+     "name": "Zadar",
+     "str": 76,
+     "regular": "4-12",
+     "srs": -3.3,
+     "move": "+1",
+     "strength": [
+      74.8,
+      75.8
+     ],
+     "five": [
+      "Emilijo Kovacic C 80",
+      "Aramis Naglic C/PF 75",
+      "Gerald Lewis SG/PG 75",
+      "Jurica Ruzic SF/SG 75",
+      "Denis Mujagic SG 74"
+     ]
+    },
+    {
+     "id": "el-manresa",
+     "name": "Manresa",
+     "str": 75,
+     "regular": "5-11",
+     "srs": -4.9,
+     "move": "-2, best 2 -1",
+     "strength": [
+      76.3,
+      74.7
+     ],
+     "five": [
+      "Senol Mills Millj C 78",
+      "John Sam Williams SF/PF 77",
+      "Terquin T Mott SF/PF 75",
+      "Joan Creus Molist SG/PG 72",
+      "Ramón Moya Perez SG/PG 72"
+     ]
+    },
+    {
+     "id": "el-avtodor-saratov",
+     "name": "Avtodor Saratov",
+     "str": 73,
+     "regular": "3-13",
+     "srs": -7.2,
+     "move": "-4, best 1 -3",
+     "strength": [
+      77.1,
+      73.3
+     ],
+     "five": [
+      "Gintaras Einikis C 78",
+      "Zakhar Pashutin SG/PG 75",
+      "Evgueni Pashutin PG 74",
+      "Andrey Fetisov SF/PF 70",
+      "Nikolay Khryapa SF/PF 69"
+     ]
+    },
+    {
+     "id": "el-samara",
+     "name": "Samara",
+     "str": 70,
+     "regular": "1-15",
+     "srs": -12.5,
+     "move": "-6, best 4 -5",
+     "strength": [
+      75,
+      69.8
+     ],
+     "five": [
+      "Byron Dwight Houston SG/PG 73",
+      "Leonid Iailo SF/PF 71",
+      "David Scott Evans SF/SG 70",
+      "Igor Grachev SF/SG 69",
+      "Andrei Doloptchi C 66"
+     ]
+    }
+   ],
+   "moved": [],
+   "warnings": [
+    "Anadolu Efes plays Mirsad Türkcan at PG out of position"
+   ]
+  },
+  {
+   "season": "1999/00",
+   "label": "FIBA EuroLeague 1999-00",
+   "map": "el2000",
+   "scale": {
+    "pir": 1.273,
+    "reb": 1.265,
+    "ast": 1.554,
+    "tpa": 1.593
+   },
+   "league": {
+    "season": "E1999",
+    "pace": 66.2,
+    "rating": 109,
+    "games": 192,
+    "points": 72.5,
+    "overtime": null,
+    "margin": 10.7,
+    "close": 0.135,
+    "blowouts": 0.151,
+    "homeWins": 0.62,
+    "clubs": 24,
+    "bestWins": 13,
+    "worstWins": 2,
+    "pir": 74.8,
+    "ast": 12.1,
+    "reb": 27.5,
+    "tpa": 16.7
+   },
+   "results": {
+    "reliability": 0.737,
+    "homeEdge": 4.2,
+    "sigma": 10.7,
+    "marginPerPoint": 1.271,
+    "pointsPerMargin": 0.675,
+    "mean": 77.75
+   },
+   "clubsAgainstRecords": 0.73,
+   "beforeTheMove": 0.53,
+   "clubs": [
+    {
+     "id": "el-fortitudo-bologna",
+     "name": "Fortitudo Bologna",
+     "str": 83,
+     "regular": "10-6",
+     "srs": 3.8,
+     "move": "+3, best 4 +4",
+     "strength": [
+      76.5,
+      80.3
+     ],
+     "five": [
+      "Arturas Karnisovas SF/PF 85",
+      "Gregor Fucka SF/PF 85",
+      "Giacomo Galanda SF/PF 83",
+      "Carlton Ettore Francesco Myers SG 82",
+      "Stojan Vrankovic C 79"
+     ]
+    },
+    {
+     "id": "el-maccabi-tel-aviv",
+     "name": "Maccabi Tel Aviv",
+     "str": 83,
+     "regular": "12-4",
+     "srs": 8.3,
+     "move": "+2",
+     "strength": [
+      81.3,
+      83.3
+     ],
+     "five": [
+      "Nathaniel Thomas Huffman C 93",
+      "Ariel Rene Mc Donald SG/PG 87",
+      "Doron Sheffer SG/PG 81",
+      "Dallas Alonso Comegys SF/PF 79",
+      "Gur Shelef SF/SG 76"
+     ]
+    },
+    {
+     "id": "el-panathinaikos",
+     "name": "Panathinaikos",
+     "str": 82,
+     "regular": "13-3",
+     "srs": 7.4,
+     "move": "+1, best 2 +2",
+     "strength": [
+      81.3,
+      82.7
+     ],
+     "five": [
+      "Dejan Bodiroga SG/PG 93",
+      "Zeljko Rebraca C 88",
+      "David Oded Kattache PG/SG 82",
+      "Antonis Fotsis SF/PF 75",
+      "Fragkiskos Alvertis SF/SG 74"
+     ]
+    },
+    {
+     "id": "el-anadolu-efes",
+     "name": "Anadolu Efes",
+     "str": 81,
+     "regular": "11-5",
+     "srs": 4.8,
+     "move": "+1, best 1 +2",
+     "strength": [
+      79.8,
+      81
+     ],
+     "five": [
+      "Predrag Drobnjak SF/PF 84",
+      "Damir Mulaomerovic PG/SG 81",
+      "Ibrahim Kutluay SF/SG 81",
+      "Hüseyin Besok C 80",
+      "Hidayet Türkoglu SF/PF 79"
+     ]
+    },
+    {
+     "id": "el-asvel",
+     "name": "ASVEL",
+     "str": 81,
+     "regular": "11-5",
+     "srs": 5.5,
+     "move": "+2",
+     "strength": [
+      79.4,
+      81.4
+     ],
+     "five": [
+      "Moustapha Sonko PG/SG 86",
+      "James Joseph Larranaga SG 84",
+      "Marlon Lee Maxey C 82",
+      "Shea Brandon Seals SF/PF 79",
+      "Jim Ruddy Anicet Bilba C/PF 75"
+     ]
+    },
+    {
+     "id": "el-olympiacos",
+     "name": "Olympiacos",
+     "str": 81,
+     "regular": "10-6",
+     "srs": 4.6,
+     "move": "+3, best 4 +4",
+     "strength": [
+      77,
+      80.8
+     ],
+     "five": [
+      "Joshua David Grant SF/PF 85",
+      "James Ray Robinson SG/PG 83",
+      "Dragan Tarlac C 82",
+      "Dimitrios Papanikolaou SF/PF 78",
+      "Milan Tomits SG 76"
+     ]
+    },
+    {
+     "id": "el-buducnost",
+     "name": "Budućnost",
+     "str": 80,
+     "regular": "7-9",
+     "srs": 3.4,
+     "move": "+1",
+     "strength": [
+      79,
+      80
+     ],
+     "five": [
+      "Dejan Tomasevic C 91",
+      "Milenko Topic SF/PF 85",
+      "Haris Brkic SG/PG 79",
+      "Vlado Scepanovic SG 75",
+      "Dragan Vukcevic SF/SG 71"
+     ]
+    },
+    {
+     "id": "el-fc-barcelona",
+     "name": "FC Barcelona",
+     "str": 79,
+     "regular": "12-4",
+     "srs": 1.7,
+     "move": "+2, best 2 +3",
+     "strength": [
+      76.4,
+      78.8
+     ],
+     "five": [
+      "Derrick Samuel Alston SF/PF 82",
+      "Alain Digbeu SG/PG 81",
+      "Anthony Lavonne Goldwire SG/PG 78",
+      "Efthymios Rentzias SF/PF 78",
+      "Roberto Dueñas Hernandez C 75"
+     ]
+    },
+    {
+     "id": "el-sevilla",
+     "name": "Sevilla",
+     "str": 79,
+     "regular": "6-10",
+     "srs": 1.1,
+     "move": "+3",
+     "strength": [
+      75.6,
+      78.6
+     ],
+     "five": [
+      "Richard A. Scott SF/PF 82",
+      "Andre De Valle Turner SG/PG 81",
+      "Mikel Smith Gibbs SF/PF 80",
+      "Francisco-Javier Solana Tomas SF/SG 75",
+      "Paul Rafael Fortier C 75"
+     ]
+    },
+    {
+     "id": "el-tofas",
+     "name": "Tofaş",
+     "str": 79,
+     "regular": "8-8",
+     "srs": 1.6,
+     "move": "-1",
+     "strength": [
+      79.8,
+      78.8
+     ],
+     "five": [
+      "David Lee Rivers SG/PG 89",
+      "Rashard Nathan Griffith C 80",
+      "Slaven Rimac SG 77",
+      "Mehmet Murat Okur SF/PF 75",
+      "Murat Konuk SF/PF 72"
+     ]
+    },
+    {
+     "id": "el-olimpija",
+     "name": "Olimpija Ljubljana",
+     "str": 78,
+     "regular": "10-6",
+     "srs": 0.5,
+     "move": "-1, best 4 0",
+     "strength": [
+      78.3,
+      78.1
+     ],
+     "five": [
+      "Sarunas Jasikevicius PG 88",
+      "Marko Milic SF/PF 81",
+      "Jurica Golemac SG/PG 76",
+      "Emilijo Kovacic C 75",
+      "Gordan Zadravec SF/PF 69"
+     ]
+    },
+    {
+     "id": "el-paok",
+     "name": "PAOK Thessaloniki",
+     "str": 78,
+     "regular": "7-9",
+     "srs": -0.1,
+     "move": "-1, best 3 0",
+     "strength": [
+      78.1,
+      77.7
+     ],
+     "five": [
+      "Victor Joe Alexander C 83",
+      "William Allen Edwards SF/PF 82",
+      "Ioannis Giannoulis SF/PF 79",
+      "Serguei Bazarevitch PG/SG 73",
+      "Claudio Coldebella SG/PG 72"
+     ]
+    },
+    {
+     "id": "el-alba-berlin",
+     "name": "Alba Berlin",
+     "str": 77,
+     "regular": "9-7",
+     "srs": -1.3,
+     "move": "-2, best 3 -1",
+     "strength": [
+      78.3,
+      76.9
+     ],
+     "five": [
+      "Wendell Paul Alexis SF/PF 85",
+      "Henrik Rödl PG 79",
+      "Frankie Alexander King SG/PG 77",
+      "Patrick Femerling C 72",
+      "Ademola Okulaja SF/PF 71"
+     ]
+    },
+    {
+     "id": "el-cibona",
+     "name": "Cibona",
+     "str": 77,
+     "regular": "10-6",
+     "srs": -0.4,
+     "move": "+2",
+     "strength": [
+      75.6,
+      77.6
+     ],
+     "five": [
+      "Nikola Prkácin C 81",
+      "Gordan Giricek SG 79",
+      "Josip Sesar PG/SG 79",
+      "Davor Marcelic SF/SG 76",
+      "Ivica Zuric SF/PF 72"
+     ]
+    },
+    {
+     "id": "el-cska-moscow",
+     "name": "CSKA Moscow",
+     "str": 77,
+     "regular": "9-7",
+     "srs": -1,
+     "move": "-3, best 1 -2",
+     "strength": [
+      80,
+      77.1
+     ],
+     "five": [
+      "Andrey Kirilenko SF/PF 85",
+      "Valeriy Dayneko SF/PF 84",
+      "Vasily Karasev PG/SG 76",
+      "Gintaras Einikis C 71",
+      "Igor Kudelin PG/SG 71"
+     ]
+    },
+    {
+     "id": "el-pau-orthez",
+     "name": "Pau-Orthez",
+     "str": 77,
+     "regular": "4-12",
+     "srs": -1.5,
+     "move": "+2, best 4 +3",
+     "strength": [
+      74,
+      76.8
+     ],
+     "five": [
+      "Dante John Calabria SF/SG 78",
+      "Stéphane Risacher SF/SG 78",
+      "Robert Gulyas C 77",
+      "Aaron Anthony Swinson SF/PF 76",
+      "Frédéric Fauthoux SG/PG 75"
+     ]
+    },
+    {
+     "id": "el-real-madrid",
+     "name": "Real Madrid",
+     "str": 77,
+     "regular": "10-6",
+     "srs": -0.6,
+     "move": "-2",
+     "strength": [
+      79.4,
+      77.4
+     ],
+     "five": [
+      "Aleksander Djordjevic PG/SG 85",
+      "Alberto Herreros Ros SG 79",
+      "Eric Struelens C 76",
+      "Iker Iturbe SF/PF 73",
+      "Lucio Angulo Espinosa SF/SG 73"
+     ]
+    },
+    {
+     "id": "el-ulkerspor",
+     "name": "Ülkerspor",
+     "str": 77,
+     "regular": "8-8",
+     "srs": -0.4,
+     "move": "0, best 1 +1",
+     "strength": [
+      77.2,
+      77.5
+     ],
+     "five": [
+      "Jerome Byron Allen SG/PG 87",
+      "Hakki Harun Erdenay SG 81",
+      "Dejan Koturovic C 73",
+      "Haluk Yildirim SF/SG 73",
+      "Kerem Gönlüm SF/PF 72"
+     ]
+    },
+    {
+     "id": "el-varese",
+     "name": "Varese",
+     "str": 77,
+     "regular": "5-11",
+     "srs": -1,
+     "move": "-1, best 1 0",
+     "strength": [
+      77.8,
+      77
+     ],
+     "five": [
+      "Andrea Meneghin SG 85",
+      "Gianmarco Pozzecco PG 79",
+      "Daniel Gregg Santiago C 76",
+      "Evgeny Kisurin SF/PF 72",
+      "Glenn Edward Sekunda SF/PF 72"
+     ]
+    },
+    {
+     "id": "el-benetton-treviso",
+     "name": "Benetton Treviso",
+     "str": 76,
+     "regular": "9-7",
+     "srs": -2.9,
+     "move": "-4, best 4 -3",
+     "strength": [
+      79,
+      75.8
+     ],
+     "five": [
+      "Tyus Dwayne Edney PG 86",
+      "Riccardo Pittis SF/SG 75",
+      "Denis Marconato C 73",
+      "Jeffrey Kyle Sheppard SG 73",
+      "Marcelo Nicola C/PF 71"
+     ]
+    },
+    {
+     "id": "el-zalgiris",
+     "name": "Žalgiris Kaunas",
+     "str": 76,
+     "regular": "4-12",
+     "srs": -2.6,
+     "move": "-4, best 3 -3",
+     "strength": [
+      79.3,
+      75.9
+     ],
+     "five": [
+      "Mindaugas Timinskas SF/PF 87",
+      "Mindaugas Zukauskas SF/SG 76",
+      "Tomas Masiulis SF/PF 76",
+      "Eurelijus Zukauskas C 71",
+      "Mitchell Leon Butler SG/PG 70"
+     ]
+    },
+    {
+     "id": "el-lasko",
+     "name": "Pivovarna Laško",
+     "str": 73,
+     "regular": "2-14",
+     "srs": -7.3,
+     "move": "-2, best 4 -1",
+     "strength": [
+      74,
+      72.8
+     ],
+     "five": [
+      "Miljan Goljovic SF/PF 81",
+      "Gregor Hafnar SG 73",
+      "Mileta Lisica C 72",
+      "Bostjan Nachbar SF/PF 70",
+      "Jasmin Kazaferovic SG/PG 68"
+     ]
+    },
+    {
+     "id": "el-cholet",
+     "name": "Cholet",
+     "str": 71,
+     "regular": "3-13",
+     "srs": -9.4,
+     "move": "-4, best 1 -3",
+     "strength": [
+      75.2,
+      71.4
+     ],
+     "five": [
+      "David Gautier SF/PF 77",
+      "Randolph Childress PG 72",
+      "Deron Antron Hayes SG 71",
+      "Fabien Dubos SF/PF 70",
+      "Cedric McArthur Miller C/PF 67"
+     ]
+    },
+    {
+     "id": "el-crvena-zvezda",
+     "name": "Crvena Zvezda",
+     "str": 68,
+     "regular": "2-14",
+     "srs": -14.5,
+     "move": "-6, best 2 -5",
+     "strength": [
+      73.7,
+      68.1
+     ],
+     "five": [
+      "Dragan Lukovski PG/SG 71",
+      "Jovo Stanojevic C 69",
+      "Goran Boskovic SG 67",
+      "Igor Rakocevic SF/SG 67",
+      "Vladimir Radmanovic SF/PF 66"
+     ]
+    }
+   ],
+   "moved": [],
+   "warnings": [
+    "Fortitudo Bologna plays Arturas Karnisovas at PG out of position"
+   ]
+  },
+  {
    "season": "2000/01",
    "label": "EuroLeague 2000-01",
    "map": "el2001",

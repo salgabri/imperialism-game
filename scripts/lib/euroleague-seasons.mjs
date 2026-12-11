@@ -1,4 +1,5 @@
-// The EuroLeague's earlier seasons, 2000/01 to 2025/26 (docs/design/euroleague.md, "Earlier seasons"): each season's
+// The EuroLeague's earlier seasons, 1991/92 to 2025/26 (docs/design/euroleague.md, "Earlier seasons"; before 2000/01
+// FIBA's European League and EuroLeague, scripts/build-european-cup-snapshots.mjs): each season's
 // clubs with their best fives, rated as the built-in season is (scripts/lib/euroleague-ratings.mjs) with each season's
 // box scores put on 2025/26's league level, each club then moved toward its results that season; and the maps they play
 // on, one per run of seasons with the same clubs. Read by scripts/build-euroleague.mjs (the audits, the seasons' league
@@ -70,11 +71,14 @@ export function boxScorePosition(lines) {
 /**
  * Every season's player records, by year and EuroLeague code (scripts/lib/euroleague-ratings.mjs `recordOf`: his club
  * and position, games, minutes and PIR on 2025/26's level, his club's games), and `constants`, what every season's ratings
- * share, measured on every pair of consecutive seasons (`leagueConstants`). The built-in season's window reads its
- * 2024/25 and 2025/26 from here. → `{ records: { year: Map code → record }, constants }`.
+ * share, measured on every pair of consecutive seasons the EuroLeague's own data gives (`leagueConstants`; FIBA's seasons
+ * before 2000/01, scripts/build-european-cup-snapshots.mjs, are rated by them, not measured: their efficiency is not the
+ * EuroLeague's PIR, and the built-in season's ratings stay as they were). The built-in season's window reads its 2024/25
+ * and 2025/26 from here. → `{ records: { year: Map code → record }, constants }`.
  */
 export function playerRecords(snapshots) {
   const years = Object.keys(snapshots).map(Number).sort((a, b) => a - b);
+  const measured = years.filter(year => snapshots[year].source?.provider !== 'FIBA');
   const records = {};
   for (const year of years) {
     const snapshot = snapshots[year], pirScale = seasonScale(snapshots, year).pir;
@@ -82,7 +86,7 @@ export function playerRecords(snapshots) {
     records[year] = new Map(snapshot.players.map(row => [row[0],
       recordOf({ club: row[2], group: row[3] ?? boxScorePosition([row[6]]), line: row[6], clubGames: games.get(row[2]), pirScale })]));
   }
-  return { records, constants: leagueConstants(years.map(year => records[year])) };
+  return { records, constants: leagueConstants(measured.map(year => records[year])) };
 }
 
 /**

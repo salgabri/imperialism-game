@@ -1,0 +1,22 @@
+{
+ "about": "The competitions scripts/sync-fiba-history.mjs reads from FIBA's own history pages (https://www.fiba.basketball/en/history/<slug>/<edition>/…): for every edition its teams page (the edition's facts and teams), its games page and each team's page (its players and their box-score totals). The national teams' senior men's championships give basketball's earlier seasons their nations (scripts/build-fiba-seasons.mjs); the European club competition's first tier gives the EuroLeague's seasons before 2000/01. Each competition's facts are written to scripts/data/fiba-history/<key>.json with the SHA-256 of every page read.",
+ "source": {
+  "provider": "FIBA",
+  "url": "https://www.fiba.basketball/en/history",
+  "terms": "robots.txt (https://www.fiba.basketball/robots.txt, read 2026-12-11) disallows only its sign-in routes for every agent, ClaudeBot and anthropic-ai among them; pages read through scripts/lib/polite-fetch.mjs one at a time, 2 s apart. The results and box scores are facts."
+ },
+ "competitions": [
+  { "key": "olympics", "slug": "320-mens-olympic-basketball-tournament", "kind": "nations", "name": "Olympic basketball tournament (men)" },
+  { "key": "world-cup", "slug": "201-fiba-basketball-world-cup", "kind": "nations", "name": "FIBA Basketball World Cup (World Championship to 2010)" },
+  { "key": "eurobasket", "slug": "208-fiba-eurobasket", "kind": "nations", "name": "FIBA EuroBasket" },
+  { "key": "americup", "slug": "184-fiba-americup", "kind": "nations", "name": "FIBA AmeriCup (Tournament of the Americas)" },
+  { "key": "afrobasket", "slug": "179-fiba-afrobasket", "kind": "nations", "name": "FIBA AfroBasket" },
+  { "key": "asia-cup", "slug": "195-fiba-asia-cup", "kind": "nations", "name": "FIBA Asia Cup (Asian Championship)" },
+  { "key": "oceania", "slug": "216-fiba-oceania-championship", "kind": "nations", "name": "FIBA Oceania Championship" },
+  { "key": "south-american", "slug": "327-south-american-championship", "kind": "nations", "name": "South American Championship" },
+  { "key": "centrobasket", "slug": "122-centrobasket-championship", "kind": "nations", "name": "Centrobasket" },
+  { "key": "olympic-qualifying", "slug": "219-fiba-olympic-qualifying-tournament", "kind": "nations", "name": "FIBA Olympic Qualifying Tournament" },
+  { "key": "olympic-qualifying-early", "slug": "324-olympic-qualifying-tournament", "kind": "nations", "name": "Olympic Qualifying Tournament" },
+  { "key": "european-cup", "slug": "112-fiba-mens-european-club-competitions-tier-1", "kind": "clubs", "through": 2001, "name": "FIBA's European club competition, first tier (European Champions Cup, then the European League, the EuroLeague and the SuproLeague), to the SuproLeague of 2000/01: FIBA files its Basketball Champions League, from 2016/17, under it too" }
+ ]
+}

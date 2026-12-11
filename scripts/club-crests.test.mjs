@@ -18,14 +18,38 @@ const files = new Set(readdirSync(new URL('public/club-logos/', root)).filter(na
 
 // The retired caricatures of Native Americans keep their monogram (the user's choice, 15 November 2026): Washington's
 // logo to 2019, Cleveland's Chief Wahoo to 2018, the Philadelphia Warriors', the Milwaukee Braves' laughing brave and the
-// Atlanta Braves' of 1966 (with the unidentified logo of 1967-1986 that followed it).
+// Atlanta Braves' of 1966 (with the unidentified logo of 1967-1986 that followed it), the Anderson Packers' chief in a
+// war bonnet of 1949/50, the one picture of theirs (Commons, from their 1947-48 media guide), and the Tri-Cities
+// Blackhawks' head in a feathered headdress of 1949-51 (he.wikipedia's Atlanta Hawks gallery). No Wikipedia, Commons or it.wiki
+// page pictures the Philadelphia Warriors' logo of 1946-62; theirs is kept to the monogram all the same (the logo of the
+// 1950s usually reproduced is a Native American caricature).
 const CARICATURES = {
-  'nfl-washington': [1960, 2019], 'mlb-cleveland-indians': [1960, 2018], 'b-philadelphia-warriors': [1961, 1962],
-  'mlb-milwaukee-braves': [1960, 1965], 'mlb-atlanta-braves': [1966, 1986],
+  'nfl-washington': [1960, 2019], 'mlb-cleveland-indians': [1960, 2018], 'b-philadelphia-warriors': [1947, 1962],
+  'mlb-milwaukee-braves': [1960, 1965], 'mlb-atlanta-braves': [1966, 1986], 'b-anderson-packers': [1950, 1950],
+  'b-tri-cities-blackhawks': [1950, 1951],
 };
 // Clubs no Wikipedia, Commons file or archived page pictures any crest of (club id → why), outside football.
 const NO_PICTURE = {
   'el-st-petersburg-lions': 'a one-season club of 2000/01: no article, file or archived page in any language shows a logo',
+  // FIBA's European League of 1991/92 to 1999/2000 (docs/design/euroleague.md): clubs whose articles picture only a
+  // later club's crest, 11 December 2026.
+  'el-caserta': 'Juvecaserta of 1991/92, bankrupt in 1998: en.wiki and it.wiki picture only the crest of the club founded in 2004',
+  'el-den-helder': 'Den Helder of 1991/92, which left in 2005: en.wiki pictures only the Seals\' (2007-09) and the Kings\' (from 2012), nl.wiki none',
+  'el-kalev': 'Kalev of 1991/92, merged away in 2005: en.wiki and et.wiki picture no logo of it, only BC Kalev\'s (founded 1998)',
+  'el-samara': 'Samara of 1998/99, bankrupt in 2009: en.wiki pictures only the crest of 2022 of the club revived in 2011-12',
+  'el-sevilla': 'Caja San Fernando Sevilla of 1996/97 and 1999/2000: en.wiki pictures only the Real Betis logo of 2016-19, es.wiki none',
+  // The BAA's and the NBA's of 1946/47 to 1959/60 and the ABA's of 1967/68 to 1975/76 (docs/design/period-marks.md),
+  // 11 December 2026: the franchises that folded whose articles (en and es) and Commons categories show no logo.
+  'b-cleveland-rebels': 'the BAA\'s of 1946/47: Commons holds only a fan\'s drawing of 2021 that "may be" the lettering of their warm-up tops',
+  'b-detroit-falcons': 'the BAA\'s of 1946/47: en.wiki shows only kit drawings, es.wiki an arena photograph',
+  'b-pittsburgh-ironmen': 'the BAA\'s of 1946/47: en.wiki shows only kit drawings, es.wiki no logo',
+  'b-indianapolis-jets': 'the BAA\'s of 1948/49: en.wiki shows only kit drawings, es.wiki no logo',
+  'b-sheboygan-red-skins': 'the NBA\'s of 1949/50: no infobox picture in en.wiki or es.wiki, and their Commons category holds only players',
+  'b-pittsburgh-pipers': 'the ABA\'s of 1967/68 and 1969/70: en.wiki (Pittsburgh Condors) pictures only the Condors\' logo, es.wiki none',
+  'b-minnesota-pipers': 'the ABA\'s of 1968/69: en.wiki (Pittsburgh Condors) pictures only the Condors\' logo',
+  'b-floridians': 'The Floridians of 1970-72: en.wiki (Miami Floridians) pictures only the logo lettered MIAMI FLORIDIANS, of 1968-70',
+  'b-memphis-pros': 'the ABA\'s of 1970-72: en.wiki (Memphis Sounds) pictures only the Sounds\' logo of 1974/75',
+  'b-memphis-tams': 'the ABA\'s of 1972-74: en.wiki (Memphis Sounds) describes the tam o\'shanter logo in words only, and pictures the Sounds\'',
 };
 // Football's club appearances (a club on a map in a season) with no crest, 23 November 2026 after the fifth pass: 1,378
 // of about 60,400, 710 clubs by country and id (269 of today's country maps, 441 of the earlier seasons'), whose articles

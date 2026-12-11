@@ -6,6 +6,15 @@
 // EuroLeague clubs play at its pace and scoring rate (src/sports/basketball.js euroleagueBasketballIn), as an NBA season's
 // franchises play at theirs; `points` is what the tests hold it to. The built-in 2026/27 plays 2025/26's.
 export const EUROLEAGUE_LEAGUE_AVERAGES = Object.freeze({
+  '1991/92': Object.freeze({ pace: 73.9, rating: 115.8, points: 86.8 }),
+  '1992/93': Object.freeze({ pace: 69.7, rating: 110.3, points: 77.6 }),
+  '1993/94': Object.freeze({ pace: 69.6, rating: 107.4, points: 75.4 }),
+  '1994/95': Object.freeze({ pace: 69.1, rating: 107.5, points: 74.7 }),
+  '1995/96': Object.freeze({ pace: 69.5, rating: 111.9, points: 78.2 }),
+  '1996/97': Object.freeze({ pace: 68.4, rating: 109.4, points: 75.5 }),
+  '1997/98': Object.freeze({ pace: 67.5, rating: 108.4, points: 73.3 }),
+  '1998/99': Object.freeze({ pace: 67.0, rating: 108.1, points: 72.4 }),
+  '1999/00': Object.freeze({ pace: 66.2, rating: 109.0, points: 72.5 }),
   '2000/01': Object.freeze({ pace: 75.3, rating: 107.0, points: 81.3 }),
   '2001/02': Object.freeze({ pace: 74.8, rating: 107.6, points: 80.6 }),
   '2002/03': Object.freeze({ pace: 72.1, rating: 108.9, points: 78.7 }),

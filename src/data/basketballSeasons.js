@@ -3,12 +3,13 @@
 // 1983/84: NBA 2K27 (Magic vs Bird era), from 2kratings.com, SHA-256 15f6cf0427b9…
 // 1991/92: NBA 2K27 (Jordan era), from 2kratings.com, SHA-256 c7e8f0b1116c…
 // 1998/99: NBA Live 99, from The NLSC, SHA-256 b42c3b92f255…
-// 36 seasons from 1960/61 to 1997/98: Basketball-Reference (computed), from Sumitro Datta, NBA Stats (1947-present), Kaggle, CC0, version 57,
+// 50 seasons from 1946/47 to 1997/98: Basketball-Reference (computed), from Sumitro Datta, NBA Stats (1947-present), Kaggle, CC0, version 57,
 // Advanced.csv SHA-256 bae5d0763931…
+// 9 seasons from 1967/68 to 1975/76: ABA (computed), the ABA's clubs, from the same copy
 // The built-in earlier basketball seasons, newest first: clubs only, the NBA's and, from 2000/01, the EuroLeague's of
-// that season too. Each is public/basketball/<id>.json, loaded when a setup chooses it (src/engine/footballSets.js); its
-// NBA clubs play on its era's map (`map`, public/domestic/<map>.json), its EuroLeague clubs on theirs (the file's
-// `euroleague`, src/data/europeMaps.js).
+// that season too, and the ABA's seasons, each a set of its own. Each is public/basketball/<id>.json, loaded when a setup chooses
+// it (src/engine/footballSets.js); its NBA (or ABA) clubs play on its era's map (`map`, public/domestic/<map>.json), its
+// EuroLeague clubs on theirs (the file's `euroleague`, src/data/europeMaps.js).
 export const BUILT_IN_BASKETBALL_SEASONS = Object.freeze([
   Object.freeze({ id: 'nba-2k26', version: 'nba-2k26-25166ba1', year: 2026, season: '2025/26', label: 'NBA 2K26', map: 'nba' }),
   Object.freeze({ id: 'nba-2k25', version: 'nba-2k25-ffad6d61', year: 2025, season: '2024/25', label: 'NBA 2K25', map: 'nba' }),
@@ -36,15 +37,15 @@ export const BUILT_IN_BASKETBALL_SEASONS = Object.freeze([
   Object.freeze({ id: 'nba-2k03', version: 'nba-2k03-d41ecbb6', year: 2003, season: '2002/03', label: 'NBA 2K3', map: 'nba2003' }),
   Object.freeze({ id: 'nba-2k02', version: 'nba-2k02-677bd65a', year: 2002, season: '2001/02', label: 'NBA 2K2', map: 'nba2002' }),
   Object.freeze({ id: 'nba-2k01', version: 'nba-2k01-98abf1c3', year: 2001, season: '2000/01', label: 'NBA 2K1', map: 'nba2000' }),
-  Object.freeze({ id: 'nba-2k00', version: 'nba-2k00-9515de6e', year: 2000, season: '1999/00', label: 'NBA 2K', map: 'nba2000' }),
-  Object.freeze({ id: 'nba-live-99', version: 'nba-live-99-1c9e1372', year: 1999, season: '1998/99', label: 'NBA Live 99', map: 'nba1999' }),
-  Object.freeze({ id: 'nba-stats-1998', version: 'nba-stats-1998-90f07dc6', year: 1998, season: '1997/98', label: 'Basketball-Reference (computed)', map: 'nba1998' }),
-  Object.freeze({ id: 'nba-stats-1997', version: 'nba-stats-1997-0e45b171', year: 1997, season: '1996/97', label: 'Basketball-Reference (computed)', map: 'nba1997' }),
-  Object.freeze({ id: 'nba-stats-1996', version: 'nba-stats-1996-6c7dfa5c', year: 1996, season: '1995/96', label: 'Basketball-Reference (computed)', map: 'nba1996' }),
-  Object.freeze({ id: 'nba-stats-1995', version: 'nba-stats-1995-09635603', year: 1995, season: '1994/95', label: 'Basketball-Reference (computed)', map: 'nba1995' }),
-  Object.freeze({ id: 'nba-stats-1994', version: 'nba-stats-1994-9e184bba', year: 1994, season: '1993/94', label: 'Basketball-Reference (computed)', map: 'nba1994' }),
-  Object.freeze({ id: 'nba-stats-1993', version: 'nba-stats-1993-23fc9cbe', year: 1993, season: '1992/93', label: 'Basketball-Reference (computed)', map: 'nba1993' }),
-  Object.freeze({ id: 'nba-eras-1992', version: 'nba-eras-1992-c77363f5', year: 1992, season: '1991/92', label: 'NBA 2K27 (Jordan era)', map: 'nba1992' }),
+  Object.freeze({ id: 'nba-2k00', version: 'nba-2k00-ddd93aec', year: 2000, season: '1999/00', label: 'NBA 2K', map: 'nba2000' }),
+  Object.freeze({ id: 'nba-live-99', version: 'nba-live-99-c8f5ecfd', year: 1999, season: '1998/99', label: 'NBA Live 99', map: 'nba1999' }),
+  Object.freeze({ id: 'nba-stats-1998', version: 'nba-stats-1998-8c9a81e7', year: 1998, season: '1997/98', label: 'Basketball-Reference (computed)', map: 'nba1998' }),
+  Object.freeze({ id: 'nba-stats-1997', version: 'nba-stats-1997-edfde4cc', year: 1997, season: '1996/97', label: 'Basketball-Reference (computed)', map: 'nba1997' }),
+  Object.freeze({ id: 'nba-stats-1996', version: 'nba-stats-1996-7c6f3048', year: 1996, season: '1995/96', label: 'Basketball-Reference (computed)', map: 'nba1996' }),
+  Object.freeze({ id: 'nba-stats-1995', version: 'nba-stats-1995-2ab48a65', year: 1995, season: '1994/95', label: 'Basketball-Reference (computed)', map: 'nba1995' }),
+  Object.freeze({ id: 'nba-stats-1994', version: 'nba-stats-1994-78cb36db', year: 1994, season: '1993/94', label: 'Basketball-Reference (computed)', map: 'nba1994' }),
+  Object.freeze({ id: 'nba-stats-1993', version: 'nba-stats-1993-fc5b5a6e', year: 1993, season: '1992/93', label: 'Basketball-Reference (computed)', map: 'nba1993' }),
+  Object.freeze({ id: 'nba-eras-1992', version: 'nba-eras-1992-e9aae17d', year: 1992, season: '1991/92', label: 'NBA 2K27 (Jordan era)', map: 'nba1992' }),
   Object.freeze({ id: 'nba-stats-1991', version: 'nba-stats-1991-defe217b', year: 1991, season: '1990/91', label: 'Basketball-Reference (computed)', map: 'nba1991' }),
   Object.freeze({ id: 'nba-stats-1990', version: 'nba-stats-1990-87c8b7e4', year: 1990, season: '1989/90', label: 'Basketball-Reference (computed)', map: 'nba1990' }),
   Object.freeze({ id: 'nba-stats-1989', version: 'nba-stats-1989-6b92ea58', year: 1989, season: '1988/89', label: 'Basketball-Reference (computed)', map: 'nba1989' }),
@@ -61,14 +62,23 @@ export const BUILT_IN_BASKETBALL_SEASONS = Object.freeze([
   Object.freeze({ id: 'nba-stats-1978', version: 'nba-stats-1978-baf3185b', year: 1978, season: '1977/78', label: 'Basketball-Reference (computed)', map: 'nba1978' }),
   Object.freeze({ id: 'nba-stats-1977', version: 'nba-stats-1977-c354155a', year: 1977, season: '1976/77', label: 'Basketball-Reference (computed)', map: 'nba1977' }),
   Object.freeze({ id: 'nba-stats-1976', version: 'nba-stats-1976-14bb5348', year: 1976, season: '1975/76', label: 'Basketball-Reference (computed)', map: 'nba1976' }),
+  Object.freeze({ id: 'nba-aba-1976', version: 'nba-aba-1976-8950cb38', year: 1976, season: '1975/76', label: 'ABA (computed)', map: 'aba1976' }),
   Object.freeze({ id: 'nba-stats-1975', version: 'nba-stats-1975-6740d5b5', year: 1975, season: '1974/75', label: 'Basketball-Reference (computed)', map: 'nba1975' }),
+  Object.freeze({ id: 'nba-aba-1975', version: 'nba-aba-1975-681a8935', year: 1975, season: '1974/75', label: 'ABA (computed)', map: 'aba1975' }),
   Object.freeze({ id: 'nba-stats-1974', version: 'nba-stats-1974-dae1b7af', year: 1974, season: '1973/74', label: 'Basketball-Reference (computed)', map: 'nba1974' }),
+  Object.freeze({ id: 'nba-aba-1974', version: 'nba-aba-1974-36729a11', year: 1974, season: '1973/74', label: 'ABA (computed)', map: 'aba1974' }),
   Object.freeze({ id: 'nba-stats-1973', version: 'nba-stats-1973-09115c5b', year: 1973, season: '1972/73', label: 'Basketball-Reference (computed)', map: 'nba1973' }),
+  Object.freeze({ id: 'nba-aba-1973', version: 'nba-aba-1973-642209b2', year: 1973, season: '1972/73', label: 'ABA (computed)', map: 'aba1973' }),
   Object.freeze({ id: 'nba-stats-1972', version: 'nba-stats-1972-286bf417', year: 1972, season: '1971/72', label: 'Basketball-Reference (computed)', map: 'nba1972' }),
+  Object.freeze({ id: 'nba-aba-1972', version: 'nba-aba-1972-537d98b0', year: 1972, season: '1971/72', label: 'ABA (computed)', map: 'aba1972' }),
   Object.freeze({ id: 'nba-stats-1971', version: 'nba-stats-1971-ea5cf2a1', year: 1971, season: '1970/71', label: 'Basketball-Reference (computed)', map: 'nba1971' }),
+  Object.freeze({ id: 'nba-aba-1971', version: 'nba-aba-1971-3cbe3f25', year: 1971, season: '1970/71', label: 'ABA (computed)', map: 'aba1971' }),
   Object.freeze({ id: 'nba-stats-1970', version: 'nba-stats-1970-0bc67312', year: 1970, season: '1969/70', label: 'Basketball-Reference (computed)', map: 'nba1969' }),
+  Object.freeze({ id: 'nba-aba-1970', version: 'nba-aba-1970-4a2aaf24', year: 1970, season: '1969/70', label: 'ABA (computed)', map: 'aba1970' }),
   Object.freeze({ id: 'nba-stats-1969', version: 'nba-stats-1969-c9a3ff7c', year: 1969, season: '1968/69', label: 'Basketball-Reference (computed)', map: 'nba1969' }),
+  Object.freeze({ id: 'nba-aba-1969', version: 'nba-aba-1969-424ac4d0', year: 1969, season: '1968/69', label: 'ABA (computed)', map: 'aba1969' }),
   Object.freeze({ id: 'nba-stats-1968', version: 'nba-stats-1968-4d945748', year: 1968, season: '1967/68', label: 'Basketball-Reference (computed)', map: 'nba1968' }),
+  Object.freeze({ id: 'nba-aba-1968', version: 'nba-aba-1968-672ee4da', year: 1968, season: '1967/68', label: 'ABA (computed)', map: 'aba1968' }),
   Object.freeze({ id: 'nba-stats-1967', version: 'nba-stats-1967-f3c540c2', year: 1967, season: '1966/67', label: 'Basketball-Reference (computed)', map: 'nba1967' }),
   Object.freeze({ id: 'nba-stats-1966', version: 'nba-stats-1966-af4d671b', year: 1966, season: '1965/66', label: 'Basketball-Reference (computed)', map: 'nba1965' }),
   Object.freeze({ id: 'nba-stats-1965', version: 'nba-stats-1965-36c21ccc', year: 1965, season: '1964/65', label: 'Basketball-Reference (computed)', map: 'nba1965' }),
@@ -76,4 +86,18 @@ export const BUILT_IN_BASKETBALL_SEASONS = Object.freeze([
   Object.freeze({ id: 'nba-stats-1963', version: 'nba-stats-1963-d401680c', year: 1963, season: '1962/63', label: 'Basketball-Reference (computed)', map: 'nba1963' }),
   Object.freeze({ id: 'nba-stats-1962', version: 'nba-stats-1962-ad133c80', year: 1962, season: '1961/62', label: 'Basketball-Reference (computed)', map: 'nba1962' }),
   Object.freeze({ id: 'nba-stats-1961', version: 'nba-stats-1961-dab63c79', year: 1961, season: '1960/61', label: 'Basketball-Reference (computed)', map: 'nba1961' }),
+  Object.freeze({ id: 'nba-stats-1960', version: 'nba-stats-1960-079d90ab', year: 1960, season: '1959/60', label: 'Basketball-Reference (computed)', map: 'nba1960' }),
+  Object.freeze({ id: 'nba-stats-1959', version: 'nba-stats-1959-408df1d7', year: 1959, season: '1958/59', label: 'Basketball-Reference (computed)', map: 'nba1958' }),
+  Object.freeze({ id: 'nba-stats-1958', version: 'nba-stats-1958-a9f7b1c4', year: 1958, season: '1957/58', label: 'Basketball-Reference (computed)', map: 'nba1958' }),
+  Object.freeze({ id: 'nba-stats-1957', version: 'nba-stats-1957-b95238d6', year: 1957, season: '1956/57', label: 'Basketball-Reference (computed)', map: 'nba1956' }),
+  Object.freeze({ id: 'nba-stats-1956', version: 'nba-stats-1956-c5e0eac2', year: 1956, season: '1955/56', label: 'Basketball-Reference (computed)', map: 'nba1956' }),
+  Object.freeze({ id: 'nba-stats-1955', version: 'nba-stats-1955-dddc4f19', year: 1955, season: '1954/55', label: 'Basketball-Reference (computed)', map: 'nba1955' }),
+  Object.freeze({ id: 'nba-stats-1954', version: 'nba-stats-1954-c418e9d7', year: 1954, season: '1953/54', label: 'Basketball-Reference (computed)', map: 'nba1954' }),
+  Object.freeze({ id: 'nba-stats-1953', version: 'nba-stats-1953-6e2d1326', year: 1953, season: '1952/53', label: 'Basketball-Reference (computed)', map: 'nba1953' }),
+  Object.freeze({ id: 'nba-stats-1952', version: 'nba-stats-1952-590f5ef2', year: 1952, season: '1951/52', label: 'Basketball-Reference (computed)', map: 'nba1952' }),
+  Object.freeze({ id: 'nba-stats-1951', version: 'nba-stats-1951-cdd52068', year: 1951, season: '1950/51', label: 'Basketball-Reference (computed)', map: 'nba1951' }),
+  Object.freeze({ id: 'nba-stats-1950', version: 'nba-stats-1950-09c9d4d9', year: 1950, season: '1949/50', label: 'Basketball-Reference (computed)', map: 'nba1950' }),
+  Object.freeze({ id: 'nba-stats-1949', version: 'nba-stats-1949-45a8c137', year: 1949, season: '1948/49', label: 'Basketball-Reference (computed)', map: 'nba1949' }),
+  Object.freeze({ id: 'nba-stats-1948', version: 'nba-stats-1948-8add254b', year: 1948, season: '1947/48', label: 'Basketball-Reference (computed)', map: 'nba1948' }),
+  Object.freeze({ id: 'nba-stats-1947', version: 'nba-stats-1947-34283c90', year: 1947, season: '1946/47', label: 'Basketball-Reference (computed)', map: 'nba1947' }),
 ]);

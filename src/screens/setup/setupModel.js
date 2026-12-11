@@ -435,11 +435,16 @@ export const SEASON_NOTES = Object.freeze({
     + 'Suburbs, the North Sydney Bears, the Adelaide Rams and more.',
   basketball: 'Earlier seasons use the NBA 2K ratings of that season, as compiled by 2K Archive (2011/12 by The '
     + 'Real 2K Insider; 1991/92 and 1983/84 from NBA 2K27\'s MyNBA Eras; 1998/99 from NBA Live 99, put on 2K\'s scale). '
-    + 'The seasons no game rated, back to 1960/61, are computed from Basketball-Reference\'s statistics, fitted to '
-    + 'NBA 2K and put on NBA 2K27\'s scale. '
-    + 'They have clubs only: the NBA franchises of that season, on the map of their day, and from 2000/01 the '
+    + 'The seasons no game rated, back to the BAA\'s first in 1946/47, are computed from Basketball-Reference\'s statistics, '
+    + 'fitted to NBA 2K and put on NBA 2K27\'s scale; so are the ABA\'s nine (1967/68 to 1975/76), each a season of its own '
+    + 'on the map of its day, put on the NBA\'s scale through the players who moved between the leagues. '
+    + 'Clubs: the NBA franchises of that season, on the map of their day, and from 1991/92 the '
     + 'EuroLeague\'s clubs of that season, on a map of Europe of theirs. No game rates EuroLeague players, so the '
-    + 'EuroLeague\'s ratings are estimates from its box scores, each season\'s put on 2025/26\'s level, marked as such.',
+    + 'EuroLeague\'s ratings are estimates from its box scores, each season\'s put on 2025/26\'s level, marked as such. '
+    + 'Nations have seasons of their own, each the forty strongest by an Elo of every game at FIBA\'s championships, '
+    + 'its five those who played most at the championships of that summer and the one before: an NBA player at his 2K '
+    + 'rating (from 1989/90), a EuroLeague player at his estimate, anyone else estimated from his minutes and efficiency '
+    + 'around his nation\'s level, marked as such.',
   'college-football': 'EA SPORTS College Football 27 ratings, as of the week 10 update (15 November 2026): the 2026 '
     + 'season\'s 138 FBS schools, each in its conference. No game rated 2004–2025: they are computed, each player\'s box '
     + 'scores (from 2014 the tackles, sacks and passes defended the plays name), his 247Sports recruiting grade and his years in '
@@ -661,7 +666,7 @@ export function theatreMapPreview({ countries, paths = null, basePaths, palette 
 
 /**
  * Sport card subtitle, derived from the sport's own club data so it never overstates the leagues. `clubsOnly`: the
- * chosen season has no nations (a basketball season's clubs: the NBA's, and from 2000/01 the EuroLeague's).
+ * chosen season has no nations (a basketball season's clubs: the NBA's, and from 1991/92 the EuroLeague's).
  */
 export function sportNote(sport, { clubsOnly = false } = {}) {
   // Football fields only its strongest clubs, whatever a season holds.
