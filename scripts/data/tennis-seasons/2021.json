@@ -8,6 +8,9 @@
 "surfaces": ["hElo","cElo","gElo"],
 "columns": ["key","name","nation of the day","how","born","elo","surface elos","elo rank","atp rank","match-file id","matches"],
 "left": [],
+"activity": 10,
+"cupListed": 0,
+"fill": {"pairs":384,"r":0.9986,"intercept":-55.5,"slope":1.0139,"rows":23,"columns":["id","name","nation of the day","how","born","elo on the list's scale","elo","matches"]},
 "players": [
 ["NovakDjokovic","Novak Djokovic","SRB","rankings 2021-10-18","1987-05-22",2185.2,[2126.6,2100.8,2063.8],1,null,"104925",61],
 ["DaniilMedvedev","Daniil Medvedev","RUS","rankings 2021-10-18","1996-02-11",2172.4,[2140.3,1943.2,1947.9],2,null,"106421",75],
@@ -393,5 +396,30 @@
 ["NickChappell","Nick Chappell","USA","rankings 2021-10-18","1992-09-19",1191.2,[1213.1,1134.6,1273.2],382,null,"111436",28],
 ["VladyslavOrlov","Vladyslav Orlov","UKR","rankings 2021-10-18","1995-05-17",1135.1,[1089.1,1181.1,1267.6],383,null,"200550",12],
 ["AlexanderErler","Alexander Erler","AUT","rankings 2021-10-18","1997-10-27",1087.3,[1086.1,1085.4,1243.6],384,null,"126623",15]
+],
+"filled": [
+["200436","Zsombor Piros","HUN","davis-cup","1999-10-13",1617.4,1649.9,9],
+["105656","Marcelo Arevalo","ESA","davis-cup","1990-10-17",1425,1460.2,2],
+["133975","Benjamin Hassan","LBN","davis-cup","1995-02-04",1424.3,1459.5,7],
+["133018","Michail Pervolarakis","GRE","davis-cup","1996-06-06",1423.9,1459.1,6],
+["103529","Aisam Ul Haq Qureshi","PAK","davis-cup","1980-03-17",1411.1,1446.4,1],
+["106227","Ji Sung Nam","KOR","davis-cup","1993-08-15",1405.7,1441.1,5],
+["122548","Edan Leshem","ISR","davis-cup","1997-03-19",1396.3,1431.8,4],
+["202261","Otto Virtanen","FIN","davis-cup","2001-06-21",1385.5,1421.2,8],
+["105827","Laurynas Grigelis","LTU","davis-cup","1991-08-14",1383.2,1418.9,1],
+["126609","Patrik Niklas Salminen","FIN","davis-cup","1997-03-05",1368.9,1404.8,3],
+["106175","Ricardo Rodriguez","VEN","davis-cup","1993-04-28",1364.4,1400.4,2],
+["111761","Benjamin Lock","ZIM","davis-cup","1993-03-04",1323.4,1359.9,4],
+["126204","Gerardo Lopez Villasenor","MEX","davis-cup","1995-05-12",1314.5,1351.2,5],
+["105899","Martin Cuevas","URU","davis-cup","1992-01-14",1311.6,1348.3,8],
+["202122","Yuta Shimizu","JPN","davis-cup","1999-06-09",1299.9,1336.8,1],
+["104907","Jose Rubin Statham","NZL","davis-cup","1987-04-25",1284.9,1322,3],
+["126939","Khumoun Sultanov","UZB","davis-cup","1998-10-27",1283.3,1320.4,5],
+["106397","Wishaya Trongcharoenchaikul","THA","davis-cup","1995-04-08",1267.7,1305,2],
+["122109","Sanjar Fayziev","UZB","davis-cup","1994-07-29",1218.2,1256.2,1],
+["105587","Tom Kocevar Desman","SLO","davis-cup","1990-07-10",1195.7,1234,1],
+["105434","Ruan Roelofse","RSA","davis-cup","1989-11-18",1187.6,1226,1],
+["104901","Vladimir Ivanov","EST","davis-cup","1987-04-10",1158.4,1197.2,1],
+["106250","Luis Patino","MEX","davis-cup","1993-10-06",1050.3,1090.6,3]
 ]
 }

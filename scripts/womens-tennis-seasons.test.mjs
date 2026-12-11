@@ -54,7 +54,7 @@ test('every season rebuilds byte for byte from its committed snapshot, and the s
     /Verified the 63 women's tennis seasons, their listing, attribution and audit byte for byte/);
   // The men's seasons still rebuild as they were before the women's tour joined.
   assert.match(execFileSync(process.execPath, ['scripts/build-tennis-seasons.mjs', '--check'], { cwd: root, encoding: 'utf8' }),
-    /Verified the 66 tennis seasons/);
+    /Verified the 97 tennis seasons/);
   // The snapshots rebuild from the archive, the captures and the Wikipedia pages, cached in the ignored data-src/ (not on a
   // fresh checkout).
   const cached = Object.keys(MANIFEST.archive.files).every(file => existsSync(`${root}/data-src/womens-tennis-seasons/sackmann/${file}`))

@@ -8,6 +8,9 @@
 "surfaces": ["hElo","cElo","gElo"],
 "columns": ["key","name","nation of the day","how","born","elo","surface elos","elo rank","atp rank","match-file id","matches"],
 "left": [],
+"activity": 10,
+"cupListed": 0,
+"fill": {"pairs":444,"r":0.996,"intercept":-39.7,"slope":1.003,"rows":17,"columns":["id","name","nation of the day","how","born","elo on the list's scale","elo","matches"]},
 "players": [
 ["NovakDjokovic","Novak Djokovic","SRB","rankings 2022-11-07","1987-05-22",2146.1,[2090.7,2032.3,2008.9],1,null,"104925",48],
 ["CarlosAlcaraz","Carlos Alcaraz","ESP","rankings 2022-11-07","2003-05-05",2125.5,[2069.1,2071.3,1849],2,null,"207989",68],
@@ -453,5 +456,24 @@
 ["GilbertSoaresKlierJunior","Gilbert Soares Klier Junior","BRA","rankings 2022-11-07","2000-05-16",1155.5,[1151.9,1166.8,1277.7],442,null,"202181",10],
 ["WilsonLeite","Wilson Leite","BRA","rankings 2022-11-07","1991-11-06",1126.6,[1093.7,1128.2,1263.3],443,null,"105868",13],
 ["NaokiNakagawa","Naoki Nakagawa","JPN","rankings 2022-11-07","1996-11-19",1101.9,[1111.3,1064.8,1250.9],444,null,"111788",19]
+],
+"filled": [
+["105985","Darian King","BAR","davis-cup","1992-04-26",1471.1,1506.3,3],
+["105641","Blaz Rola","SLO","davis-cup","1990-10-05",1462,1497.2,6],
+["105656","Marcelo Arevalo","ESA","davis-cup","1990-10-17",1449.7,1485,2],
+["106227","Ji Sung Nam","KOR","davis-cup","1993-08-15",1446.1,1481.4,9],
+["103529","Aisam Ul Haq Qureshi","PAK","davis-cup","1980-03-17",1423.3,1458.7,1],
+["105714","Hugo Nys","MON","davis-cup","1991-02-16",1377.6,1413.1,4],
+["105827","Laurynas Grigelis","LTU","davis-cup","1991-08-14",1370.5,1406,1],
+["105292","Alejandro Gonzalez","COL","davis-cup","1989-02-07",1339.3,1374.9,3],
+["105899","Martin Cuevas","URU","davis-cup","1992-01-14",1336.5,1372.1,9],
+["105747","Karim Mohamed Maamoun","EGY","davis-cup","1991-04-09",1317.2,1352.9,1],
+["117365","Petros Chrysochos","CYP","davis-cup","1996-04-08",1315,1350.7,2],
+["126204","Gerardo Lopez Villasenor","MEX","davis-cup","1995-05-12",1290.4,1326.1,2],
+["122109","Sanjar Fayziev","UZB","davis-cup","1994-07-29",1250.7,1286.6,2],
+["144751","Rigele Te","CHN","davis-cup","1997-10-09",1248.9,1284.8,1],
+["200031","Lucas Catarina","MON","davis-cup","1996-08-26",1243.1,1279,4],
+["105156","Federico Zeballos","BOL","davis-cup","1988-05-30",1241,1276.9,5],
+["200550","Vladyslav Orlov","UKR","davis-cup","1995-05-17",1137.8,1174,1]
 ]
 }

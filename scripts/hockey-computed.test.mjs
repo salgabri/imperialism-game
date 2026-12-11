@@ -456,8 +456,19 @@ test('birth countries: the Hockey Databank\'s, a birth city in another country t
 const nationIn = (id, name) => Object.keys(seasonFile(id).nations).filter(nation => seasonFile(id).nations[nation][2].some(([player]) => player === name));
 
 test('the federations of the day: Czechoslovakia to 1991/92, the Soviet Union to 1990/91, the CIS in 1991/92', () => {
-  // The same federations, years and member lands as tennis's seasons (docs/design/tennis.md, "Nations of the day").
-  const tennis = JSON.parse(read('scripts/data/tennis-seasons.json')).nations.territory;
+  // The same federations, years and member lands as tennis's seasons (docs/design/tennis.md, "Nations of the day"). Tennis
+  // also holds the states of its seasons before 1971 (Germany before its division, British India, Pakistan with East
+  // Pakistan: "1923–1959"), which no hockey season reaches: Germany's and British India's end by 1946, before the first,
+  // and no season to 1970 fields Pakistan or Bangladesh.
+  const STATES = ['Germany before its division', 'Germany with Austria', 'British India', 'British India with Burma', 'Pakistan with East Pakistan'];
+  const territory = JSON.parse(read('scripts/data/tennis-seasons.json')).nations.territory;
+  assert.deepEqual(territory.filter(entry => STATES.includes(entry.name)).map(entry => entry.name), STATES);
+  const first = Math.min(...MANIFEST.seasons.map(season => season.year));
+  for (const state of territory.filter(entry => STATES.includes(entry.name))) {
+    assert.ok(state.through < first || MANIFEST.seasons.filter(season => season.year <= state.through && existsSync(new URL(`../public/hockey/${season.id}.json`, import.meta.url)))
+      .every(season => [state.holder, ...state.shapes].every(shape => !seasonFile(season.id).nations[shape])), state.name);
+  }
+  const tennis = territory.filter(entry => !STATES.includes(entry.name));
   const plain = list => list.map(({ name, from, through, holder, shapes }) => ({ name, from, through, holder, shapes: [...shapes].sort() }));
   assert.deepEqual(plain(FEDERATIONS), plain(tennis));
   for (const entry of MANIFEST.seasons.filter(season => setHasNations(season.id))) {

@@ -1,10 +1,11 @@
 // Tennis's earlier seasons (docs/design/tennis.md, "Earlier seasons"): Tennis Abstract's own year-end Elo reports for
 // 2016-2025 and Elo computed from Jeff Sackmann's match results by Tennis Abstract's method for 1973-2015, and for
-// 1960-1972 by a second run warmed up on his amateur file ("Before 1973"), built from committed snapshots; the Davis
-// Cup's nations of each season (Czechoslovakia, the Soviet Union, Yugoslavia, West Germany on today's map, South Africa
-// barred); the per-season shift that keeps the best at 99; the method's checks against every list Tennis Abstract
-// published and the seasons before 1973 against the published top tens; the loader and the running App choosing,
-// launching and resuming a season.
+// 1923-1972 by a second run warmed up on his amateur file ("Before 1973"; no season of 1940-1945, when the cup was not
+// played), built from committed snapshots; the Davis Cup's nations of each season (Czechoslovakia, the Soviet Union,
+// Yugoslavia, West Germany on today's map, Germany whole and British India before them, South Africa barred) and the
+// cup's singles players listed with them ("Nations of the cup"); the per-season shift that keeps the best at 99; the
+// method's checks against every list Tennis Abstract published and the seasons before 1973 against the published top
+// tens; the loader and the running App choosing, launching and resuming a season.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -16,6 +17,8 @@ import { HISTORIC_NATIONS, HOME_NATIONS, NATIONS, makeRng, buildTeam } from '../
 import { BUILT_IN_SETS, builtInSeasonOf, decodeFootballSet, fieldedNations, seasonSport, setHasClubs, setHasNations, setSportOf, sportOf } from '../src/engine/footballSets.js';
 import { parseCampaign } from '../src/engine/storage.js';
 import { buildSetupModel } from '../src/screens/setup/setupModel.js';
+import { flagOfTheDay } from '../src/data/flagsOfTheDay.js';
+import { namesOfTheDay } from '../src/data/namesOfTheDay.js';
 import { readChallenge } from '../src/screens/setup/challenge.js';
 import { gameRating } from './lib/tennis.mjs';
 import { earlyLevelOf, rateMatches } from './lib/tennis-elo.mjs';
@@ -30,21 +33,22 @@ const VALIDATION = JSON.parse(read('scripts/data/tennis-seasons/validation.json'
 const seasonFile = year => JSON.parse(read(`public/tennis/tennis-${year}.json`));
 const snapshot = year => JSON.parse(read(`scripts/data/tennis-seasons/${year}.json`));
 const squadNames = (doc, nation) => doc.nations[nation][2].map(([name]) => name);
-const YEARS = Array.from({ length: 2025 - 1960 + 1 }, (_, i) => 2025 - i);
+// No season of 1940-1945: the Second World War stopped the cup (seasons.noCup).
+const YEARS = Array.from({ length: 2025 - 1923 + 1 }, (_, i) => 2025 - i).filter(year => year < 1940 || year > 1945);
 const EARLY = MANIFEST.method.early;
 
 // ---------- building ----------
 
 test('every season rebuilds byte for byte from its committed snapshot, and the snapshots from the pinned inputs', () => {
   assert.match(execFileSync(process.execPath, ['scripts/build-tennis-seasons.mjs', '--check'], { cwd: root, encoding: 'utf8' }),
-    /Verified the 66 tennis seasons, their listing, attribution and audit byte for byte/);
+    /Verified the 97 tennis seasons, their listing, attribution and audit byte for byte/);
   // The snapshots rebuild from the archive and the captures, cached in the ignored data-src/ (not on a fresh checkout).
   const cached = Object.keys(MANIFEST.archive.files).every(file => existsSync(`${root}/data-src/tennis-seasons/sackmann/${file}`))
     && MANIFEST.reports.every(report => existsSync(`${root}/data-src/tennis-seasons/wayback/elo_${report.capture}.html`))
     && MANIFEST.rankings.every(capture => existsSync(`${root}/data-src/tennis-seasons/wayback/rank_${capture.capture}.html`));
   if (cached) {
     assert.match(execFileSync(process.execPath, ['scripts/sync-tennis-seasons.mjs', '--check'], { cwd: root, encoding: 'utf8' }),
-      /Verified the 66 tennis season snapshots and their validation byte for byte/);
+      /Verified the 97 tennis season snapshots and their validation byte for byte/);
   }
   for (const year of YEARS) {
     const data = snapshot(year);
@@ -52,10 +56,11 @@ test('every season rebuilds byte for byte from its committed snapshot, and the s
     assert.equal(data.kind, year >= 2016 ? 'published' : 'computed');
     assert.equal(data.rated, data.players.length);
     assert.ok(data.players.every((row, i) => i === 0 || row[5] <= data.players[i - 1][5]), `${year} runs strongest first`);
-    // The seasons before 1973 are the second run's: three counted matches each to 1967, ten from 1968, as from 1973.
+    // The seasons before 1973 are the second run's: three counted matches each to 1967, ten from 1968, as from 1973;
+    // the cup's singles players below it are listed too (method.cupSingles) and counted.
     const floor = year >= 1973 ? MANIFEST.method.activity : year >= 1968 ? EARLY.activity.open : EARLY.activity.amateur;
-    if (data.kind === 'computed') assert.ok(data.players.every(row => row[6] >= floor), `${year}: ${floor} counted matches each`);
-    assert.deepEqual([data.run, data.activity], year < 1973 ? ['early', floor] : [undefined, undefined]);
+    if (data.kind === 'computed') assert.equal(data.players.filter(row => row[6] < floor).length, data.cupListed, `${year}: ${floor} counted matches each, or the cup`);
+    assert.deepEqual([data.run, data.activity], [year < 1973 ? 'early' : undefined, floor]);
     assert.equal(new Set(data.players.map(row => row[0])).size, data.players.length, `${year}: no man listed twice`);
   }
   // Every input is pinned: the 108 files of Sackmann's archive (the amateur file among them) and the 19 captures.
@@ -65,7 +70,7 @@ test('every season rebuilds byte for byte from its committed snapshot, and the s
   assert.ok([...MANIFEST.reports, ...MANIFEST.rankings].every(entry => /^[0-9a-f]{64}$/.test(entry.sha256) && /^\d{14}$/.test(entry.capture)));
 });
 
-test('the built-in seasons run from 2025 back to 1960: Tennis Abstract\'s own lists, then Elo computed by its method', () => {
+test('the built-in seasons run from 2025 back to 1923: Tennis Abstract\'s own lists, then Elo computed by its method', () => {
   assert.deepEqual(BUILT_IN_TENNIS_SEASONS.map(set => set.id), YEARS.map(year => `tennis-${year}`));
   assert.equal(builtInSeasonOf('tennis').season, '2026', 'the built-in season stays November 2026\'s');
   const label = year => BUILT_IN_TENNIS_SEASONS.find(set => set.year === year).label;
@@ -76,6 +81,8 @@ test('the built-in seasons run from 2025 back to 1960: Tennis Abstract\'s own li
   assert.equal(label(1975), 'Elo from match results, end of 1975 (rough)', 'the 1970s are rougher, and say so');
   assert.equal(label(1970), 'Elo from match results, end of 1970 (rough)');
   assert.equal(label(1962), 'Amateur Elo, end of 1962 (rough)', 'before 1968 the amateurs alone, and rough');
+  assert.equal(label(1923), 'Amateur Elo, end of 1923 (rough)', 'the first season of the cup\'s zones');
+  for (let year = 1940; year <= 1945; year++) assert.ok(!BUILT_IN_TENNIS_SEASONS.some(set => set.year === year), `no cup in ${year}`);
   for (const listed of BUILT_IN_TENNIS_SEASONS) {
     assert.ok(listed.label.length <= 44, `${listed.id}'s label is short`);
     const set = BUILT_IN_SETS.find(entry => entry.id === listed.id);
@@ -265,11 +272,15 @@ test('before 1973 each man once: the amateur file\'s duplicate ids are merged, e
     for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
     return d[a.length][b.length];
   };
-  for (let year = 1960; year <= 1972; year++) {
+  // Two men of one event are two men (the aliases' note): Wheatley and Weakley, Coen and Doeg, Henkel and Denker, and
+  // Malaysia's Sultan Aman Azman and Sharin Osman, who both played South Vietnam in 1965.
+  const TWO_MEN = new Set(['113713 113738', '112864 114075', '112104 112638', '111073 125761']);
+  for (const year of YEARS.filter(year => year <= 1972)) {
     const rows = snapshot(year).players;
     for (const [i, a] of rows.entries()) for (const b of rows.slice(i + 1)) {
       const [na, nb] = [plain(a[1]), plain(b[1])];
       if (a[2] !== b[2] || na[0][0] !== nb[0][0] || na.at(-1) === nb.at(-1) || Math.min(na.at(-1).length, nb.at(-1).length) < 4) continue;
+      if (TWO_MEN.has([a[0], b[0]].sort().join(' '))) continue;
       assert.ok(apart(na.at(-1), nb.at(-1)) > 2, `${year}: ${a[1]} and ${b[1]} may be one man`);
     }
   }
@@ -308,14 +319,74 @@ test('before 1973 the Davis Cup nations of the day: South Africa barred 1970-197
   assert.equal(seasonFile(1968).territory.merged['191'], '688');
 });
 
+test('from 1923 the cup\'s nations of their day: Germany whole, British India, Austria and Czechoslovakia gone with their states', () => {
+  // Germany before its division holds East Germany's land, and Austria's after the Anschluss of 1938, as Germany.
+  assert.equal(seasonFile(1930).territory.merged['278'], '276');
+  assert.ok(seasonFile(1937).nations['040'] && !seasonFile(1938).nations['040'] && !seasonFile(1939).nations['040'], 'Austria to 1937');
+  assert.equal(seasonFile(1938).territory.merged['040'], '276');
+  assert.ok(seasonFile(1938).nations['203'] && !seasonFile(1939).nations['203'], 'Czechoslovakia occupied in 1939');
+  assert.equal(namesOfTheDay('tennis', 1930)['276'], undefined, 'Germany, not yet West Germany');
+  assert.equal(namesOfTheDay('tennis', 1955)['276'].name, 'West Germany');
+  // British India holds Pakistan's and Bangladesh's land to 1946, Burma's to 1936.
+  assert.deepEqual(['586', '050', '104'].map(id => seasonFile(1930).territory.merged[id]), ['356', '356', '356']);
+  assert.deepEqual(['586', '050', '104'].map(id => seasonFile(1938).territory.merged[id]), ['356', '356', undefined]);
+  // The Estonians of 1934 are Estonia's, not the Soviet Union's; Egypt is the United Arab Republic only from 1958.
+  assert.ok(snapshot(1934).players.some(row => row[1] === 'Hugo Pukk' && row[2] === 'EST'));
+  assert.equal(namesOfTheDay('tennis', 1955)['818'], undefined);
+  assert.equal(namesOfTheDay('tennis', 1960)['818'].name, 'United Arab Republic');
+  // The emigrants of the 1950s: Drobny played for Egypt, Falkenburg for the United States until 1948.
+  const row = (year, id) => snapshot(year).players.find(entry => entry[0] === id);
+  assert.deepEqual(row(1950, '112517').slice(2, 4), ['EGY', 'fix']);
+  assert.deepEqual(row(1948, '113270').slice(2, 4), ['USA', 'fix']);
+  // Each flies the flag of its day: the Kingdom of Yugoslavia's has no star; the United States' 48 stars, the Kingdom of
+  // Italy, Spain's monarchy and Second Republic, the Red Ensigns of South Africa and India, the Republic of China.
+  assert.deepEqual([namesOfTheDay('tennis', 1930)['688'].flagId, namesOfTheDay('tennis', 1955)['688'].flagId], ['FRY', 'YUG']);
+  assert.deepEqual([['840', 1930], ['380', 1939], ['724', 1925], ['724', 1933], ['710', 1925], ['356', 1938], ['156', 1937], ['818', 1950],
+    ['348', 1955], ['300', 1930]].map(([shape, year]) => flagOfTheDay(shape, year)),
+  ['USA-1912', 'ITA-1861', 'ESP-1785', 'ESP-1931', 'RSA-1912', 'IND-1880', 'ROC', 'EGY-1922', 'HUN-1949', 'GRE-1822']);
+  assert.deepEqual([flagOfTheDay('840', 1960), flagOfTheDay('380', 1950), flagOfTheDay('156', 1950)], ['USA-1959', null, null]);
+});
+
+test('the cup\'s singles players are listed too, and field a side only when it is no minnow\'s (Nations of the cup)', () => {
+  const C = MANIFEST.method.cupSingles, T = MANIFEST.nations.cupTeams;
+  assert.deepEqual([C.career, C.amateur, T.full, T.floor], [10, 0, 0, 58.5]);
+  // Sweden's side of 1952 fields with Davidson, whom his cup's rubbers alone list; the Soviet Union's of 1966 too.
+  const listed = (year, name) => snapshot(year).players.find(row => row[1] === name);
+  assert.ok(listed(1952, 'Sven Davidson')[6] < EARLY.activity.amateur && squadNames(seasonFile(1952), '752').includes('Sven Davidson'));
+  assert.ok(seasonFile(1966).nations['643']);
+  // Each side left out is short of two men listed in full and below the floor; Luxembourg and Malaysia in 1966.
+  const audit = JSON.parse(read('docs/design/tennis-seasons-audit.json')).seasons;
+  for (const season of audit) for (const side of season.leftOut.smallSides ?? []) {
+    const [, strength, full] = /^.+ ([\d.]+), (\d) listed in full/.exec(side);
+    assert.ok(Number(full) < 2 && Number(strength) < T.floor, `${season.id}: ${side}`);
+  }
+  assert.ok(!seasonFile(1966).nations['442'] && !seasonFile(1966).nations['458']);
+  // The cup's players reach back: about twenty nations a season before the war, as many as from 1960.
+  for (const year of [1926, 1933, 1948, 1957]) assert.ok(Object.keys(seasonFile(year).nations).length >= 17, `${year}`);
+});
+
+test('the published seasons take the men their rule lists whom the list lacks, on the list\'s scale (publishedFill)', () => {
+  for (let year = 2016; year <= 2025; year++) {
+    const data = snapshot(year);
+    assert.ok(data.fill.r > 0.9 && data.fill.pairs > 100, `${year}: ${JSON.stringify(data.fill)}`);
+    assert.equal(data.filled.length, data.fill.rows);
+    const ids = new Set(data.players.map(row => row[9]));
+    assert.ok(data.filled.every(row => !ids.has(row[0])), `${year}: no man of the list filled again`);
+  }
+  assert.ok(snapshot(2018).fill.rows > 200, 'the list of 2018 kept only its top few hundred');
+  const filled = Object.values(seasonFile(2018).nations).flatMap(([, , squad]) => squad).filter(([, , , source]) => source.computedElo != null);
+  assert.ok(filled.length > 50 && filled.every(([, , , source]) => source.onScaleOf === 'Tennis Abstract Elo' && source.source === 'sackmann-elo'));
+});
+
 test('before 1973 the second run carries on as the first and agrees with the published top tens', () => {
   const { early, checks } = VALIDATION;
   assert.ok(Math.abs(early.fit.meanDiff) < 5 && early.fit.rms < 20, `1973-2000 targets: ${JSON.stringify(early.fit)}`);
   for (const [season, seam] of Object.entries(early.seam)) assert.ok(seam.meanAbsDiff < 5 && seam.n === 50, `${season}: ${JSON.stringify(seam)}`);
-  // Tingay's ten: about seven shared a season, before and after 1968.
-  assert.ok(checks.topTens.periods.amateur.shared >= 6 && checks.topTens.periods.open.shared >= 6, JSON.stringify(checks.topTens.periods));
-  assert.ok(checks.topTens.periods.amateur.rho > 0.5, JSON.stringify(checks.topTens.periods));
-  assert.deepEqual(Object.keys(checks.topTens.seasons), Array.from({ length: 13 }, (_, i) => String(1960 + i)));
+  // The Telegraph's ten (Myers's, Olliff's, Tingay's; Gillou's between them): about seven shared a season in each stretch.
+  const { periods } = checks.topTens;
+  assert.deepEqual(Object.keys(periods), ['1923-1939', '1946-1959', '1960-1967', '1968-1972']);
+  for (const [stretch, period] of Object.entries(periods)) assert.ok(period.shared >= 6 && period.rho > 0.5, `${stretch}: ${JSON.stringify(period)}`);
+  assert.deepEqual(Object.keys(checks.topTens.seasons), YEARS.filter(year => year <= 1972).reverse().map(String));
   // Tennis Abstract's own year ends: Laver first in each.
   for (const statement of checks.statements.yearEnd) assert.equal(statement.ours[0], 'Rod Laver 1', `${statement.season}`);
   // Nothing from the published lists is in a season file.
@@ -416,7 +487,7 @@ test('the fit finds a weaker region\'s level, and the measure finds its players 
 
 test('before 1973 the newcomers of 1946-1967 start at their region\'s and nation\'s level: Asia\'s men no longer far above their results', () => {
   const R = EARLY.start.regions;
-  assert.deepEqual([R.levels, R.from, R.fit], [['amateur'], 1946, { seasons: [1946, 1967], sigma: 150, tau: 100 }]);
+  assert.deepEqual([R.levels, R.from, R.fit], [['amateur'], 1946, { seasons: [1946, 1967], judged: [1960, 1967], sigma: 150, tau: 100 }]);
   assert.deepEqual(Object.keys(R.region).sort(), [...REGIONS].sort());
   assert.ok([...Object.values(R.region), ...Object.values(R.nation)].every(level => Number.isInteger(level) && level % 5 === 0), 'rounded to five points');
   // The men of Asia's Davis Cup zone (India excepted) and the small nations of Europe start lowest; Sweden's, Italy's, India's highest.
@@ -505,15 +576,15 @@ async function withApp(fn, ids = ['203', '703', '840', '752', '276', '710']) {
 }
 const modelOf = app => buildSetupModel(app.state.setup, { managerTeams: app.setupTeams(), domestic: app.domesticStatus(), season: app.seasonStatus() });
 
-test('tennis\'s Season choice lists 2026 and the 66 earlier seasons, newest first', async () => {
+test('tennis\'s Season choice lists 2026 and the 97 earlier seasons, newest first', async () => {
   await withApp(async ({ app, time }) => {
     app.pickSetup('sport', 'tennis');
     const model = modelOf(app);
     assert.deepEqual(model.season.options.map(option => option.name), ['2026', ...YEARS.map(String)]);
     assert.equal(model.season.options[1].label, '2025 · Tennis Abstract Elo, December 2025');
     assert.equal(model.season.options.find(option => option.name === '1973').label, '1973 · Elo from match results, end of 1973 (rough)');
-    assert.equal(model.season.options.at(-1).label, '1960 · Amateur Elo, end of 1960 (rough)');
-    assert.match(model.season.note, /1960–1979 rough; before 1968 the amateurs' majors and Davis Cup only/);
+    assert.equal(model.season.options.at(-1).label, '1923 · Amateur Elo, end of 1923 (rough)');
+    assert.match(model.season.note, /back to 1923, none for 1940–1945; 1923–1979 rough; before 1968 the amateurs' majors and Davis Cup only/);
     app.pickSetup('dataSet', 'tennis-1985');
     assert.deepEqual([app.state.setup.layer, app.state.setup.dataSet], ['nations', 'tennis-1985']);
     time.advance(200);

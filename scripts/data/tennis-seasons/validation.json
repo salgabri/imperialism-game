@@ -1088,41 +1088,41 @@
     2016,
     2025
    ],
-   "n": 3425,
-   "meanDiff": 26.6,
+   "n": 3430,
+   "meanDiff": 26.4,
    "regions": {
     "Africa": {
      "n": 43,
-     "diff": -3.3,
+     "diff": -3.2,
      "se": 4.2
     },
     "Asia": {
      "n": 297,
-     "diff": 1.5,
+     "diff": 1.7,
      "se": 2.2
     },
     "E.Europe": {
-     "n": 612,
-     "diff": -0.6,
+     "n": 613,
+     "diff": -0.5,
      "se": 1.4
     },
     "L.America": {
-     "n": 453,
-     "diff": -0.7,
-     "se": 1.5
+     "n": 454,
+     "diff": -1,
+     "se": 1.6
     },
     "N.America": {
      "n": 395,
-     "diff": 1,
+     "diff": 1.1,
      "se": 1.6
     },
     "Oceania": {
      "n": 165,
-     "diff": 5.7,
+     "diff": 5.8,
      "se": 2.4
     },
     "W.Europe": {
-     "n": 1460,
+     "n": 1463,
      "diff": -0.7,
      "se": 0.9
     }
@@ -1131,7 +1131,7 @@
  },
  "early": {
   "seasons": [
-   1960,
+   1923,
    1972
   ],
   "matches": {
@@ -1141,14 +1141,14 @@
    "placeholder": 110,
    "skipped": 24824
   },
-  "davisCupRubbersUnresolved": 31,
+  "davisCupRubbersUnresolved": 26,
   "aliases": {
-   "pairs": 225,
+   "pairs": 231,
    "kinds": {
-    "davis-cup": 200,
+    "davis-cup": 206,
     "open-era": 25
    },
-   "matchesMoved": 1498
+   "matchesMoved": 1598
   },
   "fit": {
    "years": [
@@ -1156,10 +1156,10 @@
     2000
    ],
    "n": 38,
-   "meanDiff": -2.1,
+   "meanDiff": -2.2,
    "rms": 15.3,
    "byDecade": {
-    "1970s": -1.2,
+    "1970s": -1.3,
     "1980s": -1.8,
     "1990s": -4.9
    },
@@ -1171,33 +1171,33 @@
   "seam": {
    "1973": {
     "n": 50,
-    "meanDiff": 0.5,
+    "meanDiff": 0.4,
     "meanAbsDiff": 2.4,
     "maxAbsDiff": 18.8
    },
    "1974": {
     "n": 50,
     "meanDiff": -1.1,
-    "meanAbsDiff": 1.4,
+    "meanAbsDiff": 1.5,
     "maxAbsDiff": 4.9
    },
    "1975": {
     "n": 50,
     "meanDiff": 0.6,
     "meanAbsDiff": 2.5,
-    "maxAbsDiff": 48.4
+    "maxAbsDiff": 48.3
    },
    "1976": {
     "n": 50,
-    "meanDiff": 0.8,
+    "meanDiff": 0.7,
     "meanAbsDiff": 2,
-    "maxAbsDiff": 45.3
+    "maxAbsDiff": 45.2
    },
    "1977": {
     "n": 50,
     "meanDiff": 2.3,
     "meanAbsDiff": 3.1,
-    "maxAbsDiff": 99.9
+    "maxAbsDiff": 99.8
    },
    "1978": {
     "n": 50,
@@ -1207,18 +1207,254 @@
    },
    "1979": {
     "n": 50,
-    "meanDiff": 0.2,
+    "meanDiff": 0.1,
     "meanAbsDiff": 0.3,
-    "maxAbsDiff": 1.3
+    "maxAbsDiff": 1.2
    },
    "1980": {
     "n": 50,
     "meanDiff": 0,
     "meanAbsDiff": 0.2,
-    "maxAbsDiff": 1.3
+    "maxAbsDiff": 1.2
    }
   },
   "regions": {
+   "1923-1939": {
+    "without": {
+     "regions": {
+      "W.Europe": {
+       "n": 1308,
+       "elo": -22.3,
+       "se": 7.4,
+       "points": -0.89
+      },
+      "E.Europe": {
+       "n": 488,
+       "elo": -9.6,
+       "se": 16.4,
+       "points": -0.38
+      },
+      "N.America": {
+       "n": 676,
+       "elo": 57.4,
+       "se": 13.4,
+       "points": 2.3
+      },
+      "L.America": {
+       "n": 79,
+       "elo": -188.8,
+       "se": 58.9,
+       "points": -7.55
+      },
+      "Asia": {
+       "n": 326,
+       "elo": 19.5,
+       "se": 21.7,
+       "points": 0.78
+      },
+      "Oceania": {
+       "n": 399,
+       "elo": 3.5,
+       "se": 18.8,
+       "points": 0.14
+      },
+      "Africa": {
+       "n": 176,
+       "elo": 12.6,
+       "se": 30.1,
+       "points": 0.5
+      }
+     },
+     "home": {
+      "major": {
+       "n": 758,
+       "elo": 75.3,
+       "se": 15.6
+      },
+      "cup": {
+       "n": 1011,
+       "elo": 63.8,
+       "se": 13.7
+      }
+     }
+    },
+    "with": {
+     "regions": {
+      "W.Europe": {
+       "n": 1308,
+       "elo": -22.3,
+       "se": 7.4,
+       "points": -0.89
+      },
+      "E.Europe": {
+       "n": 488,
+       "elo": -9.6,
+       "se": 16.4,
+       "points": -0.38
+      },
+      "N.America": {
+       "n": 676,
+       "elo": 57.4,
+       "se": 13.4,
+       "points": 2.3
+      },
+      "L.America": {
+       "n": 79,
+       "elo": -188.8,
+       "se": 58.9,
+       "points": -7.55
+      },
+      "Asia": {
+       "n": 326,
+       "elo": 19.5,
+       "se": 21.7,
+       "points": 0.78
+      },
+      "Oceania": {
+       "n": 399,
+       "elo": 3.5,
+       "se": 18.8,
+       "points": 0.14
+      },
+      "Africa": {
+       "n": 176,
+       "elo": 12.6,
+       "se": 30.1,
+       "points": 0.5
+      }
+     },
+     "home": {
+      "major": {
+       "n": 758,
+       "elo": 75.3,
+       "se": 15.6
+      },
+      "cup": {
+       "n": 1011,
+       "elo": 63.8,
+       "se": 13.7
+      }
+     }
+    }
+   },
+   "1946-1959": {
+    "without": {
+     "regions": {
+      "W.Europe": {
+       "n": 1276,
+       "elo": -44.4,
+       "se": 8.8,
+       "points": -1.78
+      },
+      "E.Europe": {
+       "n": 431,
+       "elo": -42.2,
+       "se": 18.3,
+       "points": -1.69
+      },
+      "N.America": {
+       "n": 970,
+       "elo": 54.4,
+       "se": 11.5,
+       "points": 2.18
+      },
+      "L.America": {
+       "n": 413,
+       "elo": -31.1,
+       "se": 19.3,
+       "points": -1.25
+      },
+      "Asia": {
+       "n": 230,
+       "elo": -46,
+       "se": 27.2,
+       "points": -1.84
+      },
+      "Oceania": {
+       "n": 851,
+       "elo": 63.4,
+       "se": 12.4,
+       "points": 2.53
+      },
+      "Africa": {
+       "n": 339,
+       "elo": -24.8,
+       "se": 21.1,
+       "points": -0.99
+      }
+     },
+     "home": {
+      "major": {
+       "n": 666,
+       "elo": 43.7,
+       "se": 16.9
+      },
+      "cup": {
+       "n": 1019,
+       "elo": 52.8,
+       "se": 13.5
+      }
+     }
+    },
+    "with": {
+     "regions": {
+      "W.Europe": {
+       "n": 1276,
+       "elo": -37,
+       "se": 8.8,
+       "points": -1.48
+      },
+      "E.Europe": {
+       "n": 431,
+       "elo": -36.7,
+       "se": 18.4,
+       "points": -1.47
+      },
+      "N.America": {
+       "n": 970,
+       "elo": 54.1,
+       "se": 11.5,
+       "points": 2.16
+      },
+      "L.America": {
+       "n": 413,
+       "elo": -24.9,
+       "se": 19.4,
+       "points": -1
+      },
+      "Asia": {
+       "n": 230,
+       "elo": -31.9,
+       "se": 27.6,
+       "points": -1.27
+      },
+      "Oceania": {
+       "n": 851,
+       "elo": 45.5,
+       "se": 12.3,
+       "points": 1.82
+      },
+      "Africa": {
+       "n": 339,
+       "elo": -30.8,
+       "se": 21.2,
+       "points": -1.23
+      }
+     },
+     "home": {
+      "major": {
+       "n": 666,
+       "elo": 49.1,
+       "se": 16.9
+      },
+      "cup": {
+       "n": 1019,
+       "elo": 56.9,
+       "se": 13.7
+      }
+     }
+    }
+   },
    "1960-1967": {
     "without": {
      "regions": {
@@ -1244,13 +1480,13 @@
        "n": 539,
        "elo": 11.1,
        "se": 15.5,
-       "points": 0.44
+       "points": 0.45
       },
       "Asia": {
        "n": 167,
        "elo": -119.1,
        "se": 30.9,
-       "points": -4.77
+       "points": -4.76
       },
       "Oceania": {
        "n": 700,
@@ -1294,13 +1530,13 @@
       },
       "N.America": {
        "n": 562,
-       "elo": 1.4,
+       "elo": 1.3,
        "se": 15.4,
-       "points": 0.06
+       "points": 0.05
       },
       "L.America": {
        "n": 539,
-       "elo": 19.4,
+       "elo": 19.5,
        "se": 15.6,
        "points": 0.78
       },
@@ -1326,7 +1562,7 @@
      "home": {
       "major": {
        "n": 489,
-       "elo": 54.2,
+       "elo": 54.1,
        "se": 19.6
       },
       "cup": {
@@ -1459,20 +1695,592 @@
  },
  "checks": {
   "topTens": {
-   "authority": "Lance Tingay (The Daily Telegraph): his amateur ten for 1960-1967, everyone's from 1968",
+   "authority": "The Daily Telegraph's ranker of the day, the amateur ten each wrote at the year's end: A. Wallis Myers for 1923-1938, John Olliff for 1947-1950, Lance Tingay for 1952-1967 and everyone's from 1968; in the years between, when the paper had none (Myers died in 1939, Olliff in 1951), Pierre Gillou's for 1939, 1946 and 1951, the one ranker the page gives for all three",
    "periods": {
-    "amateur": {
+    "1923-1939": {
+     "seasons": 17,
+     "shared": 7.3,
+     "rho": 0.74
+    },
+    "1946-1959": {
+     "seasons": 14,
+     "shared": 7.1,
+     "rho": 0.69
+    },
+    "1960-1967": {
      "seasons": 8,
      "shared": 7.5,
      "rho": 0.69
     },
-    "open": {
+    "1968-1972": {
      "seasons": 5,
      "shared": 7.4,
      "rho": 0.59
     }
    },
    "seasons": {
+    "1923": {
+     "shared": 8,
+     "listed": 10,
+     "rho": 0.88,
+     "ranks": [
+      1,
+      2,
+      3,
+      6,
+      5,
+      8,
+      4,
+      7,
+      41,
+      17
+     ],
+     "notListed": []
+    },
+    "1924": {
+     "shared": 6,
+     "listed": 10,
+     "rho": 0.71,
+     "ranks": [
+      1,
+      4,
+      10,
+      2,
+      3,
+      13,
+      15,
+      5,
+      18,
+      11
+     ],
+     "notListed": []
+    },
+    "1925": {
+     "shared": 8,
+     "listed": 9,
+     "rho": 0.93,
+     "ranks": [
+      1,
+      2,
+      4,
+      3,
+      9,
+      5,
+      7,
+      10,
+      null,
+      21
+     ],
+     "notListed": [
+      "Brian Ivan Cobham Norton: 2 counted matches"
+     ]
+    },
+    "1926": {
+     "shared": 8,
+     "listed": 10,
+     "rho": 0.72,
+     "ranks": [
+      3,
+      4,
+      5,
+      2,
+      1,
+      9,
+      12,
+      10,
+      8,
+      16
+     ],
+     "notListed": []
+    },
+    "1927": {
+     "shared": 7,
+     "listed": 9,
+     "rho": 0.92,
+     "ranks": [
+      1,
+      2,
+      5,
+      4,
+      8,
+      7,
+      null,
+      20,
+      10,
+      11
+     ],
+     "notListed": [
+      "George Martin Lott: no counted match"
+     ]
+    },
+    "1928": {
+     "shared": 8,
+     "listed": 10,
+     "rho": 0.76,
+     "ranks": [
+      3,
+      1,
+      2,
+      5,
+      4,
+      9,
+      21,
+      14,
+      6,
+      8
+     ],
+     "notListed": []
+    },
+    "1929": {
+     "shared": 7,
+     "listed": 10,
+     "rho": 0.78,
+     "ranks": [
+      2,
+      1,
+      4,
+      3,
+      5,
+      13,
+      21,
+      32,
+      9,
+      7
+     ],
+     "notListed": []
+    },
+    "1930": {
+     "shared": 7,
+     "listed": 10,
+     "rho": 0.88,
+     "ranks": [
+      1,
+      2,
+      4,
+      3,
+      12,
+      8,
+      9,
+      6,
+      15,
+      16
+     ],
+     "notListed": []
+    },
+    "1931": {
+     "shared": 7,
+     "listed": 10,
+     "rho": 0.47,
+     "ranks": [
+      1,
+      4,
+      12,
+      5,
+      3,
+      25,
+      2,
+      7,
+      16,
+      10
+     ],
+     "notListed": []
+    },
+    "1932": {
+     "shared": 7,
+     "listed": 10,
+     "rho": 0.52,
+     "ranks": [
+      1,
+      2,
+      4,
+      11,
+      12,
+      8,
+      7,
+      17,
+      9,
+      6
+     ],
+     "notListed": []
+    },
+    "1933": {
+     "shared": 7,
+     "listed": 10,
+     "rho": 0.67,
+     "ranks": [
+      1,
+      5,
+      7,
+      4,
+      3,
+      2,
+      6,
+      18,
+      12,
+      11
+     ],
+     "notListed": []
+    },
+    "1934": {
+     "shared": 8,
+     "listed": 10,
+     "rho": 0.79,
+     "ranks": [
+      1,
+      2,
+      3,
+      4,
+      9,
+      12,
+      10,
+      7,
+      5,
+      14
+     ],
+     "notListed": []
+    },
+    "1935": {
+     "shared": 8,
+     "listed": 10,
+     "rho": 0.87,
+     "ranks": [
+      1,
+      3,
+      2,
+      5,
+      4,
+      9,
+      7,
+      20,
+      15,
+      8
+     ],
+     "notListed": []
+    },
+    "1936": {
+     "shared": 8,
+     "listed": 10,
+     "rho": 0.92,
+     "ranks": [
+      1,
+      2,
+      3,
+      7,
+      4,
+      5,
+      6,
+      8,
+      16,
+      15
+     ],
+     "notListed": []
+    },
+    "1937": {
+     "shared": 8,
+     "listed": 10,
+     "rho": 0.44,
+     "ranks": [
+      1,
+      2,
+      9,
+      5,
+      24,
+      7,
+      4,
+      6,
+      3,
+      25
+     ],
+     "notListed": []
+    },
+    "1938": {
+     "shared": 7,
+     "listed": 10,
+     "rho": 0.66,
+     "ranks": [
+      1,
+      3,
+      7,
+      18,
+      8,
+      9,
+      4,
+      27,
+      11,
+      10
+     ],
+     "notListed": []
+    },
+    "1939": {
+     "shared": 5,
+     "listed": 10,
+     "rho": 0.66,
+     "ranks": [
+      1,
+      2,
+      7,
+      4,
+      21,
+      44,
+      15,
+      8,
+      12,
+      16
+     ],
+     "notListed": []
+    },
+    "1946": {
+     "shared": 6,
+     "listed": 10,
+     "rho": 0.26,
+     "ranks": [
+      1,
+      4,
+      17,
+      12,
+      10,
+      5,
+      7,
+      15,
+      2,
+      13
+     ],
+     "notListed": []
+    },
+    "1947": {
+     "shared": 8,
+     "listed": 10,
+     "rho": 0.84,
+     "ranks": [
+      1,
+      2,
+      3,
+      7,
+      5,
+      10,
+      6,
+      14,
+      13,
+      8
+     ],
+     "notListed": []
+    },
+    "1948": {
+     "shared": 8,
+     "listed": 10,
+     "rho": 0.38,
+     "ranks": [
+      2,
+      5,
+      11,
+      3,
+      4,
+      9,
+      1,
+      6,
+      13,
+      8
+     ],
+     "notListed": []
+    },
+    "1949": {
+     "shared": 7,
+     "listed": 10,
+     "rho": 0.68,
+     "ranks": [
+      2,
+      1,
+      13,
+      3,
+      9,
+      8,
+      5,
+      10,
+      12,
+      20
+     ],
+     "notListed": []
+    },
+    "1950": {
+     "shared": 7,
+     "listed": 10,
+     "rho": 0.72,
+     "ranks": [
+      1,
+      2,
+      4,
+      5,
+      11,
+      3,
+      13,
+      23,
+      6,
+      7
+     ],
+     "notListed": []
+    },
+    "1951": {
+     "shared": 6,
+     "listed": 10,
+     "rho": 0.71,
+     "ranks": [
+      1,
+      2,
+      4,
+      8,
+      17,
+      3,
+      12,
+      11,
+      5,
+      24
+     ],
+     "notListed": []
+    },
+    "1952": {
+     "shared": 8,
+     "listed": 10,
+     "rho": 0.66,
+     "ranks": [
+      1,
+      2,
+      4,
+      10,
+      5,
+      7,
+      12,
+      3,
+      6,
+      30
+     ],
+     "notListed": []
+    },
+    "1953": {
+     "shared": 7,
+     "listed": 10,
+     "rho": 0.88,
+     "ranks": [
+      2,
+      4,
+      3,
+      1,
+      6,
+      8,
+      5,
+      13,
+      17,
+      30
+     ],
+     "notListed": []
+    },
+    "1954": {
+     "shared": 9,
+     "listed": 10,
+     "rho": 0.94,
+     "ranks": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      5,
+      10,
+      8,
+      7,
+      22
+     ],
+     "notListed": []
+    },
+    "1955": {
+     "shared": 8,
+     "listed": 10,
+     "rho": 0.67,
+     "ranks": [
+      1,
+      2,
+      4,
+      9,
+      7,
+      6,
+      10,
+      15,
+      3,
+      13
+     ],
+     "notListed": []
+    },
+    "1956": {
+     "shared": 7,
+     "listed": 10,
+     "rho": 0.68,
+     "ranks": [
+      2,
+      1,
+      5,
+      4,
+      14,
+      10,
+      15,
+      7,
+      8,
+      11
+     ],
+     "notListed": []
+    },
+    "1957": {
+     "shared": 8,
+     "listed": 10,
+     "rho": 0.61,
+     "ranks": [
+      2,
+      8,
+      5,
+      4,
+      10,
+      6,
+      3,
+      11,
+      17,
+      9
+     ],
+     "notListed": []
+    },
+    "1958": {
+     "shared": 5,
+     "listed": 10,
+     "rho": 0.78,
+     "ranks": [
+      1,
+      3,
+      2,
+      4,
+      14,
+      11,
+      20,
+      16,
+      23,
+      10
+     ],
+     "notListed": []
+    },
+    "1959": {
+     "shared": 6,
+     "listed": 10,
+     "rho": 0.82,
+     "ranks": [
+      1,
+      2,
+      6,
+      8,
+      18,
+      5,
+      9,
+      13,
+      16,
+      37
+     ],
+     "notListed": []
+    },
     "1960": {
      "shared": 8,
      "listed": 10,
@@ -1483,11 +2291,11 @@
       3,
       7,
       9,
-      12,
+      13,
       4,
       8,
       10,
-      26
+      27
      ],
      "notListed": []
     },
@@ -1505,7 +2313,7 @@
       4,
       1,
       7,
-      26
+      27
      ],
      "notListed": []
     },
@@ -1536,12 +2344,12 @@
       2,
       1,
       5,
-      14,
+      15,
       4,
       8,
-      74,
+      75,
       11,
-      20
+      21
      ],
      "notListed": []
     },
@@ -1607,13 +2415,13 @@
       2,
       1,
       3,
-      37,
+      38,
       5,
       4,
-      12,
+      13,
       6,
       7,
-      16
+      17
      ],
      "notListed": []
     },
@@ -1745,9 +2553,9 @@
      "name": "Rod Laver",
      "year": 1970,
      "published": 2571,
-     "computed": 2332.7,
+     "computed": 2332.6,
      "date": "1969-09-20",
-     "endOfYear": 2271.3
+     "endOfYear": 2271.2
     }
    ]
   }

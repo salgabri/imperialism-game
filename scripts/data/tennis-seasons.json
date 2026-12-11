@@ -260,6 +260,9 @@
       "sha256": "7660f3dce784a12c6f9fae6ebe3a35b4ef3b76e419109165b2a69ebb279e2558"
     }
   ],
+  "publishedFill": {
+    "note": "The published seasons (2016-2025, Tennis Abstract's lists) also take the men the season's rule lists (ten counted matches, or a singles rubber of the cup with a career behind it: method.cupSingles) whom the list lacks, each with the Elo the computed run gives him on the list's date, put on the list's scale by the line that gives the men both rate the list's mean and spread (a least-squares line would shrink the spread by the correlation, 0.92 in 2018). Each season's `fill` head gives the line (pairs, r, slope, intercept) and its `filled` rows the men: 288 in 2016, 264 in 2017 and 266 in 2018, when the list kept only its top few hundred, 116 in 2019 and 17 to 32 a season since. Without it a nation whose men stand below the list's cut fielded no team in those years though it played the cup."
+  },
   "keyAliases": {
     "StanislasWawrinka": "StanWawrinka",
     "TaylorHarryFritz": "TaylorFritz",
@@ -318,6 +321,7 @@
     "counted": "Tour-level main draws with the Davis Cup (atp_matches_<year>.csv), tour-level qualifying and challengers' main draws (atp_matches_qual_chall_<year>.csv), as Tennis Abstract's report says (\"tour-level, tour-level qualifying, men's challenger\"): not a challenger's qualifying (the files hold whole qualifying draws in 2018 and from 2022; counting them lists some 180 men a season Tennis Abstract does not and lifts the modern lists by 20 to 40 points), nor a walkover, retirement, default, abandoned or unfinished match, nor one without a score or against a placeholder opponent (\"U Unknown\").",
     "order": "By the files' season, then the event's date, the event, the round (qualifying first) and the match number: a season ends after its last event (the Masters played in January 1978-1986 belongs to the year before) and before the next season's first, even one that starts on 29 December.",
     "activity": 10,
+    "cupSingles": { "career": 10, "amateur": 0, "note": "A season also lists the men who played a counted singles rubber of its Davis Cup and have `career` counted matches outside the cup by the season's end: ten, the activity floor itself, so that a man's Elo rests on the tour, the challengers or the majors and not on the cup's zones alone, where a weak nation meets only its like. In the amateur seasons (seasons.amateur, 1923-1967) every singles player of the cup is listed (`amateur`, 0): the amateur file holds only the majors outside the cup, and a career of ten there would keep out most of the cup's Europeans (Sweden's side of 1952, 71.5; Denmark's of 1965 and the Soviet Union's of 1966, 69). The rule lists 390 men below the floor in 1923-1939, 360 in 1946-1959, 349 in 1960-1967, 83 in 1968-1972 and 965 in 1973-2015; the published seasons of 2016-2025 take them as their fill (publishedFill). What sides they alone would field is nations.cupTeams'. docs/design/tennis.md, 'Nations of the cup'." },
     "activityNote": "A season lists the men who played at least 10 counted matches in it, as Tennis Abstract's report has listed those with 10 in the last 52 weeks since 2020. The published seasons keep the men of Tennis Abstract's list who pass the same test in the match files.",
     "asOf": "A list is dated 31 December, or the start of the season's last event when that is later.",
     "targets": {
@@ -732,7 +736,7 @@
         "regions": {
           "levels": ["amateur"],
           "from": 1946,
-          "fit": { "seasons": [1946, 1967], "sigma": 150, "tau": 100 },
+          "fit": { "seasons": [1946, 1967], "judged": [1960, 1967], "sigma": 150, "tau": 100 },
           "region": { "W.Europe": -75, "E.Europe": 45, "N.America": 5, "L.America": -35, "Asia": -180, "Oceania": 50, "Africa": 40 },
           "nation": { "ARG": 35, "AUS": 50, "AUT": 15, "BEL": 60, "BRA": 105, "BUL": -10, "CAN": -10, "CAR": -105, "CHI": -5, "CHN": 45, "COL": -90, "CRC": 10, "CUB": -20, "DEN": 85, "DOM": -40, "ECU": 75, "EGY": -115, "ESP": 95, "FIN": -65, "FRA": 60, "FRG": 175, "GBR": 5, "GRE": -5, "GUA": 5, "HAI": -30, "HKG": 55, "HUN": -40, "INA": -10, "IND": 230, "IRI": -95, "IRL": -70, "ISR": -160, "ITA": 230, "JAM": -55, "JPN": 175, "KEN": 40, "KOR": -60, "LIB": -75, "LUX": -190, "MAR": -10, "MAS": -175, "MEX": 105, "MON": -80, "MYA": -55, "NED": 45, "NIG": -10, "NOR": -30, "NZL": -30, "PAK": -30, "PAN": 20, "PER": 95, "PHI": 105, "POL": -30, "POR": -155, "RHO": -15, "ROU": -5, "RSA": 70, "SRI": -110, "SUI": -40, "SWE": 225, "TCH": 40, "THA": -65, "TRI": -20, "TUN": 10, "TUR": -225, "URS": 95, "URU": -30, "USA": 15, "VEN": -75, "VIE": -10, "YUG": -25, "ZIM": 55 },
           "note": "Region and nation levels (docs/design/tennis.md, \"Regions\"): a newcomer whose first counted match is in the amateur file from 1946 on starts at start.amateur plus his region's level and his nation's, his nation the one of the day his season's row gives him (its region by the IOC's continental associations, Europe split at the Iron Curtain: scripts/lib/tennis-regions.mjs); a nation the table does not name has no level of its own. The amateur file holds only the majors and the Davis Cup, whose zones pair a region's nations with each other, so with every newcomer at one start a region's players kept the level of its newcomers whatever their strength: in the shipped seasons of 1960-1967 the listed Asian men won against other regions as though 119 Elo (4.8 rating points) weaker than their Elo. The levels are those that best predict every counted match of 1946-1967 (fit.seasons), each by the ratings before it: maximum likelihood by Gauss-Newton on each rating's derivatives in the levels, under normal priors of spread 150 Elo on a region's level and 100 on a nation's around its region's, averaging zero over the newcomers (the start keeps the run's level), rounded to five points; npm run sync:tennis-seasons -- --fit-regions fits them again from the cached inputs. Judged on held-out seasons (fitted on the even seasons, judged on the odd ones of 1960-1967, and the other way round), the log loss of every match goes from 0.5310 to 0.5243 and from 0.5157 to 0.5057, of those between regions from 0.5300 to 0.5285 and 0.5117 to 0.5024, within one from 0.5329 to 0.5164 and 0.5238 to 0.5124; levels by region alone (a nation's spread 0) gain about a quarter as much, and a region's level moves with the half it is fitted on (Asia -107 and -205). Before 1946 every newcomer starts at start.amateur: the levels describe the post-war amateur game, and the regions stood elsewhere before the war (Japan reached the Challenge Round of 1921)."
@@ -743,13 +747,15 @@
         "amateurWeeks": 26,
         "note": "The open era's rule (layoff above) for every gap that begins on or after 1 January 1968. A gap that begins and ends before it is charged on the same scale only when it lasts 26 weeks or more: the file holds about a third of a leading amateur's matches, so the eight-week rule charges nearly every amateur (against Tingay's top tens of 1960-1967, checks below, the mean rank correlation is 0.66 with eight weeks, 0.64 with 13, 0.70 with 26, 0.67 with 39 and 0.67 with no charge at all). A gap across the start, a professional coming back to the open events of 1968, is never charged."
       },
+      "eras": [[1923, 1939], [1946, 1959], [1960, 1967], [1968, 1972]],
+      "erasNote": "The stretches in which the run's regions are measured against their results (validation.json, early.regions): the cup's years before the war, the amateur years after it, 1960-1967 and 1968-1972. The levels (start.regions) are fitted on 1946-1967 and judged on 1960-1967 (start.regions.fit.judged), as before the seasons reached back past 1960, and apply from 1946 (start.regions.from). Before the war they are not applied: Latin America's few men of 1923-1939 (79 matches) did 7.5 points worse than their Elo foretold (± 2.4), North America's 2.3 better, and a level fitted there would move long careers into the 1960s; docs/design/tennis.md lists it among the limits.",
       "activity": {
         "amateur": 3,
         "open": 10,
         "note": "1960-1967 (seasons.amateur) list the men with three counted matches in the season, 1968-1972 ten, as from 1973. The amateur file holds only the majors and the Davis Cup, about a third of a leading amateur's matches: a floor of ten would leave six to eight nations a season (and share 7.6 of Tingay's ten, rank correlation 0.77), five 15 to 20 (7.4, 0.73), three 23 to 30 (7.1, 0.70)."
       },
       "aliases": {
-        "note": "Duplicate ids, each merged into the id of the same man before rating (and so for his Davis Cup nations too), reviewed by hand on 2026-11-09. Two kinds: 'davis-cup', an id of the amateur file with Davis Cup rows only, joined to his id with majors or open-era rows; and 'open-era', an amateur id of a man who carries on in the open era under another one. Both share a country, and careers no more than two seasons apart unless the birth dates agree. Rules: 'name', the same full name; 'initial', the same surname and first initial; 'born', the same surname and birth date; 'hand', the same surname with a variant of the first name, accepted by hand, or (two pairs, found by a second search for surnames spelt two ways) a variant of the surname: Julie Mayer, 'Julius Mayer' in the Davis Cup and 'Julian Mayers' at the majors (Wikipedia, 'Julie Mayer (tennis)', revision 1370199196, names the two), and Andras Szikszay, 'Szikszai' at the majors. Of the two, the id the open era's files use is kept (the one with more open-era rows when both have some), else the majors id. No merged pair played the same event. Not merged: men of one surname told apart by their first names or birth dates (Constantin and Ilie Nastase, the Ulrichs, the Frasers, Vo Van Bay and Vo Van Thanh, whose surname is Vo), two ids in one event (always two men), and pairs with no evidence beyond the surname (Aragon, Mohan, Kirby, Reyes, Tapia, Cameron, Guimaraes, Badreldin and El Sayed, Sturdza). The player file's birth dates differ within 39 merged pairs by a day, a month, a year or a placeholder (1 January); their names, country and years agree.",
+        "note": "Duplicate ids, each merged into the id of the same man before rating (and so for his Davis Cup nations too), reviewed by hand on 2026-11-09. Two kinds: 'davis-cup', an id of the amateur file with Davis Cup rows only, joined to his id with majors or open-era rows; and 'open-era', an amateur id of a man who carries on in the open era under another one. Both share a country, and careers no more than two seasons apart unless the birth dates agree. Rules: 'name', the same full name; 'initial', the same surname and first initial; 'born', the same surname and birth date; 'hand', the same surname with a variant of the first name, accepted by hand, or (two pairs, found by a second search for surnames spelt two ways) a variant of the surname: Julie Mayer, 'Julius Mayer' in the Davis Cup and 'Julian Mayers' at the majors (Wikipedia, 'Julie Mayer (tennis)', revision 1370199196, names the two), and Andras Szikszay, 'Szikszai' at the majors. Of the two, the id the open era's files use is kept (the one with more open-era rows when both have some), else the majors id. No merged pair played the same event. Not merged: men of one surname told apart by their first names or birth dates (Constantin and Ilie Nastase, the Ulrichs, the Frasers, Vo Van Bay and Vo Van Thanh, whose surname is Vo), two ids in one event (always two men), and pairs with no evidence beyond the surname (Aragon, Mohan, Reyes, Tapia, Cameron, Guimaraes, Badreldin and El Sayed, Sturdza). Six more were joined by hand on 2026-12-11, when the seasons reached back to 1923: Jack Hawkes (John Hawkes in the cup) and Bob Kirby (Vernon Kirby in the cup, before taken for two men), who rank in the published top tens under their majors ids, and four surnames spelt two ways that the seasons' test of near names found, each a Davis Cup id beside a majors id of one country and years: Aeschliman and Aeschlimann, Mahony and Mahoney, La Croix and Lacroix, Panajotovic and Panajatovic. The same test's other near names are two men, each pair in one event: Wheatley and Weakley (Wimbledon 1924-1926), Coen and Doeg (the US championships 1927-1929), Henkel and Denker (Wimbledon 1934), Sultan Aman Azman and Sharin Osman (Malaysia's tie with South Vietnam, 1965). The player file's birth dates differ within 42 merged pairs by a day, a month, a year or a placeholder (1 January); their names, country and years agree.",
         "columns": ["merged id", "kept id", "name", "rule", "kind"],
         "items": [
           ["112391", "100027", "Gene Scott", "hand: Gene/Eugene L", "davis-cup"],
@@ -976,13 +982,20 @@
           ["112991", "202896", "Rohan Summers", "initial", "open-era"],
           ["112390", "204611", "Brian Bowman", "initial", "open-era"],
           ["112414", "209608", "Sven Ginman", "name", "open-era"],
-          ["116809", "209700", "Wolfgang Spannagel", "name", "open-era"]
+          ["116809", "209700", "Wolfgang Spannagel", "name", "open-era"],
+          ["117014", "111891", "Jack Hawkes", "hand: John/Jack, born 1899 both (Wikipedia, 'John Hawkes (tennis)', revision 1388770412: John Bailey Hawkes)", "davis-cup"],
+          ["117044", "112214", "Bob Kirby", "hand: Vernon/Bob, born 1911 both (Wikipedia, 'Vernon Kirby', revision 1388785634: Vernon Gordon 'Bob' Kirby)", "davis-cup"],
+          ["117067", "112640", "Charles Aeschlimann", "hand: surname Aeschliman/Aeschlimann, Switzerland 1923-1936, born 1896/1897", "davis-cup"],
+          ["117176", "113911", "Arthur St John Mahony", "hand: surname Mahony/Mahoney, Arthur/A. St John, Ireland 1927 both", "davis-cup"],
+          ["117057", "112669", "Andre Lacroix", "hand: surname La Croix/Lacroix, Belgium 1928-1939", "davis-cup"],
+          ["117269", "112601", "Ilia Panajotovic", "hand: surname Panajotovic/Panajatovic, Ilia/Iliya, Yugoslavia 1953-1960", "davis-cup"]
         ]
       }
     }
   },
   "nations": {
     "davisCupWindow": 6,
+    "cupTeams": { "full": 0, "floor": 58.5, "note": "A nation with fewer than two men listed in full (by their counted matches, not by the cup's singles alone: method.cupSingles) fields a team only if its five best, rated before any season shift, are as strong as `floor`, 58.5. A debutant whom only his cup's rubbers rate stands near 58, so a side of such men alone, a minnow's zone team, is left out, and a nation whose cup men have beaten real opposition (Sweden in 1952, the Soviet Union in 1966) fields. `full`, 0, asks no man in full beyond that. The sides left out are each season's smallSides in docs/design/tennis-seasons-audit.json: 122 in 1923-1939, 90 in 1946-1959, 114 in 1960-1967, 52 since 1968." },
     "combinedTeams": [
       "CAR",
       "ECA",
@@ -1004,6 +1017,7 @@
       {
         "code": "URS",
         "name": "Soviet Union",
+        "from": 1940,
         "through": 1991,
         "holder": "643",
         "members": [
@@ -1086,6 +1100,7 @@
       {
         "code": "FRG",
         "name": "West Germany",
+        "from": 1949,
         "through": 1990,
         "holder": "276",
         "members": [
@@ -1181,6 +1196,54 @@
         "shapes": [
           "KOS"
         ]
+      },
+      {
+        "name": "Germany before its division",
+        "through": 1945,
+        "holder": "276",
+        "shapes": [
+          "278"
+        ],
+        "why": "East Germany's shape (the map of every year to 1990 draws it) was Germany's until the occupation of 1945; Germany played no Davis Cup from 1946 to 1950 and West Germany from 1951 (federations: FRG)."
+      },
+      {
+        "name": "Germany with Austria",
+        "from": 1938,
+        "through": 1945,
+        "holder": "276",
+        "shapes": [
+          "040"
+        ],
+        "why": "Austria was annexed to the German Reich on 13 March 1938 (Wikipedia, 'Anschluss', revision 1387085266) until 1945; its players of 1938 and 1939 played for Germany (barred: Austria)."
+      },
+      {
+        "name": "British India",
+        "through": 1946,
+        "holder": "356",
+        "shapes": [
+          "586",
+          "050"
+        ],
+        "why": "India's team to 1946 was British India's, today's Pakistan and Bangladesh with it, until the partition of 14 and 15 August 1947 (Wikipedia, 'Partition of India', revision 1390239467)."
+      },
+      {
+        "name": "British India with Burma",
+        "through": 1936,
+        "holder": "356",
+        "shapes": [
+          "104"
+        ],
+        "why": "Burma was a province of British India until it was separated on 1 April 1937 (Wikipedia, 'British rule in Burma', revision 1390149674)."
+      },
+      {
+        "name": "Pakistan with East Pakistan",
+        "from": 1947,
+        "through": 1970,
+        "holder": "586",
+        "shapes": [
+          "050"
+        ],
+        "why": "East Bengal, East Pakistan from 1956, was Pakistan's from the partition of 1947 until Bangladesh's independence in 1971 (Wikipedia, 'East Pakistan', revision 1390611089: disestablished 16 December 1971)."
       }
     ],
     "barred": [
@@ -1204,9 +1267,46 @@
         "from": 1993,
         "through": 1995,
         "why": "Barred by the United Nations sanctions: the match files have no Yugoslav tie from February 1992 until Group II in 1996."
+      },
+      {
+        "nation": "040",
+        "name": "Austria",
+        "from": 1938,
+        "through": 1945,
+        "why": "No Austrian state: annexed to the German Reich on 13 March 1938 (Wikipedia, 'Anschluss', revision 1387085266). The match files have no Austrian tie in 1938 or 1939, and its land is Germany's in those seasons (territory)."
+      },
+      {
+        "nation": "203",
+        "name": "Czechoslovakia",
+        "from": 1939,
+        "through": 1945,
+        "why": "No Czechoslovak state: the Sudetenland was annexed in 1938, and in March 1939 Slovakia seceded and Germany occupied the rest as the Protectorate of Bohemia and Moravia (Wikipedia, 'German occupation of Czechoslovakia', revision 1390277673). The match files have no Czechoslovak tie in 1939."
       }
     ],
     "fixes": [
+      {
+        "id": "112517",
+        "name": "Jaroslav Drobny",
+        "code": "EGY",
+        "from": 1950,
+        "through": 1959,
+        "why": "Egyptian from 1950: he defected in July 1949 and, stateless, was granted Egyptian citizenship, representing Egypt at Wimbledon from 1950 through 1959 (Wikipedia, 'Jaroslav Drobný', revision 1388753935); his Davis Cup rows end with Czechoslovakia's of 1949, the nearest tie of 1950-1955. He played no Davis Cup for Egypt: the season lists him by his nation, as it does every man."
+      },
+      {
+        "id": "113022",
+        "name": "Vladimir Cernik",
+        "code": "EGY",
+        "from": 1950,
+        "through": 1959,
+        "why": "Egyptian from 1950: he defected with Drobny in July 1949 and both were granted Egyptian citizenship in 1950 (Wikipedia, 'Vladimír Černík', revision 1388807513); his Davis Cup rows end with Czechoslovakia's of 1949."
+      },
+      {
+        "id": "113270",
+        "name": "Bob Falkenburg",
+        "code": "USA",
+        "through": 1948,
+        "why": "American until 1948, Brazilian from 1949 (Wikipedia, 'Bob Falkenburg', revision 1388754544: he married a Brazilian in 1947 and moved to Rio de Janeiro); his only Davis Cup rows are Brazil's of 1954 and 1955, the nearest tie of 1948 and 1949."
+      },
       {
         "id": "112517",
         "name": "Jaroslav Drobny",
@@ -1306,9 +1406,11 @@
       "BIR": "104",
       "BUR": "854",
       "CAF": "140",
-      "RTF": "643"
+      "RTF": "643",
+      "ANZ": "036"
     },
     "offMap": [
+      "HAW",
       "HKG",
       "SGP",
       "SIN",
@@ -1362,7 +1464,7 @@
       2015
     ],
     "rough": [
-      1960,
+      1923,
       1979
     ],
     "published": [
@@ -1370,23 +1472,60 @@
       2025
     ],
     "early": [
-      1960,
+      1923,
       1972
     ],
     "amateur": [
-      1960,
+      1923,
       1967
+    ],
+    "noCup": [
+      [1940, 1945]
     ]
   },
   "checks": {
     "about": "Published judgments of the seasons before 1973, kept as validation inputs only: validation.json's checks compare the computed lists with them, and nothing from them is in a season file.",
     "topTens": {
       "source": "Wikipedia, 'Top ten ranked male tennis players (1912–1972)', revision 1379999545 of 13 October 2026 (https://en.wikipedia.org/w/index.php?oldid=1379999545): its article page (https://en.wikipedia.org/wiki/Top_ten_ranked_male_tennis_players_(1912%E2%80%931972)), fetched once under /wiki/, which Wikipedia's robots.txt allows, on 2026-11-09 at that revision, SHA-256 c6e6c9b0be5e7197f612570f049282c4d1c507c2e61b9d96c10535a9d259acc8; Tingay's columns read from it match the lists below. The research pass first read them from the revision's raw wikitext (SHA-256 3c2b6fc1df7755e2208be3b304a722a4d86ef15b8ab4f188de59c7742a287980) through /w/index.php, a path robots.txt disallows; nothing here uses that copy or fetches /w/.",
-      "licence": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/): the page's text by Wikipedia's contributors; the rankings are Lance Tingay's, as the page cites them",
-      "authority": "Lance Tingay (The Daily Telegraph): his amateur ten for 1960-1967, everyone's from 1968",
-      "ties": "Tingay ranked some men equal at the foot of his list: in 1967 Leschly, Bungert and Drysdale share tenth place and only Leschly, the first the page names, is kept; in 1970 Gimeno and Pilic share ninth and are kept as ninth and tenth.",
+      "licence": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/): the page's text by Wikipedia's contributors; the rankings are A. Wallis Myers's, John Olliff's, Pierre Gillou's and Lance Tingay's, as the page cites them",
+      "authority": "The Daily Telegraph's ranker of the day, the amateur ten each wrote at the year's end: A. Wallis Myers for 1923-1938, John Olliff for 1947-1950, Lance Tingay for 1952-1967 and everyone's from 1968; in the years between, when the paper had none (Myers died in 1939, Olliff in 1951), Pierre Gillou's for 1939, 1946 and 1951, the one ranker the page gives for all three",
+      "periods": [[1923, 1939], [1946, 1959], [1960, 1967], [1968, 1972]],
+      "periodsNote": "The seasons are judged in four stretches: the cup's years before the war, the amateur years after it, 1960-1967 (the stretch the early run's region levels are fitted to judge, method.early.start.regions.fit.judged) and the open years. The amateur file holds only the majors and the Davis Cup, so a man who played little of either ranks lower than his reputation, as for 1960-1967.",
+      "ties": "Tingay ranked some men equal at the foot of his list, and each tie keeps the first man the page names in tenth place: in 1952 Rosewall (with Hoad), in 1954 Morea (with Richardson and Davidson), in 1956 Patty (with Pietrangeli); in 1967 Leschly, Bungert and Drysdale share tenth place and only Leschly is kept; in 1970 Gimeno and Pilic share ninth and are kept as ninth and tenth.",
       "columns": ["name as the page writes it", "match-file id"],
+      "joins": "Each name joined to the id of the man the season lists under that surname and initial, by hand where the page writes a nickname or a shorter name: M. Alonso (Manuel Alonso de Areyzaga), R. Williams (Dick Williams, 113581), B. Norton (Brian Norton, 113575), J. Sato (Jiro Satoh), P. Gonzales (Pancho Gonzales, the match file's Richard Gonzalez, 100005).",
       "years": {
+        "1923": [["B. Tilden", "112823"], ["B. Johnston", "113637"], ["J. Anderson", "111895"], ["R. Williams", "113581"], ["F. Hunter", "112827"], ["V. Richards", "112803"], ["B. Norton", "113575"], ["M. Alonso", "113688"], ["J. Washer", "112758"], ["H. Cochet", "112724"]],
+        "1924": [["B. Tilden", "112823"], ["V. Richards", "112803"], ["J. Anderson", "111895"], ["B. Johnston", "113637"], ["R. Lacoste", "112735"], ["J. Borotra", "112120"], ["H. Kinsey", "112783"], ["G. Patterson", "111917"], ["H. Cochet", "112724"], ["M. Alonso", "113688"]],
+        "1925": [["B. Tilden", "112823"], ["B. Johnston", "113637"], ["V. Richards", "112803"], ["R. Lacoste", "112735"], ["R. Williams", "113581"], ["J. Borotra", "112120"], ["G. Patterson", "111917"], ["M. Alonso", "113688"], ["B. Norton", "113575"], ["T. Harada", "112157"]],
+        "1926": [["R. Lacoste", "112735"], ["J. Borotra", "112120"], ["H. Cochet", "112724"], ["B. Johnston", "113637"], ["B. Tilden", "112823"], ["V. Richards", "112803"], ["T. Harada", "112157"], ["M. Alonso", "113688"], ["H. Kinsey", "112783"], ["J. Brugnon", "112130"]],
+        "1927": [["R. Lacoste", "112735"], ["B. Tilden", "112823"], ["H. Cochet", "112724"], ["J. Borotra", "112120"], ["M. Alonso", "113688"], ["F. Hunter", "112827"], ["G. Lott", "113089"], ["J. Hennessey", "113844"], ["J. Brugnon", "112130"], ["Ja. Koželuh", "112771"]],
+        "1928": [["H. Cochet", "112724"], ["R. Lacoste", "112735"], ["B. Tilden", "112823"], ["F. Hunter", "112827"], ["J. Borotra", "112120"], ["G. Lott", "113089"], ["B. Austin", "112056"], ["J. Hennessey", "113844"], ["U. De Morpurgo", "112780"], ["J. Hawkes", "111891"]],
+        "1929": [["H. Cochet", "112724"], ["R. Lacoste", "112735"], ["J. Borotra", "112120"], ["B. Tilden", "112823"], ["F. Hunter", "112827"], ["G. Lott", "113089"], ["J. Doeg", "114075"], ["J. Van Ryn", "112273"], ["B. Austin", "112056"], ["U. De Morpurgo", "112780"]],
+        "1930": [["H. Cochet", "112724"], ["B. Tilden", "112823"], ["J. Borotra", "112120"], ["J. Doeg", "114075"], ["F. Shields", "113051"], ["W. Allison", "112274"], ["G. Lott", "113089"], ["U. De Morpurgo", "112780"], ["C. Boussus", "112131"], ["B. Austin", "112056"]],
+        "1931": [["H. Cochet", "112724"], ["B. Austin", "112056"], ["E. Vines", "112275"], ["F. Perry", "112210"], ["F. Shields", "113051"], ["S. Wood", "112812"], ["J. Borotra", "112120"], ["G. Lott", "113089"], ["J. Sato", "112160"], ["J. Van Ryn", "112273"]],
+        "1932": [["E. Vines", "112275"], ["H. Cochet", "112724"], ["J. Borotra", "112120"], ["W. Allison", "112274"], ["C. Sutter", "114053"], ["D. Prenn", "112685"], ["F. Perry", "112210"], ["G. von Cramm", "112110"], ["B. Austin", "112056"], ["J. Crawford", "112007"]],
+        "1933": [["J. Crawford", "112007"], ["F. Perry", "112210"], ["J. Sato", "112160"], ["B. Austin", "112056"], ["E. Vines", "112275"], ["H. Cochet", "112724"], ["F. Shields", "113051"], ["S. Wood", "112812"], ["G. von Cramm", "112110"], ["L. Stoefen", "114038"]],
+        "1934": [["F. Perry", "112210"], ["J. Crawford", "112007"], ["G. von Cramm", "112110"], ["B. Austin", "112056"], ["W. Allison", "112274"], ["S. Wood", "112812"], ["R. Menzel", "112215"], ["F. Shields", "113051"], ["G. de Stefani", "112212"], ["C. Boussus", "112131"]],
+        "1935": [["F. Perry", "112210"], ["J. Crawford", "112007"], ["G. von Cramm", "112110"], ["W. Allison", "112274"], ["B. Austin", "112056"], ["D. Budge", "112100"], ["F. Shields", "113051"], ["V. McGrath", "112081"], ["C. Boussus", "112131"], ["S. Wood", "112812"]],
+        "1936": [["F. Perry", "112210"], ["G. von Cramm", "112110"], ["D. Budge", "112100"], ["A. Quist", "112085"], ["B. Austin", "112056"], ["J. Crawford", "112007"], ["W. Allison", "112274"], ["B. Grant", "114091"], ["H. Henkel", "112104"], ["V. McGrath", "112081"]],
+        "1937": [["D. Budge", "112100"], ["G. von Cramm", "112110"], ["H. Henkel", "112104"], ["B. Austin", "112056"], ["B. Riggs", "113190"], ["B. Grant", "114091"], ["J. Crawford", "112007"], ["R. Menzel", "112215"], ["F. Parker", "110063"], ["C. Hare", "112695"]],
+        "1938": [["D. Budge", "112100"], ["B. Austin", "112056"], ["J. Bromwich", "112073"], ["B. Riggs", "113190"], ["S. Wood", "112812"], ["A. Quist", "112085"], ["R. Menzel", "112215"], ["J. Yamagishi", "113153"], ["G. Mako", "112106"], ["F. Punčec", "112664"]],
+        "1939": [["B. Riggs", "113190"], ["J. Bromwich", "112073"], ["F. Parker", "110063"], ["A. Quist", "112085"], ["W. Van Horn", "114843"], ["W. Sabin", "114089"], ["D. McNeill", "113182"], ["F. Punčec", "112664"], ["J. Hunt", "114822"], ["E. Cooke", "113192"]],
+        "1946": [["J. Kramer", "113436"], ["T. Schroeder", "110108"], ["J. Drobný", "112517"], ["Y. Petra", "113013"], ["M. Bernard", "112565"], ["J. Bromwich", "112073"], ["T. Brown", "109908"], ["G. Mulloy", "100001"], ["F. Parker", "110063"], ["G. Brown", "112321"]],
+        "1947": [["J. Kramer", "113436"], ["T. Schroeder", "110108"], ["F. Parker", "110063"], ["J. Bromwich", "112073"], ["J. Drobný", "112517"], ["D. Pails", "112087"], ["T. Brown", "109908"], ["B. Patty", "112548"], ["J. Asbóth", "112919"], ["G. Mulloy", "100001"]],
+        "1948": [["F. Parker", "110063"], ["T. Schroeder", "110108"], ["P. Gonzales", "100005"], ["J. Bromwich", "112073"], ["J. Drobný", "112517"], ["E. Sturgess", "112521"], ["B. Falkenburg", "113270"], ["J. Asbóth", "112919"], ["L. Bergelin", "112457"], ["A. Quist", "112085"]],
+        "1949": [["P. Gonzales", "100005"], ["T. Schroeder", "110108"], ["B. Talbert", "112433"], ["F. Parker", "110063"], ["F. Sedgman", "112312"], ["E. Sturgess", "112521"], ["J. Drobný", "112517"], ["B. Patty", "112548"], ["G. Mulloy", "100001"], ["B. Sidwell", "112089"]],
+        "1950": [["B. Patty", "112548"], ["F. Sedgman", "112312"], ["A. Larsen", "112502"], ["J. Drobný", "112517"], ["H. Flam", "112485"], ["T. Schroeder", "110108"], ["V. Seixas", "109816"], ["K. McGregor", "112325"], ["B. Talbert", "112433"], ["E. Sturgess", "112521"]],
+        "1951": [["F. Sedgman", "112312"], ["D. Savitt", "112331"], ["J. Drobný", "112517"], ["V. Seixas", "109816"], ["T. Trabert", "112456"], ["T. Schroeder", "110108"], ["K. McGregor", "112325"], ["H. Flam", "112485"], ["A. Larsen", "112502"], ["M. Rose", "109884"]],
+        "1952": [["F. Sedgman", "112312"], ["J. Drobný", "112517"], ["K. McGregor", "112325"], ["M. Rose", "109884"], ["V. Seixas", "109816"], ["H. Flam", "112485"], ["G. Mulloy", "100001"], ["E. Sturgess", "112521"], ["D. Savitt", "112331"], ["K. Rosewall", "100016"]],
+        "1953": [["T. Trabert", "112456"], ["K. Rosewall", "100016"], ["V. Seixas", "109816"], ["J. Drobný", "112517"], ["L. Hoad", "109745"], ["M. Rose", "109884"], ["K. Nielsen", "100008"], ["B. Patty", "112548"], ["S. Davidson", "112454"], ["E. Morea", "112528"]],
+        "1954": [["J. Drobný", "112517"], ["T. Trabert", "112456"], ["K. Rosewall", "100016"], ["V. Seixas", "109816"], ["R. Hartwig", "112304"], ["M. Rose", "109884"], ["L. Hoad", "109745"], ["B. Patty", "112548"], ["A. Larsen", "112502"], ["E. Morea", "112528"]],
+        "1955": [["T. Trabert", "112456"], ["K. Rosewall", "100016"], ["L. Hoad", "109745"], ["V. Seixas", "109816"], ["R. Hartwig", "112304"], ["B. Patty", "112548"], ["H. Richardson", "112313"], ["K. Nielsen", "100008"], ["J. Drobný", "112517"], ["S. Davidson", "112454"]],
+        "1956": [["L. Hoad", "109745"], ["K. Rosewall", "100016"], ["H. Richardson", "112313"], ["V. Seixas", "109816"], ["S. Davidson", "112454"], ["N. Fraser", "100013"], ["A. Cooper", "100021"], ["D. Savitt", "112331"], ["H. Flam", "112485"], ["B. Patty", "112548"]],
+        "1957": [["A. Cooper", "100021"], ["M. Anderson", "100017"], ["S. Davidson", "112454"], ["H. Flam", "112485"], ["N. Fraser", "100013"], ["M. Rose", "109884"], ["V. Seixas", "109816"], ["B. Patty", "112548"], ["N. Pietrangeli", "100012"], ["D. Savitt", "112331"]],
+        "1958": [["A. Cooper", "100021"], ["M. Anderson", "100017"], ["M. Rose", "109884"], ["N. Fraser", "100013"], ["L. Ayala", "100010"], ["H. Richardson", "112313"], ["N. Pietrangeli", "100012"], ["U. Schmidt", "112400"], ["B. MacKay", "100018"], ["S. Davidson", "112454"]],
+        "1959": [["N. Fraser", "100013"], ["A. Olmedo", "100020"], ["N. Pietrangeli", "100012"], ["B. MacKay", "100018"], ["R. Laver", "100029"], ["L. Ayala", "100010"], ["R. Emerson", "100022"], ["B. Bartzen", "112592"], ["R. Krishnan", "100023"], ["I. Vermaak", "112526"]],
         "1960": [["N. Fraser", "100013"], ["R. Laver", "100029"], ["N. Pietrangeli", "100012"], ["B. MacKay", "100018"], ["B. Buchholz", "100048"], ["R. Emerson", "100022"], ["L. Ayala", "100010"], ["R. Krishnan", "100023"], ["J.-E. Lundqvist", "100024"], ["D. Ralston", "100069"]],
         "1961": [["R. Laver", "100029"], ["R. Emerson", "100022"], ["M. Santana", "100028"], ["N. Pietrangeli", "100012"], ["C. McKinley", "109932"], ["R. Krishnan", "100023"], ["L. Ayala", "100010"], ["N. Fraser", "100013"], ["J.-E. Lundqvist", "100024"], ["U. Schmidt", "112400"]],
         "1962": [["R. Laver", "100029"], ["R. Emerson", "100022"], ["M. Santana", "100028"], ["N. Fraser", "100013"], ["C. McKinley", "109932"], ["R. Osuna", "110373"], ["M. Mulligan", "100050"], ["B. Hewitt", "100040"], ["R. Krishnan", "100023"], ["W. Bungert", "100033"]],

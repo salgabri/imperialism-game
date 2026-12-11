@@ -37,7 +37,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { agreement, applyAliases, atpLevelOf, davisCupNations, earlyLevelOf, orderMatches, parseMatchFile, rateMatches, ROUND_ORDER, wtaLevelOf } from './lib/tennis-elo.mjs';
-import { codeOfDay, nationOfDay } from './lib/tennis-seasons.mjs';
+import { codeOfDay, nationIdOf, nationOfDay } from './lib/tennis-seasons.mjs';
 import { fitLevels, regionOfCode, regionOffsets } from './lib/tennis-regions.mjs';
 import { articlesQuery, pinnedPages, wikiFile, wikipediaMatches } from './lib/tennis-wikipedia.mjs';
 import { politeFetch } from './lib/polite-fetch.mjs';
@@ -289,7 +289,9 @@ const COLUMNS = ['id', 'name', 'nation of the day', 'how', 'born', 'elo', 'match
  * player who played a counted singles rubber of that season's cup (the Davis Cup's, the Fed Cup's) and has
  * `cupSingles.career` counted matches outside the cup in all by the season's end, from season `cupSingles.from` on:
  * an Elo that rests on the tour, the challengers or the majors, not on the cup's zones alone, where a weak nation meets
- * only its like. Without the key a season lists by its counted matches alone. `list` is a run's matches in order and
+ * only its like. In the amateur seasons (`seasons.amateur`) the career asked is `cupSingles.amateur` where the key
+ * gives one: there the run's file holds only the majors outside the cup, and every singles player of the cup is listed
+ * at 0. Without the key a season lists by its counted matches alone. `list` is a run's matches in order and
  * `levelOf` its rule of counted matches. → (season, player) → listed by the cup
  */
 const CUP = manifest.method.cupSingles ?? null;
@@ -315,7 +317,9 @@ function cupSinglesRule(list, levelOf) {
     }
     close();
   }
-  const rule = (season, player) => !!CUP && (outsideAt.get(season)?.get(player.id) ?? -1) >= CUP.career;
+  const amateur = manifest.seasons.amateur ?? null;
+  const careerOf = season => (CUP.amateur != null && amateur && amateur[0] <= season && season <= amateur[1] ? CUP.amateur : CUP.career);
+  const rule = (season, player) => !!CUP && (outsideAt.get(season)?.get(player.id) ?? -1) >= careerOf(season);
   // A cup player's counted matches outside the cup by the end of his season (-1 for none in its cup).
   rule.outside = (season, id) => outsideAt.get(season)?.get(id) ?? -1;
   return rule;
@@ -375,7 +379,8 @@ for (let season = firstComputed; season <= lastComputed; season++) {
  * duplicate ids merged (each pair checked: both in the player file, no chain, a country in common, never in one
  * event), its newcomers at `start.amateur`, its layoffs charged only from `layoff.amateurWeeks`. Its seasons list
  * `activity.amateur` counted matches before 1968 and `activity.open` after, and take their nations from its own Davis
- * Cup rows, aliases applied.
+ * Cup rows, aliases applied. A year the cup was not played (`seasons.noCup`: the Second World War's) is no season. The
+ * regions are measured in each of `method.early.eras`.
  */
 async function earlyRun() {
   const E = manifest.method.early;
@@ -396,10 +401,14 @@ async function earlyRun() {
       events.get(id).add(`${m.file === 2 ? 'amateur' : m.season}:${m.event}`);
     }
   }
+  // A code by the nation it stands for, else itself: Australasia's ANZ (the player file's code for the Australians of its
+  // 1919-1922 ties, kept in their later rows) is Australia's.
+  const countryOf = code => { try { return nationIdOf(code, 0, manifest.nations) ?? code; } catch { return code; } };
+  const sameCountry = (a, b) => [...a].some(code => b.has(code) || [...b].some(other => countryOf(other) === countryOf(code)));
   for (const [from, to, name] of E.aliases.items) {
     if (!countries.has(from) || !countries.has(to)) throw new Error(`The alias of ${name} (${from} → ${to}) names an id with no match`);
     if (aliasOf.has(to)) throw new Error(`The alias of ${name} joins ${to}, itself merged`);
-    if (![...countries.get(from)].some(code => countries.get(to).has(code))) throw new Error(`The alias of ${name} (${from} → ${to}) shares no country`);
+    if (!sameCountry(countries.get(from), countries.get(to))) throw new Error(`The alias of ${name} (${from} → ${to}) shares no country`);
     if ([...events.get(from)].some(event => events.get(to).has(event))) throw new Error(`The alias of ${name} (${from} → ${to}) joins two men of one event`);
   }
   const merged = applyAliases(all, aliasOf);
@@ -416,11 +425,12 @@ async function earlyRun() {
   // A man's nation of the day, by the second run's own Davis Cup rows (as his season's row has it): his newcomer's level.
   const codeOf = (id, season) => nationOfDay({ id, ioc: people.get(id)?.ioc ?? null, davisCup: cup.get(id) }, season, nationRules).code;
   const activityOf = season => (season <= lastAmateur ? E.activity.amateur : E.activity.open);
-  const eras = [[from, lastAmateur], [lastAmateur + 1, to]];
+  const eras = E.eras ?? [[from, lastAmateur], [lastAmateur + 1, to]];
   const listedOf = run => listedIn(run, activityOf);
   const { run, offsets, originOf } = earlyRegions({ earlyMatches, method, levelOf: earlyLevelOf, codeOf, seasons, listedOf, eras });
   const earlyCup = cupSinglesRule(earlyMatches, earlyLevelOf);
   for (let season = from; season <= to; season++) {
+    if (noCup(season)) continue;
     const activity = activityOf(season);
     const { last, date, players } = run.snapshots[season];
     const rows = computedRows(players, season, activity, cup, { listed: player => player.season >= activity || earlyCup(season, player) });
@@ -512,6 +522,10 @@ async function wikipediaEarlyRun() {
     wikipedia: { pages: W.draws.length + W.cups.length, matches: wiki.matches.length, counted: counted.length, unplayed: wiki.unplayed,
       women: women.length, playerFile: women.filter(id => !id.startsWith('wp:')).length, byWikidata: women.filter(id => !id.startsWith('wp:')).length - E.joins.items.length,
       byReview: E.joins.items.length, aliases: E.aliases.items.length } };
+}
+/** Whether the cup was not played in `season` (`seasons.noCup`, ranges of years): no season then. */
+function noCup(season) {
+  return (manifest.seasons.noCup ?? []).some(([from, to]) => from <= season && season <= to);
 }
 const early = !manifest.seasons.early ? null : manifest.wikipedia ? await wikipediaEarlyRun() : await earlyRun();
 
@@ -720,7 +734,8 @@ function fitRegionsReport() {
   const R = manifest.method.early.start.regions;
   if (!R) throw new Error('--fit-regions: the manifest has no method.early.start.regions');
   const { earlyMatches, method, levelOf: earlyLevel, originOf, listedOf, eras, codeOf } = early.fitting;
-  const [fitFrom, fitTo] = R.fit.seasons, [evalFrom, evalTo] = eras[0];
+  // Judged on the listed seasons `fit.judged` names (the amateur seasons the game listed when the levels were fitted).
+  const [fitFrom, fitTo] = R.fit.seasons, [evalFrom, evalTo] = R.fit.judged ?? eras[0];
   const upTo = earlyMatches.filter(m => m.season <= Math.max(fitTo, evalTo));
   const atLevels = (region, nation, amateur = method.start.amateur) => ({ ...method, start: { ...method.start, amateur, regions: { ...R, region, nation } } });
   const nations = new Set();
@@ -825,7 +840,9 @@ if (manifest.checks) {
     return rows.length ? { seasons: rows.length, shared: round(rows.reduce((s, row) => s + row.shared, 0) / rows.length), rho: round(rows.reduce((s, row) => s + row.rho, 0) / rows.length, 2) } : null;
   };
   const tenYears = Object.keys(topTens.years).map(Number);
-  const periods = manifest.seasons.amateur
+  const periods = topTens.periods
+    ? Object.fromEntries(topTens.periods.map(([from, to]) => [`${from}-${to}`, period(from, to)]))
+    : manifest.seasons.amateur
     ? { amateur: period(manifest.seasons.amateur[0], manifest.seasons.amateur[1]), open: period(manifest.seasons.amateur[1] + 1, Math.max(...tenYears)) }
     : { all: period(Math.min(...tenYears), Math.max(...tenYears)) };
   validation.checks = {

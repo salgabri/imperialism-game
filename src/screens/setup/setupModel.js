@@ -481,9 +481,9 @@ export const SEASON_NOTES = Object.freeze({
     + 'plays for the country gol.gg files him under, in the role he plays most, and only if he has played within the year. Each '
     + 'nation fields its best player in each role; one with fewer than five fields no team.',
   tennis: 'Elo ratings of the ATP\'s men: Tennis Abstract\'s own as of 2 November 2026 and at the end of 2016–2025; before '
-    + '2016 computed from Jeff Sackmann\'s match results by its method (1960–1979 rough; before 1968 the amateurs\' majors and '
-    + 'Davis Cup only). Each nation names its five best; '
-    + 'one with fewer than two rated players fields no team.',
+    + '2016 computed from Jeff Sackmann\'s match results by its method (back to 1923, none for 1940–1945; 1923–1979 rough; before 1968 the amateurs\' '
+    + 'majors and Davis Cup only). Each nation names its five best; one with fewer than two rated players, or whose only '
+    + 'men are its Davis Cup\'s newcomers and weak, fields no team.',
 });
 
 // A season's source as the Season choice shows it beside its years, when it must: its listing label without the words on

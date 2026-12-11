@@ -52,7 +52,9 @@ export const TODAY = format('today', ORDER, 3, 'none', 2, 'five rubbers over two
  * match files bear every date out (scripts/tennis-formats-real.mjs): none of the 17,940 sets of the best-of-five rubbers
  * of 1960–1988 ended 7–6 and 1,647 went past 7–5; from 1989 to 2015 sets one to four ended 7–6 and never went past it,
  * while 157 of 1,052 fifth sets went past 7–5 and none ended 7–6; from 2016 fifth sets ended 7–6 and none went past it;
- * all 1,350 rubbers of 2019–2025 are best of three.
+ * all 1,350 rubbers of 2019–2025 are best of three. The amateur file's cup rubbers of 1923–1959, the earliest seasons,
+ * bear the first row out too: 3,220 of their 3,223 are best of five (three dead rubbers best of three), and of 11,606
+ * sets 1,007 went past 7–5 and one stopped at 7–6, unfinished (Vines's retirement against Perry in 1933).
  */
 export const DAVIS_CUP_FORMATS = Object.freeze([
   [-Infinity, format('davis-cup-advantage', ORDER, 5, 'all', 3,

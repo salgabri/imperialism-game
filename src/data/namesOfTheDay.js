@@ -24,13 +24,19 @@ export const NAMES_OF_THE_DAY = Object.freeze([
     source: 'https://en.wikipedia.org/w/index.php?oldid=1384615907' },
   { shape: '643', name: 'CIS', code: 'CIS', flagId: 'CIS', from: 1992, through: 1992, sports: FEDERATIONS,
     source: 'https://en.wikipedia.org/w/index.php?oldid=1384484443' },
-  { shape: '688', name: 'Yugoslavia', code: 'YUG', flagId: 'YUG', through: 1991, sports: FEDERATIONS,
+  // The Kingdom of Yugoslavia (the men's Davis Cup from 1927) flew the plain blue, white and red, FR Yugoslavia's later
+  // (Flag of Yugoslavia, revision 1389423313: the star was added by the Partisans in the war); the star from 1946.
+  { shape: '688', name: 'Yugoslavia', code: 'YUG', flagId: 'FRY', through: 1945, sports: TENNIS,
+    source: 'https://en.wikipedia.org/w/index.php?oldid=1389423313' },
+  { shape: '688', name: 'Yugoslavia', code: 'YUG', flagId: 'YUG', from: 1946, through: 1991, sports: FEDERATIONS,
     source: 'https://en.wikipedia.org/w/index.php?oldid=1383935133' },
-  { shape: '276', name: 'West Germany', code: 'FRG', flagId: '276', through: 1990, sports: FEDERATIONS,
+  // West Germany from its founding in 1949 (the men's Davis Cup from 1951); Germany before it plays as itself.
+  { shape: '276', name: 'West Germany', code: 'FRG', flagId: '276', from: 1949, through: 1990, sports: FEDERATIONS,
     source: 'https://en.wikipedia.org/w/index.php?oldid=1384613198' },
-  // Egypt kept the United Arab Republic's name and flag after Syria left it in 1961, until it became the Arab Republic
-  // of Egypt on 11 September 1971 (United Arab Republic, Wikipedia, revision 1381605934).
-  { shape: '818', name: 'United Arab Republic', code: 'UAR', flagId: 'UAR', through: 1971, sports: TENNIS,
+  // Egypt played as the United Arab Republic from the union with Syria of 1 February 1958, kept its name and flag after
+  // Syria left it in 1961, until it became the Arab Republic of Egypt on 11 September 1971 (United Arab Republic,
+  // Wikipedia, revision 1381605934).
+  { shape: '818', name: 'United Arab Republic', code: 'UAR', flagId: 'UAR', from: 1958, through: 1971, sports: TENNIS,
     source: 'https://en.wikipedia.org/w/index.php?oldid=1381605934' },
   // FR Yugoslavia (Serbia and Montenegro) from 1992, renamed Serbia and Montenegro on 4 February 2003, until Montenegro's
   // independence in June 2006 (Serbia and Montenegro, Wikipedia, revision 1384922977). Football's seasons to 1995/96

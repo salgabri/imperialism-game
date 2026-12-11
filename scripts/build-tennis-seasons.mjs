@@ -231,7 +231,9 @@ async function main() {
   const manifest = JSON.parse(await readFile(path.join(root, tour.manifest), 'utf8'));
   const validation = JSON.parse(await readFile(path.join(root, tour.snapshots, 'validation.json'), 'utf8'));
   const years = [];
-  for (let year = (manifest.seasons.early ?? manifest.seasons.computed)[0]; year <= manifest.seasons.published[1]; year++) years.push(year);
+  // No season of a year the cup was not played (seasons.noCup: the Second World War's).
+  const noCup = year => (manifest.seasons.noCup ?? []).some(([from, to]) => from <= year && year <= to);
+  for (let year = (manifest.seasons.early ?? manifest.seasons.computed)[0]; year <= manifest.seasons.published[1]; year++) if (!noCup(year)) years.push(year);
   const results = [];
   for (const year of years) {
     const file = path.join(root, tour.snapshots, `${year}.json`);

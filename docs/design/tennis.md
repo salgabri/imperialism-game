@@ -237,7 +237,8 @@ their ties, where today's ties between the same men would give them 80.5% (2005'
 
 - **Setup.** A Tennis card with a racket icon. Tennis is nations only (`nationsOnly` on the
   sport): the Clubs choice is off, a challenge link's `teams=clubs` is ignored, and the
-  Season choice lists 2026 and the 66 earlier seasons back to 1960 (see Earlier seasons).
+  Season choice lists 2026 and the 97 earlier seasons back to 1923, none for 1940–1945 (see
+  Earlier seasons).
 - **Squad.** A court from above: the No. 1 and No. 2 at the near baseline, the doubles pair
   across the net. The list groups Singles and Doubles, a player who doubles up appears in
   both, and a note says so. The profile reads Singles and Doubles, as does the tale of the
@@ -315,8 +316,11 @@ a women's 1985 season in three rubbers.
 ## Earlier seasons
 
 Status: built 2026-11-08; 1960–1972 added 2026-11-09 (Before 1973, below); the regions measured
-and the amateur seasons' levelled 2026-11-21 (Regions, below). The Season choice lists 66 earlier
-seasons, 2025 back to 1960, each the ATP's men at the end of a year (before 1968 the amateurs')
+and the amateur seasons' levelled 2026-11-21 (Regions, below); the cup's own singles players
+listed and 1923–1959 added 2026-12-11 ([Nations of the cup](#nations-of-the-cup) and
+[1923–1959](#19231959), below). The Season choice lists 97 earlier seasons, 2025 back to 1923
+(none for 1940–1945, when the cup was not played), each the ATP's men at the end of a year (before
+1968 the amateurs')
 and the Davis Cup nations of that day, nations only (set ids
 `tennis-<year>`, kind `elo`, `public/tennis/tennis-<year>.json`). The user chose the
 sources (2026-11-08): Tennis Abstract's own published lists where they exist, and earlier
@@ -461,7 +465,10 @@ code is then that season's state's:
 | Yugoslavia | to 1991 | Serbia | Croatia, Slovenia, Bosnia, North Macedonia, Montenegro, Kosovo |
 | FR Yugoslavia, Serbia and Montenegro | 1992–2006 | Serbia | Montenegro, Kosovo |
 | Serbia | 2007 | Serbia | Kosovo |
-| West Germany | to 1990 | Germany | — |
+| West Germany | 1949–1990 | Germany | — |
+| Germany, before its division | to 1945 | Germany | East Germany's land; Austria's 1938–1945 |
+| British India | to 1946 | India | Pakistan, Bangladesh; Burma to 1936 |
+| Pakistan | 1947–1970 | Pakistan | Bangladesh (East Pakistan) |
 
 A federation's other shapes start in its holder's empire when it fields a team that season.
 After a federation a player passes to his own successor nation (Ivanisevic is Croatian from
@@ -477,13 +484,53 @@ men; countries the map does not draw (Monaco, Hong Kong, Barbados…) field nobo
 Since 2026-11-10 the game shows a federation under its own name and flag in its years
 (src/data/namesOfTheDay.js, [Earlier maps](historic-maps.md)): Czechoslovakia to 1992, the Soviet
 Union to 1991, the CIS in 1992, Yugoslavia to 1991, FR Yugoslavia to 2002, Serbia and Montenegro
-to 2006, West Germany to 1990 and the United Arab Republic (Egypt) to 1971. The season files
+to 2006, West Germany 1949–1990 and the United Arab Republic (Egypt) 1958–1971; the Kingdom of
+Yugoslavia to 1945 under its flag without the star (1923–1959, below). The season files
 are unchanged (the names are the game's, by year), and the audit names both ("Czechoslovakia
 (Czechia) 87.4" in 1985). Until then it showed the holder's name and flag (Czechia, Russia,
 Serbia, Germany). East Germany is on the map of every season to 1990, its land neutral.
 South Vietnam's Davis Cup team of 1964 and 1965 plays on its own land, Vietnam cut at the
 17th parallel to 1975 (`nations.dayNations`). Rhodesia (to 1979) still plays under
 Zimbabwe's name and flag: its flag of the day is too large a drawing to ship.
+
+### Nations of the cup
+
+Added 2026-12-11, when the user asked to complete the history of the tennis national teams as far
+as possible without adding pointless small teams. A season had listed only men with enough
+counted matches in it (ten, three in the amateur seasons), so a nation whose men played little
+outside the Davis Cup fielded no team in years it played the cup. Three manifest keys, all
+behind the same scripts (the women's seasons use them too,
+[womens-tennis.md](womens-tennis.md)):
+
+- **The cup's singles players** (`method.cupSingles`): a season also lists a man who played a
+  counted singles rubber of its cup and has ten counted matches outside the cup in all by the
+  season's end (`career`), so that his Elo rests on the tour, the challengers or the majors,
+  not on the cup's zones alone, where a weak nation meets only its like. In the amateur seasons
+  every singles player of the cup is listed (`amateur`, 0): the amateur file holds only the
+  majors outside the cup, and a career of ten there would keep out most of the cup's Europeans.
+  The rule lists 390 men below the floor in 1923–1939, 360 in 1946–1959, 349 in 1960–1967, 83 in
+  1968–1972 and 965 in 1973–2015. Each snapshot counts them (`cupListed`), and the audit names
+  the squads they reach (`cupSquads`).
+- **No minnows** (`nations.cupTeams`, `{ full: 0, floor: 58.5 }`): a nation with fewer than two
+  men listed in full (by their counted matches) fields a team only if its five best, rated before
+  any season shift, reach 58.5. A debutant whom only his cup's rubbers rate stands near 58, so a
+  side of such men alone, a minnow's zone team, stays out: Luxembourg and Malaysia in 1966,
+  Pakistan in 1948, 1950, 1956 and 1962–1965. A nation whose cup men beat real
+  opposition fields: Sweden in 1952 (71, with Sven Davidson on two counted matches), Denmark in
+  1965 (69), the Soviet Union in 1966 (68). The sides left out are each season's `smallSides` in
+  `docs/design/tennis-seasons-audit.json`: 122 in 1923–1939, 90 in 1946–1959, 114 in 1960–1967,
+  52 since 1968.
+- **The published seasons' fill** (`publishedFill`): Tennis Abstract's lists of 2016–2025 lack
+  men the season's rule lists (288 in 2016, 264 in 2017 and 266 in 2018, when the list kept only
+  its top few hundred, 116 in 2019 and 17 to 32 a season since). Each is added with the computed
+  run's Elo on the list's date, put on the list's scale by the line that gives the men both rate
+  the list's mean and spread (r 0.92 to 0.999; a least-squares line would shrink the spread by
+  the correlation). His source says `computedElo` and `onScaleOf: "Tennis Abstract Elo"`; the
+  snapshot's `fill` gives the line and `filled` the men.
+
+1960–2025 field 2,642 nation-seasons where they had fielded 2,245: 2018 52 nations where it had
+27, 2000 46 where it had 41, 1985 32 where it had 27; 1960–1967 234 (214 before), 1968–1972 130
+(101).
 
 ### Before 1973
 
@@ -556,43 +603,46 @@ reads the amateur file before the open era's files and changes four things:
 - **Activity.** 1960–1967 list the men with three counted matches in the season (a floor of
   ten leaves six to eight nations a season, five 15 to 20, three 23 to 30); 1968–1972 ten, as
   from 1973.
-- **Duplicate ids.** 225 pairs, reviewed by hand and committed (`method.early.aliases`), each
-  merged into the id of the same man before rating: 200 ids of the amateur file with Davis Cup
+- **Duplicate ids.** 231 pairs, reviewed by hand and committed (`method.early.aliases`), each
+  merged into the id of the same man before rating: 206 ids of the amateur file with Davis Cup
   rows only (Edison Mandarino's joins Jose Edison Mandarino's, Alfred Huber's Freddie Huber's)
   and 25 amateur ids of men who carry on under another id in the open era (John McDonald, Paul
   Sullivan). Each pair shares a country and careers no more than two seasons apart unless the
   birth dates agree, by the same full name, surname and initial, surname and birth date, or
-  (fourteen, by hand) a variant of the first name or, for two, of the surname. Those two had
+  (twenty, by hand) a variant of the first name or, for six, of the surname. The first two had
   each put one man in a squad twice until a second search, for surnames spelt two ways, found
   them: Julie Mayer, "Julius Mayer" in South Africa's ties of 1961 and "Julian Mayers" at the
   majors (Wikipedia's article on him names both), and András Szikszay, "Szikszai" at the
-  majors, twice in Hungary's squad of 1967. The open era's id is kept. Never
+  majors, twice in Hungary's squad of 1967; the other six came with 1923–1959 (below). The open
+  era's id is kept. Never
   merged: two ids in one event, and men told apart by first name or birth date (the Ulrichs,
   the Frasers, the Amritraj and Dell brothers, Vo Van Bay and Vo Van Thanh). The sync checks
-  every pair again (both in the player file, no chain, a shared country, no shared event), and
-  1,498 rows move.
+  every pair again (both in the player file, no chain, a shared country, by the nation a code
+  stands for, so that Australasia's ANZ is Australia's, no shared event), and 1,598 rows move.
 
 Each season lists its men strongest first; the nations of the day come from the same run's
-Davis Cup rows, aliases applied (31 rubbers place nobody). Nothing needs a shift: the best is
-Laver's 2,271 at the end of 1970, rating 95.
+Davis Cup rows, aliases applied (26 rubbers of 1923–1972 place nobody). Nothing needs a shift:
+the best is Laver's 2,271 at the end of 1970, rating 95 (before 1960, Tilden's 96 of 1925).
+Since 2026-12-11 the seasons also list the cup's singles players ([Nations of the
+cup](#nations-of-the-cup)): the table's counts are theirs.
 
 **Validation** (`validation.json`, `early` and `checks`):
 
 | Season | Rated | Nations | Best (rating) | Strongest three | Tingay's ten shared | Rank correlation |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1960 | 111 | 23 | Neale Fraser (86) | Australia, United States, Italy | 8 | 0.83 |
-| 1961 | 119 | 25 | Neale Fraser (85) | Australia, United States, Italy | 8 | 0.36 |
-| 1962 | 129 | 28 | Rod Laver (90) | Australia, United States, Italy | 7 | 0.73 |
-| 1963 | 134 | 28 | Roy Emerson (85) | United States, Australia, Mexico | 6 | 0.81 |
-| 1964 | 119 | 27 | Roy Emerson (89) | Australia, United States, Sweden | 8 | 0.68 |
-| 1965 | 125 | 24 | Roy Emerson (88) | Australia, United States, Spain | 8 | 0.67 |
-| 1966 | 131 | 29 | Roy Emerson (87) | Australia, United States, Spain | 8 | 0.76 |
-| 1967 | 141 | 30 | Roy Emerson (87) | Australia, United States, South Africa | 7 | 0.68 |
-| 1968 | 184 | 23 | Rod Laver (89) | Australia, United States, Spain | 6 | 0.76 |
-| 1969 | 136 | 17 | Rod Laver (94) | Australia, United States, Spain | 8 | 0.49 |
-| 1970 | 137 | 19 | Rod Laver (95) | Australia, United States, Spain | 7 | 0.48 |
-| 1971 | 156 | 20 | Rod Laver (92) | Australia, United States, Spain | 9 | 0.39 |
-| 1972 | 168 | 22 | Ilie Nastase (92) | United States, Australia, Romania | 7 | 0.81 |
+| 1960 | 149 | 27 | Neale Fraser (85) | Australia, United States, Italy | 8 | 0.83 |
+| 1961 | 160 | 29 | Neale Fraser (85) | Australia, Italy, United States | 8 | 0.36 |
+| 1962 | 174 | 28 | Rod Laver (90) | Australia, United States, Italy | 7 | 0.73 |
+| 1963 | 186 | 31 | Roy Emerson (85) | United States, Australia, Sweden | 6 | 0.81 |
+| 1964 | 163 | 28 | Roy Emerson (89) | Australia, United States, Sweden | 8 | 0.68 |
+| 1965 | 171 | 27 | Roy Emerson (88) | Australia, United States, Spain | 8 | 0.67 |
+| 1966 | 173 | 32 | Roy Emerson (87) | Australia, United States, Spain | 8 | 0.76 |
+| 1967 | 182 | 32 | Roy Emerson (87) | Australia, United States, South Africa | 7 | 0.68 |
+| 1968 | 189 | 25 | Rod Laver (89) | Australia, United States, Spain | 6 | 0.76 |
+| 1969 | 160 | 26 | Rod Laver (94) | Australia, United States, Spain | 8 | 0.49 |
+| 1970 | 157 | 25 | Rod Laver (95) | Australia, United States, Spain | 7 | 0.48 |
+| 1971 | 177 | 28 | Rod Laver (92) | Australia, United States, Spain | 9 | 0.39 |
+| 1972 | 181 | 26 | Ilie Nastase (92) | United States, Australia, Romania | 7 | 0.81 |
 
 1960–1967 share 7.5 of Tingay's ten a season (rank correlation 0.69), 1968–1972 7.4 (0.59);
 every man on his lists is rated in his season (before the region levels of 2026-11-21: 7.1 and
@@ -603,9 +653,10 @@ Rosewall, Roche, Emerson, then Ashe, Newcombe sixth. Tennis Abstract's year ends
 8 in 1969 (its 1, 3, 2, 4) and Laver 1, Rosewall 2 in 1970 (its order). Laver's peak is 2,333
 (20 September 1969) against Tennis Abstract's 2,571, which counts the pro tours these files lack.
 The Davis Cup bears the nations out: Italy, third in 1960, lost that year's Challenge Round to
-Australia; Mexico (Osuna) is third in 1963 and fifth in 1962, the year it reached the Challenge
-Round; the United States and Australia lead every season; Romania, the finalist of 1969, 1971
-and 1972, is fifth (level with Great Britain), fourth and third. In 1973–1980 one man
+Australia, and is second in 1961, the year it did so again; Mexico (Osuna) is fourth in 1963 and
+fifth in 1962, the year it reached the Challenge Round; the United States and Australia lead
+every season but 1961; Romania, the finalist of 1969, 1971 and 1972, is eighth, fourth and
+third. In 1973–1980 one man
 sits far from the shipped run, Tony Roche (up to 100 points in 1977): a layoff the 1900
 threshold charges in one run and not the other.
 
@@ -634,13 +685,133 @@ men to their own countries. Monaco and Hong Kong are off the map. Additions:
 - **No professionals before 1968**: Rosewall, Gonzales, Hoad, Laver from 1963 and the rest of
   the pro tours are missing, true to the Davis Cup, which barred them; from 1968 they are back
   in every season though the cup barred contract professionals until 1973.
-- **Two tuned parameters**, the start of 1360 and the 26-week layoff, documented, not
+- **Two tuned parameters**, the start (now 1345) and the 26-week layoff, documented, not
   published; the seasons' level cannot be checked against Tennis Abstract's.
 - **The nearest-season rule** can still make a man his later nation's up to six seasons early
   where no fix says otherwise; the cases a review of 1960–1972 found are fixed (Mulligan, Hewitt,
   Letcher).
 - **The second run is not the first**: its 1973 differs from the shipped 1973 by about two
   points on average, so a 1972 player and his 1973 self come from two runs.
+
+### 1923–1959
+
+Built 2026-12-11, under the same request as [Nations of the cup](#nations-of-the-cup). Thirty-one
+seasons, `tennis-1923` to `tennis-1939` and `tennis-1946` to `tennis-1959`, labelled "Amateur
+Elo, end of 1925 (rough)" (`seasons.rough` now 1923–1979). 1923 is the cup's first year of
+zones (America and Europe), with 17 nations in its ties (the file has 11 in 1921 and 1922, four
+or five before). No season of 1940–1945 (`seasons.noCup`): the cup was not played, and the
+build lists none. The same second run makes them: the amateur file read from its start, its
+seasons from 1923 (`seasons.early`, `seasons.amateur`), three counted matches or a singles
+rubber of the cup (`cupSingles.amateur`), the regions measured in four stretches
+(`method.early.eras`: 1923–1939, 1946–1959, 1960–1967, 1968–1972) and their levels applied, as
+before, only to newcomers from 1946 and fitted to judge 1960–1967 (`start.regions.fit.judged`).
+The merges and the nations of the day below reach 1960–1972 through the men's opponents: up to
+4.6 Elo (Georges Pasquier, 1960), and four of the 1,013 men in their squads lose a rating point
+(Neale Fraser's 86 of 1960 is 85). Nothing needs a shift.
+
+| Season | Rated | Nations | Best (rating) | Strongest three | Top ten shared | Rank correlation |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1923 | 79 | 13 | Bill Tilden (92) | United States, Australia, Spain | 8 | 0.88 |
+| 1924 | 92 | 12 | Bill Tilden (94) | United States, Australia, France | 6 | 0.71 |
+| 1925 | 97 | 16 | Bill Tilden (96) | United States, France, Australia | 8 | 0.93 |
+| 1926 | 102 | 20 | Bill Tilden (92) | United States, France, Australia | 8 | 0.72 |
+| 1927 | 104 | 21 | René Lacoste (90) | United States, France, Australia | 7 | 0.92 |
+| 1928 | 119 | 22 | René Lacoste (90) | France, United States, Australia | 8 | 0.76 |
+| 1929 | 114 | 19 | René Lacoste (86) | France, United States, Great Britain | 7 | 0.78 |
+| 1930 | 115 | 21 | Henri Cochet (86) | United States, France, Australia | 7 | 0.88 |
+| 1931 | 117 | 19 | Henri Cochet (85) | France, United States, Great Britain | 7 | 0.47 |
+| 1932 | 111 | 17 | Ellsworth Vines (86) | France, United States, Great Britain | 7 | 0.52 |
+| 1933 | 124 | 23 | Jack Crawford (85) | Great Britain, United States, France | 7 | 0.67 |
+| 1934 | 102 | 20 | Fred Perry (87) | Great Britain, United States, Australia | 8 | 0.79 |
+| 1935 | 92 | 17 | Fred Perry (89) | Great Britain, United States, Australia | 8 | 0.87 |
+| 1936 | 101 | 17 | Fred Perry (88) | Great Britain, United States, Australia | 8 | 0.92 |
+| 1937 | 107 | 19 | Don Budge (89) | United States, Germany, Australia | 8 | 0.44 |
+| 1938 | 110 | 17 | Don Budge (92) | United States, Australia, Germany | 7 | 0.66 |
+| 1939 | 101 | 19 | Bobby Riggs (81) | United States, Australia, Great Britain | 5 | 0.66 |
+| 1946 | 98 | 18 | Jack Kramer (81) | United States, Australia, France | 6 | 0.26 |
+| 1947 | 99 | 20 | Jack Kramer (87) | United States, Australia, France | 8 | 0.84 |
+| 1948 | 114 | 21 | Jaroslav Drobný (79) | United States, Australia, Hungary | 8 | 0.38 |
+| 1949 | 99 | 20 | Ted Schroeder (86) | United States, Australia, Czechoslovakia | 7 | 0.68 |
+| 1950 | 104 | 18 | Budge Patty (83) | United States, Australia, Sweden | 7 | 0.72 |
+| 1951 | 114 | 21 | Frank Sedgman (84) | United States, Australia, Sweden | 6 | 0.71 |
+| 1952 | 124 | 24 | Frank Sedgman (87) | Australia, United States, Sweden | 8 | 0.66 |
+| 1953 | 124 | 23 | Jaroslav Drobný (82) | United States, Australia, Denmark | 7 | 0.88 |
+| 1954 | 135 | 24 | Jaroslav Drobný (84) | United States, Australia, Belgium | 9 | 0.94 |
+| 1955 | 140 | 24 | Tony Trabert (88) | Australia, United States, Italy | 8 | 0.67 |
+| 1956 | 144 | 25 | Ken Rosewall (90) | Australia, United States, Italy | 7 | 0.68 |
+| 1957 | 139 | 27 | Lew Hoad (88) | Australia, United States, Belgium | 8 | 0.61 |
+| 1958 | 149 | 28 | Ashley Cooper (86) | Australia, United States, Sweden | 5 | 0.78 |
+| 1959 | 151 | 30 | Neale Fraser (85) | United States, Australia, Italy | 6 | 0.82 |
+
+**The top tens** are The Daily Telegraph's ranker's of the day, from the same Wikipedia page as
+Tingay's: A. Wallis Myers for 1923–1938, John Olliff for 1947–1950, Lance Tingay from 1952, and
+in the years the paper had none (Myers died in 1939, Olliff in 1951) Pierre Gillou's, the one
+ranker the page gives for 1939, 1946 and 1951. 1923–1939 share 7.3 of the ten a season (rank
+correlation 0.74), 1946–1959 7.1 (0.69), as 1960–1967 (7.5, 0.69). Every man of the tens is
+rated in his season but two: Brian Norton in 1925 (two counted matches) and George Lott in 1927
+(none in the file that year). Each name is joined to its id by hand where the page writes a
+nickname (Pancho Gonzales, the file's Richard Gonzalez; Manuel Alonso, Dick Williams, Jiro
+Satoh); ties at tenth keep the page's first man (1952, 1954, 1956). The cup bears the seasons
+out: France leads 1928, 1929, 1931 and 1932 and is second in 1927, the Musketeers' six cups of
+1927–1932; Great Britain leads 1933–1936, Perry's four; Germany is second in 1937, the year of
+von Cramm's Inter-Zone final against Budge; the United States lead 1946–1949, their four cups,
+and Australia and the United States the 1950s between them.
+
+**Six more duplicate ids**, merged as above: Jack Hawkes (John Hawkes in the cup; Wikipedia's
+article on him, John Bailey Hawkes) and Bob Kirby (Vernon Kirby in the cup; Wikipedia's article
+names him Vernon Gordon "Bob" Kirby; the review of 2026-11-09 had left the Kirbys apart for want
+of evidence), Hawkes found through the published ten of 1928, Kirby by a search for one nation's
+men of one surname born within a year; and four surnames spelt two ways, each a Davis Cup id
+beside a majors id of one country and years, found by the test of near names: Aeschliman and Aeschlimann (Switzerland), Mahony and Mahoney (Ireland, 1927), La
+Croix and Lacroix (Belgium), Panajotovic and Panajatovic (Yugoslavia). The test's other near
+names played one event together and stay two men: Wheatley and Weakley, Coen and Doeg, Henkel
+and Denker, and Malaysia's Sultan Aman Azman and Sharin Osman in 1965.
+
+**Nations of the day, 1923–1959.** The rule above, with the states of the day
+(`nations.territory`, `barred`, `federations`, each with its Wikipedia revision in `why`):
+
+- **Germany** before its division holds East Germany's land (to 1945) and, after the Anschluss,
+  Austria's (1938–1945); it plays as Germany, West Germany only from 1949 (the federation's
+  `from`), its first cup 1951. **Austria** is barred 1938–1945 and **Czechoslovakia** 1939–1945:
+  neither state stood, and neither played a tie.
+- **British India** holds Pakistan's and Bangladesh's land to 1946 and Burma's to 1936;
+  **Pakistan** holds East Pakistan 1947–1970, though it fields no side in those years: each is
+  below the floor or a man alone.
+- **The Soviet Union** holds the other republics only from 1940: Estonia's men of 1934 (Pukk and
+  Lasn) are Estonia's, a side below the floor.
+- **Codes.** Australasia's ties of 1919–1922 gave its Australians the code ANZ, which is
+  Australia's (`iocNations`); Hawaii's team of 1923 is off the map.
+- **Fixes**: Jaroslav Drobný and Vladimír Černík play for Egypt 1950–1959, the exiles' years
+  under its flag (Drobný British from 1960, as before); Bob Falkenburg for the United States to
+  1948 (Brazil's from 1949).
+
+**Names and flags of the day** (src/data/namesOfTheDay.js, src/data/flagsOfTheDay.js; the
+files in `scripts/data/historic-flags.json`, each pinned to its Commons revision, period-marks.md):
+the United States' 48 stars to 1959; the Kingdom of Italy's arms of Savoy to 1946; Egypt's
+green crescent to 1958, then the United Arab Republic's name and flag; Spain's monarchy to 1931
+and the Second Republic's tricolour to 1939; South Africa's Red Ensign to May 1928; India's Red
+Ensign with the Star of India to 1947; the Republic of China's flag (China played 1924–1946) to
+1949; Hungary's People's Republic arms 1949–1956; Greece's plain cross 1924–1935; Romania's
+People's Republic arms from 1948; the Kingdom of Yugoslavia's flag without the star to 1945.
+Germany of 1933–1945 flies today's flag, by choice: the game shows no flag of the Nazi state.
+
+**Format.** The amateur file's cup rubbers of 1923–1959 bear out [Format by
+year](#format-by-year)'s first row: 3,220 of 3,223 are best of five (three dead rubbers best of
+three), 1,007 of 11,606 sets went past 7–5, and one stopped at 7–6, unfinished (Vines's
+retirement against Perry in 1933): no tie-breaks.
+
+**Limits.**
+
+- **No region levels before the war.** Latin America's few men of 1923–1939 (79 matches) did
+  7.5 ± 2.4 rating points worse than their Elo foretold against the other regions, North
+  America's 2.3 better; a level fitted there would move long careers into the 1960s, so the
+  levels stay from 1946 (`validation.json`, `early.regions["1923-1939"]`).
+- **A third of the amateurs' matches**, as from 1960: no club or national championships, only
+  the majors and the cup, so a man who played little of either ranks below his name.
+- **No professionals**: Tilden from 1931, Vines from 1934, Perry from 1937, Budge from 1939,
+  Kramer from 1948 and the rest of the pro tours are missing, true to the cup.
+- **Players' names** are the player file's: "Jean Rene Lacoste", "Henry Ellsworth Vines",
+  "Frank Arthur Sedgman".
 
 ### Regions
 
@@ -755,18 +926,23 @@ States stay the first two of every season.
 ### Tests
 
 `scripts/tennis-seasons.test.mjs`: the build and (with the inputs cached) the sync rebuild byte
-for byte; every input pinned, the amateur file among them; the listing, 2025 back to 1960, and
-its labels; every season decodes, two to five men a nation, each rating his Elo on the game's
+for byte; every input pinned, the amateur file among them; the listing, 2025 back to 1923 with
+no season of 1940–1945, and its labels; every season decodes, two to five men a nation, each rating his Elo on the game's
 scale less the season's shift, the best at 99 where shifted; Borg and Djokovic shifted; 1985's
 Czechoslovakia holding Slovakia with Lendl, West Germany with Becker, South Africa barred with
 Kriek and Curren out of the game in 1980; the Soviet Union, the CIS and Croatia in 1990–1992;
 FR Yugoslavia barred and Kosovo's years; the nation-of-the-day rules and fixes; Tennis
 Abstract's own lists and countries (Tabilo); the validation thresholds; before 1973, the
-second run's snapshots (three or ten counted matches, no man twice), the professionals absent
+second run's snapshots (three or ten counted matches, or the cup's singles counted, no man
+twice), the professionals absent
 until 1968 and Laver first in 1968–1970, the alias list, Mandarino, Mayers and Szikszay merged
 and the Ulrichs not, no nation naming one man under two spellings of his surname, South Africa
 barred 1970–1972 with Drysdale and Hewitt out, the Soviet Union from 1962, the Drobný,
-Mulligan, Hewitt and Letcher fixes, and the fit, seam and top-ten thresholds; the regions (every
+Mulligan, Hewitt and Letcher fixes, and the fit, seam and top-ten thresholds in four stretches;
+from 1923 Germany whole, British India, Austria and Czechoslovakia gone with their states, the
+Estonians, the emigrants of the 1950s and the names and flags of the day; the cup's singles
+players listed and the small sides left out under the floor; the published seasons' fill on
+the list's scale; the regions (every
 nation of the day in one, an unknown code refused; a newcomer's start by his region and nation,
 from 1946 and at the amateur level only; the likelihood's gradient against its slope; on a
 synthetic tour, the fit finding a weaker region's level and the measure seeing its men high
@@ -778,10 +954,10 @@ Union's, and resuming the saves; and a challenge link to a season.
 
 ### Limits
 
-- **1960–1979 are rough**, and their labels say so. 1973–1979 start from nothing in 1968 (the
+- **1923–1979 are rough**, and their labels say so. 1973–1979 start from nothing in 1968 (the
   first run does not read the archive's amateur file), and starting them in 1970 instead moves
   the 1975 list by about 48 points and reorders it more than later seasons; 1960–1972 have
-  limits of their own (Before 1973).
+  limits of their own (Before 1973, 1923–1959).
 - **Asia's men of 1960–1967** still stand about three rating points above their results against
   the other regions, after the newcomers' levels ([Regions](#regions)).
 - **No surfaces for the computed seasons.** The published ones keep Tennis Abstract's surface

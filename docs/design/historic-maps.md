@@ -66,7 +66,7 @@ colours (East Germany national football team, Wikipedia, revision 1377070853).
 | Football 1989/90 (Simon Treanor's database) | the 1,431 rated 'Germany' players of the 67 East German clubs (`noNationAt.playsFor`): Bräutigam; Rohde, Reich, Böger; Sammer, Doll, Ernst, Scholz, Steinmann; Thom, Kirsten (69) |
 | Football 1962/63 to 1988/89 between the World Cups (computed national teams, added 2026-11-13) | its Wikidata players of each season ([football-years.md](football-years.md#computed-national-team-seasons)): in 1975/76 Croy; Weise, Bransch, Kische, Dörner; Lauck, Sparwasser, Weber; Riediger, Hoffmann, Streich (80) |
 | The other computed World Cups to 1989/90 | no team: not a finalist; its land neutral |
-| Tennis and women's tennis to 1990 | no team: it never played the Davis Cup or the Fed Cup; its land neutral |
+| Tennis and women's tennis to 1990 | no team: it never played the Davis Cup or the Fed Cup; its land neutral, or to 1945 Germany's where Germany fields a team (tennis 1927–1939: [The cup's states of 1923–1959](#the-cups-states-of-19231959)) |
 | Ice hockey and baseball to 1990 | no team: no NHL or MLB player was born there before; its land neutral |
 | Everything later | not on the map |
 
@@ -101,6 +101,26 @@ The tennis builder plays a 'VIE' cup player of 1975 or before for South Vietnam 
 | --- | --- | --- |
 | Up to 1975 | every season ending in 1975 or before | Vietnam (704: the north, Hanoi) and South Vietnam (RVN: Saigon) |
 | From 1976 | every later season | Vietnam (704) |
+
+## The cup's states of 1923–1959
+
+The men's tennis seasons reach back to 1923 since 2026-12-11 ([tennis.md](tennis.md#19231959)) and play the states of
+their day on the map of 1990 and before, by the tennis builder's rules (`nations.territory` and `nations.barred` in
+`scripts/data/tennis-seasons.json`, each with the Wikipedia revision it rests on), no new shapes drawn:
+
+| Years | Holder | Holds | Why |
+| --- | --- | --- | --- |
+| to 1945 | Germany (276) | East Germany's land (278) | Germany before its division |
+| 1938–1945 | Germany | Austria (040), barred in those years | the Anschluss |
+| to 1946 | India (356) | Pakistan (586), Bangladesh (050) | British India before the Partition |
+| to 1936 | India | Burma (104) | Burma a province of British India |
+| 1947–1970 | Pakistan | Bangladesh | East Pakistan |
+
+A holder takes its land only in a season it fields a team, as with the federations: Germany 1927–1939, India in the
+seasons it fields; Pakistan fields no side before 1971, so Bangladesh's land stays neutral then. Czechoslovakia is
+barred 1939–1945 (the German occupation), and Germany plays as itself, West Germany only from 1949, under today's
+flag: the game shows no flag of the Nazi state. The Soviet Union holds the other republics only from 1940, so the
+Estonians of 1934 are Estonia's.
 
 ## Crimea
 
@@ -172,9 +192,10 @@ A season plays a nation under the name, code and flag of its day (`src/data/name
 | Czechoslovakia (TCH) | Czechia | to 1992 | tennis, women's tennis, ice hockey |
 | Soviet Union (URS) | Russia | to 1991 | tennis, women's tennis, ice hockey |
 | CIS | Russia | 1992 | tennis, women's tennis, ice hockey |
-| Yugoslavia (YUG) | Serbia | to 1991 | tennis, women's tennis, ice hockey |
-| West Germany (FRG) | Germany | to 1990 | tennis, women's tennis, ice hockey |
-| United Arab Republic (UAR) | Egypt | to 1971 | tennis, women's tennis |
+| Yugoslavia (YUG) | Serbia | 1946–1991 | tennis, women's tennis, ice hockey |
+| West Germany (FRG) | Germany | 1949–1990 | tennis, women's tennis, ice hockey |
+| United Arab Republic (UAR) | Egypt | 1958–1971 | tennis, women's tennis |
+| Yugoslavia (YUG), the Kingdom's flag without the star | Serbia | to 1945 | tennis |
 | FR Yugoslavia (YUG) | Serbia | 1992–2002 | tennis, women's tennis, ice hockey, football |
 | Serbia and Montenegro (SCG) | Serbia | 2003–2006 | tennis, women's tennis, ice hockey, football |
 | Swaziland | Eswatini | to 2017 | every sport |
@@ -200,7 +221,10 @@ new (Commons, public domain: PD-ineligible and PD-Egypt), redrawn as the others.
   1971, 1972): the Commons drawing of its 1968 flag is 580 KB, too large to ship.
 - **Macedonia's flag** of 1992 to 1995 (the Vergina sun): its Commons page offers it under a mix of licences, so
   1993/94 and 1994/95 fly today's.
-- Colonies stay neutral, as before: the map has no colonial empires.
+- Colonies stay neutral, as before: the map has no colonial empires (British India's land in the tennis seasons to 1946
+  is India's team's, above).
+- **Germany's capital** in the tennis seasons before 1946 is Bonn, the anchor of the map of 1990 and before; East
+  Berlin's shape is Germany's land in those seasons.
 - **Crimea from 2014/15** keeps Natural Earth's line of control on the drawn map (Russia's), while the 110m rules map
   holds it in Ukraine, as both atlases always did.
 

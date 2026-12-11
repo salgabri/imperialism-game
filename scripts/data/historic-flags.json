@@ -1,5 +1,5 @@
 {
-  "about": "Flags of nations and federations of another day that flag-icons does not have (docs/design/football-years.md, 'Federations of the day'; docs/design/historic-maps.md, 'Names of the day'). Each is a public-domain SVG from Wikimedia Commons, read 2026-11-09 (the first five) and 2026-11-10 (East Germany, South Vietnam, the United Arab Republic) from the file page named (robots.txt allows /wiki/ pages and upload.wikimedia.org), committed under scripts/data/historic-flags/ and redrawn on flag-icons' 4:3 canvas (640 x 480) by npm run build:historic-flags, which writes public/flags/<file>.svg; --check rebuilds them byte for byte. The redrawing keeps every path of the original: the flag is scaled by its height to 480 and cut to 640 wide, at the fly for a flag whose emblem sits in the canton, evenly on both sides for a centred one; a plain field is redrawn as rectangles in the new coordinates. sha256 is the original as served by upload.wikimedia.org, lfSha256 the committed snapshot (git keeps text with LF line endings).",
+  "about": "Flags of nations and federations of another day that flag-icons does not have (docs/design/football-years.md, 'Federations of the day'; docs/design/historic-maps.md, 'Names of the day'). Each is a public-domain SVG from Wikimedia Commons, read 2026-11-09 (the first five) and 2026-11-10 (East Germany, South Vietnam, the United Arab Republic) from the file page named (robots.txt allows /wiki/ pages and upload.wikimedia.org), committed under scripts/data/historic-flags/ and redrawn on flag-icons' 4:3 canvas (640 x 480) by npm run build:historic-flags, which writes public/flags/<file>.svg; --check rebuilds them byte for byte. The redrawing keeps every path of the original: the flag is scaled by its height to 480 and cut to 640 wide, at the fly for a flag whose emblem sits in the canton, evenly on both sides for a centred one; a plain field is redrawn as rectangles in the new coordinates. sha256 is the original as served by upload.wikimedia.org, lfSha256 the committed snapshot (git keeps text with LF line endings). The flags of the day of the men's Davis Cup seasons of 1923-1959 (the United States' 48 stars, the Kingdom of Italy, Egypt's green, Spain's monarchy and Second Republic, South Africa's Red Ensign, Hungary's People's Republic, India's Red Ensign with the Star of India, the Republic of China) were read on 2026-12-11; Commons refused South Africa's original (HTTP 429) and it is pinned as its 1280px thumbnail.",
   "flags": [
     {
       "file": "su",
@@ -1044,6 +1044,168 @@
       "lfSha256": "8bc0ffc93bfbf96a94abaa600f93d732a6f3ec478fb9d75abc1e6ffb90565947",
       "bytes": 5943,
       "fit": "slice"
+    },
+    {
+      "file": "us-1912",
+      "flagId": "USA-1912",
+      "name": "United States (48 stars)",
+      "flies": "1912-1959",
+      "source": "scripts/data/historic-flags/Flag_of_the_United_States_(1912-1959).svg",
+      "commons": {
+        "title": "File:Flag of the United States (1912-1959).svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1912-1959).svg",
+        "revision": 1310134891,
+        "original": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Flag_of_the_United_States_%281912-1959%29.svg"
+      },
+      "licence": "Public domain: ineligible for copyright, as it consists entirely of information that is common property (Commons: PD-ineligible), drawn by jacobolus, as the file page states",
+      "sha256": "cf732800d9ec88fad4a09230b4fdec2f1d9a9b3049cb919d4f9445f317fc6eb5",
+      "lfSha256": "cf732800d9ec88fad4a09230b4fdec2f1d9a9b3049cb919d4f9445f317fc6eb5",
+      "bytes": 1013,
+      "fit": "stretch"
+    },
+    {
+      "file": "it-1861",
+      "flagId": "ITA-1861",
+      "name": "Kingdom of Italy (to 1946)",
+      "flies": "1861-1946",
+      "source": "scripts/data/historic-flags/Flag_of_Italy_(1861-1946).svg",
+      "commons": {
+        "title": "File:Flag of Italy (1861–1946).svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Italy_(1861%E2%80%931946).svg",
+        "revision": 1301260672,
+        "original": "https://upload.wikimedia.org/wikipedia/commons/7/78/Flag_of_Italy_%281861%E2%80%931946%29.svg"
+      },
+      "licence": "Public domain (Commons: PD-user), released by its author, F l a n k e r, as the file page states",
+      "sha256": "ca49da45ef1110dff1148e2c21cc0c6b9667a3e07367a9b3940d71228dfae391",
+      "lfSha256": "ca49da45ef1110dff1148e2c21cc0c6b9667a3e07367a9b3940d71228dfae391",
+      "bytes": 1100,
+      "fit": "slice"
+    },
+    {
+      "file": "eg-1922",
+      "flagId": "EGY-1922",
+      "name": "Egypt (1922-1958)",
+      "flies": "1922-1958",
+      "source": "scripts/data/historic-flags/Flag_of_Egypt_(1922-1958).svg",
+      "commons": {
+        "title": "File:Flag of Egypt (1922-1958).svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Egypt_(1922-1958).svg",
+        "revision": 1301649870,
+        "original": "https://upload.wikimedia.org/wikipedia/commons/3/38/Flag_of_Egypt_%281922-1958%29.svg"
+      },
+      "licence": "Public domain (Commons: PD-user), released by its author, Mysid, as the file page states",
+      "sha256": "488d86f4b93ba4a2657c07b1c5dd6e1ff5786e96c032be39989d76af7201832e",
+      "lfSha256": "af1c7c918f23aed2c88841d5c502b151e163aac3bd262afad7f01abace599b5d",
+      "bytes": 864,
+      "fit": "slice"
+    },
+    {
+      "file": "es-1785",
+      "flagId": "ESP-1785",
+      "name": "Spain (to 1931)",
+      "flies": "1785-1931",
+      "source": "scripts/data/historic-flags/Flag_of_Spain_(1785-1873,_1875-1931).svg",
+      "commons": {
+        "title": "File:Flag of Spain (1785–1873, 1875–1931).svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Spain_(1785%E2%80%931873,_1875%E2%80%931931).svg",
+        "revision": 1303912881,
+        "original": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Flag_of_Spain_%281785%E2%80%931873%2C_1875%E2%80%931931%29.svg"
+      },
+      "licence": "CC BY-SA 3.0 (or GFDL 1.2 or later, at the reuser's choice), by HansenBCN after Ignaciogavira, designs from SanchoPanzaXXI, as the file page states (which also offers CC BY-SA 2.5); the game's 4:3 version is CC BY-SA 3.0 too",
+      "sha256": "be501dde6fa7f7a6e22ef6c9c6c0f2d42716d15c2415aa966a6e0f82bdf55afd",
+      "lfSha256": "be501dde6fa7f7a6e22ef6c9c6c0f2d42716d15c2415aa966a6e0f82bdf55afd",
+      "bytes": 212066,
+      "fit": "slice-hoist"
+    },
+    {
+      "file": "es-1931",
+      "flagId": "ESP-1931",
+      "name": "Spain (the Second Republic, 1931-1939)",
+      "flies": "1931-1939",
+      "source": "scripts/data/historic-flags/Flag_of_Spain_(1931-1939).svg",
+      "commons": {
+        "title": "File:Flag of Spain (1931–1939).svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Spain_(1931%E2%80%931939).svg",
+        "revision": 1301816855,
+        "original": "https://upload.wikimedia.org/wikipedia/commons/d/df/Flag_of_Spain_%281931%E2%80%931939%29.svg"
+      },
+      "licence": "CC BY-SA 4.0 (or GFDL 1.2 or later, at the reuser's choice), by SanchoPanzaXXI, as the file page states (which also offers CC BY-SA 3.0, 2.5, 2.0 and 1.0); the game's 4:3 version is CC BY-SA 4.0 too",
+      "sha256": "45a5dfbddf8404b0e9c63da30edb2de71cd945d9e35e011c3f8b3673ac9e2435",
+      "lfSha256": "45a5dfbddf8404b0e9c63da30edb2de71cd945d9e35e011c3f8b3673ac9e2435",
+      "bytes": 155934,
+      "fit": "slice"
+    },
+    {
+      "file": "za-1912",
+      "flagId": "RSA-1912",
+      "name": "South Africa, the Red Ensign (to 1928)",
+      "flies": "1912-1928",
+      "source": "scripts/data/historic-flags/Red_Ensign_of_South_Africa_(1912-1951).1280px.png",
+      "commons": {
+        "title": "File:Red Ensign of South Africa (1912–1951).svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Red_Ensign_of_South_Africa_(1912%E2%80%931951).svg",
+        "revision": 1186546888,
+        "original": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Red_Ensign_of_South_Africa_%281912%E2%80%931951%29.svg",
+        "thumbnail": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Red_Ensign_of_South_Africa_%281912%E2%80%931951%29.svg/1280px-Red_Ensign_of_South_Africa_%281912%E2%80%931951%29.svg.png"
+      },
+      "licence": "CC BY-SA 3.0 (or GFDL 1.2 or later, at the reuser's choice), by Fornax, as the file page states; the game's 4:3 version is CC BY-SA 3.0 too",
+      "sha256": "2624ac6a2352f378ebe5a5bac16961225e10d575f37bac2e6fc80e04b0778c36",
+      "bytes": 43283,
+      "fit": "stretch"
+    },
+    {
+      "file": "hu-1949",
+      "flagId": "HUN-1949",
+      "name": "Hungary (the People's Republic, 1949-1956)",
+      "flies": "1949-1956",
+      "source": "scripts/data/historic-flags/Flag_of_Hungary_(1949-1956).svg",
+      "commons": {
+        "title": "File:Flag of Hungary (1949-1956).svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Hungary_(1949-1956).svg",
+        "revision": 1301795818,
+        "original": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Flag_of_Hungary_%281949-1956%29.svg"
+      },
+      "licence": "Public domain: dedicated under CC0 1.0 by its author, Thommy, and an official work, as the file page states",
+      "sha256": "81460bed8a1dbace06bc07fd53854039322f6fd66b1e9d8b224f397c7f879bd5",
+      "lfSha256": "81460bed8a1dbace06bc07fd53854039322f6fd66b1e9d8b224f397c7f879bd5",
+      "bytes": 29818,
+      "fit": "slice"
+    },
+    {
+      "file": "in-1880",
+      "flagId": "IND-1880",
+      "name": "India, the Red Ensign with the Star of India (to 1947)",
+      "flies": "1880-1947",
+      "source": "scripts/data/historic-flags/British_Raj_Red_Ensign.svg",
+      "commons": {
+        "title": "File:British Raj Red Ensign.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:British_Raj_Red_Ensign.svg",
+        "revision": 1301809582,
+        "original": "https://upload.wikimedia.org/wikipedia/commons/b/be/British_Raj_Red_Ensign.svg"
+      },
+      "licence": "Public domain (Commons: PD-self), released by its author, Barryob, as the file page states",
+      "sha256": "69a5f3f0327ee56cb005df5b5f7f0c4e0e516dab7bd8e757a58180c00b8595a5",
+      "lfSha256": "69a5f3f0327ee56cb005df5b5f7f0c4e0e516dab7bd8e757a58180c00b8595a5",
+      "bytes": 66090,
+      "fit": "stretch"
+    },
+    {
+      "file": "roc",
+      "flagId": "ROC",
+      "name": "Republic of China (on the mainland, 1928-1949)",
+      "flies": "1928-1949",
+      "source": "scripts/data/historic-flags/Flag_of_the_Republic_of_China.svg",
+      "commons": {
+        "title": "File:Flag of the Republic of China.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_China.svg",
+        "revision": 1310163005,
+        "original": "https://upload.wikimedia.org/wikipedia/commons/7/72/Flag_of_the_Republic_of_China.svg"
+      },
+      "licence": "Public domain: not the subject matter of copyright under article 9 of Taiwan's Copyright Act (Commons: PD-ROC-exempt), as the file page states",
+      "sha256": "11a8acaecfcc6258cfeedc15555fbc4dbe2b1df640497be2d5dcb4f60a5c4167",
+      "lfSha256": "2bd8fb27e8881871e74f5af56c42288b21debdbc512b2c0d51fa742a0add45f5",
+      "bytes": 416,
+      "fit": "slice-hoist"
     }
   ]
 }

@@ -57,7 +57,17 @@ already count by. A season of today (the built-in one, no data set) flies today'
   1949-2011, Serbia 2004-2010, Italy 2003-2006 and others; flag-icons draws Costa Rica
   and Peru without the arms whose changes would show. Argentina flies its state flag
   with the sun throughout, though private bodies flew the plain civil flag before 1985,
-  as Iran and Greece fly their state flags.
+  as Iran and Greece fly their state flags. The men's tennis seasons of 1923-1959
+  (2026-12-11, [tennis.md](tennis.md#19231959)) added nine for the nations that field
+  a side then: the United States (48 stars, 1912-1959), Italy (the Kingdom's arms of
+  Savoy, to 1946), Egypt (the Kingdom's green, to 1958), Spain (the monarchy's, to
+  1931, and the Second Republic's tricolour, 1931-1939; the eagle of 1945 stands in for
+  the Nationalists' of 1938), South Africa (the Red Ensign, to May 1928), India (the
+  Red Ensign with the Star of India, to 1947), China (the Republic of China's, to
+  1949), Hungary (the People's Republic's arms, 1949-1956); with Greece's plain cross of
+  1924-1935, Romania's people's republic arms from 1948 and the Kingdom of Yugoslavia's
+  flag without the star (FR Yugoslavia's drawing, a name of the day to 1945) from
+  flags already in the game. Germany of 1933-1945 flies today's flag, by choice.
 - **Teams under a flag other than their state's** (names of the day): Chinese Taipei's
   teams have flown the Chinese Taipei Olympic flag since 1981, so it flies that in every
   season, today's too (flag-icons' Republic of China flag is no longer the game's), and
@@ -109,7 +119,8 @@ SanchoPanzaXXI, Miguillen, Scroch and Greentubing, credited in
 
 Wikimedia's image server refuses bulk downloads of original files (HTTP 429, "use
 thumbnail images in sizes listed", Retry-After 600). The flags pinned after it did
-(those whose `source` ends `.1280px.png`, 24 of them) come from its standard 1280px
+(those whose `source` ends `.1280px.png`, 25 of them: South Africa's Red Ensign was
+refused twice on 2026-12-11) come from its standard 1280px
 thumbnail of the same Commons file and ship as bitmaps; the rest from the original
 SVG.
 

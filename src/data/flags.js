@@ -250,6 +250,16 @@ export const FLAG_CODES = {
   'ETH-1996': 'et-1996', // Ethiopia, the emblem of 1996 (1996-2009)
   'PHI-1936': 'ph-1936', // Philippines, the National Flag Blue (to 1998)
   'POL-1928': 'pl-1928', // Poland, vermilion (1928-80)
+  // The Davis Cup's seasons of 1923-1959 (docs/design/tennis.md, "1923-1959"):
+  'USA-1912': 'us-1912', // United States, 48 stars (1912-59)
+  'ITA-1861': 'it-1861', // Italy, the Kingdom's arms of Savoy (to 1946)
+  'EGY-1922': 'eg-1922', // Egypt, the Kingdom's green (1922-58)
+  'ESP-1785': 'es-1785', // Spain, the monarchy's (to 1931)
+  'ESP-1931': 'es-1931', // Spain, the Second Republic's (1931-39)
+  'RSA-1912': 'za-1912', // South Africa, the Red Ensign (to 1928)
+  'HUN-1949': 'hu-1949', // Hungary, the People's Republic's arms (1949-56)
+  'IND-1880': 'in-1880', // India, the Red Ensign with the Star of India (to 1947)
+  'ROC': 'roc',          // the Republic of China on the mainland (1928-49)
   // Teams under a flag other than their state's (src/data/namesOfTheDay.js; scripts/data/historic-flags.json):
   'TPE-CTFA': 'tpe-ctfa', // Chinese Taipei's football flag (to about 2006)
   'RTF': 'rtf',          // Russia as RTF, the Russian Tennis Federation (2021)
