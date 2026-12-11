@@ -246,7 +246,8 @@ ticks, and the running App playing a 1985 season in three-rubber ties.
 
 Status: built 2026-11-08, when the user asked for them after the sport shipped; 1968–1972 added 2026-11-09 (1968–1972,
 below) and 1963–1967 on 2026-11-14 (1963–1967, below); the regions measured and 1963–1972 levelled on 2026-11-21
-(Regions, below). The Season choice lists 63 earlier seasons, 2025 back to 1963,
+(Regions, below); the cup's nations completed on 2026-12-11 ([The cup's nations](#the-cups-nations)). The Season choice
+lists 63 earlier seasons, 2025 back to 1963,
 each the WTA's women (before 1968 the amateurs) at the end of a year and the Fed Cup nations of that day, nations only
 (set ids `wta-<year>`, kind `wta`, `public/womens-tennis/wta-<year>.json`). They follow the men's seasons
 ([tennis.md](tennis.md), "Earlier seasons") and the user's choices for them: Tennis Abstract's own published lists where
@@ -351,12 +352,63 @@ play for nobody before 1991, and its land, on the map of every season to 1990, s
   from 1976 (she defected in 1975; her rows are Czechoslovakia's to 1975 and the United States' from 1982), Hana
   Mandlikova Australian from 1988, Monica Seles Yugoslav until 1993 (the player file lists her as American), Rosalyn
   Fairbank South African (her 1993 rows), Hu Na American from 1983 (she defected in 1982).
-- **A nation needs two.** Monica Seles plays for Yugoslavia in 1989 and 1990. In 1991 and 1992 she was its only rated
-  player, so it fields no team, and FR Yugoslavia is barred in 1993: the world's No. 1 of 1991–1992 is not in those
-  seasons, by the rule that leaves out every nation of one. The audit names her.
+- **A nation needs two**, or one and the cup's women ([The cup's nations](#the-cups-nations)). Monica Seles plays for
+  Yugoslavia from 1989 to 1992: in 1991 and 1992 she was its only woman of ten counted matches, and its cup's singles
+  players make up the team (until 2026-12-11 she sat those seasons out, by the rule that left out every nation of one).
+  FR Yugoslavia is barred in 1993, and the audit names her.
 
 Among the computed seasons only 13 women change country outside the federations' successions, each one as her Fed Cup
 rows say (Manuela Maleeva to Switzerland in 1991, Patricia Hy to Canada, Sesil Karatantcheva to Kazakhstan).
+
+### The cup's nations
+
+Added 2026-12-11, when the user asked that the history of the women's national teams be completed as far as it goes,
+without pointless small sides. Until then a season listed the women of ten counted matches and a nation fielded a team
+with two of them: 1,779 sides over the 63 seasons, while the cup itself drew many more (31 nations to Johannesburg in
+1972, which fielded 19). Now 2,436. Three manifest keys do it, written with the men's seasons in the same code
+([tennis.md](tennis.md)); without them both tours build as before, byte for byte.
+
+- **The cup's singles players are listed** (`method.cupSingles`, from 1968): a woman who played a counted singles rubber
+  of her season's cup (the files' level D: the Fed Cup and the Billie Jean King Cup, with the Wightman and Bonne Bell
+  Cups filed beside them) is listed whatever her counted matches. 1963–1967 already listed "three matches or a cup
+  rubber" ([1963–1967](#19631967)).
+- **In full, or by the cup alone.** A listed woman is in full with ten counted matches that season, or with ten counted
+  matches outside the cup over her career by the season's end (`established`): an established player who missed a year
+  of the tour, as Olga Morozova (three counted matches in 1978) and Natasha Chmyreva (five), who bring the Soviet Union
+  back in 1978 and 1979. The rest are listed by the cup alone, rated on a few rubbers, most of them in the cup's zones,
+  where a weak nation meets only its like.
+- **Who fields a team** (`nations.cupTeams`): two women in full at any strength, as before; one in full only with a team
+  as strong, before the season's shift, as 2026's weakest side (India's 55, the floor); none in full never, since the
+  side's Elo would rest on the cup alone. The audit lists every side left out under `leftOut.smallSides`, with its
+  strength and the women who would have played (900 nation-seasons: 1985's South Korea, Mexico and China among them,
+  none of their women with ten counted matches anywhere).
+- **The published seasons** (2016–2025, `publishedFill`) add the women the rule lists whom Tennis Abstract's list lacks
+  (its 2016 and 2017 lists hold about 150 women): the first run's Elo at the report's date, put on the list's scale by the
+  line that gives the women both list the list's own mean and spread (correlation 0.94 to 0.99, slope 0.88 to 1.07; the
+  audit's `filled`). Their source reads "Elo from match results", with `computedElo` and `onScaleOf`; 2016's Netherlands
+  plays with Kiki Bertens and four of them.
+- **Twins.** The player file holds a few women under two ids, and the cup can list one beside the other: of the rows of one
+  name and nation the one with the most counted matches stays (Silvija Talaja in 1993), a published list's own always.
+
+| Seasons | Sides before | Now |
+| --- | --- | --- |
+| 1963–1967 | 86 | 86 |
+| 1968–1972 | 86 | 104 |
+| 1973–1979 | 118 | 181 |
+| 1980–1989 | 205 | 262 |
+| 1990–1999 | 308 | 445 |
+| 2000–2009 | 380 | 540 |
+| 2010–2015 | 241 | 332 |
+| 2016–2025 | 355 | 486 |
+
+No side of before is lost. Among the 657 added: the Soviet Union in 1978–1980 and 1983, China (which had no side before
+1995) in 1981–1984, 1986 and 1992–1994, Li Qiao Yu and Hu Na its first, Mexico in 1972–1973 and most of the 1980s,
+Hungary's gaps of 1976, 1979, 1983 and 1989, Yugoslavia with Seles in 1991 and 1992, Serbia and Montenegro's 2006 four
+deep. Fifteen nations play for the first time: Uruguay (from 1972), Ecuador (1972), Sri Lanka (1992–1994), Jamaica
+(1995), Madagascar (1997, Dally Randriantefy), Malaysia, Tunisia, Guatemala, Lithuania, Montenegro, Egypt, Bolivia,
+Armenia, Kyrgyzstan and Oman. The weakest of one woman in full sit at the floor (Oman in 2011 and 2018, Kyrgyzstan in
+2010 and 2018, Sri Lanka in 1992, Spain in 1985, each 55 to 56 before its season's shift); a few of two in full sit
+under it, as sides of two always could (South Korea in 2013, 50.5: Sung Hee Han, established, and So Ra Lee).
 
 ### 1968–1972
 
@@ -370,11 +422,14 @@ their ratings with them; its seasons from 1973 are within a point and a half of 
 
 | Season | Rated | Nations | Best (rating) | Strongest three | Tingay's ten shared | Rank correlation |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1968 | 160 | 16 | Margaret Court (88) | United States, Great Britain, Australia | 8 (7 before) | 0.75 (0.66) |
-| 1969 | 152 | 16 | Margaret Court (93) | United States, Great Britain, Australia | 9 (9) | 0.66 (0.58) |
-| 1970 | 158 | 17 | Margaret Court (93) | United States, Australia, Great Britain | 8 (8) | 0.67 (0.73) |
+| 1968 | 174 | 18 | Margaret Court (88) | United States, Great Britain, Australia | 8 (7 before) | 0.75 (0.66) |
+| 1969 | 161 | 19 | Margaret Court (93) | United States, Great Britain, Australia | 9 (9) | 0.66 (0.58) |
+| 1970 | 172 | 20 | Margaret Court (93) | United States, Australia, Great Britain | 8 (8) | 0.67 (0.73) |
 | 1971 | 132 | 18 | Billie Jean King (95) | United States, Australia, Great Britain | 8 (8) | 0.60 (0.60) |
-| 1972 | 167 | 19 | Billie Jean King (96) | United States, Australia, Great Britain | 9 (9) | 0.84 (0.81) |
+| 1972 | 204 | 29 | Billie Jean King (96) | United States, Australia, Great Britain | 9 (9) | 0.84 (0.81) |
+
+Rated and Nations count the cup's singles players since 2026-12-11 ([The cup's nations](#the-cups-nations); 160, 152, 158,
+132 and 167 rated and 16, 16, 17, 18 and 19 nations before). 1971 has no cup of its own in the files (below).
 
 **What moved.** The warm-up moves 1968 most and fades by 1971: over each season's top eight, the second run's Elo less the
 first's is −11 to +201 in 1968 (King +201, now second behind Court where she was seventh), −6 to +20 in 1969, −3 to +11
@@ -396,8 +451,8 @@ bears the nations out: Australia and the United States lead every season, and wo
 South Africa's, which plays all five seasons (it is barred only from 1978).
 
 - **Nations.** The rule of the later seasons, unchanged; the second run's cup rows include the pages' cups of 1963–1967,
-  within six seasons of 1968–1972. The 1971 cup is all but missing from the files (five rubbers, without tie names): its
-  players take the nation of the cups around it. The player file decides for the rest (84 of 160 women in 1968; 96 in
+  within six seasons of 1968–1972. The 1971 cup was played in Perth from 26 to 29 December 1970, and the files date it
+  so, beside 1970's own of May: 1971 has no cup, and its players take the nation of the cups around it. The player file decides for the rest (84 of 160 women in 1968; 96 in
   the first run).
 
 ### 1963–1967
@@ -481,7 +536,7 @@ Ebbern, Tegart and Krantzcke, and Gail Sherriff, who played the cup with Tegart 
 six), else the country her draws' flags give her in the nearest season of the pages (`how` 'flag': the pages flag a
 woman by her country of the day, where the player file gives her latest), else the player file's; 93 of the 351 rows
 take their flag. A nation needs two: Maria Bueno, Brazil's only rated woman in 1963, 1964,
-1966 and 1967, plays only in 1965, when Maureen Schwartz played the cup with her (as Seles sits out 1991–1992). Two
+1966 and 1967, plays only in 1965, when Maureen Schwartz played the cup with her. Two
 nations field a team without a cup of that year: Czechoslovakia and the Netherlands in 1965, Czechoslovakia and the
 Soviet Union in 1967 (Galina Baksheeva and Anna Dmitrieva, before the Soviet Union's first cup in 1968, holding the other
 republics). Rhodesia plays its cups of 1966 and 1967 on Zimbabwe's land, under its name of the day; Czechoslovakia holds
@@ -569,7 +624,9 @@ men's too; every input pinned, the Wikipedia pages and Wikidata's answer among t
 scale less the season's shift, the best at 99 where shifted, the seasons before 1968 citing their cup's page; Graf and
 Navratilova shifted; 1985's Czechoslovakia holding Slovakia with Mandlikova, West Germany with Kohde-Kilsch and Graf,
 South Africa barred from 1978 and back in 1992; the Soviet Union, the CIS and Serbia and Montenegro; the fixes and
-Seles's seasons, and the flags' rule only before 1968; Tennis Abstract's own lists and renamed keys; the validation
+Seles's seasons, and the flags' rule only before 1968; the cup's nations (the keys, the Soviet Union of 1978 by its
+established women, 1985's small sides left out, the rule on made-up sides, Talaja's twin, the published seasons' fill
+and 2016's Netherlands, the 2,436 sides); Tennis Abstract's own lists and renamed keys; the validation
 thresholds; 1963–1972 with Court and King leading Australia and the United States, Court away in 1967, South Africa
 playing, the 1971 nations from the cups around it, Tingay's tens (Richey's 1963 the one woman unrated), King second in
 1968, Court's peak, the seam and fit of the second run and its counts; the regions (the pages' newcomers' levels in the
@@ -599,7 +656,13 @@ the saves; and a challenge link to a season. `scripts/tennis-formats.test.mjs` h
   as two, and a red link's title is her name where no article gives a better one.
 - **The order of the cup's two singles** of 1963–1967 is not the pages' to settle ([Format by year](#format-by-year)).
 - **Nothing before 1963**, the cup's first year; 1960–1962 only warm the ratings up.
-- **No ITF events before 1994**, whose prize the files do not name: a player who played only those is not rated then.
+- **No ITF events before 1994**, whose prize the files do not name: a player who played only those is not rated then,
+  unless she played the cup's singles.
+- **The cup's women are rated on little**: a woman listed by the cup alone has one to a few rubbers that season, most of
+  them in the cup's zones, and her Elo is near her start. The floor keeps a side of them alone out, and a side of one
+  woman in full at 55 or more; the weakest added sides sit there ([The cup's nations](#the-cups-nations)).
+- **2024 and 2025's cup rows name no sides**, so a woman of those cups takes her nation from the cups around them, the
+  rankings or the player file, as before.
 - **Names** are the player file's, the latest a woman used (Manuela Maleeva Fragniere in 1985), and the published lists'
   as Tennis Abstract wrote them that year (Cori Gauff in 2023).
 - **No surfaces**, as the men's.

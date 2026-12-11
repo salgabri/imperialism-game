@@ -3,6 +3,8 @@
 "kind": "computed",
 "run": "early",
 "activity": 10,
+"cupListed": 0,
+"established": [],
 "lastEvent": "1971-12-20",
 "date": "1971-12-31",
 "rated": 132,

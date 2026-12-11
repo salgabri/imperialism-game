@@ -8,6 +8,10 @@
 "surfaces": ["hElo","cElo","gElo"],
 "columns": ["key","name","nation of the day","how","born","elo","surface elos","elo rank","wta rank","match-file id","matches"],
 "left": [["JennyDuerst","Jenny Duerst","9 counted matches"],["EvaGuerreroAlvarez","Eva Guerrero Alvarez","8 counted matches"],["EdenSilva","Eden Silva","7 counted matches"],["AliciaHerreroLinana","Alicia Herrero Linana","7 counted matches"],["AstridLewYanFoon","Astrid Lew Yan Foon","7 counted matches"],["ArianaGeerlings","Ariana Geerlings","8 counted matches"],["IrinaFetecau","Irina Fetecau","9 counted matches"],["EkaterinaKazionova","Ekaterina Kazionova","6 counted matches"],["ChiaYiTsao","Chia Yi Tsao","6 counted matches"]],
+"activity": 10,
+"cupListed": 0,
+"established": ["220432","205892","206363","204420","260672"],
+"fill": {"pairs":522,"r":0.9955,"intercept":-12.9,"slope":1.0045,"rows":5,"columns":["id","name","nation of the day","how","born","elo on the list's scale","elo","matches"]},
 "players": [
 ["ArynaSabalenka","Aryna Sabalenka","BLR","rankings 2025-01-13","1998-05-05",2164.8,[2110.9,2065.2,1955.5],1,1,"214544",68],
 ["IgaSwiatek","Iga Swiatek","POL","rankings 2025-01-13","2001-05-31",2144.3,[2090.7,2087.1,1865],2,2,"216347",71],
@@ -522,5 +526,12 @@
 ["RasheedaMcadoo","Rasheeda Mcadoo","USA","rankings 2025-01-13","1995-06-30",1109.5,[1063.8,1120.3,1229.7],520,608,"213771",12],
 ["DianaMarcinkevica","Diana Marcinkevica","LAT","rankings 2025-01-13","1992-08-03",1107.9,[1068.9,1123.8,1261],521,453,"203509",15],
 ["ChengyiyiYuan","Chengyiyi Yuan","CHN","rankings 2025-01-13","2000-08-24",1056.8,[1058,1119.5,1203.4],522,601,"215134",14]
+],
+"filled": [
+["220432","Dayeon Back","KOR","fed-cup","2002-01-24",1381.7,1388.3,9],
+["205892","Giuliana Olmos","MEX","fed-cup","1993-03-04",1342.5,1349.3,3],
+["206363","Anna Danilina","KAZ","player-file","1995-08-20",1325.9,1332.8,5],
+["204420","Marcela Zacarias","MEX","fed-cup","1994-03-26",1305.5,1312.5,2],
+["260672","Johanne Christine Svendsen","DEN","fed-cup","2004-05-15",1305,1312,3]
 ]
 }

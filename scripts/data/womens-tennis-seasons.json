@@ -695,6 +695,9 @@
   "sameCodes": {"GER": "FRG", "ZIM": "RHO", "CZE": "TCH"},
   "sameCodesNote": "The player file's codes that are the pages' country of the day: West Germany (FRG) is GER there, Rhodesia (RHO) ZIM, Czechoslovakia (TCH) CZE."
  },
+ "publishedFill": {
+  "note": "A published season (2016-2025) adds the women its rule lists (ten counted matches, or a singles rubber of its cup: method.cupSingles) whom Tennis Abstract's list lacks, each with the Elo of the run dated as the list, put on the list's scale by the line that gives the women both hold the list's mean and spread (the snapshot's fill: its pairs, r, intercept and slope). Tennis Abstract's lists of 2016-2018 hold 148-194 women, the match files' rule some 340: without them 2016 fielded 24 nations, the World Group's Netherlands not among them (docs/design/womens-tennis.md, \"The cup's nations\")."
+ },
  "keyAliases": {
   "DariaGavrilova": "DariaSaville",
   "BarboraZahlavovaStrycova": "BarboraStrycova",
@@ -763,6 +766,12 @@
   "order": "By the files' season, then the event's date, the event, the round (qualifying first) and the match number: a season ends after its last event and before the next season's first, even one that starts in late December.",
   "activity": 10,
   "activityNote": "A season lists the women who played at least 10 counted matches in it, as Tennis Abstract's report lists those with 10 in the last 52 weeks. The published seasons keep the women of Tennis Abstract's list who pass the same test in the match files.",
+  "cupSingles": {
+   "career": 0,
+   "established": 10,
+   "from": 1968,
+   "note": "From 1968 a season also lists every woman who played a counted singles rubber of that season's Fed Cup or Billie Jean King Cup (the files' level D: with them the Wightman Cup's few rubbers, all of American and British women), whatever her other matches: the rule the user chose for 1963-1967 (activity.cup), carried into the open era (docs/design/womens-tennis.md, \"The cup's nations\"). Such a woman is listed in full, as one with ten counted matches is, when she has `established` counted matches outside the cup by the season's end: an established player short of a year's tour (Olga Morozova and Natasha Chmyreva, the Soviet Union's in 1978). The others are listed by the cup alone, and nations.cupTeams says when they make a team."
+  },
   "asOf": "A list is dated 31 December, or the start of the season's last event when that is later.",
   "targets": {
    "fitYears": [
@@ -1217,6 +1226,11 @@
  },
  "nations": {
   "cupWindow": 6,
+  "cupTeams": {
+   "full": 1,
+   "floor": 55,
+   "note": "A nation with fewer than two women listed in full (method.cupSingles) fields a team only with one of them, its cup's singles players beside her, and a team as strong before the season's shift as the weakest the built-in 2026 season fields (India, 55): the cup's nations of real players, not its zone groups' sides of women rated by the cup alone, whose Elo rests on newcomers meeting newcomers (docs/design/womens-tennis.md, \"The cup's nations\"). The audit names every side left out (leftOut.smallSides)."
+  },
   "cupHow": "fed-cup",
   "combinedTeams": [
    "CAR",
@@ -1546,7 +1560,8 @@
    "MAC",
    "ITF",
    "UNK",
-   "POC"
+   "POC",
+   "ECA"
   ],
   "dayNations": [
     {

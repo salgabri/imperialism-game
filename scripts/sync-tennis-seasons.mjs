@@ -315,11 +315,46 @@ function cupSinglesRule(list, levelOf) {
     }
     close();
   }
-  return (season, player) => !!CUP && (outsideAt.get(season)?.get(player.id) ?? -1) >= CUP.career;
+  const rule = (season, player) => !!CUP && (outsideAt.get(season)?.get(player.id) ?? -1) >= CUP.career;
+  // A cup player's counted matches outside the cup by the end of his season (-1 for none in its cup).
+  rule.outside = (season, id) => outsideAt.get(season)?.get(id) ?? -1;
+  return rule;
+}
+/**
+ * The cup-listed players of a season's rows (`matchesAt` their counted matches, `idAt` their match-file id) whose record
+ * outside the cup stands for them (`method.cupSingles.established`: that many counted matches outside the cup by the
+ * season's end): listed in full though short of the season's activity, as an established player missing a year's
+ * tour, the Soviet Union's of 1978 (docs/design/womens-tennis.md, "The cup's nations"). → their ids, or null without the key
+ */
+function establishedOf(rule, season, rows, activity, matchesAt, idAt) {
+  if (CUP?.established == null) return null;
+  return rows.filter(cells => cells[matchesAt] < activity && rule.outside(season, cells[idAt]) >= CUP.established).map(cells => cells[idAt]);
 }
 /** A season head's listing rule, when the cup's singles players are listed too: its activity and how many the cup lists. */
-const cupHead = (activity, rows, at = 6) => (CUP ? { activity, cupListed: rows.filter(cells => cells[at] < activity).length } : {});
+const cupHead = (activity, rows, at = 6, established = null) => (CUP ? { activity, cupListed: rows.filter(cells => cells[at] < activity).length,
+  ...(established ? { established } : {}) } : {});
 const mainCup = cupSinglesRule(matches, levelOf);
+/**
+ * A season's rows without twins, when the cup's singles players are listed (method.cupSingles): Jeff Sackmann's player
+ * file keeps a few players under two ids (Silvija Talaja is 200007 and 235409), and the cup can list one id beside the
+ * other, listed by its matches. Of the rows of one name and one nation of the day the one with the most counted matches
+ * (`matchesAt`), then the highest Elo, stays, and a row of `kept` (a published list's own) always does; the others are
+ * `twins`, printed with the summary. Without the key no season can hold a pair: the builder refuses one.
+ */
+const twins = [];
+function withoutTwins(season, rows, matchesAt, kept = []) {
+  if (!CUP) return rows;
+  const key = cells => `${cells[2]} ${cells[1]}`;
+  const taken = new Set(kept.map(key)), best = new Map();
+  for (const cells of rows) {
+    const k = key(cells), other = best.get(k);
+    if (taken.has(k)) continue;
+    if (!other || cells[matchesAt] > other[matchesAt] || (cells[matchesAt] === other[matchesAt] && cells[5] > other[5])) best.set(k, cells);
+  }
+  const out = rows.filter(cells => best.get(key(cells)) === cells);
+  for (const cells of rows) if (best.get(key(cells)) !== cells) twins.push(`${season} ${cells[1]} ${cells[2]} (${cells[0]}, ${cells[matchesAt]} matches)`);
+  return out;
+}
 
 const outputs = [];
 // Each computed season's rows and its run's whole list (everyone with a counted match), for the checks.
@@ -327,8 +362,8 @@ const seasonLists = {};
 for (let season = firstComputed; season <= lastComputed; season++) {
   const { last, date, players } = main.snapshots[season];
   const activity = manifest.method.activity;
-  const rows = computedRows(players, season, activity, davisCup, { listed: player => player.season >= activity || mainCup(season, player) });
-  const head = { season, kind: 'computed', ...cupHead(activity, rows), lastEvent: isoDate(last), date: isoDate(date), rated: rows.length, columns: COLUMNS };
+  const rows = withoutTwins(season, computedRows(players, season, activity, davisCup, { listed: player => player.season >= activity || mainCup(season, player) }), 6);
+  const head = { season, kind: 'computed', ...cupHead(activity, rows, 6, establishedOf(mainCup, season, rows, activity, 6, 0)), lastEvent: isoDate(last), date: isoDate(date), rated: rows.length, columns: COLUMNS };
   outputs.push([path.join(outDir, `${season}.json`), documentText(head, rows)]);
   seasonLists[season] = { rows, players, run: main };
 }
@@ -454,12 +489,19 @@ async function wikipediaEarlyRun() {
   const eras = [[from, lastAmateur], [lastAmateur + 1, to]];
   const listedOf = run => listedIn(run, activityOf, cupSinglesOf);
   const { run, offsets, originOf } = earlyRegions({ earlyMatches, method, levelOf, codeOf, seasons, listedOf, eras });
+  // The open era's seasons of this run list the cup's singles players by method.cupSingles too, as the first run's do;
+  // the amateur seasons keep their own rule (activity.cup), every cup singles player listed, and no head key changes.
+  const openCup = cupSinglesRule(earlyMatches, levelOf);
   for (let season = from; season <= to; season++) {
     const activity = activityOf(season);
     const cupSingles = cupSinglesOf(season);
+    const byCup = player => !amateurOf(season) && openCup(season, player);
     const { last, date, players } = run.snapshots[season];
-    const rows = computedRows(players, season, activity, cup, { personOf, nation, listed: player => player.season >= activity || cupSingles.has(player.id) });
-    const head = { season, kind: 'computed', run: 'early', activity, ...(cupSingles.size ? { cup: true } : {}), lastEvent: isoDate(last), date: isoDate(date),
+    const rows = withoutTwins(season, computedRows(players, season, activity, cup, { personOf, nation,
+      listed: player => player.season >= activity || cupSingles.has(player.id) || byCup(player) }), 6);
+    const head = { season, kind: 'computed', run: 'early', activity, ...(cupSingles.size ? { cup: true } : {}),
+      ...(CUP && !amateurOf(season) ? { cupListed: rows.filter(cells => cells[6] < activity).length,
+        ...(CUP.established != null ? { established: establishedOf(openCup, season, rows, activity, 6, 0) } : {}) } : {}), lastEvent: isoDate(last), date: isoDate(date),
       rated: rows.length, columns: COLUMNS };
     outputs.push([path.join(outDir, `${season}.json`), documentText(head, rows)]);
     seasonLists[season] = { rows, players, run };
@@ -560,9 +602,12 @@ for (const report of manifest.reports) {
       eloRank, tourRank, id, matchesPlayed]);
   }
   const fill = FILL ? publishedFill(season, linked, listedHere) : null;
+  // A filled player the list already holds under another id of the player file is a twin (withoutTwins).
+  if (fill) fill.rows = withoutTwins(season, fill.rows, 7, rows);
   const headRow = { season, kind: 'published', updated: report.updated, capture: report.capture, listed: body.length, rated: rows.length,
     surfaces, columns: ['key', 'name', 'nation of the day', 'how', 'born', 'elo', 'surface elos', 'elo rank', tour.rank.toLowerCase(), 'match-file id', 'matches'], left,
-    ...cupHead(manifest.method.activity, rows, 10),
+    ...cupHead(manifest.method.activity, rows, 10, CUP?.established == null ? null : [...establishedOf(mainCup, season, rows, manifest.method.activity, 10, 9),
+      ...(fill ? establishedOf(mainCup, season, fill.rows, manifest.method.activity, 7, 0) : [])]),
     ...(fill ? { fill: { ...fill.line, rows: fill.rows.length, columns: ['id', 'name', 'nation of the day', 'how', 'born', 'elo on the list\'s scale', 'elo', 'matches'] } } : {}) };
   outputs.push([path.join(outDir, `${season}.json`), documentText(headRow, rows, fill ? { filled: fill.rows } : {})]);
   publishedChecks[season] = linked;
@@ -822,6 +867,7 @@ if (check) {
   for (const [file, content] of outputs) await writeFile(file, content);
   console.log(`Wrote ${outputs.length - 1} season snapshots and validation.json to ${path.relative(root, outDir)}`);
   console.log(`  matches: ${JSON.stringify(main.counts)}; ${tour.cup} rubbers whose sides the names could not place: ${unresolved}`);
+  if (twins.length) console.log(`  twins left out (one player under two ids): ${twins.join('; ')}`);
   console.log(`  fit ${targets.fitYears.join('-')}: ${fit.n} targets, mean ${fit.meanDiff}, rms ${fit.rms}, by decade ${JSON.stringify(fit.byDecade)}; later targets mean ${fit.after.meanDiff}`);
   for (const [season, check] of Object.entries(published)) {
     console.log(`  ${season} (${check.method}): current method top 100 ${JSON.stringify(check.current.top100)}, top ten shared ${check.current.topTenShared}, listed ${JSON.stringify(check.current.listed)}`

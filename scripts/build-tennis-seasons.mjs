@@ -55,28 +55,30 @@ const seasonId = year => `${tour.prefix}-${year}`;
 
 /**
  * A season's players as teamsOf reads them, with each one's source as the season file holds it. Where the snapshot lists
- * the cup's singles players too (`cupListed`), a player under its `activity` is listed by them alone (`full` false).
+ * the cup's singles players too (`cupListed`), a player under its `activity` is listed by them alone (`full` false), unless
+ * the snapshot names her `established` (her record outside the cup stands for her: method.cupSingles.established).
  * A published season's `filled` players are the computed run's, on the list's scale (`publishedFill`).
  */
 function playersOf(snapshot, manifest, report) {
   const rules = manifest.nations;
-  const full = matches => (snapshot.cupListed == null ? {} : { full: matches >= snapshot.activity });
+  const established = new Set(snapshot.established ?? []);
+  const full = (matches, id) => (snapshot.cupListed == null ? {} : { full: matches >= snapshot.activity || established.has(id) });
   if (snapshot.kind === 'published') {
     // A key Tennis Abstract has since renamed ("StanislasWawrinka") is known, and linked, by its current one.
     const current = key => manifest.keyAliases[key] ?? key;
-    const listed = snapshot.players.map(([key, name, code, , , elo, , eloRank, tourRank, , matches]) => ({ name, elo, code, nation: nationIdOf(code, snapshot.season, rules),
-      ...full(matches),
+    const listed = snapshot.players.map(([key, name, code, , , elo, , eloRank, tourRank, id, matches]) => ({ name, elo, code, nation: nationIdOf(code, snapshot.season, rules),
+      ...full(matches, id),
       source: { id: `ta:${current(key)}`, source: 'tennis-abstract', edition: 'Tennis Abstract Elo', snapshotDate: report.updated, rawRating: elo,
         rawScale: 'Elo', eloRank, ...(tourRank != null ? { [tour.rankKey]: tourRank } : {}), url: PLAYER_PAGE(current(key)) } }));
     const filled = (snapshot.filled ?? []).map(([id, name, code, , , elo, computed, matches]) => ({ name, elo, code, nation: nationIdOf(code, snapshot.season, rules),
-      ...full(matches),
+      ...full(matches, id),
       source: { id: tour.idOf(id), source: 'sackmann-elo', edition: 'Elo from match results', snapshotDate: report.updated, rawRating: elo, rawScale: 'Elo',
         computedElo: computed, onScaleOf: 'Tennis Abstract Elo' } }));
     return [...listed, ...filled];
   }
   // A woman of the women's pages before 1968 who is not the player file's keeps her own id (`wp:<key>`).
   return snapshot.players.map(([id, name, code, , , elo, matches], i) => ({ name, elo, code, nation: nationIdOf(code, snapshot.season, rules),
-    ...full(matches),
+    ...full(matches, id),
     source: { id: /^\d+$/.test(id) ? tour.idOf(id) : id, source: 'sackmann-elo', edition: 'Elo from match results', snapshotDate: snapshot.date, rawRating: elo, rawScale: 'Elo', eloRank: i + 1 } }));
 }
 

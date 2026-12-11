@@ -2623,7 +2623,7 @@ file in `public/tennis/` (13–56 KB) that loads only when chosen.
 Women's tennis can be played on 63 earlier seasons as well as the built-in 2026: the
 end of every year from 1963, the Federation Cup's first, to 2025, the WTA's women by
 Elo (before 1968 the amateurs), the Fed Cup's nations only. Pick one under **Season** in
-setup. Each season is a file in `public/womens-tennis/` (10–53 KB) that loads only when
+setup. Each season is a file in `public/womens-tennis/` (10–60 KB) that loads only when
 chosen. They are built as the men's are, by the same scripts with `--tour=wta`
 ([design notes](docs/design/womens-tennis.md#earlier-seasons)).
 
@@ -2657,8 +2657,16 @@ chosen. They are built as the men's are, by the same scripts with `--tour=wta`
   their land. South Africa (1978–1991) and FR Yugoslavia (1993–1994), barred from the
   Fed Cup, field no team. Navratilova plays for the United States from 1976, after her
   defection, and Mandlikova for Australia from 1988. Monica Seles, Yugoslav until 1994,
-  is Yugoslavia's only rated player in 1991 and 1992, so she sits those seasons out, as
-  every nation of one does.
+  leads Yugoslavia to 1992.
+- **The cup's nations:** from 1968 a season also lists every woman who played a singles
+  rubber of that year's cup, so 2,436 sides play over the 63 seasons (1,779 before): the
+  Soviet Union of 1978–1980, China's first sides of the 1980s, Seles's Yugoslavia of
+  1991–1992. A nation fields a team with two women of ten counted matches (that season,
+  or outside the cup over her career), or with one and a team as strong as 2026's
+  weakest; a side of the cup's women alone, rated on the cup's zones, never plays.
+  2016–2025 add the women Tennis Abstract's lists lack from the computed run, on the
+  list's scale
+  ([design notes](docs/design/womens-tennis.md#the-cups-nations)).
 - **The format of the day:** a season plays its year's cup ties, every rubber best of
   three sets. Until 1994, in 2000–2001 and in 2025 a tie is three rubbers, the No. 2s'
   singles, the No. 1s', then the doubles, first to two; otherwise five, the doubles

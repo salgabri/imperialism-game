@@ -74,7 +74,11 @@ test('every season rebuilds byte for byte from its committed snapshot, and the s
     // 1963-1967 list three counted matches, or a singles rubber of the year's cup (the cup's players are checked below).
     assert.equal(data.activity ?? MANIFEST.method.activity, year <= 1967 ? 3 : 10);
     assert.equal(!!data.cup, year <= 1967);
-    if (data.kind === 'computed') assert.ok(data.players.every(row => row[6] >= (data.activity ?? MANIFEST.method.activity) || data.cup), `${year}: its counted matches each`);
+    // From 1968 a woman with fewer counted matches is listed by the cup's singles alone ("the cup's nations" below).
+    if (data.kind === 'computed') {
+      const short = data.players.filter(row => row[6] < (data.activity ?? MANIFEST.method.activity));
+      assert.ok(data.cup || short.length === (data.cupListed ?? 0), `${year}: its counted matches each, or the cup's singles`);
+    }
     assert.equal(data.run === 'early', year <= 1972, `${year}: the second run makes the seasons before 1973`);
   }
   // Every input is pinned: the 117 files of Sackmann's WTA archive, the 20 captures, and Wikipedia's 32 draws, their
@@ -152,7 +156,11 @@ test('every season decodes: two to five women a nation, each her source\'s Elo o
         // A woman of the pages who is not the player file's keeps her own id before 1968.
         if (year < 1968) assert.match(source.id, /^(wta:\d+|wp:.+)$/);
         else if (year < 2016) assert.match(source.id, /^wta:\d+$/);
-        else assert.match(source.url, /^https:\/\/www\.tennisabstract\.com\/cgi-bin\/wplayer\.cgi\?p=/);
+        else if (source.source === 'sackmann-elo') {
+          // A woman Tennis Abstract's list lacks: the match files' Elo, put on the list's scale.
+          assert.deepEqual([source.edition, source.onScaleOf, typeof source.computedElo], ['Elo from match results', 'Tennis Abstract Elo', 'number']);
+          assert.match(source.id, /^wta:\d+$/);
+        } else assert.match(source.url, /^https:\/\/www\.tennisabstract\.com\/cgi-bin\/wplayer\.cgi\?p=/);
       }
     }
     const best = Math.max(...squads.flat().map(([, , rating]) => rating));
@@ -210,7 +218,7 @@ test('the 1980s Fed Cup: Czechoslovakia holds Slovakia\'s land with Mandlikova, 
   assert.ok(['233', '428', '440', '268'].every(shape => cis.territory.merged[shape] === undefined));
   assert.equal(seasonFile(1993).territory.merged['703'], undefined, 'Slovakia plays alone from 1993');
   // Serbia and Montenegro hold Montenegro and Kosovo to 2006; Serbia, Kosovo in 2007.
-  assert.deepEqual(squadNames(seasonFile(2006), '688'), ['Jelena Jankovic', 'Ana Ivanovic']);
+  assert.deepEqual(squadNames(seasonFile(2006), '688'), ['Jelena Jankovic', 'Ana Ivanovic', 'Danica Krstajic', 'Ana Timotic']);
   assert.equal(seasonFile(2006).territory.merged['499'], '688');
   assert.equal(seasonFile(2007).territory.merged['KOS'], '688');
   assert.equal(seasonFile(2008).territory.merged['KOS'], undefined);
@@ -229,12 +237,13 @@ test('a woman plays for the nation of her day: Fed Cup ties first, then successi
   assert.ok(!squadNames(seasonFile(1977), '203').includes('Martina Navratilova'), 'not Czechoslovakia\'s');
   // Mandlikova was Australian from 1988.
   assert.equal(squadNames(seasonFile(1988), '036')[0], 'Hana Mandlikova');
-  // Seles was Yugoslav until 1994: Yugoslavia's in 1989 and 1990; its only rated player in 1991 and 1992 (a nation needs
-  // two), and FR Yugoslavia barred in 1993.
-  assert.deepEqual(squadNames(seasonFile(1990), '688'), ['Monica Seles', 'Sabrina Goles']);
-  for (const year of [1991, 1992, 1993]) assert.ok(!everyone(year).includes('Monica Seles'), `${year}`);
+  // Seles was Yugoslav until 1994: she leads Yugoslavia from 1989 to 1992 (in 1991 and 1992 with women of its cup
+  // singles), and FR Yugoslavia is barred in 1993.
+  assert.deepEqual(squadNames(seasonFile(1990), '688'), ['Monica Seles', 'Sabrina Goles', 'Gorana Matic', 'Nadin Ercegovic']);
+  for (const year of [1991, 1992]) assert.equal(squadNames(seasonFile(year), '688')[0], 'Monica Seles', `${year}`);
+  assert.ok(!everyone(1993).includes('Monica Seles'));
   const audit = JSON.parse(read('docs/design/womens-tennis-seasons-audit.json')).seasons;
-  assert.ok(audit.find(s => s.id === 'wta-1991').leftOut.aloneInTheirNation.includes('Monica Seles (YUG)'));
+  assert.ok(!audit.find(s => s.id === 'wta-1991').leftOut.aloneInTheirNation.includes('Monica Seles (YUG)'));
   assert.ok(audit.find(s => s.id === 'wta-1993').leftOut.barred.includes('Monica Seles (FRY)'));
   assert.deepEqual(nationOfDay({ id: '200468', ioc: 'USA' }, 1984, rules), { code: 'USA', how: 'fix' }, 'Hu Na, after defecting');
   // The snapshots say where each nation came from.
@@ -245,6 +254,45 @@ test('a woman plays for the nation of her day: Fed Cup ties first, then successi
   const { nations, left } = teamsOf([{ name: 'A', elo: 2000, nation: '710' }, { name: 'B', elo: 1900, nation: '710' }, { name: 'C', elo: 1800, nation: '040' }],
     1985, rules, womensTennis);
   assert.deepEqual([nations.length, left.barred.length, left.alone.length], [0, 2, 1]);
+});
+
+test('the cup\'s nations: from 1968 its singles players are listed, and a side of them alone plays only with a woman in full and 2026\'s weakest side\'s strength', () => {
+  const { cupSingles } = MANIFEST.method;
+  assert.deepEqual([cupSingles.career, cupSingles.established, cupSingles.from], [0, 10, 1968]);
+  assert.deepEqual([MANIFEST.nations.cupTeams.full, MANIFEST.nations.cupTeams.floor], [1, 55]);
+  // The Soviet Union's return: Morozova and Chmyreva played few counted matches in 1978, but each had ten outside the cup
+  // by then, so both are in full.
+  assert.deepEqual(squadNames(seasonFile(1978), '643'), ['Olga Morozova', 'Natasha Chmyreva']);
+  assert.ok(['200228', '200297'].every(id => snapshot(1978).established.includes(id)));
+  // Mexico's cup sides of 1972, Hungary's of 1976 and China's first of 1981 (Hu Na among them) play too.
+  assert.ok(seasonFile(1972).nations['484'] && seasonFile(1976).nations['348']);
+  assert.ok(squadNames(seasonFile(1981), '156').includes('Hu Na'));
+  // 1985's cup sides of women with no ten counted matches anywhere are left out, and the audit names them.
+  const audit = JSON.parse(read('docs/design/womens-tennis-seasons-audit.json')).seasons;
+  const small = audit.find(s => s.id === 'wta-1985').leftOut.smallSides;
+  for (const [name, id] of [['South Korea', '410'], ['Mexico', '484'], ['China', '156']]) {
+    assert.ok(small.some(line => line.startsWith(`${name} `)), name);
+    assert.ok(!seasonFile(1985).nations[id], `${name} plays no 1985 cup side here`);
+  }
+  // The rule, on made-up sides: two women in full always play; one in full plays at 55 or more; none never.
+  const { nations, left } = teamsOf([
+    { name: 'A', elo: 1700, nation: '410', full: false }, { name: 'B', elo: 1690, nation: '410', full: false },
+    { name: 'C', elo: 1600, nation: '724', full: true }, { name: 'D', elo: 1500, nation: '724', full: false },
+    { name: 'E', elo: 1250, nation: '246', full: true }, { name: 'F', elo: 1200, nation: '246', full: false },
+    { name: 'G', elo: 1250, nation: '040', full: true }, { name: 'H', elo: 1200, nation: '040', full: true }], 1985, MANIFEST.nations, womensTennis);
+  assert.deepEqual(nations.map(nation => nation.id).sort(), ['040', '724']);
+  assert.deepEqual(left.small.map(side => [side.id, side.full]), [['410', 0], ['246', 1]]);
+  // The match files hold Silvija Talaja under two ids in 1993: the one with more matches is kept.
+  assert.deepEqual(snapshot(1993).players.filter(row => row[1] === 'Silvija Talaja').map(row => row[0]), ['235409']);
+  // The published seasons add the women their list lacks from the match files, on the list's scale by a straight line:
+  // the Netherlands of 2016 plays with Bertens and four of them.
+  assert.deepEqual(squadNames(seasonFile(2016), '528'), ['Kiki Bertens', 'Richel Hogenkamp', 'Michaella Krajicek', 'Arantxa Rus', 'Lesley Pattinama Kerkhove']);
+  for (const year of YEARS.filter(year => year >= 2016)) {
+    const { filled } = audit.find(s => s.id === `wta-${year}`);
+    assert.ok(filled.r > 0.93 && filled.slope > 0.85 && filled.slope < 1.1, `${year}: ${JSON.stringify(filled)}`);
+  }
+  // 2,436 sides over the 63 seasons, from 1,779 before the cup's singles counted.
+  assert.equal(YEARS.reduce((sum, year) => sum + Object.keys(seasonFile(year).nations).length, 0), 2436);
 });
 
 test('the published seasons are Tennis Abstract\'s own lists, each woman under the country its rankings report gave her then', () => {
@@ -291,8 +339,10 @@ test('1963-1972: Court and King lead Australia and the United States, South Afri
   assert.equal(snapshot(1967).players[0][1], 'Billie Jean King');
   // South Africa played the Federation Cup until 1977 (it won the 1972 cup at home); it is barred only from 1978.
   for (const year of [1963, 1964, 1965, 1966, 1967, 1968, 1969, 1970, 1971, 1972]) assert.ok(seasonFile(year).nations['710'], `South Africa plays in ${year}`);
-  // The 1971 cup is all but missing from the files (five rubbers, no tie names): nations come from the cups around it.
+  // The 1971 cup was played in Perth at the end of December 1970, and the files date it so: 1971 has no cup of its own,
+  // and its nations come from the cups around it.
   assert.ok(snapshot(1971).players.filter(row => row[3] === 'fed-cup').length > 50);
+  assert.equal(snapshot(1971).cupListed, 0);
   // Against Tingay's ten (married names joined: Margaret Smith is Margaret Court, Billie Jean Moffitt Billie Jean King),
   // about seven shared a season before 1968 and eight after. Every one of his women is rated in her season but Nancy
   // Richey in 1963: the U.S. Championships' pages show their last eight only, and the pages give her one match.
@@ -592,7 +642,7 @@ test('a season launches with that year\'s nations, Slovakia in Czechoslovakia\'s
     assert.ok(st.teams['203'].squad.every(player => player.sourceInfo.edition === 'Elo from match results' && !player.gen));
     assert.ok(!st.teams['703'] && st.own['703'] === '203', 'Slovakia starts in Czechoslovakia\'s empire');
     assert.ok(!st.teams['710'] && !('710' in st.own), 'South Africa is barred: neutral land');
-    assert.deepEqual(st.aliveIds.slice().sort(), Object.keys(doc.nations).sort(), 'the 20 nations of 1985');
+    assert.deepEqual(st.aliveIds.slice().sort(), Object.keys(doc.nations).sort(), 'the 25 nations of 1985');
     const saved = parseCampaign(items.get(SAVE_KEY));
     assert.equal(JSON.stringify(saved.teams), JSON.stringify(st.teams), 'the squads come back exactly');
     app.continueSaved(saved);

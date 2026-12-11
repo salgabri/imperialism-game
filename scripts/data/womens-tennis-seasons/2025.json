@@ -8,6 +8,10 @@
 "surfaces": ["hElo","cElo","gElo"],
 "columns": ["key","name","nation of the day","how","born","elo","surface elos","elo rank","wta rank","match-file id","matches"],
 "left": [["AlizeCornet","Alize Cornet","9 counted matches"],["MadisonBrengle","Madison Brengle","9 counted matches"],["KatieSwan","Katie Swan","9 counted matches"],["JesikaMaleckova","Jesika Maleckova","8 counted matches"],["DariaKudashova","Daria Kudashova","6 counted matches"],["MaayaRajeshwaranRevathi","Maaya Rajeshwaran Revathi","5 counted matches"],["EunhyeLee","Eunhye Lee","9 counted matches"],["MartinaColmegna","Martina Colmegna","8 counted matches"],["AlessandraMazzola","Alessandra Mazzola","5 counted matches"],["FangzhouLiu","Fangzhou Liu","7 counted matches"],["AntoniaVergaraRivera","Antonia Vergara Rivera","8 counted matches"],["SofiaRocchetti","Sofia Rocchetti","8 counted matches"],["DashaPlekhanova","Dasha Plekhanova","6 counted matches"],["MakennaJones","Makenna Jones","8 counted matches"],["HiromiAbe","Hiromi Abe","6 counted matches"],["ZongyuLi","Zongyu Li","9 counted matches"],["JosyDaems","Josy Daems","9 counted matches"],["SaraCakarevic","Sara Cakarevic","9 counted matches"],["EllaMcdonald","Ella Mcdonald","9 counted matches"],["DianaMartynov","Diana Martynov","8 counted matches"],["JessicaFailla","Jessica Failla","9 counted matches"],["MeiqiGuo","Meiqi Guo","4 counted matches"],["ElinaNepliy","Elina Nepliy","6 counted matches"],["MelisaErcan","Melisa Ercan","9 counted matches"],["EmilySeibold","Emily Seibold","9 counted matches"],["KristinaNovak","Kristina Novak","8 counted matches"],["EvialinaLaskevich","Evialina Laskevich","7 counted matches"],["JiaqiWang","Jiaqi Wang","7 counted matches"],["RuienZhang","Ruien Zhang","9 counted matches"],["YingZhang","Ying Zhang","8 counted matches"],["SofiaShapatava","Sofia Shapatava","8 counted matches"],["AnaCandiotto","Ana Candiotto","8 counted matches"],["ClaraVlasselaer","Clara Vlasselaer","8 counted matches"],["SarahIliev","Sarah Iliev","6 counted matches"],["VaishnaviAdkar","Vaishnavi Adkar","8 counted matches"],["AminaAnshba","Amina Anshba","6 counted matches"],["KatarinaJokic","Katarina Jokic","8 counted matches"],["DemiTran","Demi Tran","6 counted matches"],["RinkoMatsuda","Rinko Matsuda","8 counted matches"],["NadiyaKolb","Nadiya Kolb","4 counted matches"],["CeliaCervinoRuiz","Celia Cervino Ruiz","8 counted matches"],["AlbaReyGarcia","Alba Rey Garcia","9 counted matches"]],
+"activity": 10,
+"cupListed": 0,
+"established": ["202464","214060"],
+"fill": {"pairs":519,"r":0.9873,"intercept":21,"slope":0.9878,"rows":5,"columns":["id","name","nation of the day","how","born","elo on the list's scale","elo","matches"]},
 "players": [
 ["ArynaSabalenka","Aryna Sabalenka","BLR","rankings 2026-01-06","1998-05-05",2206.5,[2157.6,2122.5,1979.9],1,1,"214544",74],
 ["IgaSwiatek","Iga Swiatek","POL","rankings 2026-01-06","2001-05-31",2138.3,[2081.3,2068.4,1964.9],2,2,"216347",78],
@@ -486,5 +490,12 @@
 ["NatalijaSenic","Natalija Senic","SRB","rankings 2026-01-06","2003-01-02",1177.3,[1260.4,1123.8,1263.7],510,368,"239476",11],
 ["MarthaMatoula","Martha Matoula","GRE","rankings 2026-01-06","1997-04-26",1169.2,[1223.1,1167.4,1334.6],513,390,"213657",13],
 ["JanaOtzipka","Jana Otzipka","BEL","rankings 2026-01-06","2005-02-01",1157.2,[1169.1,1152.7,1253.6],515,617,"260445",12]
+],
+"filled": [
+["241717","Johanne Christine Svendsen","DEN","player-file","2004-05-15",1316.3,1311.3,2],
+["202464","Yuliana Lizarazo","COL","fed-cup","1993-05-23",1271.8,1266.3,5],
+["260848","Valentina Mediorreal Arias","COL","player-file","2007-03-02",1208.7,1202.4,5],
+["241714","Rebecca Munk Mortensen","DEN","fed-cup","2005-11-01",1184.8,1178.2,5],
+["214060","Yuliana Monroy","COL","fed-cup","1998-09-20",1138.6,1131.4,2]
 ]
 }
