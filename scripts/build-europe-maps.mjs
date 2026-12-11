@@ -145,6 +145,34 @@ function circularMeanLon(points) {
   return Math.atan2(y, x) * 180 / Math.PI;
 }
 
+/** A longitude in [-180, 180], as the game's projection wraps one (src/engine/geo.js). */
+const wrapLongitude = lon => (lon < -180 || lon > 180 ? ((lon + 180) % 360 + 360) % 360 - 180 : lon);
+
+/**
+ * A map's centre meridian and the west and east of its land about it: the land's area-weighted mean meridian, as every
+ * map of Europe has it, unless that puts some of the land on its far side (an esport's world map, from the Americas to
+ * Australia); then the middle of the narrowest arc that holds all of it, opposite the widest stretch of open longitude.
+ * → { lon0, west, east }, `west` and `east` in degrees east of `lon0` (null: the land's own bounding box frames it).
+ */
+function centreOf(polys, box) {
+  const mean = fixed(round(circularMeanLon(polys.map(poly => [centroidOf([poly])[0], polyAreaKm2(poly)]))));
+  const lons = polys.flatMap(poly => poly.flatMap(ring => ring.map(([lon]) => lon)));
+  const about = lon0 => lons.map(lon => wrapLongitude(lon - lon0));
+  const xs = about(mean);
+  const [lo, hi] = [Math.min(...xs), Math.max(...xs)];
+  if (Math.abs((hi - lo) - (box[2] - box[0])) < 1e-6 && lo > -179 && hi < 179) return { lon0: mean, west: null, east: null };
+  const sorted = [...new Set(lons.map(lon => wrapLongitude(lon)))].sort((a, b) => a - b);
+  let widest = 0, after = 0;
+  sorted.forEach((lon, i) => {
+    const gap = (i + 1 < sorted.length ? sorted[i + 1] : sorted[0] + 360) - lon;
+    if (gap > widest) { widest = gap; after = i; }
+  });
+  const from = sorted[(after + 1) % sorted.length], span = 360 - widest;
+  const lon0 = fixed(round(wrapLongitude(from + span / 2)));
+  const near = about(lon0);
+  return { lon0, west: Math.min(...near), east: Math.max(...near) };
+}
+
 const layerOf = row => {
   const clean = text => String(text ?? '').replace(/\s+/g, ' ').trim() || undefined;
   return { iso3: row.boundaryISO, level: row.boundaryType, license: row.boundaryLicense, source: clean(row.boundarySource),
@@ -476,9 +504,162 @@ function regionalUnits(country, homes) {
   return out;
 }
 
-/** A country's land split between its clubs (strongest first), on its world outline: `{ land: [polys], unitCounts }`, one each per club. */
-function splitCountry(country, shape, clubs, log) {
-  const homes = clubs.map(club => club.home);
+// Clubs at one ground (within SAME_GROUND_KM) on a map that splits whole countries between a few clubs (the esports' world
+// maps, `apartGrounds`) start this far apart around it: the partition then fans them like two clubs of one city rather
+// than cutting one team's land about the ground on a grid as wide as its share of the country, whose cells, fitted to the
+// world's 1:50m coast, can leave one of them no land at its ground (Stockholm's islands: NiP and GODSENT, 2021).
+const APART_KM = 0.35;
+// Only a pair: three or more clubs at one ground stay one team, whose land is split evenly on the grid about it (ten LCK
+// teams at Seoul's two points, League of Legends 2026: 9,000 to 12,000 km² each; on a circle Hanjin Brion was boxed in
+// with 1). Where the grid serves them worse, the crowd starts on a circle after all (splitCountry, crowdScore).
+const APART_MAX = 2;
+
+// The circle is turned, in steps of this many degrees from east, to where the country's land lies about the ground: each
+// club's sector (the directions nearer its own point than any other's) holds the country's land as evenly as a turn
+// allows. Unturned, Istanbul's two clubs started east and west of it, were fanned along its meridian, and one kept Thrace
+// (23,700 km² of Turkey's 780,000; Valorant and Counter-Strike); turned, the line runs across Anatolia.
+const TURN_STEP = 5;
+// The land is weighed on a grid of this many points a side over the country's box.
+const LAND_GRID = 160;
+
+/** Points of a grid over `polys` that lie in them, each `[lon, lat, weight]` weighted by its cell's area. */
+function landSamples(polys) {
+  const [w, s, e, n] = bboxOf(polys), index = polysIndex(polys), out = [];
+  for (let i = 0; i < LAND_GRID; i++) for (let j = 0; j < LAND_GRID; j++) {
+    const p = [w + ((i + 0.5) * (e - w)) / LAND_GRID, s + ((j + 0.5) * (n - s)) / LAND_GRID];
+    if (index.inside(p)) out.push([p[0], p[1], Math.cos(p[1] * Math.PI / 180)]);
+  }
+  return out;
+}
+
+/**
+ * The turn (radians from east) of `count` points evenly spread about `centre` whose sectors split `samples`' land most
+ * evenly: the smallest sector the largest, the first such turn of TURN_STEP's (east, unturned, where every turn ties).
+ */
+function groundTurn(centre, count, samples) {
+  const kx = Math.cos(centre[1] * Math.PI / 180), wedge = (2 * Math.PI) / count;
+  const angles = samples.map(([x, y]) => Math.atan2(y - centre[1], (x - centre[0]) * kx));
+  let best = 0, bestLow = -1;
+  for (let step = 0; step * TURN_STEP < 360 / count; step++) {
+    const turn = (step * TURN_STEP * Math.PI) / 180, land = new Array(count).fill(0);
+    angles.forEach((a, k) => {
+      const at = ((a - turn) / wedge % count + count + 0.5) % count;
+      land[Math.floor(at) % count] += samples[k][2];
+    });
+    const low = Math.min(...land);
+    if (low > bestLow + 1e-9) { bestLow = low; best = turn; }
+  }
+  return best;
+}
+
+/**
+ * Each pair of points within SAME_GROUND_KM of each other spread APART_KM apart about the first, a larger group left
+ * (groups of up to `most` spread on a circle, APART_KM between neighbours); given the country's `polys`, the circle
+ * turned so its land falls evenly between their sectors (groundTurn).
+ */
+export function spreadGrounds(points, polys = null, most = APART_MAX) {
+  const groups = [];
+  points.forEach((p, i) => {
+    const g = groups.find(list => kmBetween(points[list[0]], p) <= SAME_GROUND_KM);
+    if (g) g.push(i); else groups.push([i]);
+  });
+  const out = points.map(p => [...p]);
+  let samples = null;
+  for (const list of groups) {
+    if (list.length < 2 || list.length > most) continue;
+    const [x0, y0] = points[list[0]];
+    const r = APART_KM / (2 * Math.sin(Math.PI / list.length));
+    const kx = (EARTH_KM * Math.PI / 180) * Math.cos(y0 * Math.PI / 180), ky = EARTH_KM * Math.PI / 180;
+    const turn = polys ? groundTurn([x0, y0], list.length, (samples ??= landSamples(polys))) : 0;
+    list.forEach((i, k) => {
+      const a = turn + (2 * Math.PI * k) / list.length;
+      out[i] = [x0 + (r * Math.cos(a)) / kx, y0 + (r * Math.sin(a)) / ky];
+    });
+  }
+  return out;
+}
+
+// A ground off its country's 1:50m outline (a port's centre the coast passes as water: Stockholm's, 0.8 km out) starts
+// this far inside the nearest coast on the esports' maps, so the land its club starts on is land the outline keeps.
+const ONSHORE_KM = 0.4;
+
+/** `p` if it lies in `polys`, else the point ONSHORE_KM (or less, where the land is narrower) inside their nearest edge. */
+export function onshore(p, polys) {
+  if (pointInPolys(p, polys)) return p;
+  const kx = Math.cos(p[1] * Math.PI / 180) * EARTH_KM * Math.PI / 180, ky = EARTH_KM * Math.PI / 180;
+  let best = Infinity, q = p;
+  for (const poly of polys) for (const ring of poly) for (let i = 0; i + 1 < ring.length; i++) {
+    const ax = (ring[i][0] - p[0]) * kx, ay = (ring[i][1] - p[1]) * ky, bx = (ring[i + 1][0] - p[0]) * kx, by = (ring[i + 1][1] - p[1]) * ky;
+    const dx = bx - ax, dy = by - ay, len = dx * dx + dy * dy;
+    const t = len ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len)) : 0;
+    const x = ax + t * dx, y = ay + t * dy, d = x * x + y * y;
+    if (d < best) { best = d; q = [x, y]; }
+  }
+  const away = Math.sqrt(best);
+  for (const km of [ONSHORE_KM, ONSHORE_KM / 2, ONSHORE_KM / 4, 0.01]) {
+    const r = (away + km) / away;
+    const point = [p[0] + (q[0] * r) / kx, p[1] + (q[1] * r) / ky];
+    if (pointInPolys(point, polys)) return point;
+  }
+  return p;
+}
+
+// On the esports' maps a club of its own within this many km of two or more clubs at one ground shares that ground for the
+// split (making it a crowd, more than APART_MAX), then takes the crowd's share that holds its own ground. Fanned out from
+// the crowd instead (Cloud9 at Santa Monica, 23 km from Valorant's four at Los Angeles), it took a sector of the country
+// and left the crowd a wedge whose split gave three of the four 1,000 to 7,000 km² of the United States; as one ground the
+// five hold 730,000 to 1,160,000 km² each. A pair fanned with it was left two thin wedges, which the map's simplifying
+// then shaved (Counter-Strike 2015: TSM and CLG at Los Angeles, 76,000 and 86,000 km² split, 20,000 and 14,000 drawn).
+const CITY_REACH_KM = 30;
+
+/**
+ * `points` with each lone club within CITY_REACH_KM of two or more at one ground (within SAME_GROUND_KM of the first) moved
+ * onto it: `{ points, moved }`, `moved` each moved club's index -> its own point.
+ */
+export function joinCrowds(points) {
+  const groups = [];
+  points.forEach((p, i) => {
+    const g = groups.find(list => kmBetween(points[list[0]], p) <= SAME_GROUND_KM);
+    if (g) g.push(i); else groups.push([i]);
+  });
+  const out = points.map(p => [...p]), moved = new Map();
+  for (const crowd of groups.filter(list => list.length >= 2)) {
+    const at = points[crowd[0]];
+    for (const [i] of groups.filter(list => list.length === 1)) {
+      if (!moved.has(i) && kmBetween(points[i], at) <= CITY_REACH_KM) { out[i] = [...at]; moved.set(i, points[i]); }
+    }
+  }
+  return { points: out, moved };
+}
+
+/**
+ * A crowd's shares relabelled so each club moved onto its ground (joinCrowds) holds its own ground: the unit holding that
+ * point (else the nearest) is a crowd club's, whose land and the moved club's are swapped. The shares are equal (one
+ * section a club), so the split stays as fair. `homes` are the joined points (one per crowd, before any circle), so a
+ * crowd on a circle swaps within itself too. `owner` (unit -> club) is changed in place.
+ */
+function ownGrounds(units, owner, moved, homes) {
+  const settled = new Set();
+  for (const [c, own] of moved) {
+    let k = units.findIndex(u => pointInPolys(own, u.polys));
+    if (k < 0) k = units.reduce((best, u, i) => (best < 0 || kmToPolys(own, u.polys) < kmToPolys(own, units[best].polys) ? i : best), -1);
+    const d = owner[k];
+    if (d === c || d == null || settled.has(d) || kmBetween(homes[d], homes[c]) > SAME_GROUND_KM) { settled.add(c); continue; }
+    owner.forEach((o, u) => { owner[u] = o === c ? d : o === d ? c : o; });
+    settled.add(c);
+  }
+}
+
+/**
+ * A country's land split between its clubs (strongest first), on its world outline: `{ land: [polys], unitCounts }`, one
+ * each per club. With `apart` (the esports' maps), each club starts on its outline's land (onshore), and a pair at one
+ * ground starts apart about it (spreadGrounds); a lone club near a crowd at one ground shares it, then takes the crowd's
+ * share holding its own (joinCrowds, ownGrounds). A crowd of three or more at one ground is split both on the grid and
+ * on a circle (`circles`), and the better kept (crowdScore).
+ */
+function splitCountry(country, shape, clubs, log, apart = false, circles = false) {
+  const joined = apart ? joinCrowds(clubs.map(club => onshore(club.home, shape.polys))) : { points: null, moved: new Map() };
+  const homes = apart ? spreadGrounds(joined.points, shape.polys, circles ? Infinity : APART_MAX) : clubs.map(club => club.home);
   const list = regionalUnits(country, homes);
   const rawUnits = list.map(unit => ({
     id: unit.id, name: unit.name, whole: unit.whole, zone: unit.zone,
@@ -492,6 +673,11 @@ function splitCountry(country, shape, clubs, log) {
     fair: { minKm2: Math.max(MIN_CLUB_KM2, MIN_SHARE * total / clubs.length) }, fan: 'units', balance: BALANCE,
   });
   if (fans.length) log(`    ${shape.name}: fanned ${fans.map(fan => fan.members.map(c => clubs[c].name).join(' + ')).join('; ')}`);
+  if (joined.moved.size) {
+    ownGrounds(units, owner, joined.moved, joined.points);
+    log(`    ${shape.name}: ${[...joined.moved.keys()].map(c => clubs[c].name).join(', ')} shared a crowd's ground`);
+    for (const [c, own] of joined.moved) homes[c] = own;
+  }
   if (shift) throw new Error(`${shape.name} crosses the antimeridian`);
   if (dropped.length) log(`    ${shape.name}: dropped overseas ${dropped.join(', ')}`);
   const strays = units.filter((unit, u) => unit.zone && !unit.zone.has(owner[u]));
@@ -506,7 +692,43 @@ function splitCountry(country, shape, clubs, log) {
   const all = polysOf(feature(topo, mergeArcs(topo, topo.objects.units.geometries)).geometry);
   const land = fitToOutline(territories, all, shape.polys, shape.name, country.outside, homes);
   absorbSpecks(land, homes);
-  return { land, unitCounts: clubs.map((_, c) => owner.filter(o => o === c).length) };
+  const split = { land, unitCounts: clubs.map((_, c) => owner.filter(o => o === c).length) };
+  // A crowd of three or more at one ground (a club joined to it, joinCrowds, included) is split both ways, on the grid and
+  // on a circle, and the better kept: each ground held, then the most land for the country's smallest club. Neither wins
+  // everywhere: on the grid, NiP's few km² by Stockholm's ground (2015) were an island the map drops, and two of
+  // Washington's three of 2009 got 45 and 83 km²; on a circle, Washington's four of 2011 left Ultimax 44.
+  const crowd = c => joined.points.filter((p, d) => d !== c && kmBetween(p, joined.points[c]) <= SAME_GROUND_KM).length >= 2;
+  if (!apart || circles || !clubs.some((_, c) => crowd(c))) return split;
+  const circle = splitCountry(country, shape, clubs, log, apart, true);
+  const [grid, round] = [split, circle].map(one => crowdScore(one.land, clubs, crowd));
+  const better = round.lost < grid.lost || (round.lost === grid.lost && round.low > grid.low);
+  const said = score => `${score.lost ? `${score.lost} grounds lost, ` : ''}smallest ${Math.round(score.low)} km²`;
+  log(`    ${shape.name}: a crowd at one ground on ${better ? 'a circle' : 'the grid'} (grid: ${said(grid)}; circle: ${said(round)})`);
+  return better ? circle : split;
+}
+
+/**
+ * How a country's split serves its clubs, as the map keeps each one's land (sectionTopology keeps its largest piece, those
+ * of MIN_AREA_KM2 or more, any holding its ground and any bordering another club's land; of the small pieces only those
+ * near the ground are tested for a border, the others counted as dropped): `lost`, how many of the `crowd`'s clubs hold
+ * no land at their ground as the map checks it (groundProblem), and `low`, the smallest club's land in km².
+ */
+function crowdScore(land, clubs, crowd) {
+  const boxes = land.map(polys => bboxOf(polys));
+  const touches = (poly, c) => {
+    const box = bboxOf([poly]);
+    return land.some((other, d) => d !== c && !(box[0] > boxes[d][2] || box[2] < boxes[d][0] || box[1] > boxes[d][3] || box[3] < boxes[d][1])
+      && poly[0].some(p => kmToPolys(p, other) < 0.01));
+  };
+  const lands = land.map((polys, c) => {
+    const areas = polys.map(poly => polyAreaKm2(poly)), largest = areas.indexOf(Math.max(...areas)), home = clubs[c].home;
+    const kept = polys.filter((poly, k) => k === largest || areas[k] >= MIN_AREA_KM2 || pointInPolys(home, [poly])
+      || (kmToPolys(home, [poly]) <= 2 * SHARED_SLACK_KM && touches(poly, c)));
+    return { polys: kept, box: bboxOf(kept) };
+  });
+  const sharing = c => clubs.some((other, d) => d !== c && kmBetween(other.home, clubs[c].home) <= SAME_GROUND_KM);
+  const lost = clubs.filter((club, c) => crowd(c) && groundProblem(club.home, c, lands, sharing(c) ? SHARED_SLACK_KM : GROUND_SLACK_KM)).length;
+  return { lost, low: Math.min(...lands.map(land => polysAreaKm2(land.polys))) };
 }
 
 const roundPolys = (polys, digits) => polys.map(poly => poly.map(ring => {
@@ -693,8 +915,8 @@ function landNames(clubs) {
   return names;
 }
 
-async function buildMap({ source, spec, countries, splits, log }) {
-  const { id: mapId, sport, league, theatre = null, seasons, clubs, ranked = true, years = [] } = spec;
+export async function buildMap({ source, spec, countries, splits, log }) {
+  const { id: mapId, sport, league, name: mapName = 'Europe', theatre = null, seasons, clubs, ranked = true, years = [], apartGrounds = false } = spec;
   // The world map of its seasons' year (Crimea is Ukraine's to 2013/14): one map, so every season it serves must share it.
   const year = years.length ? Math.max(...years) : null;
   const eras = new Set(await Promise.all(years.map(y => source.worldEra(y))));
@@ -720,11 +942,11 @@ async function buildMap({ source, spec, countries, splits, log }) {
       continue;
     }
     const here = members.map(i => clubs[i]);
-    const key = JSON.stringify([shapeId, era, here.map(club => [club.home])]);
+    const key = JSON.stringify([shapeId, era, here.map(club => [club.home]), apartGrounds]);
     const country = `${shapeId}|${era}`;
     if (!splits.has(key)) {
       if (!countries.has(country)) countries.set(country, await loadCountry(source, shapeId, shape.polys, log));
-      splits.set(key, splitCountry(countries.get(country), shape, here, log));
+      splits.set(key, splitCountry(countries.get(country), shape, here, log, apartGrounds));
       // Only the latest splits are kept, each at its units' full detail (France's communes): the same clubs recur in
       // seasons next to each other, and every one of the run's 98 maps would not fit in memory.
       while (splits.size > SPLITS_KEPT) splits.delete(splits.keys().next().value);
@@ -763,13 +985,16 @@ async function buildMap({ source, spec, countries, splits, log }) {
 
   const nearPolys = [...shapes.values()].flatMap(shape => shape.near);
   const nearBox = bboxOf(nearPolys);
+  // A world map's land may run past the antimeridian of its mean: its box is then the arc about its centre (centreOf).
+  const centre = centreOf(nearPolys, nearBox);
+  if (centre.west != null) { nearBox[0] = centre.lon0 + centre.west; nearBox[2] = centre.lon0 + centre.east; }
   const pad = [(nearBox[2] - nearBox[0]) * 0.02, (nearBox[3] - nearBox[1]) * 0.02];
   const focus = [Math.floor((nearBox[0] - pad[0]) * 10) / 10, Math.floor((nearBox[1] - pad[1]) * 10) / 10,
     Math.ceil((nearBox[2] + pad[0]) * 10) / 10, Math.ceil((nearBox[3] + pad[1]) * 10) / 10].map(v => fixed(v));
-  const projection = { lon0: fixed(round(circularMeanLon(nearPolys.map(poly => [centroidOf([poly])[0], polyAreaKm2(poly)])))), lat0: fixed(round((nearBox[1] + nearBox[3]) / 2)) };
+  const projection = { lon0: centre.lon0, lat0: fixed(round((nearBox[1] + nearBox[3]) / 2)) };
   const sourceAreaKm2 = [...shapes.values()].reduce((sum, shape) => sum + polysAreaKm2(shape.polys), 0);
   const meta = {
-    format: 1, id: mapId, name: 'Europe', sport, league, ...(theatre ? { theatre } : {}),
+    format: 1, id: mapId, name: mapName, sport, league, ...(theatre ? { theatre } : {}),
     ...(seasons ? { seasons } : {}),
     hosts, ...(partial.length ? { partial } : {}), version: '', projection, focus,
     boundaries: { provider: 'geoBoundaries', layers: dedupeLayers(layers), units: n, areaKm2: Math.round(sourceAreaKm2) },
@@ -832,12 +1057,12 @@ async function buildMap({ source, spec, countries, splits, log }) {
   // EuroLeague's may serve two seasons, so setup names the loaded season's own strongest, as an NBA era's map does. A
   // field not yet rated (`ranked` false: rugby union's before src/data/clubs.rugby-union.js) names none.
   const named = ranked && !(seasons && sport !== 'womens-football');
-  const entry = { id: mapId, sport, league, name: 'Europe', ...(theatre ? { theatre } : {}), ...(seasons ? { seasons } : {}), clubs: n, sections: n, countries: hosts.length,
+  const entry = { id: mapId, sport, league, name: mapName, ...(theatre ? { theatre } : {}), ...(seasons ? { seasons } : {}), clubs: n, sections: n, countries: hosts.length,
     version: doc.version, ...(named ? { top: clubs.slice(0, 3).map(club => club.name) } : {}) };
   return { entry, doc, file: outFile(mapId), text };
 }
 
-function dedupeLayers(layers) {
+export function dedupeLayers(layers) {
   const seen = new Map();
   for (const layer of layers) seen.set(`${layer.iso3}|${layer.level}`, layer);
   return [...seen.values()].sort((a, b) => (a.iso3 + a.level).localeCompare(b.iso3 + b.level));
@@ -1060,4 +1285,5 @@ async function main() {
   }
 }
 
-await main();
+// Run as a script; scripts/build-esports-maps.mjs imports buildMap without building Europe's maps.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

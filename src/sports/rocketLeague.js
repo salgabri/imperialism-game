@@ -323,7 +323,7 @@ export function simulateSeries(rng, prepared, drama = 6) {
 /** The game an event or clock unit falls in: G1 for units 1–12, G2 for 13–24… (the start counts as the first). */
 export const gameAt = m => clamp(Math.ceil((Number(m) || 0) / BLOCK), 1, GAMES);
 
-/** Rocket League's nations-only rulebook: no clubs, Great Britain as one. Its players come from sportData.js. */
+/** Rocket League's rulebook: its nations, Great Britain as one, and its clubs, the orgs. Its players come from sportData.js. */
 const territoryOf = rosters => ({
   merged: Object.fromEntries(HOME_NATIONS.map(nation => [nation, '826'])),
   // East Germany and South Vietnam (HISTORIC_NATIONS) are not on today's map.
@@ -336,11 +336,12 @@ const rocketLeagueRules = {
   simulationVersion: 1,
   name: 'Rocket League',
   blurb: 'Three-a-side car football, best of seven. Five-minute games; a level game goes to sudden-death overtime.',
-  // Read from the sport's players (sportData.js), once they have loaded.
+  // Read from the sport's players (sportData.js), once they have loaded: the nations and the clubs, the orgs of the year's
+  // RLCS, each on land in its org's home country on a world map of their own (docs/design/esports-clubs.md).
   rosters: undefined,
-  clubs: [],
-  // Nations only, for now: the orgs (clubs) have no map yet.
-  nationsOnly: true,
+  clubs: undefined,
+  // Its clubs play in the RLCS's regions, not leagues: the setup's note says "18 clubs from 6 regions".
+  clubLeagues: 'regions',
   // No home advantage to offer: the LANs' host nations did as Elo expected (HOME_EDGE).
   homeAdvantage: false,
   // Nor Computer signings: any player plays any place, so the best-rated player is always the best fit.
@@ -403,7 +404,7 @@ function simulateUnder(rules) {
   };
 }
 
-export const rocketLeague = defineSportData({ ...rocketLeagueRules }, { clubs: false, territoryOf });
+export const rocketLeague = defineSportData({ ...rocketLeagueRules }, { territoryOf });
 
 /**
  * Rocket League at an earlier season's goal rate (`rules`: { year, goals }): the same series, each game's goals at that
@@ -415,7 +416,7 @@ export function rocketLeagueWith(rules) {
     rules,
     prepareMatch: (attacker, defender, effA, effD, venue) => prepareMatch(attacker, defender, effA, effD, venue, rules),
     simulate: simulateUnder(rules),
-  }, { clubs: false, territoryOf });
+  }, { territoryOf });
 }
 
 const seasonRocketLeague = rulesMemo(year => rocketLeagueWith(Object.freeze({ year, goals: ROCKET_LEAGUE_SCORING[year].scoring })));

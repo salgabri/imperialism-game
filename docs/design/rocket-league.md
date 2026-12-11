@@ -1,10 +1,11 @@
 # Rocket League
 
 Status: implemented 2026-11-14; its earlier seasons, every year from 2016 to 2025, on 2026-11-15; each region's newcomers
-at that region's level, fitted at once with every player (below, "Regions"), 2026-11-21.
+at that region's level, fitted at once with every player (below, "Regions"), 2026-11-21; its clubs, 2026-12-11 ("Clubs").
 The first esport and the tenth sport: Rocket League, as the RLCS plays its playoffs. Two nations'
 teams of three meet in a series, best of seven; each game is five minutes, and a game level at the
-end goes to sudden-death overtime. Nations only, on the world map, for now. Everything outside the
+end goes to sudden-death overtime. Nations on the world map, and clubs on a world map of their own
+("Clubs"). Everything outside the
 match (territory, the draw, targeting, conquest, signings, saves) is the game's own, unchanged.
 
 The player chose (2026-11-13): ratings built from Liquipedia's results; the export made by hand
@@ -335,9 +336,67 @@ format 1, kind `rl`), `public/rocket-league/ATTRIBUTION.txt` (Liquipedia, CC BY-
 (each season's nations, who is left out, its real games and the model's), from the sync's
 `scripts/data/rocket-league-seasons/<year>.json`; `--check` compares them byte for byte.
 
+## Clubs
+
+Added 2026-12-11, on the user's "complete the history of rocket league clubs and national teams as much
+as possible, while not adding pointless small teams". Rocket League's clubs are its organisations
+(docs/design/esports-clubs.md, the rules every esport shares): Falcons, Karmine Corp, Spacestation,
+Vitality… in the built-in season; G2, Cloud9, Dignitas, Renault Vitality, NRG, BDS, Furia… back through
+the years, each on the world map of its own season (`rl` for the built-in season, `rl2017` to
+`rl2025`), on land in its org's home country.
+
+**Who is a club.** A season's clubs are the organisations whose rosters played ten games or more of its
+S- and A-Tier events (the RLCS, its majors and Worlds; since 2021 its regional events are A-Tier), at
+events the wiki calls no qualifier, showmatch or weekly cup (`clubsFor`, scripts/lib/rocket-league.mjs,
+on scripts/lib/liquipedia-clubs.mjs). Of those, the strongest 32 whose org has a home are the clubs; the
+sync keeps the strongest 64 (`scripts/data/rocket-league-clubs/<year>.json`), so a home added later
+lets a club in without a new export. A season with fewer than eight has none: 2016, whose four orgs with
+a home are too few, stays nations only. The built-in season's clubs are those of the year to the
+export's last day.
+
+**Not the small teams.** A team of players no org signed (Kaydop Corp, Mate y Tapa, Take 3, The
+Ultimates…) is no club, however well it played: it has no org and no home, and its players play for
+nobody that season. Nor is an org with no recorded base anywhere (Gale Force, Mock-It, Geekay, Wildcard,
+NOVO…): the build lists those it passed over. Academies and second divisions are the org's one club, the
+division that played most at the top tier.
+
+**Who plays for one.** Each rated player plays for the club he settled at: the one he played most games
+for in his last ninety days of club games of the year. A club names the five rated players who played
+most for it, the best first, and plays its three best, as a nation does; its strength is their mean.
+Renames and sponsors are one org (`CLUB_ALIASES`): Renault Vitality and Team Vitality, Gentle Mates
+Alpine and Gentle Mates, Gen.G Mobil1 Racing and Gen.G, Orlando Pirates Exdee and Orlando Pirates. The
+Legacy eSports of Oceania (2017–18) is not Brazil's Legacy. A club's code is its scoreboard tag where
+it has one (`seasonCodes`). A club plays in the region it played most of its regional games in.
+
+**Where it stands.** At its org's home (scripts/data/esports-org-homes.json, shared by the esports):
+its city where a Wikipedia article (in any language) names one (FUT in Istanbul from the Turkish, Giants
+in Málaga from the Spanish), else its country's capital, and its line says so; a football or rugby
+league club's team stands at the club (Manchester City, PSG, FC Barcelona, Canterbury-Bankstown
+Bulldogs). An org with no recorded base anywhere whose Rocket League players were of one country stands
+at that country's capital by its own players' games (`bySport`): Method and Reason in the Netherlands,
+Red Reserve in England, Ghost Gaming in the United States, and Team Secret in England to 2018 and in
+Brazil since its South American team (its Valorant team's line is Manila).
+
+| Season | Clubs | Strongest |
+| --- | --- | --- |
+| 2016 | none (4 with a home) | |
+| 2017 | 17 | G2 Esports, Reason Gaming, Cloud9 |
+| 2018 | 24 | Cloud9, Dignitas, NRG Esports |
+| 2019 | 19 | NRG Esports, Dignitas, Spacestation Gaming |
+| 2020 | 18 | Team Queso, Team Vitality, Spacestation Gaming |
+| 2021 | 29 | NRG, Dignitas, G2 Esports |
+| 2022 | 28 | Gen.G Mobil1 Racing, Karmine Corp, Team Liquid |
+| 2023 | 23 | Team BDS, Team Vitality, Moist Esports |
+| 2024 | 25 | Team BDS, Team Falcons, Karmine Corp |
+| 2025 | 15 | NRG, Karmine Corp, Twisted Minds |
+| 2026 (built-in) | 18 | Team Falcons, Karmine Corp, Spacestation Gaming |
+
 ## Known limits
 
-- Nations only: the orgs (Vitality, Karmine Corp, Falcons…) need a map of their own.
+- Clubs need an org with a recorded base: some strong real orgs have none anywhere the project may read
+  (Gale Force, Mock-It, Geekay, R8, Wildcard, NOVO, ROC, ZNTRX…), so 2025 fields 15 clubs and 2016 none.
+  Wikidata (by QLever) was out of budget for the whole session; a Liquipedia team-page export, made by
+  hand, would give each one's country.
 - A season counts only the S-, A- and B-Tier events the exports hold, and a player only if his
   country is known: the earlier years' players with none play for nobody (at most 4 in a season,
   2018's, of 185 rated, whose pages the wiki does not have).

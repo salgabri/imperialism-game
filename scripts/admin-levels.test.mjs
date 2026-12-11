@@ -16,13 +16,16 @@ const NE = new URL('../data-src/boundaries/ne/ne_10m_admin_1.geojson', import.me
 const ONS = new URL('../data-src/boundaries/ons/LAD-2019-12-GCB-UK.geojson', import.meta.url);
 const square = (x, y, size = 1) => [[[x, y], [x + size, y], [x + size, y + size], [x, y + size], [x, y]]];
 
-test('every European nation with a world shape has its levels, coarsest first, down to the finest the sources have', () => {
+test('every European nation with a world shape has its levels, coarsest first, down to the finest the sources have, and the esports\' countries beyond', () => {
   const uefa = Object.entries(NATIONS).filter(([, nation]) => nation[2] === 'UEFA').map(([id]) => id);
   for (const id of uefa) {
     if (!WORLD_IDS.has(id)) continue; // East Germany: no world shape, and no season with clubs before 1990
     assert.ok(COUNTRIES[id], `${NATIONS[id][0]} (${id}) has its levels`);
   }
-  assert.deepEqual(Object.keys(COUNTRIES).filter(id => !uefa.includes(id)), [], 'and no other country is listed');
+  // Beyond Europe, the countries two esports clubs of one season share (scripts/build-esports-maps.mjs), Singapore's
+  // shape among them.
+  assert.deepEqual(Object.keys(COUNTRIES).filter(id => !uefa.includes(id)).sort(),
+    ['032', '036', '076', '124', '152', '156', '158', '360', '392', '410', '484', '496', '608', '682', '702', '704', '710', '764', '840'], 'and those beyond Europe');
   for (const [id, spec] of Object.entries(COUNTRIES)) {
     assert.ok(spec.levels.length >= 1 && !spec.levels.at(-1).startsWith('NE:'), `${id}: the finest level is geoBoundaries' or the ONS's`);
     const ranks = spec.levels.map(levelRank);

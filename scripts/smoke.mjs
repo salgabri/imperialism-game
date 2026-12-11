@@ -777,11 +777,12 @@ if (!filtered && fixedChecks) {
       const outOfRange = clubs.flatMap(c => c.squad).filter(p => p.rating > 99 || p.rating < 1);
       const badPos = clubs.flatMap(c => c.squad).filter(p => !sport.positionColors[p.pos]);
 
-      // NFL and MLB clubs carry backups beyond their starters; the other sports' clubs are exactly their lineup.
+      // NFL and MLB clubs carry backups beyond their starters; most other sports' clubs are exactly their lineup, and an
+      // esport's name its players by games, from its lineup up to its squad (Rocket League's three to five): any but an
+      // exact squad must fill every place of the lineup, each with a player of that place.
       // A rugby league back may play another outside place, a forward round the pack, a centre in the second row.
       const natural = slot => slot.player && (sport.id === 'hockey' ? slot.penalty <= 4 : sport.id === 'rugby-league' || sport.id === 'rugby-union' ? slot.penalty <= 8 : !slot.outOfPosition);
-      const full = c => (c.squad.length > sport.squadSize ? selectLineup(c).slots.every(natural)
-        : c.squad.length === sport.squadSize);
+      const full = c => c.squad.length === sport.squadSize || selectLineup(c).slots.every(natural);
       check('every club fields a full lineup', clubs.every(full), 'short lineup');
       check('club codes are unique', new Set(codes).size === codes.length, `${codes.length - new Set(codes).size} duplicates`);
       check('every club has a real home country', badHome.length === 0, badHome.map(c => c.name).join(', '));
@@ -794,7 +795,11 @@ if (!filtered && fixedChecks) {
         const homeless = sport.clubs.filter(club => !scopes.some(scope => sport.clubs.filter(scope.filter).includes(club)));
         check('every women\'s club plays a theatre: Europe\'s or the NWSL\'s', JSON.stringify(scopes.map(scope => scope.id)) === '["all","elite","NWSL"]'
           && homeless.length === 0, homeless.map(club => club.name).join(', ') || scopes.map(scope => scope.id).join(', '));
-      } else if (sport.id !== 'football') check('every league is selectable as a theatre', leagues.every(l => CLUB_SCOPES(sport).some(s => s.id === l)), 'missing scope');
+      } else if (sport.id !== 'football') {
+        // A league of one club has no theatre of its own (scopes.js CLUB_SCOPES): it plays among all of them.
+        const contested = leagues.filter(l => sport.clubs.filter(c => c.league === l).length >= 2);
+        check('every league of two clubs or more is selectable as a theatre', contested.every(l => CLUB_SCOPES(sport).some(s => s.id === l)), 'missing scope');
+      }
       check('clubs carry no flag', clubs.every(c => c.flagId === null), 'club has a flagId');
 
       const ranked = clubs.slice().sort((a, b) => b.str - a.str);

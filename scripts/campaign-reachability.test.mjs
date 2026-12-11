@@ -167,12 +167,16 @@ test('club seeding never deals a never-owned shape and gives every homeland to i
       const own = seedClubs(world, clubs);
       const dealt = Object.keys(own).filter(id => EXCLUDED_SHAPES.has(id));
       assert.deepEqual(dealt, [], `${sport.id} ${scope.id}: Western Sahara, Antarctica and the like stay neutral`);
-      for (const home of new Set(clubs.map(club => club.home))) {
+      // A club-only shape (Singapore, Hong Kong, Macao: scripts/lib/esports-homes.mjs CLUB_ONLY_SHAPES) is drawn on its
+      // esport's own 1:50m map, not on this world: no homeland to hold here, and no land dealt (the App leaves such a club
+      // out of a campaign on the world, and an esport's clubs play on their own map).
+      const onBoard = clubs.filter(club => world.paths[club.home]);
+      for (const home of new Set(onBoard.map(club => club.home))) {
         const best = clubs.filter(club => club.home === home).sort((a, b) => b.str - a.str)[0];
         // e.g. Barcelona fanning out from Spain used to take Portugal from Sporting CP.
         assert.equal(own[home], best.id, `${sport.id} ${scope.id}: ${best.name} holds its homeland`);
       }
-      assert.equal(new Set(Object.values(own)).size, clubs.length, `${sport.id} ${scope.id}: every club is dealt land`);
+      assert.equal(new Set(Object.values(own)).size, onBoard.length, `${sport.id} ${scope.id}: every club on the board is dealt land`);
     }
   }
 });

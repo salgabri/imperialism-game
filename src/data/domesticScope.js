@@ -2,7 +2,8 @@
 // Europe map such as 'domestic:eu124'), shared by the setup screen, titles, saved-campaign previews and the command bar.
 import { DOMESTIC } from './domestic.js';
 import { DOMESTIC_SEASON_ROWS } from './domesticSeasons.js';
-import { CLUB_MAPS } from './clubMaps.js';
+import { CLUB_MAPS as BUILT_CLUB_MAPS } from './clubMaps.js';
+import { ESPORTS_MAPS } from './esportsMaps.js';
 import { EUROPE_MAPS } from './europeMaps.js';
 import { BUILT_IN_BASKETBALL_SEASONS } from './basketballSeasons.js';
 import { NATIONS } from './teams.js';
@@ -10,6 +11,10 @@ import { domesticScope, domesticScopeId, isDomesticScope } from '../engine/domes
 import { SPLIT_MIN_CLUBS, parseSplitId, splitMapId } from '../engine/clubSplit.js';
 
 export { isDomesticScope, domesticScopeId };
+
+// The maps a sport's clubs play on instead of the world: the leagues' (src/data/clubMaps.js) and the esports' world maps of
+// their clubs (src/data/esportsMaps.js, docs/design/esports-clubs.md), one list.
+const CLUB_MAPS = [...BUILT_CLUB_MAPS, ...ESPORTS_MAPS];
 
 /**
  * The earlier football seasons' own country maps (src/data/domesticSeasons.js, docs/design/domestic-campaigns.md "Earlier

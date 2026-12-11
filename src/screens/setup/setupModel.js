@@ -15,6 +15,7 @@ import { V4, ratingTierOf } from '../../theme.js';
 import { politicalFill } from '../../data/empireColours.js';
 import { clubRanks, empirePalette } from '../../engine/mapPalette.js';
 import { plainSourceOf } from '../../viewModels/format.js';
+import { ESPORTS } from '../../data/esportsClubMaps.js';
 
 export const PACING_OPTIONS = [['duel', 'One by one'], ['blitz', 'Blitz round'], ['chaos', 'Chaos draw']];
 export const RESOLUTION_OPTIONS = [['ticker', 'Live ticker'], ['instant', 'Instant result']];
@@ -463,7 +464,8 @@ export const SEASON_NOTES = Object.freeze({
     + 'at the end of each year from 2016 (2016–2017 rough), each year at its own scoring. A '
     + 'player plays for the nation he last played for at the FIFAe World Cup or the Esports Nations Cup, else the flag '
     + 'Liquipedia files him under, and only if he has played within the year. Each nation fields its best three; one with '
-    + 'fewer fields no team.',
+    + 'fewer fields no team. From 2017 the clubs are the year\'s strongest organisations of the RLCS and its majors, up to '
+    + '32, each with the players who played most for it and at its organisation\'s home; a team no organisation signed is no club.',
   'counter-strike': 'Elo ratings computed map by map from every 5v5 series Liquipedia records (CC BY-SA 3.0): to November '
     + '2026, and at the end of each year from 2001 (2001–2004 and 2013 rough): Counter-Strike 1.6\'s and, from 2006, Source\'s to 2012, then '
     + 'CS:GO\'s and CS2\'s. Each year plays its own rounds: a map is first to 16 from 2005 to 2023, first to 13 before and since. A '
@@ -527,6 +529,11 @@ export function domesticDescription(entry) {
   const leagueClubs = /\bclubs$/i.test(entry.league || '') ? `${clubs} ${entry.league}` : `${clubs} ${entry.league} ${noun}`;
   // A map of Europe: football's strongest clubs, women's football's every European club, or a league's (basketball's
   // EuroLeague, whose Dubai holds the Emirates).
+  // An esport's world map of its strongest clubs (src/data/esportsMaps.js): each org on land in its home country.
+  if (ESPORTS.includes(entry.sport)) {
+    return `${leaders} the world's ${clubs} strongest clubs, each on land in its org's home country: alone it holds all of it, `
+      + 'and clubs that share a country split it along its regional borders. A country with no club stays grey.';
+  }
   if (entry.theatre || entry.countries) {
     const field = !entry.theatre ? `the ${leagueClubs}`
       : entry.theatre === 'all' && entry.sport !== 'football' ? `the ${clubs} European clubs EA rates` : `Europe's ${clubs} strongest clubs`;
@@ -671,7 +678,8 @@ export function sportNote(sport, { clubsOnly = false } = {}) {
   if (leagues.length === 1) return `Nations · ${clubs.length} ${leagues[0]} clubs`;
   // Basketball names its two leagues, each on its own map: the NBA and the EuroLeague.
   if (sport.id === 'basketball' && leagues.length === 2) return `Nations · ${leagues[0]} and ${leagues[1]} clubs`;
-  return `Nations · ${clubs.length} clubs from ${leagues.length} leagues`;
+  // An esport's clubs play in regions (`clubLeagues`), not leagues: "32 clubs from 6 regions".
+  return `Nations · ${clubs.length} clubs from ${leagues.length} ${sport.clubLeagues ?? 'leagues'}`;
 }
 
 /**
@@ -691,7 +699,7 @@ export const SPORT_NOTES = Object.freeze({
   tennis: 'Nations',
   'womens-tennis': 'Nations',
   'rugby-union': 'Nations · European and NRL clubs',
-  'rocket-league': 'Nations',
+  'rocket-league': 'Nations · 18 clubs from 6 regions',
   'counter-strike': 'Nations',
   valorant: 'Nations',
   'league-of-legends': 'Nations',

@@ -108,6 +108,50 @@ export const COUNTRIES = {
   616: { iso3: 'POL', levels: ['ADM1', 'ADM2', 'ADM3'] },
   642: { iso3: 'ROU', levels: ['ADM1', 'ADM2'] },
   703: { iso3: 'SVK', levels: ['ADM1', 'ADM2', 'ADM3', 'ADM4'] },
+  // Beyond Europe, for the esports' clubs on their world maps (scripts/build-esports-maps.mjs): each a country two clubs
+  // of one season share. Each level geoBoundaries has, coarsest first.
+  // The United States: states, counties (Alaska and Hawaii lie too far off to be a club's: OVERSEAS_KM).
+  840: { iso3: 'USA', levels: ['ADM1', 'ADM2'] },
+  // Canada: provinces and territories, census divisions, census subdivisions.
+  124: { iso3: 'CAN', levels: ['ADM1', 'ADM2', 'ADM3'] },
+  // Mexico: states, municipalities.
+  484: { iso3: 'MEX', levels: ['ADM1', 'ADM2'] },
+  // Brazil: states, municipalities.
+  '076': { iso3: 'BRA', levels: ['ADM1', 'ADM2'] },
+  // Argentina: provinces, departments.
+  '032': { iso3: 'ARG', levels: ['ADM1', 'ADM2'] },
+  // Chile: regions, provinces, communes.
+  152: { iso3: 'CHL', levels: ['ADM1', 'ADM2', 'ADM3'] },
+  // China: provinces, counties. Its ADM3 is OpenStreetMap's, about as many units (2,867) as the national survey's counties
+  // above it (2,391): the same scale from another source, not a finer level.
+  156: { iso3: 'CHN', levels: ['ADM1', 'ADM2'], skip: { ADM3: "OpenStreetMap's units at the counties' own scale, not a finer level" } },
+  // South Korea: eup, myeon and dong, with no regions above them. Its esports clubs all play from Seoul (the LCK's ten at
+  // LoL Park): its provinces kept for them and those without a club going whole left T1 182 km² and Gen.G 10,797 of the
+  // League of Legends map's 100,000; on the dong alone, 2,500 to 20,000 each.
+  410: { iso3: 'KOR', levels: ['ADM3'], skip: {
+    ADM1: 'regions above the dong boxed in clubs that all play from Seoul', ADM2: 'regions above the dong boxed in clubs that all play from Seoul' } },
+  // Japan: prefectures, municipalities.
+  392: { iso3: 'JPN', levels: ['ADM1', 'ADM2'] },
+  // Indonesia: provinces, regencies and cities.
+  360: { iso3: 'IDN', levels: ['ADM1', 'ADM2'] },
+  // The Philippines: regions, provinces, municipalities and cities.
+  608: { iso3: 'PHL', levels: ['ADM1', 'ADM2', 'ADM3'] },
+  // Thailand: provinces, districts.
+  764: { iso3: 'THA', levels: ['ADM1', 'ADM2'] },
+  // Vietnam: provinces, districts.
+  704: { iso3: 'VNM', levels: ['ADM1', 'ADM2'] },
+  // Chinese Taipei: cities and counties, then their districts and townships.
+  158: { iso3: 'TWN', levels: ['ADM1', 'ADM2'] },
+  // Singapore (a club's shape, no nation's: scripts/lib/esports-homes.mjs CLUB_ONLY_SHAPES): regions, planning areas.
+  702: { iso3: 'SGP', levels: ['ADM1', 'ADM2'] },
+  // Mongolia: provinces, districts (sums).
+  496: { iso3: 'MNG', levels: ['ADM1', 'ADM2'] },
+  // Saudi Arabia: regions, governorates.
+  682: { iso3: 'SAU', levels: ['ADM1', 'ADM2'] },
+  // Australia: states and territories, local government areas.
+  '036': { iso3: 'AUS', levels: ['ADM1', 'ADM2'] },
+  // South Africa: provinces, district and metropolitan municipalities, local municipalities, wards.
+  710: { iso3: 'ZAF', levels: ['ADM1', 'ADM2', 'ADM3', 'ADM4'] },
 };
 
 /**

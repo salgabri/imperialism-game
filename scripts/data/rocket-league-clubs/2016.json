@@ -1,0 +1,29 @@
+{
+ "season": 2016,
+ "from": "2016-01-01",
+ "to": "2016-12-31",
+ "topTiers": [1,2],
+ "minTopGames": 10,
+ "candidates": 64,
+ "row": ["org","name","code","region","str","top games","games","squad: [player key, games for it]"],
+ "clubs": [
+  ["flipsid3-tactics","FlipSid3 Tactics","F3","EU",74.3,192,198,[["Kuxir97",198],["Markydooda",198],["M1k3Rules",127],["GReazymeister",67]]],
+  ["mock-it","Mock-It eSports","MI","EU",66.3,207,210,[["Paschy90",160],["Deevo",84],["ViolentPanda",84],["Turbop0lsa",42]]],
+  ["nrg","NRG eSports","NRG","NA",66.3,43,43,[["Jacob",43],["Sadjunior",43],["Fireburner",43]]],
+  ["northern","Northern Gaming","NOR","EU",65.7,74,79,[["Remkoe",79],["Maestro",79],["Miztik",62]]],
+  ["g2","G2 Esports","G2","NA",64,24,31,[["Lachinio",31],["0ver Zer0",31],["Kronovi",31]]],
+  ["take-3","Take 3","T3","NA",63.3,60,60,[["Insolences",60],["Rizzo",60],["Zanejackey",60]]],
+  ["orbit","Orbit eSports","ORB","NA",62.3,40,40,[["Moses",30],["GarrettG",30],["Turtle",30]]],
+  ["genesis","Genesis","GEN","NA",61,131,135,[["Pluto",135],["Espeon",117],["Quinn Lobdell",78],["Klassux",57]]],
+  ["vendetta","Vendetta","VEN","NA",60,24,29,[["DarkFire",29],["Torment",29],["Matt",24]]],
+  ["precision-z","Precision Z","PZ","EU",59.7,70,74,[["Kaydop",59],["Sikii",59],["Skyline",59]]],
+  ["reunited","REUNITED","REU","EU",59,31,31,[["Snaski",31],["Doomsee",31],["ELMP",31]]],
+  ["red-eye","Red Eye","RE","EU",58.3,41,44,[["Dadooh",44],["Tequilaz",44],["Chausette45",44]]],
+  ["retrospect","Retrospect","RET","NA",57.7,50,50,[["Chrome",30],["Huskih",20],["Kyle Masc",20]]],
+  ["revival","Revival","REV","NA",57,30,35,[["Genocop",35],["HotWheelsSid",35],["Prem",30]]],
+  ["ohmydog","OhMyDog","OHM","EU",57,28,37,[["Dogu",37],["Al0t",37],["Turbopolsa",37]]],
+  ["deception","Deception","DEC","NA",56,28,35,[["CorruptedG",35],["Fireworks",35],["Vince",35]]],
+  ["summit","Summit","SUM","EU",55.7,24,29,[["Jessie",29],["Flarke",29],["Sebadam",29]]],
+  ["comrade","Comrade Gaming","COM","EU",49.7,25,27,[["Juuksey",27],["Lunation",27],["GingerNinjaDT9",25]]]
+ ]
+}

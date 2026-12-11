@@ -1,12 +1,14 @@
 // Rocket League (docs/design/rocket-league.md): Liquipedia's export read without fetching anything, the player Elo built
-// from its series, the national teams, the best-of-seven series with Elo's own odds in every game, its events, its live
-// win probability and its place among the sports.
+// from its series, the national teams and the clubs (the orgs of the year's RLCS, each at its org's home), the
+// best-of-seven series with Elo's own odds in every game, its events, its live win probability and its place among the
+// sports.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ROSTERS } from '../src/data/rosters.rocket-league.js';
+import { CLUBS } from '../src/data/clubs.rocket-league.js';
 import { buildTeam, makeRng, selectLineup, teamSportId } from '../src/data/teams.js';
 import { clockLabel, clockTick, getSport, SPORT_LIST } from '../src/sports/index.js';
 import {
@@ -27,8 +29,11 @@ import {
 import {
   abbreviationScore, baseTeamName, expected, foldPlayers, gameRating, homeEdge, homesOf, isRegionFlag, kFactor, LINEUP, looseKey,
   MIN_PLAYERS, nationalTeams, nationOfFlag, nationsOf, playerOf, ratedPlayers, readTournaments, regionLevels, regionOfNation, runElo,
-  seriesInOrder, startersOf, START, TEAM_SIZE,
+  seriesInOrder, startersOf, START, TEAM_SIZE, CLUB_COUNT, MIN_CLUBS,
 } from './lib/rocket-league.mjs';
+import { homeOf, readHomes } from './lib/esports-homes.mjs';
+import { divisionKey } from './lib/liquipedia-clubs.mjs';
+import { CLUB_SCOPES } from '../src/data/scopes.js';
 
 const sport = getSport('rocket-league');
 const team = (id, ratings) => ({ id, name: id, code: id.slice(0, 3).toUpperCase(), sport: 'rocket-league',
@@ -472,21 +477,63 @@ test('the live chart\'s game chances are the model\'s: a series of games played 
 
 // ---------- the sport among the others ----------
 
-test('Rocket League is the twelfth sport, nations only, Great Britain as one, a tile of its own', () => {
+test('Rocket League is the twelfth sport, nations and clubs, Great Britain as one, a tile of its own', () => {
   assert.equal(SPORT_LIST[11], sport, 'after the eleven other sports, college football and both rugby codes among them');
   assert.equal(sport.id, 'rocket-league');
-  assert.equal(sport.nationsOnly, true);
-  assert.deepEqual(sport.clubs, []);
+  assert.ok(!sport.nationsOnly);
+  assert.equal(sport.clubs, CLUBS);
   assert.equal(sport.playsAs['826'].code, 'GBR');
-  assert.equal(SPORT_NOTES['rocket-league'], 'Nations');
+  const regions = new Set(CLUBS.map(club => club.league));
+  assert.equal(SPORT_NOTES['rocket-league'], `Nations · ${CLUBS.length} clubs from ${regions.size} regions`);
   assert.equal(teamSportId({ squad: [{ pos: 'PLR' }] }), 'rocket-league', 'a save without its sport still reads as one');
   assert.deepEqual([GAMES, TO_WIN, BLOCK, SERIES_MODEL.LENGTH], [7, 4, 12, 48]);
   assert.deepEqual([clockLabel(sport, 0), clockLabel(sport, 13), clockLabel(sport, 84), clockTick(sport, 24)], ['G1', 'G2', 'G7', 'G2']);
   assert.equal(gameAt(48), 4);
   const setup = buildSetupModel({ sport: 'rocket-league', layer: 'clubs' }, {});
-  assert.equal(setup.nationsOnly, true);
-  assert.equal(setup.layer, 'nations', 'no clubs to play');
-  assert.deepEqual(readChallenge('?sport=rocket-league&teams=clubs').setup.layer, 'nations');
+  assert.equal(setup.nationsOnly, false);
+  assert.equal(setup.layer, 'clubs', 'its clubs play on their world map');
+  assert.deepEqual(readChallenge('?sport=rocket-league&teams=clubs').setup.layer, 'clubs');
+  // A region of one club (Oceania's Bulldogs) is no theatre of its own: its club plays among all of them.
+  const leagues = CLUB_SCOPES(sport).slice(2).map(scope => scope.id);
+  assert.ok(leagues.every(league => CLUBS.filter(club => club.league === league).length >= 2));
+  assert.ok(!leagues.includes('Oceania') && leagues.includes('Europe') && leagues.includes('North America'));
+});
+
+// ---------- the clubs ----------
+
+test('the clubs are the year\'s strongest orgs of the RLCS, each at its org\'s home, fielding the players who settled there', async () => {
+  const homes = await readHomes(fileURLToPath(new URL('..', import.meta.url)));
+  assert.ok(CLUBS.length >= MIN_CLUBS && CLUBS.length <= CLUB_COUNT, `${CLUBS.length} clubs`);
+  const codes = new Set();
+  CLUBS.forEach((club, i) => {
+    assert.equal(club.id, `rl-${club.org}`);
+    const home = homeOf(homes, club.org, 'rocket-league');
+    assert.ok(home, `${club.name}'s org has a home`);
+    assert.equal(club.country, home.country, `${club.name} stands in its org's home country`);
+    assert.match(club.code, /^[A-Z0-9]{3}$/);
+    assert.ok(!codes.has(club.code), `${club.code} once`);
+    codes.add(club.code);
+    assert.ok(i === 0 || club.str <= CLUBS[i - 1].str, 'strongest first');
+    assert.ok(club.squad.length >= LINEUP && club.squad.length <= TEAM_SIZE, `${club.name}: three to five`);
+    assert.ok(club.squad.every(([, pos, rating, info], j) => pos === 'PLR' && rating === gameRating(info.rawRating) && info.source === 'liquipedia'
+      && (j === 0 || rating <= club.squad[j - 1][2])), `${club.name}: its players' Elo, the best first`);
+    assert.equal(club.str, Math.round(club.squad.slice(0, LINEUP).reduce((sum, player) => sum + player[2], 0) / LINEUP * 10) / 10);
+    assert.match(club.col, /^oklch\(/);
+  });
+  const named = new Map(CLUBS.map(club => [club.name, club]));
+  // The world champions' organisations of the year, Falcons the strongest; a team of players no org signed (Kaydop Corp,
+  // Mate y Tapa, both at this year's top events) has no home and is no club.
+  assert.equal(CLUBS[0].name, 'Team Falcons');
+  for (const name of ['Karmine Corp', 'Team Vitality', 'Spacestation Gaming', 'Shopify Rebellion', 'NRG']) assert.ok(named.has(name), name);
+  for (const name of ['Kaydop Corp', 'Mate y Tapa']) assert.ok(!named.has(name), name);
+  assert.deepEqual(named.get('Karmine Corp').squad.slice(0, 1).map(([name]) => name), ['Vatira']);
+});
+
+test('an org\'s divisions are its regions\' rosters; a team renamed in the year is one', () => {
+  assert.deepEqual(['Mock-It eSports EU', 'Mock-It eSports NA', 'Team Liquid BR'].map(divisionKey), ['eu', 'na', 'br']);
+  // Team Dignitas to October 2018, Dignitas from November: 2018's world champions, one club.
+  assert.deepEqual(['Team Dignitas', 'Dignitas', 'Renault Sport Team Vitality', 'Team Vitality', 'Team Secret (Brazilian team)'].map(divisionKey),
+    ['', '', '', '', '']);
 });
 
 test('the feed names each goal, overtime\'s with its clock, and each game\'s score; the scorers count goals', () => {

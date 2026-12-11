@@ -6,5 +6,11 @@ The ratings in these files are computed by this project from the results of Liqu
 from September 2015, as it stood on the last day of each year; each player's country is the one the whole record gives
 him. Liquipedia publishes no ratings: these are not its numbers. See docs/design/rocket-league.md, "Earlier seasons".
 
+A season's clubs are the organisations whose rosters played that year's S- and A-Tier events on the same wiki, each
+fielding the players who had settled at it by the year's end (docs/design/rocket-league.md, "Clubs"). Each stands at
+its organisation's base as scripts/data/esports-org-homes.json gives it, each line naming its source: Wikipedia's
+articles in several languages (CC BY-SA 4.0), or, where no base is recorded, the capital of the country its players
+were from (Liquipedia, as above); the land it holds is the maps' (public/domestic/ATTRIBUTION-esports.txt).
+
 Credit: Liquipedia (https://liquipedia.net/rocketleague/) and its contributors; each player's source links his page there.
 Licence: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). These files are shared under the same licence.

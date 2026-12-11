@@ -1,7 +1,8 @@
 // Rocket League's player Elo from Liquipedia's results: reads the wiki's own export (Special:Export's XML, saved by hand
 // into data-src/liquipedia/) and writes scripts/data/rocket-league-elo.json, which npm run build-rocket-league turns into
-// the national teams, and scripts/data/rocket-league-seasons/<year>.json, each earlier year's players as rated on its last
-// day, which npm run build:rocket-league-seasons turns into the earlier seasons. Nothing is fetched: Liquipedia's
+// the national teams, scripts/data/rocket-league-seasons/<year>.json, each earlier year's players as rated on its last
+// day, which npm run build:rocket-league-seasons turns into the earlier seasons, and scripts/data/rocket-league-clubs/
+// <year>.json, each year's strongest clubs (docs/design/rocket-league.md, "Clubs"), which both builds read. Nothing is fetched: Liquipedia's
 // robots.txt shuts Anthropic's crawlers out of the whole site and every bot out of its API (scripts/lib/liquipedia.mjs),
 // so the export is made in a browser (docs/design/rocket-league.md, "The Liquipedia export").
 //
@@ -12,9 +13,9 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { readExport } from './lib/liquipedia.mjs';
-import { ACTIVE_DAYS, EDITION, K_SCALE, LEVEL_TAU, MIN_GAMES, ODDS_BINS, OFFSET_TAU, TIERS, homeEdge, homesOf, isRegionFlag, leftOut,
+import { ACTIVE_DAYS, CLUB_CANDIDATES, CLUB_MIN_TOP_GAMES, CLUB_TOP_TIERS, EDITION, K_SCALE, LEVEL_TAU, MIN_GAMES, ODDS_BINS, OFFSET_TAU, TIERS, homeEdge, homesOf, isRegionFlag, leftOut,
   nationalTeams, nationOfPlayer, nationsOf, oddsBin, playerKey, playerOf, playersAsOf, ratedPlayers, readTournaments, regionLevels,
-  rowOf, runElo, scoreOf, seriesInOrder } from './lib/rocket-league.mjs';
+  rowOf, runElo, scoreOf, seriesInOrder, clubRowOf, clubsFor } from './lib/rocket-league.mjs';
 
 const args = process.argv.slice(2);
 const unknown = args.filter(arg => arg !== '--tune');
@@ -23,6 +24,7 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const folder = path.join(root, 'data-src', 'liquipedia');
 const snapshotFile = path.join(root, 'scripts', 'data', 'rocket-league-elo.json');
 const seasonsDir = path.join(root, 'scripts', 'data', 'rocket-league-seasons');
+const clubsDir = path.join(root, 'scripts', 'data', 'rocket-league-clubs');
 const HOLDOUT_DAYS = 180;
 // The real games the match model is held against: the last three years' (scoring between seasoned players has been
 // steady since 2022).
@@ -106,9 +108,9 @@ const rated = ratedPlayers(players, last, people, national, homes);
 const exported = pages.reduce((latest, page) => (String(page.timestamp) > latest ? String(page.timestamp) : latest), '').slice(0, 10);
 const round3 = x => Math.round(x * 1000) / 1000;
 
-/** A snapshot file: one line a header field and one a player, so a new export's diff reads player by player. */
-const writeSnapshot = (file, head, rows) => writeFile(file, `{\n${Object.entries(head).map(([key, value]) => ` ${JSON.stringify(key)}: ${JSON.stringify(value)}`).join(',\n')},
- "players": [\n${rows.map(row => `  ${JSON.stringify(row)}`).join(',\n')}\n ]\n}\n`);
+/** A snapshot file: one line a header field and one a player (or a club), so a new export's diff reads player by player. */
+const writeSnapshot = (file, head, rows, list = 'players') => writeFile(file, `{\n${Object.entries(head).map(([key, value]) => ` ${JSON.stringify(key)}: ${JSON.stringify(value)}`).join(',\n')},
+ ${JSON.stringify(list)}: [\n${rows.map(row => `  ${JSON.stringify(row)}`).join(',\n')}\n ]\n}\n`);
 
 // How the real games of the last PLAY_YEARS went, the game as it is played now, for the match model
 // (src/sports/rocketLeague.js): goals, overtime, margins, series scores. Only the games whose six players had each played
@@ -185,6 +187,21 @@ console.log(`  ${people.size} player pages read for their country`);
 // the games to that day measure it (homesOf and regionLevels over them: nothing a later year showed), and its real games
 // between seasoned players (yearPlay), for npm run build:rocket-league-seasons.
 await mkdir(seasonsDir, { recursive: true });
+await mkdir(clubsDir, { recursive: true });
+const clubs = clubsFor(tournaments);
+/**
+ * A year's clubs (docs/design/rocket-league.md, "Clubs"): the CLUB_CANDIDATES strongest organisations that played
+ * CLUB_MIN_TOP_GAMES games at the top tiers from `from` to `to`, each fielding the players `rated` (playerOf's) on that
+ * day, one line each (clubRowOf's), to scripts/data/rocket-league-clubs/<year>.json. The builds keep those whose
+ * organisation has a home (scripts/data/esports-org-homes.json), CLUB_COUNT at most.
+ */
+async function writeClubs(year, from, to, rated) {
+  const found = clubs.clubsOf(series, { from, to, rated });
+  const head = { season: year, from, to, topTiers: CLUB_TOP_TIERS, minTopGames: CLUB_MIN_TOP_GAMES, candidates: CLUB_CANDIDATES,
+    row: ['org', 'name', 'code', 'region', 'str', 'top games', 'games', 'squad: [player key, games for it]'] };
+  await writeSnapshot(path.join(clubsDir, `${year}.json`), head, found.map(clubRowOf), 'clubs');
+  console.log(`    clubs: ${found.length} that played the top tiers (${found.slice(0, 5).map(club => `${club.name} ${club.str}`).join(', ')}…)`);
+}
 const seasonRated = [];
 console.log(`\nEarlier seasons, each as rated on 31 December, to ${path.relative(root, seasonsDir)}:`);
 for (let year = Number(series[0].date.slice(0, 4)); year < Number(last.slice(0, 4)); year++) {
@@ -205,11 +222,17 @@ for (let year = Number(series[0].date.slice(0, 4)); year < Number(last.slice(0, 
     play: { games: thatYear.games, goals: round3(thatYear.goals / Math.max(1, thatYear.games)), ot: round3(thatYear.ot / Math.max(1, thatYear.games)),
       odds: thatYear.odds } };
   await writeSnapshot(path.join(seasonsDir, `${year}.json`), season, ratedThen.map(rowOf));
-  const fielded = nationsOf(ratedThen.map((player, i) => playerOf(rowOf(player), date, i + 1)));
+  const asThen = ratedThen.map((player, i) => playerOf(rowOf(player), date, i + 1));
+  const fielded = nationsOf(asThen);
   console.log(`  ${year}: ${ratedThen.length} rated, ${fielded.length} nations (${fielded.slice(0, 4).map(n => `${n.name} ${n.str}`).join(', ')}…);`
     + ` levels ${JSON.stringify(startsThen)};`
     + ` ${season.play.games} games between seasoned players, ${season.play.goals} goals a game, ${(season.play.ot * 100).toFixed(1)}% to overtime`);
+  await writeClubs(year, `${year}-01-01`, date, asThen);
 }
+
+// This year's clubs, as rated on the export's last day (the built-in season's).
+console.log(`\nThis year's clubs, as rated on ${last}, to ${path.relative(root, clubsDir)}:`);
+await writeClubs(Number(last.slice(0, 4)), `${last.slice(0, 4)}-01-01`, last, asPlayers);
 
 // What another export should add, one title a line to paste into Special:Export: the stage pages the exports' events link
 // to but lack, the newest first, then the pages of the players rated today or at an earlier season's end whom it still

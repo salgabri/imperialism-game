@@ -28,7 +28,8 @@ import { BUILT_IN_ROCKET_LEAGUE_SEASONS } from '../data/rocketLeagueSeasons.js';
 import { BUILT_IN_COUNTER_STRIKE_SEASONS } from '../data/counterStrikeSeasons.js';
 import { BUILT_IN_VALORANT_SEASONS } from '../data/valorantSeasons.js';
 import { BUILT_IN_LEAGUE_OF_LEGENDS_SEASONS } from '../data/leagueOfLegendsSeasons.js';
-import { CLUB_MAPS } from '../data/clubMaps.js';
+import { CLUB_MAPS as BUILT_CLUB_MAPS } from '../data/clubMaps.js';
+import { ESPORTS_MAPS } from '../data/esportsMaps.js';
 import { EUROPE_MAPS } from '../data/europeMaps.js';
 import { DOMESTIC_SEASON_ROWS } from '../data/domesticSeasons.js';
 import { mapFileId } from './clubSplit.js';
@@ -50,6 +51,10 @@ import { football } from '../sports/football.js';
 import { womensFootball } from '../sports/womensFootball.js';
 import { getSport } from '../sports/index.js';
 import { loadSportData, sportDataLoaded } from '../sports/sportData.js';
+
+// The maps a sport's clubs play on instead of the world: the leagues' (src/data/clubMaps.js) and the esports' world maps of
+// their clubs (src/data/esportsMaps.js, docs/design/esports-clubs.md), one list.
+const CLUB_MAPS = [...BUILT_CLUB_MAPS, ...ESPORTS_MAPS];
 
 export const FOOTBALL_SET_FORMAT = 1;
 /** The built-in data's season (EA FC 27 + FM 26). Year N is the season ending in N. */
@@ -120,15 +125,18 @@ const SET_KINDS = Object.freeze({
   elo: { prefix: 'tennis-', id: /^tennis-\d{4}$/, sport: 'tennis', nationsOnly: /^tennis-/, calendar: true },
   // `wta-<year>`: the WTA's women at the end of a year, by Elo, the Fed Cup's nations only.
   wta: { prefix: 'wta-', id: /^wta-\d{4}$/, sport: 'womens-tennis', nationsOnly: /^wta-/, calendar: true },
-  // `rl-<year>`: Rocket League's players at the end of a year, by the Elo of Liquipedia's results, nations only.
-  rl: { prefix: 'rl-', id: /^rl-\d{4}$/, sport: 'rocket-league', nationsOnly: /^rl-/, calendar: true },
+  // The esports' seasons: each year's players at its end, its nations and, where its listing names a map of its clubs
+  // (`clubsListed`: src/data/esportsMaps.js, docs/design/esports-clubs.md), its strongest clubs on that world map; a
+  // season whose listing names none has nations only.
+  // `rl-<year>`: Rocket League's players at the end of a year, by the Elo of Liquipedia's results.
+  rl: { prefix: 'rl-', id: /^rl-\d{4}$/, sport: 'rocket-league', mapped: true, clubsListed: true, calendar: true },
   // `cs-<year>`: Counter-Strike's players at the end of a year, by the Elo of Liquipedia's results (1.6's and Source's to
-  // 2012, then Global Offensive's and Counter-Strike 2's), nations only.
-  cs: { prefix: 'cs-', id: /^cs-\d{4}$/, sport: 'counter-strike', nationsOnly: /^cs-/, calendar: true },
-  // `val-<year>`: Valorant's players at the end of a year, by the Elo of vlr.gg's results, nations only.
-  val: { prefix: 'val-', id: /^val-\d{4}$/, sport: 'valorant', nationsOnly: /^val-/, calendar: true },
-  // `lol-<year>`: League of Legends' players at the end of a year, by the Elo of gol.gg's results, nations only.
-  lol: { prefix: 'lol-', id: /^lol-\d{4}$/, sport: 'league-of-legends', nationsOnly: /^lol-/, calendar: true },
+  // 2012, then Global Offensive's and Counter-Strike 2's).
+  cs: { prefix: 'cs-', id: /^cs-\d{4}$/, sport: 'counter-strike', mapped: true, clubsListed: true, calendar: true },
+  // `val-<year>`: Valorant's players at the end of a year, by the Elo of vlr.gg's results.
+  val: { prefix: 'val-', id: /^val-\d{4}$/, sport: 'valorant', mapped: true, clubsListed: true, calendar: true },
+  // `lol-<year>`: League of Legends' players at the end of a year, by the Elo of gol.gg's results.
+  lol: { prefix: 'lol-', id: /^lol-\d{4}$/, sport: 'league-of-legends', mapped: true, clubsListed: true, calendar: true },
   // `nhl-<season end year>`: an NHL season's ratings from an EA NHL edition (NHL 94 rates 1993/94 → `nhl-1994`), its
   // nations by nationality and the NHL's clubs. A season no edition rated is computed from the NHL's statistics, or
   // converted from an edition's attributes (source.method, source.conversion). Before 1977/78 fewer than three nations
@@ -168,8 +176,9 @@ export const setSportOf = id => kindRecord(id).sport;
  * early NHL seasons, when fewer than three nations fielded a real side. */
 export const setHasNations = id => kindRecord(id).nations !== false && !kindRecord(id).clubsOnly?.test(String(id));
 /** Whether a set has clubs: every one but those with nations only (the EA editions before FIFA 07, the 1989/90 fan database,
- * the computed World Cup and national-team seasons, tennis's). */
-export const setHasClubs = id => !kindRecord(id).nationsOnly?.test(String(id));
+ * the computed World Cup and national-team seasons, tennis's), and an esport's season whose listing names no map of its
+ * clubs (`clubsListed`). */
+export const setHasClubs = id => (kindRecord(id).clubsListed ? seasonMapOf(id) != null : !kindRecord(id).nationsOnly?.test(String(id)));
 /** Whether a set fields the teams of a layer: its clubs for 'clubs', else its nations. */
 export const setHasLayer = (id, layer) => (layer === 'clubs' ? setHasClubs(id) : setHasNations(id));
 /** Whether a set's clubs play on a map of their era (src/data/clubMaps.js) rather than on the world. */
@@ -289,10 +298,10 @@ function listing(data) {
     && isDataYear(entry.year) && entry.season === seasonLabelOf(entry.id, entry.year) && typeof entry.label === 'string' && entry.label.trim()
     && (entry.version == null || (typeof entry.version === 'string' && versionPattern(entry.id).test(entry.version)))
     && (entry.credit == null || (typeof entry.credit === 'string' && entry.credit.trim()))
-    && (!setIsMapped(entry.id) || eraMapOf(entry.id, entry.map) != null));
+    && (!setIsMapped(entry.id) || (kindRecord(entry.id).clubsListed && entry.map == null) || eraMapOf(entry.id, entry.map) != null));
   // A credit stays exactly as written: a source's terms can ask for its statement word for word.
   return Object.freeze(valid.sort(newestFirst).map(({ id, version = null, year, season, label, map, credit }) => Object.freeze({
-    id, version, year, season, label: label.trim(), ...(setIsMapped(id) ? { map } : {}), ...(credit != null ? { credit } : {}) })));
+    id, version, year, season, label: label.trim(), ...(setIsMapped(id) && map != null ? { map } : {}), ...(credit != null ? { credit } : {}) })));
 }
 
 // A basketball or baseball season's map (src/data/clubMaps.js), or null: an earlier era's that lists the season, or
@@ -486,14 +495,15 @@ export function decodeFootballSet(data, id = data?.id) {
     const playerOf = club => (club.league === EUROLEAGUE && setKindOf(data.id) === 'nba2k' ? player => [...player, euroleagueEstimate()] : player => [...player]);
     return { meta, rosters: null, clubs: clubs.map(club => ({ ...club, squad: club.squad.map(playerOf(club)) })), territory: NO_TERRITORY };
   }
-  // Tennis's seasons, Rocket League's, Counter-Strike's, Valorant's and League of Legends': nations only, each player
-  // `[name, position, rating, source]`.
+  // Tennis's seasons, Rocket League's, Counter-Strike's, Valorant's and League of Legends': nations, each player
+  // `[name, position, rating, source]`, and an esport's clubs where its season has them, their players the same.
   if (['elo', 'wta', 'rl', 'cs', 'val', 'lol'].includes(setKindOf(data.id))) {
     const { nations, clubs, territory, ...meta } = data;
+    const player = ([name, position, rating, source]) => [name, position, rating, { ...source }];
     return {
       meta,
-      rosters: Object.fromEntries(Object.entries(nations).map(([nation, [str, real, players]]) => [nation, [str, real, players.map(player => [player[0], player[1], player[2], { ...player[3] }])]])),
-      clubs: [],
+      rosters: Object.fromEntries(Object.entries(nations).map(([nation, [str, real, players]]) => [nation, [str, real, players.map(player)]])),
+      clubs: clubs.map(club => ({ ...club, squad: club.squad.map(player) })),
       territory: { merged: { ...territory.merged }, inactive: [...territory.inactive] },
     };
   }
@@ -740,10 +750,10 @@ function validateFootballSet(data, id) {
   if (setKindOf(id) === 'nba2k') return validateBasketballClubs(data, id, fail);
   if (setKindOf(id) === 'show') return validateBaseballSeason(data, id, fail);
   if (setKindOf(id) === 'elo' || setKindOf(id) === 'wta') return validateTennisSeason(data, id, fail);
-  if (setKindOf(id) === 'rl') return validateTennisSeason(data, id, fail, ROCKET_LEAGUE_SEASON);
-  if (setKindOf(id) === 'cs') return validateTennisSeason(data, id, fail, COUNTER_STRIKE_SEASON);
-  if (setKindOf(id) === 'val') return validateTennisSeason(data, id, fail, VALORANT_SEASON);
-  if (setKindOf(id) === 'lol') return validateTennisSeason(data, id, fail, LEAGUE_OF_LEGENDS_SEASON);
+  if (setKindOf(id) === 'rl') return validateEsportsSeason(data, id, fail, ROCKET_LEAGUE_SEASON);
+  if (setKindOf(id) === 'cs') return validateEsportsSeason(data, id, fail, COUNTER_STRIKE_SEASON);
+  if (setKindOf(id) === 'val') return validateEsportsSeason(data, id, fail, VALORANT_SEASON);
+  if (setKindOf(id) === 'lol') return validateEsportsSeason(data, id, fail, LEAGUE_OF_LEGENDS_SEASON);
   if (setKindOf(id) === 'wc') return validateWorldCupSeason(data, id, fail);
   if (setKindOf(id) === 'nt') return validateNationalTeamSeason(data, id, fail);
   if (setKindOf(id) === 'wwc' || setKindOf(id) === 'wol') return validateWomensTournamentSeason(data, id, fail);
@@ -1048,13 +1058,13 @@ const LEAGUE_OF_LEGENDS_SEASON = Object.freeze({ noun: 'a League of Legends seas
  * season's five to seven (COUNTER_STRIKE_SEASON, VALORANT_SEASON), and a League of Legends season's, at their roles
  * (LEAGUE_OF_LEGENDS_SEASON).
  */
-function validateTennisSeason(data, id, fail, rules = TENNIS_SEASON) {
+function validateTennisSeason(data, id, fail, rules = TENNIS_SEASON, { clubs = false } = {}) {
   const isObject = v => v != null && typeof v === 'object' && !Array.isArray(v);
   const text = v => typeof v === 'string' && v.trim().length > 0;
   const positions = rules.positions.map(position => `'${position}'`).join(' | ');
   const nations = data.nations;
   if (!isObject(nations)) fail('nations is missing');
-  if (!Array.isArray(data.clubs) || data.clubs.length) fail(`${rules.noun} has nations only`);
+  if (!clubs && (!Array.isArray(data.clubs) || data.clubs.length)) fail(`${rules.noun} has nations only`);
   for (const [key, entry] of Object.entries(nations)) {
     const at = `nations[${key}]`;
     if (!Object.hasOwn(NATIONS, key)) fail(`${at} is not a nation id`);
@@ -1094,6 +1104,62 @@ function validateTennisSeason(data, id, fail, rules = TENNIS_SEASON) {
   // East Germany (HISTORIC_NATIONS) never played the Davis Cup or the Fed Cup, nor Rocket League: no such season lists it.
   const inactive = Object.keys(NATIONS).filter(key => !HISTORIC_NATIONS.includes(key) && !Object.hasOwn(territory.merged, key) && !Object.hasOwn(nations, key));
   if (JSON.stringify(territory.inactive) !== JSON.stringify(inactive)) fail('territory.inactive must be every nation the season neither lists nor merges');
+}
+
+// An esports club's id: its sport's prefix (src/data/esportsClubMaps.js), then its org's slug (cs-natus-vincere).
+const ESPORTS_CLUB_ID = { rl: /^rl-[a-z0-9-]{1,62}$/, cs: /^cs-[a-z0-9-]{1,62}$/, val: /^val-[a-z0-9-]{1,62}$/, lol: /^lol-[a-z0-9-]{1,62}$/ };
+// The shapes an esports club may stand on though no nation plays there (scripts/lib/esports-homes.mjs CLUB_ONLY_SHAPES).
+const CLUB_ONLY_SHAPES = new Set(['702', '344', '446']);
+
+/**
+ * An esport's season (docs/design/esports-clubs.md): its nations as validateTennisSeason has them, and, where its listing
+ * names a map of its clubs (setHasClubs), those clubs, one per section of that map (src/data/esportsMaps.js), strongest
+ * first, each `{ id, name, code, league, country, org, col, str, squad }` with `rules.least` to `rules.most` players
+ * `[name, position, rating, source]` as a nation's; else no clubs.
+ */
+function validateEsportsSeason(data, id, fail, rules) {
+  const hasClubs = setHasClubs(id);
+  validateTennisSeason(data, id, fail, rules, { clubs: hasClubs });
+  if (!hasClubs) {
+    if (data.map != null) fail(`${rules.noun} with nations only names no map`);
+    return;
+  }
+  const isObject = v => v != null && typeof v === 'object' && !Array.isArray(v);
+  const text = v => typeof v === 'string' && v.trim().length > 0;
+  const map = eraMapOf(id, data.map);
+  if (!map || data.map !== seasonMapOf(id)) fail(`map ${JSON.stringify(data.map)} is not the map its listing names for this season`);
+  if (!Array.isArray(data.clubs)) fail('clubs must be a list');
+  if (data.clubs.length !== map.clubs) fail(`clubs must be the ${map.clubs} of map ${map.id}, found ${data.clubs.length}`);
+  const ids = new Set(), codes = new Set();
+  data.clubs.forEach((club, i) => {
+    const at = `clubs[${i}] (${JSON.stringify(club?.name ?? club?.id)})`;
+    if (!isObject(club)) fail(`${at} is not an object`);
+    if (typeof club.id !== 'string' || !ESPORTS_CLUB_ID[setKindOf(id)].test(club.id)) fail(`${at} id ${JSON.stringify(club.id)} must be the sport's prefix and its org`);
+    if (ids.has(club.id)) fail(`${at} id is duplicated`);
+    ids.add(club.id);
+    if (!text(club.name)) fail(`${at} has no name`);
+    if (typeof club.code !== 'string' || !/^[A-Z0-9]{3}$/.test(club.code)) fail(`${at} code ${JSON.stringify(club.code)} must be three capitals`);
+    if (codes.has(club.code)) fail(`${at} code ${club.code} is duplicated`);
+    codes.add(club.code);
+    if (!text(club.league)) fail(`${at} names no league`);
+    if (typeof club.country !== 'string' || !(Object.hasOwn(NATIONS, club.country) || CLUB_ONLY_SHAPES.has(club.country))) fail(`${at} country ${JSON.stringify(club.country)} is not a nation id`);
+    if (typeof club.org !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(club.org)) fail(`${at} names no org`);
+    if (!text(club.col)) fail(`${at} has no colour`);
+    if (typeof club.str !== 'number' || !(club.str >= 1 && club.str <= 99)) fail(`${at} str must be a rating 1-99`);
+    if (i && club.str > data.clubs[i - 1].str) fail(`${at} clubs must run strongest first`);
+    if (!Array.isArray(club.squad) || club.squad.length < rules.least || club.squad.length > rules.most) fail(`${at} must name ${rules.count} players`);
+    const names = new Set();
+    club.squad.forEach((player, j) => {
+      const where = `${at} squad[${j}]`;
+      if (!Array.isArray(player) || player.length !== 4) fail(`${where} is not [name, position, rating, source]`);
+      const [name, pos, rating, source] = player;
+      if (!text(name) || name !== name.trim() || names.has(name)) fail(`${where} has no name, or repeats one`);
+      names.add(name);
+      if (!rules.positions.includes(pos)) fail(`${where} position must be ${rules.positions.join(', ')}`);
+      if (!Number.isInteger(rating) || rating < 1 || rating > 99) fail(`${where} rating must be a whole number 1-99`);
+      if (!isObject(source) || !text(source.id) || !text(source.source) || typeof source.rawRating !== 'number') fail(`${where} source must name the player and his Elo`);
+    });
+  });
 }
 
 const WORLD_CUP_POSITIONS = new Set(['GK', 'DF', 'MF', 'FW']);
@@ -1539,6 +1605,9 @@ function validateBaseballSeason(data, id, fail) {
 
 const sports = new WeakMap();
 
+/** An esport's season's clubs and their map, where it has them; a season without them is nations only, whatever its rulebook. */
+const esportsClubs = (clubs, meta) => (clubs.length ? { clubs, clubMap: meta.map, nationsOnly: false } : { clubs: [], nationsOnly: true });
+
 /**
  * The sport bound to a decoded data set, plus the set's identity for setup caches and settings. A football set's
  * nations, clubs and territory replace the built-in ones; a basketball season's clubs replace the built-in clubs and
@@ -1557,10 +1626,11 @@ export function seasonSport(set) {
       : setKindOf(meta.id) === 'cfb' ? { ...collegeFootball, clubs, clubMap: meta.map, ...identity }
       : setKindOf(meta.id) === 'elo' ? { ...tennis, rosters, territory, ...identity }
       : setKindOf(meta.id) === 'wta' ? { ...womensTennis, rosters, territory, ...identity }
-      : setKindOf(meta.id) === 'rl' ? { ...rocketLeague, rosters, territory, ...identity }
-      : setKindOf(meta.id) === 'cs' ? { ...counterStrike, rosters, territory, ...identity }
-      : setKindOf(meta.id) === 'val' ? { ...valorant, rosters, territory, ...identity }
-      : setKindOf(meta.id) === 'lol' ? { ...leagueOfLegends, rosters, territory, ...identity }
+      // An esport's season: its nations, and its clubs on its map where it has them (docs/design/esports-clubs.md).
+      : setKindOf(meta.id) === 'rl' ? { ...rocketLeague, rosters, territory, ...esportsClubs(clubs, meta), ...identity }
+      : setKindOf(meta.id) === 'cs' ? { ...counterStrike, rosters, territory, ...esportsClubs(clubs, meta), ...identity }
+      : setKindOf(meta.id) === 'val' ? { ...valorant, rosters, territory, ...esportsClubs(clubs, meta), ...identity }
+      : setKindOf(meta.id) === 'lol' ? { ...leagueOfLegends, rosters, territory, ...esportsClubs(clubs, meta), ...identity }
       : setKindOf(meta.id) === 'nhl' ? { ...hockey, rosters, clubs, territory, clubMap: meta.map, ...identity }
       : setKindOf(meta.id) === 'nrl' ? { ...rugbyLeague, clubs, clubMap: meta.map, ...identity }
       // A women's season's unlisted nations are inactive, so nothing reads their strength in play; a computed one's

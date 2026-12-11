@@ -1,6 +1,6 @@
 // Rocket League's earlier seasons (docs/design/rocket-league.md, "Earlier seasons"): each year from 2016 to 2025 as the
-// Elo of Liquipedia's results stood on its last day, built from committed snapshots; nations only, each player under the
-// nation the whole record gives him; each season at its own year's goal rate, solved on its real games; the loader, the
+// Elo of Liquipedia's results stood on its last day, built from committed snapshots; its nations, each player under the
+// nation the whole record gives him, and from 2017 its strongest clubs on a world map of their own ("Clubs"); each season at its own year's goal rate, solved on its real games; the loader, the
 // match model and its live chart, and the running App choosing, launching and resuming a season.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -21,7 +21,8 @@ import { matchSport } from '../src/sports/index.js';
 import { GOALS, gameMeans, rocketLeague, rocketLeagueIn } from '../src/sports/rocketLeague.js';
 import { buildSetupModel } from '../src/screens/setup/setupModel.js';
 import { readChallenge } from '../src/screens/setup/challenge.js';
-import { ACTIVE_DAYS, MIN_GAMES, gameRating } from './lib/rocket-league.mjs';
+import { ACTIVE_DAYS, CLUB_COUNT, MIN_CLUBS, MIN_GAMES, gameRating } from './lib/rocket-league.mjs';
+import { homeOf, readHomes } from './lib/esports-homes.mjs';
 import { bundleComponents, syncAppFixture } from './lib/app-harness.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -64,7 +65,10 @@ test('the built-in seasons run from 2025 back to 2016, the first two rough', () 
     const set = BUILT_IN_SETS.find(entry => entry.id === listed.id);
     assert.deepEqual(set, listed, `${listed.id} is listed as built`);
     assert.equal(setSportOf(set.id), 'rocket-league');
-    assert.ok(setHasNations(set.id) && !setHasClubs(set.id), 'nations only');
+    assert.ok(setHasNations(set.id));
+    // 2016's few orgs with a home are too few for a map: its nations only.
+    assert.equal(setHasClubs(set.id), set.year >= 2017, `${set.id}: clubs from 2017`);
+    assert.equal(listed.map, set.year >= 2017 ? `rl${set.year}` : undefined);
     assert.equal(seasonFile(set.year).version, listed.version);
   }
 });
@@ -75,7 +79,7 @@ test('every season decodes: three to five players a nation, each his Elo of that
   for (const year of YEARS) {
     const doc = seasonFile(year);
     const set = decodeFootballSet(doc, doc.id);
-    assert.deepEqual([set.meta.year, set.meta.season, doc.clubs.length], [year, String(year), 0]);
+    assert.deepEqual([set.meta.year, set.meta.season, doc.clubs.length, doc.coverage.clubs], [year, String(year), set.clubs.length, set.clubs.length]);
     for (const [str, players, squad] of Object.values(doc.nations)) {
       assert.ok(squad.length >= 3 && squad.length <= 5 && players >= squad.length);
       assert.equal(str, Math.round(squad.slice(0, 3).reduce((sum, [, , rating]) => sum + rating, 0) / 3 * 10) / 10, 'its three best play');
@@ -93,6 +97,35 @@ test('every season decodes: three to five players a nation, each his Elo of that
   }
   // The nations grow with the game: nine at the end of 2016, fifty by 2025 (the national-team events of 2025).
   assert.deepEqual(YEARS.map(year => seasonFile(year).coverage.nations), [50, 27, 33, 30, 29, 24, 18, 13, 11, 9]);
+});
+
+test('each season\'s clubs are its year\'s strongest orgs with a home, each where its org stands that year', async () => {
+  const homes = await readHomes(root);
+  const counts = [];
+  for (const year of YEARS) {
+    const doc = seasonFile(year);
+    counts.push(doc.clubs.length);
+    if (!doc.clubs.length) { assert.equal(doc.map, undefined); continue; }
+    assert.equal(doc.map, `rl${year}`);
+    assert.ok(doc.clubs.length >= MIN_CLUBS && doc.clubs.length <= CLUB_COUNT);
+    for (const club of doc.clubs) {
+      assert.equal(club.country, homeOf(homes, club.org, 'rocket-league', year).country, `${year}: ${club.name} stands at its org's home of that year`);
+      for (const [, pos, rating, source] of club.squad) {
+        assert.equal(pos, 'PLR');
+        assert.equal(rating, gameRating(source.rawRating));
+        assert.equal(source.snapshotDate, `${year}-12-31`);
+      }
+    }
+  }
+  assert.deepEqual(counts, [15, 25, 23, 28, 29, 18, 19, 24, 17, 0]);
+  const names = year => seasonFile(year).clubs.map(club => club.name);
+  // The world champions of their year: Gale Force's 2017 five has no recorded base and is no club, but Dignitas (2018's),
+  // Team BDS (2022's) and Team Vitality and Karmine Corp are; a team of players no org signed (2016's Take 3) never is.
+  assert.ok(names(2018).includes('Dignitas') && names(2022).includes('Team BDS') && names(2021).includes('Team Vitality'));
+  assert.ok(names(2017).includes('G2 Esports') && names(2024).includes('Karmine Corp'));
+  // Team Secret stands where its Rocket League teams' players were from: England to 2018, Brazil from 2022.
+  const secret = year => seasonFile(year).clubs.find(club => club.org === 'secret')?.country;
+  assert.deepEqual([secret(2018), secret(2022)], ['826', '076']);
 });
 
 test('each season is its day\'s: Kaydop\'s France and mist\'s United States in 2019, its regions as its own games placed them', () => {
@@ -179,16 +212,22 @@ test('the loader refuses a Rocket League season that is not the builder\'s', () 
   assert.throws(broken(d => { d.nations['840'][2] = d.nations['840'][2].slice(0, 2); }), /three to five players/);
   assert.throws(broken(d => { d.nations['840'][2][1][1] = 'SGL'; }), /position must be PLR/);
   assert.throws(broken(d => { d.nations['840'][2].reverse(); }), /strongest first/);
-  assert.throws(broken(d => { d.clubs = [{}]; }), /a Rocket League season has nations only/);
+  assert.throws(broken(d => { d.clubs.pop(); }), /clubs must be the 19 of map rl2019/);
+  assert.throws(broken(d => { d.clubs[1].code = d.clubs[0].code; }), /is duplicated/);
+  assert.throws(broken(d => { d.clubs.reverse(); }), /strongest first/);
+  const nationsOnly = seasonFile(2016);
+  assert.throws(() => decodeFootballSet({ ...nationsOnly, clubs: [{}] }, nationsOnly.id), /a Rocket League season has nations only/);
   assert.throws(broken(d => { delete d.territory.merged.SCO; }), /home nations in the United Kingdom, as Great Britain plays as one/);
   assert.throws(broken(d => { d.territory.inactive.pop(); }), /every nation the season neither lists nor merges/);
   assert.throws(broken(d => { d.kind = 'elo'; }), /kind "elo" is not the kind its id names/);
 });
 
-test('a season binds Rocket League to its nations; every other nation\'s land stays neutral', () => {
+test('a season binds Rocket League to its nations and its clubs; every other nation\'s land stays neutral', () => {
   const set = decodeFootballSet(seasonFile(2019), 'rl-2019');
   const sport = seasonSport(set);
-  assert.deepEqual([sport.id, sport.dataSet, sport.dataSeason, sport.nationsOnly], ['rocket-league', 'rl-2019', '2019', true]);
+  assert.deepEqual([sport.id, sport.dataSet, sport.dataSeason, sport.nationsOnly, sport.clubMap], ['rocket-league', 'rl-2019', '2019', false, 'rl2019']);
+  assert.deepEqual(sport.clubs.map(club => club.id), seasonFile(2019).clubs.map(club => club.id));
+  assert.equal(seasonSport(decodeFootballSet(seasonFile(2016), 'rl-2016')).nationsOnly, true, '2016 has no clubs');
   const fielded = fieldedNations(sport);
   assert.deepEqual(fielded.slice().sort(), Object.keys(set.rosters).sort());
   const team = buildTeam('840', makeRng(2019), sport);

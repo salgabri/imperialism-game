@@ -19,9 +19,13 @@ import { CLUBS as RUGBY_UNION_CLUBS } from '../data/clubs.rugby-union.js';
 import { ROSTERS as RUGBY_LEAGUE } from '../data/rosters.rugby-league.js';
 import { CLUBS as NRL_CLUBS } from '../data/clubs.rugby-league.js';
 import { ROSTERS as ROCKET_LEAGUE } from '../data/rosters.rocket-league.js';
+import { CLUBS as ROCKET_LEAGUE_CLUBS } from '../data/clubs.rocket-league.js';
 import { ROSTERS as COUNTER_STRIKE } from '../data/rosters.counter-strike.js';
+import { CLUBS as COUNTER_STRIKE_CLUBS } from '../data/clubs.counter-strike.js';
 import { ROSTERS as VALORANT } from '../data/rosters.valorant.js';
+import { CLUBS as VALORANT_CLUBS } from '../data/clubs.valorant.js';
 import { ROSTERS as LEAGUE_OF_LEGENDS } from '../data/rosters.league-of-legends.js';
+import { CLUBS as LEAGUE_OF_LEGENDS_CLUBS } from '../data/clubs.league-of-legends.js';
 
 /** Sport id → its players: `rosters` and `clubs`, each only where the sport reads them from its players. */
 export const EAGER = {
@@ -36,10 +40,10 @@ export const EAGER = {
   'womens-tennis': { rosters: WOMENS_TENNIS },
   'rugby-union': { rosters: RUGBY_UNION, clubs: RUGBY_UNION_CLUBS },
   'rugby-league': { rosters: RUGBY_LEAGUE, clubs: NRL_CLUBS },
-  'rocket-league': { rosters: ROCKET_LEAGUE },
-  'counter-strike': { rosters: COUNTER_STRIKE },
-  valorant: { rosters: VALORANT },
-  'league-of-legends': { rosters: LEAGUE_OF_LEGENDS },
+  'rocket-league': { rosters: ROCKET_LEAGUE, clubs: ROCKET_LEAGUE_CLUBS },
+  'counter-strike': { rosters: COUNTER_STRIKE, clubs: COUNTER_STRIKE_CLUBS },
+  valorant: { rosters: VALORANT, clubs: VALORANT_CLUBS },
+  'league-of-legends': { rosters: LEAGUE_OF_LEGENDS, clubs: LEAGUE_OF_LEGENDS_CLUBS },
 };
 
 /** Nothing to load: every sport is here. */

@@ -75,8 +75,8 @@ Pacific and League One, every rating marked an estimate ([design notes](docs/des
 Tennis plays Davis Cup ties between nations, its players rated by their Elo
 ([design notes](docs/design/tennis.md)), and women's tennis the Billie Jean King Cup's, the WTA's players
 by their Elo, with the WTA's serve ([design notes](docs/design/womens-tennis.md)). Rocket League, the first esport, plays
-the RLCS's best-of-seven series between nations, its players rated by an Elo built from every series Liquipedia
-records ([design notes](docs/design/rocket-league.md)). Counter-Strike, the second, plays best-of-three series of maps
+the RLCS's best-of-seven series between nations and between its organisations, each on a world map of their own, its
+players rated by an Elo built from every series Liquipedia records ([design notes](docs/design/rocket-league.md)). Counter-Strike, the second, plays best-of-three series of maps
 round by round, its players rated by the same Elo, map by map ([design notes](docs/design/counter-strike.md)). Valorant, the
 third, plays best-of-three series of maps round by round with the economy of its pistol rounds, its players rated by an Elo
 of vlr.gg's results ([design notes](docs/design/valorant.md)), and League of Legends, the fourth, best-of-five series between
@@ -186,7 +186,7 @@ npm run build-tennis     # rebuild the tennis nations from that snapshot (--chec
 npm run sync:womens-tennis # snapshot Tennis Abstract's women's Elo ratings and countries into scripts/data/womens-tennis-elo.json (network, cached)
 npm run build-womens-tennis # rebuild the women's tennis nations from that snapshot (--check compares byte for byte)
 npm run sync:rocket-league # Rocket League's player Elo from a Liquipedia export saved by hand in data-src/liquipedia/ (no network) into scripts/data/rocket-league-elo.json
-npm run build-rocket-league # rebuild the Rocket League nations from that snapshot (--check compares byte for byte)
+npm run build-rocket-league # rebuild the Rocket League nations and clubs from that snapshot (--check compares byte for byte)
 npm run build:rocket-league-seasons # rebuild Rocket League's earlier seasons, 2016-2025, from the sync's year-end snapshots (--check)
 npm run sync:counter-strike # Counter-Strike's player Elo from Liquipedia exports saved by hand in data-src/liquipedia-counterstrike/ (no network) into scripts/data/counter-strike-elo.json
 npm run build-counter-strike # rebuild the Counter-Strike nations from that snapshot (--check compares byte for byte)
@@ -1227,8 +1227,11 @@ own level, fitted with every player's strength on the games between regions (Eur
 like the world's. Held out on the last 180 days its predictions were calibrated (log loss 0.576). A player
 plays for the nation he last played for at the FIFAe World Cup or the Esports Nations Cup, else the flag Liquipedia
 files him under; 817 players have played within the year, and 57 nations have the three a series needs, from the United
-States, France and Saudi Arabia down. Nothing is estimated. Each year from 2016 is an
-[earlier season](#rocket-league-seasons). See the [design notes](docs/design/rocket-league.md).
+States, France and Saudi Arabia down. Nothing is estimated. Its clubs (`src/data/clubs.rocket-league.js`, 18 in
+2026) are the year's strongest organisations of the RLCS with a recorded base, up to 32, each fielding the players who
+settled there, at its org's home (`scripts/data/esports-org-homes.json`, from Wikipedia in several languages); a team no
+organisation signed is no club. Each year from 2016 is an [earlier season](#rocket-league-seasons), with its clubs from
+2017. See the [design notes](docs/design/rocket-league.md).
 
 **Counter-Strike** — `src/data/rosters.counter-strike.js`, from every 5v5 series of CS:GO and CS2 Liquipedia records
 (CC BY-SA 3.0), read from four exports of the wiki saved by hand on 2026-11-15 (no script fetches Liquipedia) into
@@ -2884,8 +2887,8 @@ known limits.
 ## Rocket League seasons
 
 Rocket League can be played on ten earlier seasons as well as the built-in 2026: the end of every
-year from 2016 to 2025, nations only. Pick one under **Season** in setup. Each season is a file in
-`public/rocket-league/` (12–65 KB) that loads only when chosen.
+year from 2016 to 2025, its nations and, from 2017, its clubs. Pick one under **Season** in setup. Each season is a file in
+`public/rocket-league/` (12–84 KB) that loads only when chosen.
 
 - **Ratings** are the same Elo as the built-in season's, run over Liquipedia's results up to 31
   December of that year: who was rated then (20 games behind him, one within the year), on the
@@ -2895,6 +2898,11 @@ year from 2016 to 2025, nations only. Pick one under **Season** in setup. Each s
   Netherlands lead), 18 in 2019, 29 in 2021 (Saudi Arabia first) and 50 in 2025. A player plays for
   the nation the whole record gives him, whichever year it is, for the team he played for that
   December.
+- **Clubs** are the year's strongest organisations of the RLCS with a recorded base, up to 32, on a world map of
+  their own (`rl2017` to `rl2025`), each fielding the players who settled there that year: 17 in 2017 (G2, Reason
+  Gaming, Cloud9 lead), 24 in 2018 (Cloud9, Dignitas), 29 in 2021 and 15 in 2025 (NRG, Karmine Corp). 2016's four
+  orgs with a base are too few for a map, so it stays nations only. A team of players no organisation signed is no
+  club.
 - **Scoring by year:** each season plays its own year's goal rate, solved so that the year's real
   games between seasoned players, each at its own Elo odds, score as they did: 3.9 goals a game in
   2019 and 2020, 4.2–4.3 from 2022. Who wins is Elo's at any rate; only the goals differ.

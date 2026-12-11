@@ -83,7 +83,8 @@ const inStrongest = count => (club, i, clubs) => strongestClubs(clubs, count).in
  * A sport's club theatres on the world board. Football has no league theatres: its two are Europe's strongest clubs and
  * its elite. Women's football's clubs play the same two among Europe's clubs, and the NWSL's apart: in setup each is a
  * map of its own (src/data/europeMaps.js, clubMaps.js), and these ids name them. Another sport with clubs and no map of
- * its own has every club, the elite and each league; one without clubs, none.
+ * its own has every club, the elite and each league of two clubs or more (a theatre of one would have no one to fight: Rocket
+ * League's Oceania of 2026, one club, plays only among all of them); one without clubs, none.
  */
 export function CLUB_SCOPES(sport) {
   // A sport with no clubs (tennis: nations only) has no club theatre.
@@ -127,10 +128,13 @@ export function CLUB_SCOPES(sport) {
       },
     ];
   }
-  // Leagues in their countries' priority order (domesticTiers.js), else as the clubs first list them.
-  const rank = new Map();
-  for (const c of sport.clubs) rank.set(c.league, Math.min(rank.get(c.league) ?? Infinity, nationPriority(c.country)));
-  const leagues = [...rank.keys()].sort((a, b) => rank.get(a) - rank.get(b) || 0);
+  // Leagues in their countries' priority order (domesticTiers.js), else as the clubs first list them; two clubs at least.
+  const rank = new Map(), size = new Map();
+  for (const c of sport.clubs) {
+    rank.set(c.league, Math.min(rank.get(c.league) ?? Infinity, nationPriority(c.country)));
+    size.set(c.league, (size.get(c.league) ?? 0) + 1);
+  }
+  const leagues = [...rank.keys()].filter(league => size.get(league) >= 2).sort((a, b) => rank.get(a) - rank.get(b) || 0);
   return [
     {
       id: 'all',

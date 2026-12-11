@@ -17,6 +17,8 @@
 // plays Elo's own odds for each game (src/sports/rocketLeague.js); the levels are anchored so that Europe's newcomers start
 // at 1,500 (58), as every newcomer once did. A nation names its best players by Elo (TEAM_SIZE); it needs three for a team,
 // so a nation with fewer fields none and its land stays neutral.
+import { colourOf, homeOf } from './esports-homes.mjs';
+import { createLiquipediaClubs, seasonCodes } from './liquipedia-clubs.mjs';
 import { createLiquipediaElo, regionByConfederation } from './liquipedia-elo.mjs';
 
 export const SPORT = 'rocket-league';
@@ -100,3 +102,106 @@ export const readTournaments = elo.readTournaments;
 export const startersOf = elo.startersOf;
 export const { seriesInOrder, runElo, crossRegion, homeEdge, homesOf, regionLevels, ratedPlayers, playersAsOf, playerOf, tupleOf,
   nationsOf, leftOut } = elo;
+
+// ---------- clubs ----------
+
+// The clubs (docs/design/esports-clubs.md, docs/design/rocket-league.md "Clubs"): the organisations whose rosters played
+// the season's RLCS, as scripts/lib/liquipedia-clubs.mjs reads them, each season's strongest by the three it fields.
+
+/**
+ * The names the wiki gives one organisation that its words alone do not fold (a team name's key → its org's slug in
+ * scripts/data/esports-org-homes.json): a sponsor's name beside the org's ("Renault Vitality", "Gen.G Mobil1 Racing",
+ * "Gentle Mates Alpine", "G2 Stride", "Vodafone Giants"), a city before it ("Susquehanna Soniqs"), an org's old name
+ * ("Team SoloMid", "mousesports").
+ */
+export const CLUB_ALIASES = Object.freeze({
+  'renault-vitality': 'vitality',
+  'renault-sport-team-vitality': 'vitality',
+  'gentle-mates-alpine': 'gentle-mates',
+  'geng-mobil1-racing': 'geng',
+  'g2-stride': 'g2',
+  'vodafone-giants': 'giants',
+  'susquehanna-soniqs': 'soniqs',
+  'orlando-pirates-exdee': 'orlando-pirates',
+  'helfie-chiefs': 'chiefs',
+  'endpoint-cex': 'endpoint',
+  solomid: 'tsm',
+  mousesports: 'mouz',
+  'man-city': 'manchester-city',
+  // A namesake: Oceania's Legacy eSports of 2017–18 (its players all Australians), not Brazil's Legacy.
+  legacy: 'legacy-oceania',
+});
+/**
+ * The tiers a season's clubs must have played: the S-Tier (the Majors, the Worlds, the RLCS of its first seasons) and the
+ * A-Tier (the RLCS's regional events since 2021), at events the wiki calls no qualifier, CLUB_MIN_TOP_GAMES games of them
+ * in the season at least.
+ */
+export const CLUB_TOP_TIERS = Object.freeze([1, 2]);
+export const CLUB_MIN_TOP_GAMES = 10;
+/** How many clubs a season holds at most: the Elite 32's size. */
+export const CLUB_COUNT = 32;
+/**
+ * How many a season's snapshot keeps, strongest first: the clubs are its first CLUB_COUNT whose organisation has a home
+ * (scripts/data/esports-org-homes.json), a team of players with no organisation behind it having none; the rest stay so
+ * that a home added later lets its club in without a new sync.
+ */
+export const CLUB_CANDIDATES = 64;
+/** The fewest clubs a season fields on its map: a season with fewer has nations only. */
+export const MIN_CLUBS = 8;
+
+/** Rocket League's clubs over an export's tournaments (readTournaments'): `clubsOf(series, { from, to, rated })`. */
+export const clubsFor = tournaments => createLiquipediaClubs({ lineup: LINEUP, aliases: CLUB_ALIASES, topTiers: CLUB_TOP_TIERS,
+  minTopGames: CLUB_MIN_TOP_GAMES, squad: TEAM_SIZE, count: CLUB_CANDIDATES, tournaments });
+
+/** A snapshot's line for a club: [org, name, code, region, str, top games, games, [[player key, games for it]…]]. */
+export const clubRowOf = club => [club.org, club.name, club.code, club.league, club.str, club.top, club.played,
+  club.squad.map(member => [member.key, member.games])];
+
+/** A club's league: the RLCS region it played most games in (regionOfNation's ids), else its home's. */
+export const CLUB_LEAGUES = Object.freeze({ EU: 'Europe', NA: 'North America', SAM: 'South America', MENA: 'Middle East and North Africa',
+  OCE: 'Oceania', APAC: 'Asia-Pacific', SSA: 'Sub-Saharan Africa' });
+
+const byRating = (a, b) => b.elo - a.elo || a.name.localeCompare(b.name, 'en');
+
+/** A club's players' names, two alike told apart by their wiki keys ("Juicy (French Player)" stays "Juicy" alone). */
+function distinctSquad(squad) {
+  const count = new Map();
+  for (const player of squad) count.set(player.name, (count.get(player.name) ?? 0) + 1);
+  const seen = new Set();
+  return squad.map(player => {
+    let name = count.get(player.name) > 1 ? player.key.replace(/_/g, ' ') : player.name;
+    if (seen.has(name)) name = `${name} II`;
+    seen.add(name);
+    return name === player.name ? player : { ...player, name };
+  });
+}
+
+/**
+ * A season's clubs (docs/design/rocket-league.md, "Clubs"), strongest first, from its club snapshot's rows
+ * (scripts/data/rocket-league-clubs/<year>.json, clubRowOf's): the first CLUB_COUNT whose organisation has a home in
+ * `homes` (scripts/data/esports-org-homes.json, readHomes'), each { id, name, code, league, country, org, col, str,
+ * squad }, its squad the season's `players` (playerOf's, by key) it fields, the best first, as a nation's (tupleOf);
+ * and the rows passed over, with no home: a team of players no organisation signed, or an org whose base no source
+ * records. `year`: the season's
+ * (null: the built-in season's, its org's latest home).
+ */
+export function seasonClubs(rows, players, homes, year = null) {
+  const byKey = new Map(players.map(player => [player.key, player]));
+  const kept = [], homeless = [];
+  for (const row of rows) {
+    const [org, name, code, region, str, , , squad] = row;
+    const place = homeOf(homes, org, 'rocket-league', year);
+    if (!place) { homeless.push(row); continue; }
+    if (kept.length >= CLUB_COUNT) continue;
+    const fielded = squad.map(([key]) => byKey.get(key));
+    if (fielded.some(player => !player)) throw new Error(`${year ?? 'built-in'}: ${name} fields a player the season does not rate`);
+    kept.push({ org, name, code, region, str, place, squad: distinctSquad(fielded.slice().sort(byRating)) });
+  }
+  const codes = seasonCodes(kept);
+  const clubs = kept.map((club, i) => ({
+    id: `rl-${club.org}`, name: club.name, code: codes[i],
+    league: CLUB_LEAGUES[club.region] ?? CLUB_LEAGUES[regionOfNation(club.place.country)] ?? 'International',
+    country: club.place.country, org: club.org, col: colourOf(homes, club.org), str: club.str, squad: club.squad.map(tupleOf),
+  }));
+  return { clubs, homeless };
+}

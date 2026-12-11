@@ -3,7 +3,8 @@
 // the seasons that play on them, each club-season by its country and id (the crest census, scripts/lib/crest-census.mjs).
 // A club shows its monogram chip only where its crest is a retired caricature of Native Americans (the user's "Keep
 // monograms", 15 November 2026) or where no allowed source pictures any crest it wore: NO_PICTURE outside football; in
-// football, mostly lower-division clubs of the country maps, whose number may only fall (FOOTBALL_WITHOUT_CREST). No club
+// football, mostly lower-division clubs of the country maps, whose number may only fall (FOOTBALL_WITHOUT_CREST); and the
+// esports' clubs, their organisations, whose logos the game does not ship yet (isEsports). No club
 // wears another's crest because the seasons give their ids the same name: a club is its country and its id.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -43,6 +44,10 @@ const NO_PICTURE = {
 // for one lowers it.
 const FOOTBALL_WITHOUT_CREST = 1420;
 const isFootball = id => /^(f-|d[0-9A-Z]+-)/.test(id);
+// The esports' clubs (docs/design/esports-clubs.md, December 2026) are their organisations (cs-vitality, rl-vitality …):
+// an org's logo is the org's, not one game's, so it is to be fetched once and worn by its club in every esport. Until
+// then every esports club shows its monogram chip, as any club without a crest does, and is counted apart here.
+const isEsports = id => /^(cs|rl|val|lol)-/.test(id);
 
 const excused = (id, year) => (CARICATURES[id] && year != null && CARICATURES[id][0] <= year && year <= CARICATURES[id][1]) || id in NO_PICTURE;
 const census = crestCensus();
@@ -56,7 +61,8 @@ test('every club of every map, season and sport shows a crest the game ships', (
   }
   assert.ok(census.length > 70000, `${census.length} club appearances checked`);
   const football = missing.filter(row => isFootball(row.split(' ')[1]));
-  assert.deepEqual(missing.filter(row => !isFootball(row.split(' ')[1])), [], 'every other sport\'s clubs show a crest in every season');
+  const others = missing.filter(row => !isFootball(row.split(' ')[1]) && !isEsports(row.split(' ')[1]));
+  assert.deepEqual(others, [], 'every other sport\'s clubs show a crest in every season, the esports\' aside');
   assert.ok(football.length <= FOOTBALL_WITHOUT_CREST, `${football.length} football club appearances without a crest (at most ${FOOTBALL_WITHOUT_CREST})`);
 });
 

@@ -8,7 +8,8 @@
 //   wears in every season played on it (src/data/crests.js).
 // Pure and shared by the build and the page, so both agree where each file is.
 import { splitMapId } from '../engine/clubSplit.js';
-import { CLUB_MAPS } from './clubMaps.js';
+import { CLUB_MAPS as BUILT_CLUB_MAPS } from './clubMaps.js';
+import { ESPORTS_MAPS } from './esportsMaps.js';
 import { DOMESTIC } from './domestic.js';
 import { DOMESTIC_SEASON_ROWS } from './domesticSeasons.js';
 import { EUROPE_MAPS } from './europeMaps.js';
@@ -20,6 +21,10 @@ import { GREAT_BRITAIN, HISTORIC_NATIONS, NATIONS } from './teams.js';
 
 /** The packs' folder in dist/. */
 export const MARKS_DIR = 'marks';
+
+// The maps a sport's clubs play on instead of the world: the leagues' (src/data/clubMaps.js) and the esports' world maps of
+// their clubs (src/data/esportsMaps.js, docs/design/esports-clubs.md), one list.
+const CLUB_MAPS = [...BUILT_CLUB_MAPS, ...ESPORTS_MAPS];
 
 /** A flag pack's format: `{ format, files: { 'flags/fr.svg': '<svg …>' } }`, JSON so the host compresses it. */
 export const FLAG_PACK_FORMAT = 1;

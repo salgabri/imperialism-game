@@ -1,5 +1,6 @@
-// Build Rocket League's earlier seasons from the committed snapshots (scripts/data/rocket-league-seasons/<year>.json,
-// written by npm run sync:rocket-league from Liquipedia's exports; docs/design/rocket-league.md, "Earlier seasons").
+// Build Rocket League's earlier seasons from the committed snapshots (scripts/data/rocket-league-seasons/<year>.json and
+// scripts/data/rocket-league-clubs/<year>.json, written by npm run sync:rocket-league from Liquipedia's exports;
+// docs/design/rocket-league.md, "Earlier seasons" and "Clubs") and the orgs' homes (scripts/data/esports-org-homes.json).
 //
 //   npm run build:rocket-league-seasons   writes public/rocket-league/rl-<year>.json, public/rocket-league/ATTRIBUTION.txt,
 //                                         src/data/rocketLeagueSeasons.js, src/data/rocketLeagueScoring.js and
@@ -8,7 +9,9 @@
 //
 // A season fields the nations of its year's end as the built-in season fields today's (scripts/lib/rocket-league.mjs:
 // each nation's five best by Elo, the three best playing; a rating the Elo / 25 − 2), every player under the nation the
-// whole record gives him. It plays its year's goal rate: the match model's goals between equals (src/sports/rocketLeague.js
+// whole record gives him, and the year's strongest clubs (seasonClubs: the organisations that played its S- and A-Tier
+// events, each where its org is based) on a world map of their own (`map`, scripts/build-esports-maps.mjs), when
+// MIN_CLUBS of them have a home. It plays its year's goal rate: the match model's goals between equals (src/sports/rocketLeague.js
 // GOALS, today's) solved so that the year's real games between seasoned players, each played through the model at its own
 // pre-game Elo odds, score as they did (gameMeans); the late game and overtime are today's.
 import { existsSync } from 'node:fs';
@@ -17,11 +20,15 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { contentHash, serializeFootballSet } from '../src/data/footballSetBuild.js';
 import { HISTORIC_NATIONS, HOME_NATIONS, NATIONS } from '../src/data/teams.js';
+import { esportsMapId } from '../src/data/esportsClubMaps.js';
 import { GOALS, gameMeans, rocketLeague } from '../src/sports/rocketLeague.js';
-import { EDITION, MIN_PLAYERS, TEAM_SIZE, WIKI, binOdds, leftOut, nationsOf, playerOf, tupleOf } from './lib/rocket-league.mjs';
+import { readHomes } from './lib/esports-homes.mjs';
+import { CLUB_COUNT, EDITION, MIN_CLUBS, MIN_PLAYERS, TEAM_SIZE, WIKI, binOdds, leftOut, nationsOf, playerOf, seasonClubs, tupleOf }
+  from './lib/rocket-league.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const snapshots = path.join(root, 'scripts', 'data', 'rocket-league-seasons');
+const clubSnapshots = path.join(root, 'scripts', 'data', 'rocket-league-clubs');
 const outDir = path.join(root, 'public', 'rocket-league');
 const listingFile = path.join(root, 'src', 'data', 'rocketLeagueSeasons.js');
 const scoringFile = path.join(root, 'src', 'data', 'rocketLeagueScoring.js');
@@ -69,11 +76,17 @@ function solveScoring(play) {
   return { scoring, model: { goals: round(model.goals, 3), overtime: round(model.overtime, 3) } };
 }
 
-/** Season `snapshot`'s data set document, its scoring and its audit row. */
-function buildSeason(snapshot) {
+/**
+ * Season `snapshot`'s data set document, its scoring and its audit row: its clubs those of `clubSnapshot` (its year's,
+ * or null) whose org has a home in `homes`, if MIN_CLUBS do.
+ */
+function buildSeason(snapshot, clubSnapshot, homes) {
   const year = snapshot.season;
   const players = snapshot.players.map((row, i) => playerOf(row, snapshot.date, i + 1));
   const nations = nationsOf(players, rocketLeague);
+  if (clubSnapshot && clubSnapshot.to !== snapshot.date) throw new Error(`${year}: its clubs are of ${clubSnapshot.to}, its players of ${snapshot.date}`);
+  const { clubs: found, homeless } = clubSnapshot ? seasonClubs(clubSnapshot.clubs, players, homes, year) : { clubs: [], homeless: [] };
+  const clubs = found.length >= MIN_CLUBS ? found : [];
   const fielded = new Set(nations.map(nation => nation.id));
   const territory = {
     merged: Object.fromEntries(HOME_NATIONS.map(nation => [nation, '826'])),
@@ -95,9 +108,11 @@ function buildSeason(snapshot) {
   const doc = {
     format: 1, kind: 'rl', id: `rl-${year}`, version: '', year, season: String(year), label, local: false, source,
     nations: Object.fromEntries(nations.map(nation => [nation.id, [nation.str, nation.players, nation.squad.map(tupleOf)]])),
-    clubs: [],
+    ...(clubs.length ? { map: esportsMapId('rocket-league', year) } : {}),
+    clubs,
     territory,
-    coverage: { rated: snapshot.rated, nations: nations.length, players: nations.reduce((n, nation) => n + nation.squad.length, 0) },
+    coverage: { rated: snapshot.rated, nations: nations.length, players: nations.reduce((n, nation) => n + nation.squad.length, 0),
+      clubs: clubs.length },
   };
   doc.version = `${doc.id}-${contentHash(doc)}`;
   const scoring = solveScoring(snapshot.play);
@@ -108,6 +123,8 @@ function buildSeason(snapshot) {
     nations: nations.map(nation => `${nation.name} ${nation.str} (${nation.squad.map(player => `${player.name} ${player.rating}`).join(', ')}`
       + `${nation.players > nation.squad.length ? `; +${nation.players - nation.squad.length}` : ''})`),
     leftOut: { noCountry: noFlag.map(player => player.name), offTheMap: offMap.length, fewerThanThree: short.length },
+    clubs: clubs.map(club => `${club.code} ${club.name} ${club.str} (${club.league}, ${club.country}: ${club.squad.map(player => `${player[0]} ${player[2]}`).join(', ')})`),
+    noHome: homeless.map(row => `${row[1]} ${row[4]}`),
     play: { games: snapshot.play.games, goals: snapshot.play.goals, overtime: snapshot.play.ot },
     scoring: { goals: scoring.scoring, model: scoring.model },
   };
@@ -118,9 +135,11 @@ function listingModule(docs) {
   for (const doc of docs) if (/['\\]/.test(doc.label)) throw new Error(`${doc.id}: a label may not hold a quote or a backslash`);
   return `// GENERATED by npm run build:rocket-league-seasons; do not edit.
 // The built-in earlier Rocket League seasons, newest first: each year's players by the Elo of Liquipedia's results at its
-// end, nations only. Each is public/rocket-league/<id>.json, loaded when a setup chooses it (src/engine/footballSets.js).
+// end, its nations and, where a season names its clubs' map (\`map\`, src/data/esportsMaps.js), its strongest clubs. Each is
+// public/rocket-league/<id>.json, loaded when a setup chooses it (src/engine/footballSets.js).
 export const BUILT_IN_ROCKET_LEAGUE_SEASONS = Object.freeze([
-${docs.map(doc => `  Object.freeze({ id: '${doc.id}', version: '${doc.version}', year: ${doc.year}, season: '${doc.season}', label: '${doc.label}' }),`).join('\n')}
+${docs.map(doc => `  Object.freeze({ id: '${doc.id}', version: '${doc.version}', year: ${doc.year}, season: '${doc.season}', label: '${doc.label}'`
+  + `${doc.map ? `, map: '${doc.map}'` : ''} }),`).join('\n')}
 ]);
 `;
 }
@@ -149,6 +168,12 @@ The ratings in these files are computed by this project from the results of Liqu
 from September 2015, as it stood on the last day of each year; each player's country is the one the whole record gives
 him. Liquipedia publishes no ratings: these are not its numbers. See docs/design/rocket-league.md, "Earlier seasons".
 
+A season's clubs are the organisations whose rosters played that year's S- and A-Tier events on the same wiki, each
+fielding the players who had settled at it by the year's end (docs/design/rocket-league.md, "Clubs"). Each stands at
+its organisation's base as scripts/data/esports-org-homes.json gives it, each line naming its source: Wikipedia's
+articles in several languages (CC BY-SA 4.0), or, where no base is recorded, the capital of the country its players
+were from (Liquipedia, as above); the land it holds is the maps' (public/domestic/ATTRIBUTION-esports.txt).
+
 Credit: Liquipedia (${WIKI}) and its contributors; each player's source links his page there.
 Licence: ${LICENCE.name} (${LICENCE.url}). These files are shared under the same licence.
 `;
@@ -158,11 +183,14 @@ async function main() {
   const check = args.includes('--check');
   const files = (await readdir(snapshots).catch(() => [])).filter(name => /^\d{4}\.json$/.test(name)).sort();
   if (!files.length) throw new Error(`No season snapshots in ${path.relative(root, snapshots)}/: run npm run sync:rocket-league`);
+  const homes = await readHomes(root);
   const results = [];
   for (const name of files) {
     const snapshot = JSON.parse(await readFile(path.join(snapshots, name), 'utf8'));
     if (`${snapshot.season}.json` !== name) throw new Error(`${name} is the ${snapshot.season} season`);
-    const result = buildSeason(snapshot);
+    const clubFile = path.join(clubSnapshots, name);
+    const clubSnapshot = existsSync(clubFile) ? JSON.parse(await readFile(clubFile, 'utf8')) : null;
+    const result = buildSeason(snapshot, clubSnapshot, homes);
     if (Object.keys(result.doc.nations).length < MIN_NATIONS) {
       console.log(`${snapshot.season}: ${Object.keys(result.doc.nations).length} nations field ${MIN_PLAYERS}, fewer than ${MIN_NATIONS}: no season`);
       continue;
@@ -174,11 +202,13 @@ async function main() {
     console.log(`${doc.id} ${doc.label}: ${doc.coverage.nations} nations, ${doc.coverage.players} players of ${doc.coverage.rated} rated;`
       + ` ${scoring.goals} goals a game over ${scoring.games} → rate ${scoring.scoring} (model ${audit.scoring.model.goals},`
       + ` ${(audit.scoring.model.overtime * 100).toFixed(1)}% to overtime; real ${(audit.play.overtime * 100).toFixed(1)}%);`
-      + ` ${audit.nations.slice(0, 3).map(n => n.replace(/ \(.*$/, '')).join(', ')}`);
+      + ` ${audit.nations.slice(0, 3).map(n => n.replace(/ \(.*$/, '')).join(', ')};`
+      + ` ${doc.clubs.length ? `${doc.clubs.length} clubs on ${doc.map} (${doc.clubs.slice(0, 3).map(club => club.name).join(', ')}…)` : 'no clubs'}`);
   }
   const docs = results.map(result => result.doc);
   const audit = {
     generatedBy: 'scripts/build-rocket-league-seasons.mjs', licence: LICENCE, teamSize: TEAM_SIZE, minPlayers: MIN_PLAYERS,
+    clubCount: CLUB_COUNT, minClubs: MIN_CLUBS,
     roughBefore: ROUGH_BEFORE, todaysGoals: GOALS, seasons: results.map(result => result.audit),
   };
   const outputs = [
