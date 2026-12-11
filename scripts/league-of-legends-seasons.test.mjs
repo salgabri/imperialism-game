@@ -1,6 +1,6 @@
 // League of Legends' earlier seasons (docs/design/league-of-legends.md, "Earlier seasons"): each year from 2016 to 2025 as the
-// Elo of gol.gg's results stood on its last day, built from committed snapshots; nations only, each player at the role he
-// played, on a scale whose best are today's best; each season's games as long and as bloody as its year's; the loader, the
+// Elo of gol.gg's results stood on its last day, built from committed snapshots; its nations and its 32 strongest first-tier
+// clubs on the season's world map, each player at the role he played, on a scale whose best are today's best; each season's games as long and as bloody as its year's; the loader, the
 // match model, and the running App choosing, launching and resuming a season.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -22,7 +22,9 @@ import { buildSetupModel } from '../src/screens/setup/setupModel.js';
 import { readChallenge } from '../src/screens/setup/challenge.js';
 import { ACTIVE_DAYS, K_SCALE, MIN_GAMES, gameRating } from './lib/league-of-legends.mjs';
 import { ANCHOR_PLAYERS, FIRST_SEASON, LAST_SEASON, TOP_RATING, WINDOW_YEARS } from './lib/league-of-legends-seasons.mjs';
+import { CLUB_COUNT } from './lib/league-of-legends-clubs.mjs';
 import { bundleComponents, syncAppFixture } from './lib/app-harness.mjs';
+import { ESPORTS_MAPS } from '../src/data/esportsMaps.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
@@ -61,7 +63,9 @@ test('the built-in seasons run from 2025 back to 2016, the first rough', () => {
     const set = BUILT_IN_SETS.find(entry => entry.id === listed.id);
     assert.deepEqual(set, listed, `${listed.id} is listed as built`);
     assert.equal(setSportOf(set.id), 'league-of-legends');
-    assert.ok(setHasNations(set.id) && !setHasClubs(set.id), 'nations only');
+    assert.ok(setHasNations(set.id) && setHasClubs(set.id), 'nations and clubs');
+    assert.equal(listed.map, `lol${listed.year}`, 'its clubs on its own world map');
+    assert.equal(ESPORTS_MAPS.find(map => map.id === listed.map)?.clubs, CLUB_COUNT, `${listed.map} holds its ${CLUB_COUNT} clubs`);
     assert.equal(seasonFile(set.year).version, listed.version);
   }
 });
@@ -72,7 +76,7 @@ test('every season decodes: five to seven players a nation at their roles, each 
   for (const year of YEARS) {
     const doc = seasonFile(year);
     const set = decodeFootballSet(doc, doc.id);
-    assert.deepEqual([set.meta.year, set.meta.season, doc.clubs.length], [year, String(year), 0]);
+    assert.deepEqual([set.meta.year, set.meta.season, doc.clubs.length, doc.map], [year, String(year), CLUB_COUNT, `lol${year}`]);
     const { base } = doc.source;
     assert.equal(base, snapshot(year).base);
     for (const [id, [str, players, squad]] of Object.entries(doc.nations)) {
@@ -92,6 +96,32 @@ test('every season decodes: five to seven players a nation at their roles, each 
     assert.equal(doc.coverage.nations, Object.keys(doc.nations).length);
     assert.deepEqual([doc.source.edition, doc.source.name, doc.source.computed, !!doc.source.rough], ['gol.gg Elo', 'gol.gg', true, year === 2016]);
   }
+});
+
+test('each season\'s clubs: its 32 strongest first-tier teams by their players, each org one club under every name', () => {
+  const orgs = JSON.parse(read('scripts/data/league-of-legends-orgs.json')).orgs;
+  const LEAGUES = ['LCK', 'LPL', 'LEC', 'EU LCS', 'LCS', 'NA LCS', 'LTA North', 'LTA South', 'LMS', 'PCS', 'LCP', 'VCS', 'CBLOL', 'LJL', 'TCL', 'LCL', 'OPL', 'LLA', 'LLN', 'CLS'];
+  for (const year of YEARS) {
+    const doc = seasonFile(year);
+    for (const club of doc.clubs) {
+      assert.equal(club.id, `lol-${club.org}`, `${year}: ${club.name}'s id is its org's`);
+      assert.ok(Object.hasOwn(orgs, club.org), `${year}: ${club.org} is in the orgs table`);
+      assert.ok(LEAGUES.includes(club.league), `${year}: ${club.name} plays in a first tier (${club.league})`);
+      assert.ok(club.squad.length >= 5 && club.squad.length <= 7 && club.squad.every(([, pos]) => ROLES.includes(pos)));
+      assert.ok(club.squad.every(([, , , source]) => source.snapshotDate === `${year}-12-31`), `${year}: ${club.name} as its year ended`);
+    }
+    assert.equal(new Set(doc.clubs.map(club => club.code)).size, CLUB_COUNT, `${year}: a code each`);
+    // Korea's and China's leagues hold most of the world's strongest teams every year.
+    assert.ok(doc.clubs.filter(club => ['LCK', 'LPL'].includes(club.league)).length >= 16, `${year}: the LCK and the LPL`);
+  }
+  // Each year's world champion leads its year, 2016 to 2020.
+  assert.deepEqual([2016, 2017, 2018, 2019, 2020].map(year => seasonFile(year).clubs[0].name),
+    ['SK Telecom T1', 'Samsung Galaxy', 'Invictus Gaming', 'FunPlus Phoenix', 'DAMWON Gaming']);
+  // A team sold or renamed stays one club: Samsung Galaxy became Gen.G, SK Telecom T1 T1.
+  const named = (year, org) => seasonFile(year).clubs.find(club => club.org === org)?.name;
+  assert.deepEqual([named(2017, 'geng'), named(2018, 'geng'), named(2019, 't1'), named(2020, 't1')], ['Samsung Galaxy', 'Gen.G', 'SK Telecom T1', 'T1']);
+  // From 2025 the LCP is the Pacific's first tier: the PCS's, the VCS's and the LJL's teams play below it.
+  assert.ok(seasonFile(2025).clubs.every(club => !['PCS', 'VCS', 'LJL'].includes(club.league)));
 });
 
 test('a season\'s scale: its strongest players average what the built-in season\'s do, its best never above 98', () => {
@@ -158,7 +188,11 @@ test('the loader refuses a League of Legends season that is not the builder\'s',
   assert.throws(broken(d => { d.nations['410'][2] = d.nations['410'][2].slice(0, 4); }), /five to seven players/);
   assert.throws(broken(d => { d.nations['410'][2][1][1] = 'PLR'; }), /position must be TOP, JGL, MID, BOT, SUP/);
   assert.throws(broken(d => { d.nations['410'][2].reverse(); }), /strongest first/);
-  assert.throws(broken(d => { d.clubs = [{}]; }), /a League of Legends season has nations only/);
+  assert.throws(broken(d => { d.clubs = d.clubs.slice(1); }), /clubs must be the 32 of map lol2019, found 31/);
+  assert.throws(broken(d => { d.clubs[1].code = d.clubs[0].code; }), /code FPX is duplicated/);
+  assert.throws(broken(d => { d.clubs.reverse(); }), /clubs must run strongest first/);
+  assert.throws(broken(d => { d.clubs[0].id = 'fnatic'; }), /must be the sport's prefix and its org/);
+  assert.throws(broken(d => { d.map = 'lol2018'; }), /is not the map its listing names/);
   assert.throws(broken(d => { delete d.territory.merged.SCO; }), /home nations in the United Kingdom, as Great Britain plays as one/);
   assert.throws(broken(d => { d.territory.inactive.pop(); }), /every nation the season neither lists nor merges/);
   assert.throws(broken(d => { d.kind = 'val'; }), /kind "val" is not the kind its id names/);
@@ -167,7 +201,8 @@ test('the loader refuses a League of Legends season that is not the builder\'s',
 test('a season binds League of Legends to its nations; every other nation\'s land stays neutral', () => {
   const set = decodeFootballSet(seasonFile(2019), 'lol-2019');
   const sport = seasonSport(set);
-  assert.deepEqual([sport.id, sport.dataSet, sport.dataSeason, sport.nationsOnly], ['league-of-legends', 'lol-2019', '2019', true]);
+  assert.deepEqual([sport.id, sport.dataSet, sport.dataSeason, sport.nationsOnly, sport.clubMap, sport.clubs.length],
+    ['league-of-legends', 'lol-2019', '2019', false, 'lol2019', CLUB_COUNT]);
   const fielded = fieldedNations(sport);
   assert.deepEqual(fielded.slice().sort(), Object.keys(set.rosters).sort());
   const team = buildTeam('410', makeRng(2019), sport);

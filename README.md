@@ -22,7 +22,7 @@ Pick your sport at kick-off:
 | Rocket League | three a side, a nation's best of its five | best of seven five-minute games | sudden-death overtime in a level game; a series always has a winner |
 | Counter-Strike | five a side, a nation's best of its seven | best of three maps, each first to 13 rounds | overtimes of six rounds from 12–12; a series always has a winner |
 | Valorant | five a side, a nation's best of its seven | best of three maps, each first to 13 rounds | two clear rounds in overtime from 12–12; a series always has a winner |
-| League of Legends | one player in each of five roles, a nation's seven | best of five games, each until a Nexus falls | none: a game always has a winner |
+| League of Legends | one player in each of five roles, a nation's or a club's seven | best of five games, each until a Nexus falls | none: a game always has a winner |
 
 And pick who fights:
 
@@ -80,7 +80,8 @@ players rated by an Elo built from every series Liquipedia records ([design note
 round by round, its players rated by the same Elo, map by map ([design notes](docs/design/counter-strike.md)). Valorant, the
 third, plays best-of-three series of maps round by round with the economy of its pistol rounds, its players rated by an Elo
 of vlr.gg's results ([design notes](docs/design/valorant.md)), and League of Legends, the fourth, best-of-five series between
-nations of one player a role, its players rated by an Elo of gol.gg's results ([design notes](docs/design/league-of-legends.md)).
+nations, or the strongest 32 clubs of the first-tier leagues, of one player a role, its players rated by an Elo of gol.gg's
+results ([design notes](docs/design/league-of-legends.md)).
 
 Originally implemented from the `Football Imperialism.dc.html` design in the
 [Football Imperialism Game](https://claude.ai/design/p/440e3f09-8445-4fa3-8acb-531957f27c9b)
@@ -202,6 +203,7 @@ npm run build-league-of-legends # rebuild the League of Legends nations from tha
 npm run sync:league-of-legends-countries # the countries gol.gg lacks for players of 2016-2025, from esportsearnings.com and Wikidata, into scripts/data/league-of-legends-countries.json (--fetch)
 npm run sync:league-of-legends-seasons # League of Legends' 2016-2025 line-ups worked out from gol.gg's match and players lists, rated at each year's end into scripts/data/league-of-legends-seasons/ (--fetch, a page every 10 s)
 npm run build:league-of-legends-seasons # rebuild League of Legends' earlier seasons, 2016-2025, from those year-end snapshots (--check)
+node scripts/build-esports-maps.mjs --only=league-of-legends # rebuild League of Legends' club world maps (lol, lol2016-lol2025) from the clubs and scripts/data/esports-org-homes.json (--check)
 npm run test:football-sets # EA and NBA 2K seasons, CM 01/02 parser and builder, loader, setup and saves
 npm run build:icons      # render favicon.ico, apple-touch-icon.png and the app icons from public/favicon.svg
 npm run build:fonts      # cut the Latin Extended + Vietnamese font files from the pinned Archivo sources (--check compares byte for byte)
@@ -1273,8 +1275,10 @@ games. Each player's rating is the same Elo, game by game, a newcomer starting a
 the leagues sets it, on a scale of (Elo − 100) / 25 (Bin's 2,511 is 96); held out on the last 180 days its predictions
 were calibrated (log loss 0.609). A player plays for the country gol.gg files him under, in the role he plays most; 1,315
 players have played within the year, and 40 nations have the five a game needs, from South Korea and China down. Nothing
-is estimated. Each year from 2016 is an [earlier season](#league-of-legends-seasons). See the
-[design notes](docs/design/league-of-legends.md).
+is estimated. Its clubs, `src/data/clubs.league-of-legends.js`, are the strongest 32 teams of the first-tier leagues
+(the LCK, the LPL, the LEC, the LCS, the LCP, the CBLOL…), each its org (T1, Gen.G, G2…) with the players who played most
+for it, on a world map of their own where each stands in its org's home country. Each year from 2016 is an
+[earlier season](#league-of-legends-seasons). See the [design notes](docs/design/league-of-legends.md#clubs).
 
 **Women's football** — `src/data/clubs.womens-football.js` and
 `src/data/rosters.womens-football.js`, from EA SPORTS FC 27's women's players, pulled 2026-11-07
@@ -3023,7 +3027,7 @@ The [design notes](docs/design/valorant.md#earlier-seasons) give each season's n
 ## League of Legends seasons
 
 League of Legends can be played on ten earlier seasons as well as the built-in 2026: the end of
-every year from 2016 to 2025, nations only. Pick one under **Season** in setup. Each season is a
+every year from 2016 to 2025, nations and clubs. Pick one under **Season** in setup. Each season is a
 file in `public/league-of-legends/` that loads only when chosen.
 
 - **Ratings** are the same Elo as the built-in season's, run over gol.gg's results of the year and
@@ -3043,6 +3047,11 @@ file in `public/league-of-legends/` that loads only when chosen.
 - **Countries** gol.gg lacks (a tenth to a quarter of the players of 2016–2019) come from
   esportsearnings.com's and Wikidata's lists, where the player's tag and leagues agree; a player
   they do not settle plays for no nation.
+- **Clubs:** each year's strongest 32 teams of the first-tier leagues, on that year's world map,
+  each named as it was then and kept as one club through its renamings and sales (Samsung Galaxy,
+  KSV and Gen.G; ROX Tigers and Hanwha Life Esports). Each year's world champion leads its year
+  from 2016 to 2020; the LCK and the LPL hold more than half of every year's 32. Academy teams,
+  second divisions and Europe's national leagues are left out.
 - **Each year's games:** a season's games are as long as its year's and as bloody: from 37.4
   minutes and 24 kills a game in 2016 to 32.7 minutes and 31 kills in 2025 (the built-in season's
   32.1 and 32).

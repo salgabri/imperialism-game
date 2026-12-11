@@ -6,8 +6,9 @@ import { GREAT_BRITAIN, HISTORIC_NATIONS, HOME_NATIONS, NATIONS, selectLineup } 
 import { clamp, createScorerSampler, gauss, poisson } from '../engine/random.js';
 
 // League of Legends as its playoffs are played (docs/design/league-of-legends.md): two teams of five, one to each of its
-// roles (top, jungle, mid, bot, support), a series of games, best of five. A game is over when a Nexus falls. Nations
-// only for now: each fields its best player in each role by an Elo of gol.gg's results.
+// roles (top, jungle, mid, bot, support), a series of games, best of five. A game is over when a Nexus falls. The
+// nations and the clubs (each season's strongest orgs of the first-tier leagues) each field their best player in each role
+// by an Elo of gol.gg's results.
 export const GAMES = 5;
 export const TO_WIN = 3;
 export const ROLES = Object.freeze(['TOP', 'JGL', 'MID', 'BOT', 'SUP']);
@@ -155,7 +156,7 @@ export function simulateSeries(rng, prepared, drama = 6, yearOfGames = GAMES_TOD
 /** The game an event or clock unit falls in: G1 for units 1–12, G2 for 13–24… (the start counts as the first). */
 export const gameAt = m => clamp(Math.ceil((Number(m) || 0) / BLOCK), 1, GAMES);
 
-/** League of Legends' nations-only rulebook: no clubs, Great Britain as one. Its players come from sportData.js. */
+/** League of Legends' land: Great Britain as one. Its players, the nations' and the clubs', come from sportData.js. */
 const territoryOf = rosters => ({
   merged: Object.fromEntries(HOME_NATIONS.map(nation => [nation, '826'])),
   // East Germany and South Vietnam (HISTORIC_NATIONS) are not on today's map.
@@ -178,9 +179,7 @@ const leagueOfLegendsRules = {
   blurb: 'Five-a-side battle arena, one player in each role, best of five. A game is won when the enemy Nexus falls.',
   // Read from the sport's players (sportData.js), once they have loaded.
   rosters: undefined,
-  clubs: [],
-  // Nations only, for now: the orgs (clubs) have no map yet.
-  nationsOnly: true,
+  clubs: undefined,
   homeAdvantage: false,
   territory: undefined,
   // Great Britain plays as one: the home nations' shapes start in the United Kingdom's (826) empire.
@@ -223,7 +222,7 @@ const leagueOfLegendsRules = {
   simulate: simulateAs(GAMES_TODAY),
 };
 
-export const leagueOfLegends = defineSportData({ ...leagueOfLegendsRules }, { clubs: false, territoryOf });
+export const leagueOfLegends = defineSportData({ ...leagueOfLegendsRules }, { territoryOf });
 
 /**
  * League of Legends with an earlier season's games (`rules`: { year, games }): the same series, each game as long and as
@@ -231,7 +230,7 @@ export const leagueOfLegends = defineSportData({ ...leagueOfLegendsRules }, { cl
  * version too.
  */
 export function leagueOfLegendsWith(rules) {
-  return defineSportData({ ...leagueOfLegendsRules, rules, simulate: simulateAs(rules.games) }, { clubs: false, territoryOf });
+  return defineSportData({ ...leagueOfLegendsRules, rules, simulate: simulateAs(rules.games) }, { territoryOf });
 }
 
 const seasonLeague = rulesMemo(year => leagueOfLegendsWith(Object.freeze({ year, games: LEAGUE_OF_LEGENDS_GAMES[year] })));

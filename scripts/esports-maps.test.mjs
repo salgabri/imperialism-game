@@ -152,8 +152,10 @@ test('a country\'s only club holds all of it; clubs that share one split it betw
       const polys = worldOf(field.year).get(shape), main = polys.reduce((a, b) => (polyAreaKm2(b) > polyAreaKm2(a) ? b : a));
       const outline = polysAreaKm2(polys.filter(poly => kmBetween(interiorPoint([poly]), interiorPoint([main])) <= 2500));
       assert.ok(Math.abs(total - outline) / outline < 0.03, `${field.id}: ${shape}'s clubs hold ${Math.round(total)} km² of ${Math.round(outline)}`);
-      // Each club of a shared country holds land you can see.
-      held.forEach((km2, i) => { if (doc.clubs[i].shape === shape) assert.ok(km2 > 50, `${field.id}: ${doc.clubs[i].id} holds ${Math.round(km2)} km²`); });
+      // Each club of a shared country holds land you can see (a country's only club holds all of it, however small: Macau,
+      // 23 km² on the 1:50m atlas, Victory Five's of League of Legends' 2020).
+      const sharers = doc.clubs.filter(club => club.shape === shape).length;
+      held.forEach((km2, i) => { if (sharers > 1 && doc.clubs[i].shape === shape) assert.ok(km2 > 50, `${field.id}: ${doc.clubs[i].id} holds ${Math.round(km2)} km²`); });
     }
   }
 });

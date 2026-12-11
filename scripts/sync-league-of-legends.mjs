@@ -19,6 +19,7 @@ import { calibrationOf, circuitLevels, groupOffsets, homesOf, leftOut, mostOf, r
   snapshotText } from './lib/esports-elo.mjs';
 import { ACTIVE_DAYS, CIRCUIT_LEVELS, EDITION, K_SCALE, LEVEL_SPREAD, LINEUP, MIN_GAMES, TEAM_SIZE, nationOfPlayer, nationsOf, playerOf, playOf, readCache, rolesOf,
   rowOf, seriesOf } from './lib/league-of-legends.mjs';
+import { teamRows, teamsIn, teamsText } from './lib/league-of-legends-clubs.mjs';
 import { GREAT_BRITAIN } from '../src/data/teams.js';
 
 // Great Britain plays as one, as in Rocket League and tennis.
@@ -41,6 +42,7 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const cache = path.join(root, 'data-src', 'golgg');
 const today = new Date().toISOString().slice(0, 10);
 const snapshotFile = path.join(root, 'scripts', 'data', 'league-of-legends-elo.json');
+const teamsFile = path.join(root, 'scripts', 'data', 'league-of-legends-teams.json');
 // The days before the last game whose games score K: each predicted before it is played.
 const HOLDOUT_DAYS = 180;
 // The real games the match model is held against: the last two years'.
@@ -175,6 +177,11 @@ const snapshot = {
 };
 const { players: rows, ...head } = snapshot;
 await writeFile(snapshotFile, snapshotText(head, rows));
+// The built-in season's first-tier teams and who played for them: the year's own tournaments (not the December cups gol.gg
+// files under it), as their series pages give them (scripts/lib/league-of-legends-clubs.mjs).
+const teamsNow = teamRows(teamsIn(rated0, { from: `${LAST_YEAR}-01-01`, to: last,
+  within: new Set(tournaments.filter(t => t.year === LAST_YEAR).map(t => t.trname)) }));
+await writeFile(teamsFile, teamsText({ season: LAST_YEAR, from: `${LAST_YEAR}-01-01`, to: last }, teamsNow));
 
 const asPlayers = snapshot.players.map((row, i) => playerOf(row, fetchedOn, i + 1));
 const nations = nationsOf(asPlayers, leagueOfLegends);

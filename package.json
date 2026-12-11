@@ -145,7 +145,7 @@
     "test:rocket-league": "node --test scripts/rocket-league.test.mjs",
     "test:counter-strike": "node --test scripts/counter-strike.test.mjs scripts/counter-strike-seasons.test.mjs",
     "test:valorant": "node --test scripts/valorant.test.mjs",
-    "test:league-of-legends": "node --test scripts/league-of-legends.test.mjs scripts/league-of-legends-seasons.test.mjs scripts/golgg-lineups.test.mjs",
+    "test:league-of-legends": "node --test scripts/league-of-legends.test.mjs scripts/league-of-legends-seasons.test.mjs scripts/league-of-legends-clubs.test.mjs scripts/golgg-lineups.test.mjs",
     "sync:club-logos": "node scripts/sync-club-logos.mjs",
     "sync:crest-eras": "node scripts/sync-crest-eras.mjs",
     "build:club-colours": "node scripts/build-club-colours.mjs",

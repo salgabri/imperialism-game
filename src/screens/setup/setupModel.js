@@ -707,7 +707,7 @@ export const SPORT_NOTES = Object.freeze({
   'rocket-league': 'Nations · 18 clubs from 6 regions',
   'counter-strike': 'Nations',
   valorant: 'Nations',
-  'league-of-legends': 'Nations',
+  'league-of-legends': 'Nations · 32 clubs from 6 leagues',
 });
 
 /**

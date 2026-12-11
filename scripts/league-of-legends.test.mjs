@@ -17,6 +17,7 @@ import { buildSquad } from '../src/viewModels/squad.js';
 import { scorersLine } from '../src/viewModels/match.js';
 import { buildSetupModel, homeOffered, signingsOffered, SPORT_NOTES } from '../src/screens/setup/setupModel.js';
 import { readChallenge } from '../src/screens/setup/challenge.js';
+import { clubMapOf } from '../src/data/domesticScope.js';
 import { readGamePage, readMatchList, readPlayerList, readSummaryPage, seasonCode, yearOfSeason } from './lib/golgg.mjs';
 import { circuitOf, nationsOf, playerKey, rolesOf, seriesOf } from './lib/league-of-legends.mjs';
 
@@ -135,7 +136,7 @@ test('a nation names its best player in each role, then its best others; one sho
 test('the built-in nations are the committed snapshot\'s, byte for byte, one player a role where the nation has one', () => {
   const root = fileURLToPath(new URL('..', import.meta.url));
   const out = execFileSync(process.execPath, ['scripts/build-league-of-legends.mjs', '--check'], { cwd: root, encoding: 'utf8' });
-  assert.match(out, /Verified the League of Legends nations byte for byte/);
+  assert.match(out, /Verified the League of Legends nations and clubs byte for byte/);
   for (const [id, [str, count, squad]] of Object.entries(ROSTERS)) {
     assert.ok(count >= 5 && count <= 7 && squad.length === count, id);
     assert.ok(squad.every(([, pos, rating]) => ROLES.includes(pos) && rating > 20 && rating < 110), id);
@@ -146,21 +147,22 @@ test('the built-in nations are the committed snapshot\'s, byte for byte, one pla
 
 // ---------- the sport ----------
 
-test('League of Legends is an esport after Valorant, nations only, Great Britain as one, a tile of its own', () => {
+test('League of Legends is an esport after Valorant, nations and 32 clubs, Great Britain as one, a tile of its own', () => {
   // Its place after Valorant, not a fixed index: another esport may come in between.
   assert.ok(SPORT_LIST.includes(sport) && SPORT_LIST.indexOf(sport) > SPORT_LIST.indexOf(getSport('valorant')));
-  assert.equal(sport.nationsOnly, true);
-  assert.deepEqual(sport.clubs, []);
+  assert.ok(!sport.nationsOnly);
+  assert.equal(sport.clubs.length, 32);
+  assert.equal(clubMapOf('league-of-legends')?.id, 'lol', 'its clubs on the built-in season\'s world map');
   assert.equal(sport.playsAs['826'].code, 'GBR');
-  assert.equal(SPORT_NOTES['league-of-legends'], 'Nations');
+  assert.equal(SPORT_NOTES['league-of-legends'], 'Nations · 32 clubs from 6 leagues');
   assert.equal(teamSportId({ squad: [{ pos: 'SUP' }] }), 'league-of-legends', 'a squad of its roles reads as one');
   assert.deepEqual([GAMES, TO_WIN, BLOCK, LENGTH], [5, 3, 12, 36]);
   assert.deepEqual([clockLabel(sport, 1), clockLabel(sport, 13), clockLabel(sport, 60), clockTick(sport, 24)], ['G1', 'G2', 'G5', 'G2']);
   assert.equal(gameAt(36), 3);
   assert.equal(gameClock(31.7), '31:42');
   const setup = buildSetupModel({ sport: 'league-of-legends', layer: 'clubs' }, {});
-  assert.equal(setup.layer, 'nations', 'no clubs to play');
-  assert.deepEqual(readChallenge('?sport=league-of-legends&teams=clubs').setup.layer, 'nations');
+  assert.equal(setup.layer, 'clubs', 'its clubs to play');
+  assert.deepEqual(readChallenge('?sport=league-of-legends&teams=clubs').setup.layer, 'clubs');
   assert.equal(homeOffered('league-of-legends'), false);
   assert.equal(signingsOffered('league-of-legends'), true, 'roles make the best fit another player than the best rated');
 });

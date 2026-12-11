@@ -25,6 +25,7 @@ import { circuitLevels, groupOffsets, homesOf, isOffensiveName, leftOut, mostOf,
 import { ACTIVE_DAYS, EDITION, ELO_BASE, K_SCALE, LEVEL_SPREAD, LINEUP, MIN_GAMES, ROLES, nationOfPlayer, nationsOf, playerOf, readCache, rolesOf, rowOf, seriesOf } from './lib/league-of-legends.mjs';
 import { ANCHOR_PLAYERS, FIRST_SEASON, LAST_SEASON, WINDOW_YEARS, baseOf, careerRoles, inOrder, lineupsOf, listedSeries, readSeasonLists, readSeasonTeams, rolesIn, usualOfTeams,
   windowOf, yearOfGames } from './lib/league-of-legends-seasons.mjs';
+import { teamRows, teamsIn, teamsText } from './lib/league-of-legends-clubs.mjs';
 import { GREAT_BRITAIN } from '../src/data/teams.js';
 
 // Great Britain plays as one, as in the built-in season.
@@ -303,13 +304,16 @@ for (const { year, tournaments, teams, made, short } of seasons) {
     rated: rated.length, activeDays: ACTIVE_DAYS, minGames: MIN_GAMES, kScale: K_SCALE, starts, base, anchor: { players: ANCHOR_PLAYERS },
     noCountry: rated.filter(player => !player.flag && !isOffensiveName(player.name)).length, lineups: { series: made, short }, play: yearOfGames(tournaments, teams) };
   await writeFile(path.join(outDir, `${year}.json`), snapshotText(snapshot, rated.map(rowOf)));
+  // The year's first-tier teams and who played for them, in its own tournaments (not December's cups of the next season).
+  const teamsOfYear = teamRows(teamsIn(series, { from: `${year}-01-01`, to: date, within: new Set(tournaments.map(t => t.name)) }));
+  await writeFile(path.join(outDir, `${year}.teams.json`), teamsText({ season: year, from: `${year}-01-01`, to: date }, teamsOfYear));
   const asPlayers = rated.map((player, i) => playerOf(rowOf(player), date, i + 1, base));
   const nations = nationsOf(asPlayers, leagueOfLegends);
   const { noNation, short: fewer } = leftOut(asPlayers, { lineup: LINEUP });
   shipped.push({ year, own, starts, homes });
   console.log(`  ${year}: ${snapshot.series} series, ${rated.length} rated, ${nations.length} nations (${nations.slice(0, 6).map(n => `${n.name} ${n.str}`).join(', ')}…);`
     + ` base ${base}; ${noNation.length} play for no nation (${snapshot.noCountry} with no country), ${fewer.length} from one of fewer than ${LINEUP};`
-    + ` ${snapshot.play.minutes} minutes, kills ${snapshot.play.kills.winner}–${snapshot.play.kills.loser}`);
+    + ` ${snapshot.play.minutes} minutes, kills ${snapshot.play.kills.winner}–${snapshot.play.kills.loser}; ${teamsOfYear.length} first-tier teams`);
   console.log(`      ${asPlayers.slice(0, 12).map(p => `${p.name} ${p.role} ${p.rating}`).join(', ')}`);
 }
 
