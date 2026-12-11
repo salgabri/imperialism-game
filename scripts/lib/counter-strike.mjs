@@ -19,6 +19,8 @@
 import { baseTeamName, createLiquipediaElo, foldRenames as sharedFoldRenames, nationalTeams as sharedNationalTeams, nationOfFlag, playerKey,
   regionByConfederation } from './liquipedia-elo.mjs';
 import { infoboxOf, plainText, templateIn, tournamentOf as readInfobox, truthy } from './liquipedia.mjs';
+import { CLUB_COUNT, createLiquipediaClubs, seasonCodes } from './liquipedia-clubs.mjs';
+import { CLUB_ONLY_SHAPES, HOMES_FILE, colourOf, homeOf } from './esports-homes.mjs';
 
 export const SPORT = 'counter-strike';
 export const TEAM_SIZE = 7;
@@ -307,4 +309,99 @@ export function carriedOver(series, chains, nationOf = () => null) {
     if (best) seeds.set(key, best);
   }
   return seeds;
+}
+
+// ---------- the clubs ----------
+
+// A season's clubs (docs/design/counter-strike.md, "Clubs"): the organisations whose rosters played its S- and A-Tier events,
+// ten maps of them at least, the strongest CLUB_COUNT by the five they field (scripts/lib/liquipedia-clubs.mjs). Counter-
+// Strike's S-Tier alone is a handful of events a year before 2016, so A-Tier counts too; ten maps keep out the open
+// qualifier's one-weekend team. A year with fewer than MIN_CLUBS fields none: 1.6's first years, whose records are a few
+// LANs.
+export const CLUB_TOP_TIERS = Object.freeze([1, 2]);
+export const CLUB_MIN_TOP_GAMES = 10;
+export const MIN_CLUBS = 8;
+
+// The organisations the wiki's team names do not say alone (a team name's fullKey or nameKey → its org's slug), and the
+// teams that are no organisation's first team: academies and second divisions (their players play for nobody), and
+// rosters without an organisation ('': none).
+export const CLUB_ALIASES = Object.freeze({
+  // One organisation under two names.
+  mousesports: 'mouz',
+  ldlccom: 'ldlc',
+  alternate: 'alternate-attax',
+  // Two organisations under one key: The Titans of 2004 are not the TitaNs eSports of 2009.
+  'the-titans': 'the-titans',
+  // Team EnVyUs is Envy Gaming's Counter-Strike team: one org with its Valorant team (Team Envy).
+  envyus: 'envy',
+  // Team SoloMid is TSM, as League of Legends keys it.
+  solomid: 'tsm',
+  // A name nameKey would cut: e-STRO.
+  'e-stro': 'e-stro',
+  // Academies and second divisions.
+  'fnatic-academy': '',
+  'gambit-youngsters': '',
+  'ldlccom-white': '',
+  'mouz-nxt': '',
+  tylooraw: '',
+  // Rosters without an organisation.
+  looking4org: '',
+  'extra-salt': '',
+});
+
+// The region a club played most of its regional events in, by the name a club's league shows.
+export const REGION_NAMES = Object.freeze({ EU: 'Europe', CIS: 'CIS', NA: 'North America', SA: 'South America', ASIA: 'Asia',
+  OCE: 'Oceania', MENA: 'Middle East', AF: 'Africa' });
+
+/**
+ * A season's clubs, strongest first (liquipedia-clubs.mjs clubsOf's rows), or none when fewer than MIN_CLUBS play.
+ * `series`: seriesInOrder's (Global Offensive's, or older's for 1.6's and Source's years); `tournaments`: their events, for
+ * each one's tier type; `from` and `to`: the season's first and last days; `rated`: its rated players as playerOf gives
+ * them (key, name, rating).
+ */
+export function seasonClubs(series, tournaments, { from, to, rated }) {
+  const reader = createLiquipediaClubs({ lineup: LINEUP, aliases: CLUB_ALIASES, topTiers: CLUB_TOP_TIERS, count: CLUB_COUNT,
+    squad: TEAM_SIZE, minTopGames: CLUB_MIN_TOP_GAMES, tournaments });
+  const clubs = reader.clubsOf(series, { from, to, rated });
+  return clubs.length >= MIN_CLUBS ? clubs : [];
+}
+
+/** A squad whose players each have a name of his own: a second of one name is shown by his page's title, then " II". */
+function ownNames(players) {
+  const count = new Map();
+  for (const player of players) count.set(player.name, (count.get(player.name) ?? 0) + 1);
+  const seen = new Set();
+  return players.map(player => {
+    let name = count.get(player.name) > 1 ? player.key.replace(/ \([^)]*\)$/, '') : player.name;
+    if (seen.has(name)) name = `${name} II`;
+    seen.add(name);
+    return name === player.name ? player : { ...player, name };
+  });
+}
+
+/**
+ * A season's clubs as the game holds them (src/data/clubs.counter-strike.js, an earlier season's `clubs`), strongest
+ * first: each { id, name, code, league, country, org, col, str, squad }. `rows`: the snapshot's (the sync's clubRowOf);
+ * `players`: its players by key, as playerOf gives them; `homes`: the org homes file (esports-homes.mjs readHomes);
+ * `year`: the season's, null for the built-in one. A club stands in its org's home country and plays in the region it
+ * played most in (its home's when it played only international events); its squad is the seven who played most for it,
+ * the best first, and its strength its five best's mean, as a nation's. Throws for a club the homes file does not place.
+ */
+export function clubsOfSnapshot(rows, players, homes, year = null) {
+  const missing = rows.filter(row => !homeOf(homes, row.org, SPORT, year));
+  if (missing.length) throw new Error(`${missing.length} clubs have no home in ${HOMES_FILE}: ${missing.map(row => `${row.org} (${row.name})`).join(', ')}`);
+  const codes = seasonCodes(rows.map(row => ({ code: row.code, name: row.name, templates: row.templates })));
+  return rows.map((row, i) => {
+    const home = homeOf(homes, row.org, SPORT, year);
+    const squad = ownNames(row.squad.map(([key, maps]) => {
+      const player = players.get(key);
+      if (!player) throw new Error(`${row.name}: no rated player ${key}`);
+      return { ...player, maps };
+    }).sort((a, b) => b.rating - a.rating || b.maps - a.maps || a.name.localeCompare(b.name)));
+    const str = Math.round(squad.slice(0, LINEUP).reduce((sum, player) => sum + player.rating, 0) / LINEUP * 10) / 10;
+    const region = REGION_NAMES[row.region] ?? REGION_NAMES[regionOfNation(home.country)]
+      ?? (Object.hasOwn(CLUB_ONLY_SHAPES, home.country) ? REGION_NAMES.ASIA : 'International');
+    return { id: `cs-${row.org}`, name: row.name, code: codes[i], league: region, country: home.country, org: row.org,
+      col: colourOf(homes, row.org), str, squad: squad.map(tupleOf) };
+  }).sort((a, b) => b.str - a.str);
 }

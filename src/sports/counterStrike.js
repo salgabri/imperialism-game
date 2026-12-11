@@ -7,9 +7,10 @@ import { clamp, createScorerSampler, gauss } from '../engine/random.js';
 
 // Counter-Strike 2 as its tier-one events play their playoffs (docs/design/counter-strike.md): two teams of five, a series
 // of maps, best of three. A map is first to 13 rounds (MR12: twelve rounds a half, the sides switching at half-time);
-// level at 12–12, it goes to overtime: six rounds, three a half, first to four, and at 3–3 another. Nations only for now:
-// each fields its five best players by Liquipedia's results. An earlier season plays its own year's rounds
-// (COUNTER_STRIKE_RULES, `counterStrikeIn`): first to 16 (MR15, level at 15–15) from 2005 to 2023, and its momentum.
+// level at 12–12, it goes to overtime: six rounds, three a half, first to four, and at 3–3 another. Nations and clubs (the
+// year's orgs, on a world map of their own): each fields its five best players by Liquipedia's results. An earlier
+// season plays its own year's rounds (COUNTER_STRIKE_RULES, `counterStrikeIn`): first to 16 (MR15, level at 15–15) from
+// 2005 to 2023, and its momentum.
 export const MAPS = 3;
 export const TO_WIN = 2;
 export const HALF = 12;
@@ -393,7 +394,7 @@ function roundsOf(half) {
   };
 }
 
-/** Counter-Strike's nations-only rulebook: no clubs, Great Britain as one. Its players come from sportData.js. */
+/** Counter-Strike's land: Great Britain as one, a nation that fields no team neutral. Its players come from sportData.js. */
 const territoryOf = rosters => ({
   merged: Object.fromEntries(HOME_NATIONS.map(nation => [nation, '826'])),
   // East Germany and South Vietnam (HISTORIC_NATIONS) are not on today's map.
@@ -407,11 +408,12 @@ const counterStrikeRules = {
   name: 'Counter-Strike',
   // Its words and clock (roundsOf): today's rounds, twelve a half.
   ...roundsOf(HALF),
-  // Read from the sport's players (sportData.js), once they have loaded.
+  // Read from the sport's players (sportData.js), once they have loaded: the nations, and the clubs (the orgs of the year's
+  // S- and A-Tier events, src/data/clubs.counter-strike.js) on their world map, each in its org's home country.
   rosters: undefined,
-  clubs: [],
-  // Nations only, for now: the orgs (clubs) have no map yet.
-  nationsOnly: true,
+  clubs: undefined,
+  // A club's league is the region it plays in (Europe, CIS, North America…).
+  clubLeagues: 'regions',
   // The home crowd's edge at a LAN (HOME_EDGE): offered only where the real LANs show one.
   homeAdvantage: HOME_EDGE !== 0,
   // No Computer signings: any player plays any role, so the best-rated player is always the best fit.
@@ -461,7 +463,7 @@ function simulateUnder(rules) {
   };
 }
 
-export const counterStrike = defineSportData({ ...counterStrikeRules }, { clubs: false, territoryOf });
+export const counterStrike = defineSportData({ ...counterStrikeRules }, { territoryOf });
 
 /**
  * Counter-Strike in an earlier season's rounds (`rules`: { year, half, momentum }): the same series, its maps of that
@@ -475,7 +477,7 @@ export function counterStrikeWith(rules) {
     rules,
     prepareMatch: (attacker, defender, effA, effD, venue) => prepareMatch(attacker, defender, effA, effD, venue, rules),
     simulate: simulateUnder(rules),
-  }, { clubs: false, territoryOf });
+  }, { territoryOf });
 }
 
 const seasonCounterStrike = rulesMemo(year => {

@@ -251,5 +251,21 @@
   ["Dustin","DUstin","se","752",null,1246.4,28,3,"2003-08-31","Inferno-Online","EU","1.6"],
   ["Netsplit","netsplit","se","752",null,1240.6,12,0,"2003-04-27","A-Laget","EU","1.6"],
   ["JOppe","jOppe","se","752",null,1217.8,21,1,"2003-06-03","A-Laget","EU","1.6"]
+ ],
+ "clubs": [
+  {"org":"sk","name":"SK Gaming","code":"SK","region":null,"str":78.4,"top":42,"maps":70,"names":{"SK Gaming":70},"templates":{"sk":50,"sk gaming":20},"squad":[["Ahl",70],["HeatoN",70],["Potti",70],["Fisker",70],["ElemeNt",33],["SpawN",8]]},
+  {"org":"mouz","name":"mousesports","code":"MOU","region":null,"str":67.6,"top":25,"maps":25,"names":{"mousesports":25},"templates":{"mousesports":24,"m-es":1},"squad":[["Johnny R.",25],["Roman R.",25],["Gore",25],["Neo (German player)",14],["Blizzard",14],["Niels K.",11]]},
+  {"org":"xperiencese","name":"xPerience.se","code":"XPE","region":null,"str":67.4,"top":12,"maps":49,"names":{"xPerience.se":49},"templates":{"xPerience.se":6,"xperience.se":37,"xp.se":6},"squad":[["NIRee",49],["DiGitaL",49],["Dsn",35],["SaMan",35],["Dampv",24],["Zo1o",21],["Zapman",14]]},
+  {"org":"a-losers","name":"a-Losers","code":"AL","region":null,"str":66.8,"top":21,"maps":27,"names":{"a-Losers":27},"templates":{"a-losers":27},"squad":[["Todi",27],["DarkSun",22],["MYS",22],["Bodo",22],["DonKamilo",22]]},
+  {"org":"team9","name":"team9","code":"TEA","region":null,"str":66.4,"top":37,"maps":61,"names":{"team9":29,"Team9":32},"templates":{"team9":61},"squad":[["Luciano",56],["Venom",23],["Luke",8],["Spx",5],["B!tch",5],["NituZ",5],["Jerry (Danish player)",5]]},
+  {"org":"gamepoint","name":"Gamepoint","code":"GAM","region":null,"str":66,"top":11,"maps":17,"names":{"Gamepoint":17},"templates":{"gamepoint":17},"squad":[["Archie",14],["GudeN",14],["Vilden",14],["Crw",14],["Hyper (Swedish player)",14]]},
+  {"org":"3d","name":"Team 3D","code":"3D","region":null,"str":64.8,"top":16,"maps":16,"names":{"Team 3D":16},"templates":{"3d":7,"team 3d":5,"team3d":4},"squad":[["Rambo",16],["Moto",16],["KSharp",16],["Steel (Ognian Gueorguiev)",16],["Bullseye",10],["Kane (American player)",6]]},
+  {"org":"4kings","name":"4Kings","code":"4K","region":null,"str":64.4,"top":25,"maps":30,"names":{"4Kings":30},"templates":{"4kings":22,"4k":8},"squad":[["Xenon",30],["Mangiacapra",30],["Harriman",21],["Wright",15],["DarK",11],["Snajdan",6],["Grim (British player)",6]]},
+  {"org":"mtw","name":"mTw","code":"MTW","region":null,"str":62.6,"top":14,"maps":14,"names":{"mTw":14},"templates":{"mtw":14},"squad":[["Koj",9],["Ash (German player)",9],["Hazz",9],["Cracken",9],["Wirsing",7]]},
+  {"org":"gameonline","name":"GameOnline","code":"GOL","region":null,"str":61.2,"top":10,"maps":19,"names":{"GameOnline":19},"templates":{"gameonline":10,"gol":9},"squad":[["Hyb",19],["Souledge",19],["MyssE",13],["GoZie",10],["Erks",6]]},
+  {"org":"mibr","name":"mibr","code":"MIB","region":null,"str":60.2,"top":14,"maps":15,"names":{"mibr":15},"templates":{"mibr (Counter-Strike team)":15},"squad":[["Eduzin",15],["Corassa",15],["Pred",15],["KIKO",15],["Pava",6]]},
+  {"org":"against-all-authority","name":"against All authority","code":"AAA","region":null,"str":58.4,"top":10,"maps":12,"names":{"against All authority":10,"Against All authority":2},"templates":{"aaa":12},"squad":[["Emkill",12],["Hourdeau",12],["Kyo",10],["Maarek",9],["ElTiozo",9],["JoN1oP",5],["PoM",3]]},
+  {"org":"neophyte","name":"nEophyte","code":"NEPH","region":null,"str":57.2,"top":23,"maps":26,"names":{"nEophyte":26},"templates":{"neophyte":22,"neph":4},"squad":[["Dave",26],["Eraser",26],["Neharia",26],["Oblu",26],["Ace (Czech player)",23]]},
+  {"org":"goodgame","name":"GoodGame","code":"GOO","region":null,"str":56.6,"top":14,"maps":14,"names":{"GoodGame":7,"goodgame":7},"templates":{"goodgame":14},"squad":[["SnipeR",14],["MaYeRs",14],["ORgy",14],["OliGan",12],["SubaRu",9],["Baldours",2],["LatOr",2]]}
  ]
 }

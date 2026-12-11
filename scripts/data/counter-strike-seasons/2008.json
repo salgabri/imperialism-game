@@ -367,5 +367,26 @@
   ["Coachi","coachi","br","076",null,1257.8,12,2,"2008-11-29","k1ck eSports","SA","1.6"],
   ["Fnazze","fnazze","se","752",null,1242.9,38,12,"2008-11-28","Begrip Gaming","EU","1.6"],
   ["StrykerX","StrykerX","id","360",null,1148.1,13,5,"2008-07-14","Wuhan Dragon","ASIA","Source"]
+ ],
+ "clubs": [
+  {"org":"mtw","name":"mTw","code":"MTW","region":null,"str":76.2,"top":68,"maps":87,"names":{"mTw":87},"templates":{"mtw":84,"mTw":3},"squad":[["Ave",74],["MJe",74],["Sunde",74],["Zonic",74],["Whimp",73],["Nooky",13],["Ph0s",13]]},
+  {"org":"sk","name":"SK Gaming","code":"SK","region":null,"str":75.6,"top":67,"maps":70,"names":{"SK Gaming":70},"templates":{"sk":67,"sk gaming":3},"squad":[["RobbaN",70],["Tentpole",70],["Walle",70],["Allen",70],["Zet",35],["SpawN",31]]},
+  {"org":"e-stro","name":"e-STRO","code":"STR","region":null,"str":74.4,"top":26,"maps":30,"names":{"e-STRO":30},"templates":{"e-stro":28,"estro":2},"squad":[["Ari",30],["Termi",30],["Bail",30],["Hee",30],["Solo",30]]},
+  {"org":"birmingham-salvo","name":"Birmingham Salvo","code":"BS","region":null,"str":74.2,"top":25,"maps":27,"names":{"Birmingham Salvo":27},"templates":{"birmingham salvo":27},"squad":[["Mangiacapra",27],["Pt",27],["RattlesnK",27],["WilzOOO",27],["WEZ",24]]},
+  {"org":"meet-your-makers","name":"Meet Your Makers","code":"MYM","region":null,"str":72.6,"top":52,"maps":55,"names":{"Meet Your Makers":55},"templates":{"MYM":3,"mym":52},"squad":[["LUq",49],["TaZ",49],["NEO",49],["Loord",49],["Pionas",15],["H0lm",5],["ElemeNt",1]]},
+  {"org":"mibr","name":"mibr","code":"MIB","region":null,"str":72.4,"top":52,"maps":52,"names":{"mibr":52},"templates":{"mibr (Counter-Strike team)":52},"squad":[["Bit",52],["Btt",45],["Fnx",39],["Cogu",36],["Nak",36],["Ton",16],["Cky",16]]},
+  {"org":"fnatic","name":"fnatic","code":"FNC","region":null,"str":71,"top":97,"maps":102,"names":{"fnatic":70,"Fnatic":32},"templates":{"fnc":77,"fnatic":25},"squad":[["Dsn",94],["F0rest",94],["Ins",94],["Archi",94],["CArn",94],["Xertion",8],["Blaze (Dutch player)",8]]},
+  {"org":"gameplaytv","name":"GamePlay.TV","code":"GAM","region":null,"str":70.2,"top":16,"maps":16,"names":{"GamePlay.TV":16},"templates":{"gameplay":13,"GamePlay":3},"squad":[["NaSu",16],["ContE",16],["PlastE",16],["Ruuit",16],["TihOp",11],["Lurppis",5]]},
+  {"org":"virtuspro","name":"Virtus.pro","code":"VP","region":null,"str":69.8,"top":28,"maps":36,"names":{"Virtus.pro":34,"Virtus.Pro":2},"templates":{"vp":25,"virtus.pro":8,"Virtus.pro":3},"squad":[["LeX (Russian player)",36],["ROMJkE",36],["Zeus (Ukrainian player)",34],["Edward",34],["Kane",27]]},
+  {"org":"reason","name":"Reason Gaming","code":"REA","region":null,"str":69.4,"top":27,"maps":27,"names":{"Reason Gaming":27},"templates":{"reason":22,"reason gaming":5},"squad":[["WT",23],["PR (Czech Source player)",23],[".PhP",23],["UN",23],["Sneix",23]]},
+  {"org":"emulate","name":"emuLate!","code":"EMU","region":null,"str":69,"top":27,"maps":27,"names":{"emuLate!":25,"emulate":2},"templates":{"emulate!":8,"emulate":19},"squad":[["MaT",18],["MSx",18],["HaRts",18],["IoRek",18],["R!Go",18],["MateOo",9],["RegnaM",9]]},
+  {"org":"alternate-attax","name":"Team ALTERNATE","code":"ATN","region":null,"str":65.2,"top":47,"maps":47,"names":{"ALTERNATE aTTaX":8,"Team ALTERNATE":39},"templates":{"attax":6,"alternate":36,"atn":3,"team alternate":2},"squad":[["MooN",34],["Approx",34],["PaN",34],["Roman R.",32],["CHEF-KOCH",25],["Ej",13],["Head",13]]},
+  {"org":"gravitas","name":"Gravitas Gaming","code":"GRA","region":null,"str":64.8,"top":18,"maps":24,"names":{"Gravitas Gaming":24},"templates":{"gravitas":19,"gravitas gaming":5},"squad":[["PaTyoJoN",14],["Ben",14],["Goodfornothing",14],["ImpulsivE",14],["MehLer",14],["Telli",9],["Nuggi",5]]},
+  {"org":"forze","name":"forZe","code":"FOR","region":"EU","str":64.4,"top":13,"maps":16,"names":{"forZe":9,"ForZe":7},"templates":{"forze":13,"forZe":3},"squad":[["Snoop",9],["HEL1",9],["C0m",7],["HuxFlux",7],["Iceberg",7],["Limper",7],["Tifon",7]]},
+  {"org":"london-mint","name":"London Mint","code":"LM","region":null,"str":62.8,"top":19,"maps":22,"names":{"London Mint":22},"templates":{"london mint":22},"squad":[["Hughsy",22],["Ritch",22],["HenryG",22],["Url",22],["HudzG",17]]},
+  {"org":"x3o","name":"X3O Gaming","code":"X3O","region":null,"str":62.2,"top":18,"maps":18,"names":{"X3O Gaming":18},"templates":{"x3o":18},"squad":[["Hero",7],["Irukandji",7],["Savi0r",7],["ThoMz",7],["NineSpot",7]]},
+  {"org":"evil-geniuses","name":"Evil Geniuses","code":"EG","region":null,"str":62,"top":18,"maps":18,"names":{"Evil Geniuses":18},"templates":{"eg":18},"squad":[["ChE",18],["Steno",18],["N0thing",16],["Hostile",13],["Nepo",13]]},
+  {"org":"4kings","name":"4Kings","code":"4K","region":null,"str":61,"top":15,"maps":15,"names":{"4Kings":15},"templates":{"4kings":11,"4k":4},"squad":[["Vizzion",12],["NordQvist",12],["Tyron",12],["Netion",12],["Helblinde",12]]},
+  {"org":"dignitas","name":"Team Dignitas","code":"DIG","region":"EU","str":57.6,"top":14,"maps":15,"names":{"Team Dignitas":13,"Dignitas":2},"templates":{"dig":13,"dignitas":2},"squad":[["Spike (British player)",15],["101",15],["AlesKi",15],["Kurt1s",15],["Song",6]]}
  ]
 }

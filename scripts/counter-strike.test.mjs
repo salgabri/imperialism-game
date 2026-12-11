@@ -27,6 +27,7 @@ import {
   regionOfNation, renameOf, runElo, scoreFits, seriesInOrder, startersOf, TEAM_SIZE, tournamentOf,
 } from './lib/counter-strike.mjs';
 import { teamKeys } from './lib/liquipedia.mjs';
+import { CLUB_COUNT } from './lib/liquipedia-clubs.mjs';
 
 const sport = getSport('counter-strike');
 const team = (id, ratings) => ({ id, name: id, code: id.slice(0, 3).toUpperCase(), sport: 'counter-strike',
@@ -437,21 +438,22 @@ test('the live chart\'s chances are the model\'s: from a map in play, the rounds
 
 // ---------- the sport among the others ----------
 
-test('Counter-Strike is the eleventh sport, nations only, Great Britain as one, a tile of its own', () => {
+test('Counter-Strike is the eleventh sport, nations and clubs, Great Britain as one, a tile of its own', () => {
   // Among the esports, after Rocket League (more may follow it).
   assert.ok(SPORT_LIST.indexOf(sport) > SPORT_LIST.indexOf(getSport('rocket-league')), 'after Rocket League');
   assert.equal(sport.id, 'counter-strike');
-  assert.equal(sport.nationsOnly, true);
-  assert.deepEqual(sport.clubs, []);
+  assert.ok(!sport.nationsOnly);
+  assert.equal(sport.clubs.length, CLUB_COUNT);
   assert.equal(sport.playsAs['826'].code, 'GBR');
-  assert.equal(SPORT_NOTES['counter-strike'], 'Nations');
+  const regions = new Set(sport.clubs.map(club => club.league));
+  assert.equal(SPORT_NOTES['counter-strike'], `Nations · ${CLUB_COUNT} clubs from ${regions.size} regions`);
   assert.deepEqual([MAPS, TO_WIN, BLOCK, LENGTH, HALF], [3, 2, 26, 52, 12]);
   assert.deepEqual([clockLabel(sport, 0), clockLabel(sport, 27), clockLabel(sport, 78), clockTick(sport, 52)], ['M1', 'M2', 'M3', 'M2']);
   assert.equal(mapAt(26), 1);
   const setup = buildSetupModel({ sport: 'counter-strike', layer: 'clubs' }, {});
-  assert.equal(setup.nationsOnly, true);
-  assert.equal(setup.layer, 'nations', 'no clubs to play');
-  assert.deepEqual(readChallenge('?sport=counter-strike&teams=clubs').setup.layer, 'nations');
+  assert.equal(setup.nationsOnly, false);
+  assert.equal(setup.layer, 'clubs', 'its clubs play on their world map');
+  assert.deepEqual(readChallenge('?sport=counter-strike&teams=clubs').setup.layer, 'clubs');
 });
 
 test('the feed names each round\'s MVP and the map\'s score, overtime\'s marked; the scorers count MVPs', () => {

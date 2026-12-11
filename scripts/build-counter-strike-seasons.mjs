@@ -11,16 +11,20 @@
 // gives him. It plays its year's rounds: the format most of the year's maps were played in (first to 13, MR12, or first to
 // 16, MR15), and the momentum that makes the year's real maps between seasoned players, each played through the match model
 // at its own pre-map Elo odds, likeliest by their loser's rounds (src/sports/counterStrike.js mapMeans), as today's is
-// fitted; 1.6's and Source's years, whose maps are too few for one each, share one.
+// fitted; 1.6's and Source's years, whose maps are too few for one each, share one. A year's clubs, where the sync found
+// enough, are the organisations that played its S- and A-Tier events, each in its org's home (scripts/data/esports-org-homes.json),
+// on the year's world map (npm run build:esports-maps -- --only=counter-strike: cs<year>).
 import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { contentHash, serializeFootballSet } from '../src/data/footballSetBuild.js';
 import { HISTORIC_NATIONS, HOME_NATIONS, NATIONS } from '../src/data/teams.js';
+import { esportsMapId } from '../src/data/esportsClubMaps.js';
 import { RULES_TODAY, counterStrike, mapMeans } from '../src/sports/counterStrike.js';
-import { EDITION, FIRST_GO_SEASON, HALF_ROUNDS, MIN_NATIONS, MIN_PLAYERS, TEAM_SIZE, WIKI, binOdds, leftOut, nationsOf, playerOf, tupleOf }
-  from './lib/counter-strike.mjs';
+import { EDITION, FIRST_GO_SEASON, HALF_ROUNDS, MIN_CLUBS, MIN_NATIONS, MIN_PLAYERS, SPORT, TEAM_SIZE, WIKI, binOdds, clubsOfSnapshot, leftOut,
+  nationsOf, playerOf, tupleOf } from './lib/counter-strike.mjs';
+import { readHomes } from './lib/esports-homes.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const snapshots = path.join(root, 'scripts', 'data', 'counter-strike-seasons');
@@ -94,8 +98,8 @@ function modelOver({ half, bins }, momentum) {
 
 const playOf = snapshot => ({ half: HALF_ROUNDS[snapshot.format], bins: snapshot.play.bins });
 
-/** Season `snapshot`'s data set document and its audit row, at its `momentum`. */
-function buildSeason(snapshot, momentum) {
+/** Season `snapshot`'s data set document and its audit row, at its `momentum`, its clubs in their `homes`. */
+function buildSeason(snapshot, momentum, homes) {
   const year = snapshot.season, older = year < FIRST_GO_SEASON, half = HALF_ROUNDS[snapshot.format];
   const players = snapshot.players.map((row, i) => {
     const player = playerOf(row, snapshot.date, i + 1);
@@ -103,6 +107,7 @@ function buildSeason(snapshot, momentum) {
     return row[11] ? { ...player, source: { ...player.source, game: row[11] } } : player;
   });
   const nations = nationsOf(players, counterStrike);
+  const clubs = clubsOfSnapshot(snapshot.clubs ?? [], new Map(players.map(player => [player.key, player])), homes, year);
   const fielded = new Set(nations.map(nation => nation.id));
   const territory = {
     merged: Object.fromEntries(HOME_NATIONS.map(nation => [nation, '826'])),
@@ -129,10 +134,12 @@ function buildSeason(snapshot, momentum) {
   };
   const doc = {
     format: 1, kind: 'cs', id: `cs-${year}`, version: '', year, season: String(year), label, local: false, source,
+    ...(clubs.length ? { map: esportsMapId(SPORT, year) } : {}),
     nations: Object.fromEntries(nations.map(nation => [nation.id, [nation.str, nation.players, nation.squad.map(tupleOf)]])),
-    clubs: [],
+    clubs,
     territory,
-    coverage: { rated: snapshot.rated, nations: nations.length, players: nations.reduce((n, nation) => n + nation.squad.length, 0) },
+    coverage: { rated: snapshot.rated, nations: nations.length, players: nations.reduce((n, nation) => n + nation.squad.length, 0),
+      ...(clubs.length ? { clubs: clubs.length } : {}) },
   };
   doc.version = `${doc.id}-${contentHash(doc)}`;
   const { noFlag, offMap, short } = leftOut(players);
@@ -144,6 +151,7 @@ function buildSeason(snapshot, momentum) {
     nations: nations.map(nation => `${nation.name} ${nation.str} (${nation.squad.map(player => `${player.name} ${player.rating}`).join(', ')}`
       + `${nation.players > nation.squad.length ? `; +${nation.players - nation.squad.length}` : ''})`),
     leftOut: { noCountry: noFlag.map(player => player.name), offTheMap: offMap.length, fewerThanFive: short.length },
+    clubs: clubs.map(club => `${club.name} ${club.str} (${club.country}, ${club.league}; ${club.squad.map(player => `${player[0]} ${player[2]}`).join(', ')})`),
     // The year's maps by format, the season's, and its real maps between seasoned players beside the model's at their odds.
     formats: snapshot.formats, half, momentum,
     real: { maps: snapshot.play.maps, rounds: snapshot.play.rounds, overtime: snapshot.play.ot, favourite: snapshot.play.favourite },
@@ -158,10 +166,12 @@ function listingModule(docs) {
   for (const doc of docs) if (/['\\]/.test(doc.label)) throw new Error(`${doc.id}: a label may not hold a quote or a backslash`);
   return `// GENERATED by npm run build:counter-strike-seasons; do not edit.
 // The built-in earlier Counter-Strike seasons, newest first: each year's players by the Elo of Liquipedia's results at its
-// end (1.6's and Source's to 2012, then Global Offensive's and Counter-Strike 2's), nations only. Each is
-// public/counter-strike/<id>.json, loaded when a setup chooses it (src/engine/footballSets.js).
+// end (1.6's and Source's to 2012, then Global Offensive's and Counter-Strike 2's): its nations, and its clubs where \`map\`
+// names their world map (a year of fewer than ${MIN_CLUBS} has none). Each is public/counter-strike/<id>.json, loaded when a
+// setup chooses it (src/engine/footballSets.js).
 export const BUILT_IN_COUNTER_STRIKE_SEASONS = Object.freeze([
-${docs.map(doc => `  Object.freeze({ id: '${doc.id}', version: '${doc.version}', year: ${doc.year}, season: '${doc.season}', label: '${doc.label}' }),`).join('\n')}
+${docs.map(doc => `  Object.freeze({ id: '${doc.id}', version: '${doc.version}', year: ${doc.year}, season: '${doc.season}', label: '${doc.label}'`
+  + `${doc.map ? `, map: '${doc.map}'` : ''} }),`).join('\n')}
 ]);
 `;
 }
@@ -207,11 +217,12 @@ async function main() {
     if (!HALF_ROUNDS[snapshot.format]) throw new Error(`${name}: no format ${snapshot.format}`);
     seasons.push(snapshot);
   }
+  const homes = await readHomes(root);
   const shared = fitMomentum(seasons.filter(snapshot => snapshot.season < FIRST_GO_SEASON).map(playOf));
   const results = [];
   for (const snapshot of seasons) {
     const momentum = snapshot.season < FIRST_GO_SEASON ? shared : fitMomentum([playOf(snapshot)]);
-    const result = buildSeason(snapshot, momentum);
+    const result = buildSeason(snapshot, momentum, homes);
     if (result.doc.coverage.nations < MIN_NATIONS) {
       console.log(`${snapshot.season}: ${result.doc.coverage.nations} nations field ${MIN_PLAYERS}, fewer than ${MIN_NATIONS}: no season`);
       continue;
@@ -223,7 +234,8 @@ async function main() {
     console.log(`${doc.id} ${doc.label}: ${doc.coverage.nations} nations, ${doc.coverage.players} players of ${doc.coverage.rated} rated; first to`
       + ` ${audit.half + 1}, momentum ${audit.momentum}: ${audit.real.maps} real maps ${audit.real.rounds} rounds, ${(audit.real.overtime * 100).toFixed(1)}%`
       + ` to overtime (model ${audit.model ? `${audit.model.rounds}, ${(audit.model.overtime * 100).toFixed(1)}%` : '—'});`
-      + ` ${audit.nations.slice(0, 3).map(n => n.replace(/ \(.*$/, '')).join(', ')}`);
+      + ` ${audit.nations.slice(0, 3).map(n => n.replace(/ \(.*$/, '')).join(', ')}; ${doc.clubs.length} clubs`
+      + `${doc.clubs.length ? ` (${doc.clubs.slice(0, 3).map(club => `${club.name} ${club.str}`).join(', ')}…)` : ''}`);
   }
   const docs = results.map(result => result.doc);
   const audit = {

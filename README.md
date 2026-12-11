@@ -48,9 +48,10 @@ And pick who fights:
   the USA, Hawaii included, all 30 MLB clubs on
   [theirs](#the-mlb-map) of the USA and Canada, all 32 NHL clubs on
   [theirs](#the-nhl-map), and rugby's: the 36 European clubs of the Premiership, the Top 14 and the URC on [theirs](#the-rugby-europe-map)
-  of Europe, playing union, or all 17 NRL clubs on [theirs](#the-nrl-map) of Australia and New Zealand, playing rugby league. Real Madrid annexes territory
+  of Europe, playing union, or all 17 NRL clubs on [theirs](#the-nrl-map) of Australia and New Zealand, playing rugby league, and
+  Counter-Strike's 32 orgs of the year on [their world map](#counter-strike-clubs), each in its org's home country. Real Madrid annexes territory
   exactly the way Spain does. American football and college football are played by clubs only, tennis,
-  women's tennis and the esports by nations only.
+  women's tennis and the other esports by nations only.
 - **One country's clubs** — a country's top football clubs (100 for the biggest
   leagues, fewer for smaller ones, or as many as you choose) on that country's own
   map, split into 100 sections ([domestic campaigns](#domestic-campaigns)).
@@ -195,6 +196,7 @@ npm run build:rocket-league-seasons # rebuild Rocket League's earlier seasons, 2
 npm run sync:counter-strike # Counter-Strike's player Elo from Liquipedia exports saved by hand in data-src/liquipedia-counterstrike/ (no network) into scripts/data/counter-strike-elo.json
 npm run build-counter-strike # rebuild the Counter-Strike nations from that snapshot (--check compares byte for byte)
 npm run build:counter-strike-seasons # rebuild Counter-Strike's earlier seasons, 2001-2025, from the sync's year-end snapshots (--check)
+node scripts/build-esports-maps.mjs --only=counter-strike # rebuild Counter-Strike's club world maps (cs, cs2003-cs2025) from the clubs and scripts/data/esports-org-homes.json (--check)
 npm run sync:valorant    # Valorant's player Elo from vlr.gg's results cached in data-src/vlr/ into scripts/data/valorant-elo.json (--fetch fetches the pages the cache lacks)
 npm run build-valorant   # rebuild the Valorant nations from that snapshot (--check compares byte for byte)
 npm run build:valorant-seasons # rebuild Valorant's earlier seasons, 2023-2025, from the sync's year-end snapshots (--check)
@@ -1252,7 +1254,8 @@ held out on the last 180 days its predictions were calibrated (log loss 0.640). 
 (Device and Dev1ce, the pages of 277 older titles the exports hold no redirect of, joined by the line-ups they share). A player plays
 for the nation he last played for at a national-team event (the Esports Nations Cup, WESG, the IESF's world
 championships), else his Liquipedia page's country; 1,522 players have played five maps within the year, and 40 nations have the
-five a map needs, from Russia, Ukraine, France and Brazil down. Nothing is estimated. Each year from 2001 is an
+five a map needs, from Russia, Ukraine, France and Brazil down. Nothing is estimated. Its [clubs](#counter-strike-clubs),
+the year's 32 strongest orgs, are in `src/data/clubs.counter-strike.js`. Each year from 2001 is an
 [earlier season](#counter-strike-seasons). See the [design notes](docs/design/counter-strike.md).
 
 **Valorant** — `src/data/rosters.valorant.js`, from every map vlr.gg records of VCT, Challengers and the off-season,
@@ -2960,7 +2963,8 @@ scoring.
 ## Counter-Strike seasons
 
 Counter-Strike can be played on twenty-five earlier seasons as well as the built-in 2026: the end of
-every year from 2001 to 2025, nations only. Pick one under **Season** in setup. Each season is a file
+every year from 2001 to 2025, its nations and, from 2003, its clubs ([below](#counter-strike-clubs)). Pick one under
+**Season** in setup. Each season is a file
 in `public/counter-strike/` (19–89 KB) that loads only when chosen.
 
 - **Ratings** are the same Elo as the built-in season's, run over Liquipedia's results up to 31
@@ -2995,6 +2999,25 @@ in `public/counter-strike/` (19–89 KB) that loads only when chosen.
 
 The [design notes](docs/design/counter-strike.md#earlier-seasons) give each season's nations and
 rounds.
+
+## Counter-Strike clubs
+
+Counter-Strike's clubs are its organisations: the built-in season's 32 (Vitality, MOUZ, Spirit, FURIA, NAVI…) and each
+earlier season's from 2003, 12 to 32 a year (SK and mousesports in 2003, Na'Vi in 2010, VeryGames in 2013, TSM in 2015,
+Astralis in 2018, Spirit in 2025), each on a world map of its own season. Choose **Clubs** under **Teams**.
+
+- **Who:** the orgs whose rosters played ten maps of the year's S- and A-Tier events, the strongest 32 by the five they
+  field. Academies and rosters without an org are no club; one org under its renames is one club (mousesports and MOUZ,
+  Team EnVyUs and Envy). 2001 and 2002 have too few and stay nations only.
+- **Players:** each rated player of the year plays for the club he settled at by its end (most of his last 90 days of club
+  maps), seven named, the best five playing, rated as for his nation.
+- **Where:** a club stands on land in its org's home country, at its headquarters as its Wikipedia article gives them (in
+  English, or Russian, Chinese, German, Portuguese or Polish), else at the capital of the country most of its players'
+  maps were of; an org that moved stands where it was that year (Heroic in Denmark to 2020, Virtus.pro in Russia to
+  2021). Every org's line is in `scripts/data/esports-org-homes.json`, which the esports share. A country with several
+  clubs is split along its regional borders (geoBoundaries); a country with none stays grey.
+- **Maps:** `public/domestic/cs.json` and `cs2003.json` to `cs2025.json`, built by `scripts/build-esports-maps.mjs`
+  (attribution in `public/domestic/ATTRIBUTION-esports.txt`). See the [design notes](docs/design/counter-strike.md#clubs).
 
 ## Valorant seasons
 

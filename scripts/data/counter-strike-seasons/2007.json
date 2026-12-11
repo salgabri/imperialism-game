@@ -357,5 +357,24 @@
   ["Tank","Tank","ru","643",null,1269,14,3,"2007-11-25","TRAP","CIS","1.6"],
   ["Fr0st","Fr0st","ua","804",null,1268.9,24,8,"2007-11-25","TRAP","CIS","1.6"],
   ["R1bera","r1bera","es","724",null,1262.1,17,2,"2007-11-29","x6tence","EU","1.6"]
+ ],
+ "clubs": [
+  {"org":"fnatic","name":"Fnatic","code":"FNC","region":null,"str":75.2,"top":76,"maps":97,"names":{"fnatic":47,"Fnatic":50},"templates":{"fnc":52,"fnatic":41,"fnatic orig":4},"squad":[["Dsn",77],["F0rest",77],["Ins",77],["Archi",77],["CArn",74],["AirRaid",20],["Blaze (Dutch player)",20]]},
+  {"org":"sk","name":"SK Gaming","code":"SK","region":null,"str":72.8,"top":56,"maps":73,"names":{"SK Gaming":73},"templates":{"sk":73},"squad":[["RobbaN",73],["SpawN",73],["Allen",73],["Fisker",44],["Striker",31],["Tentpole",23],["Walle",23]]},
+  {"org":"pentagram","name":"Team Pentagram","code":"PEN","region":null,"str":72,"top":35,"maps":38,"names":{"Team Pentagram":38},"templates":{"pentagram":38},"squad":[["LUq",38],["TaZ",38],["NEO",38],["Kuben",38],["Loord",38]]},
+  {"org":"alternate-attax","name":"ALTERNATE aTTaX","code":"AA","region":null,"str":69.4,"top":36,"maps":60,"names":{"ALTERNATE aTTaX":54,"Team ALTERNATE":6},"templates":{"alternate":37,"attax":18,"alternate attax":5},"squad":[["CHEF-KOCH",47],["MooN",47],["Approx",47],["PaN",47],["Roman",45],["Ej",13],["Head",13]]},
+  {"org":"mibr","name":"mibr","code":"MIB","region":"SA","str":69.2,"top":41,"maps":44,"names":{"mibr":44},"templates":{"mibr (Counter-Strike team)":44},"squad":[["Bit",41],["Fnx",36],["Cogu",33],["Bruno (Brazilian player)",33],["Nak",33],["Ton",11],["Cky",8]]},
+  {"org":"noa","name":"NoA","code":"NOA","region":null,"str":69,"top":35,"maps":72,"names":{"NoA":72},"templates":{"noa":72},"squad":[["MJe",66],["Zonic",66],["Hpx",62],["Ave",60],["Sunde",45]]},
+  {"org":"emulate","name":"emuLate!","code":"EMU","region":"EU","str":69,"top":22,"maps":26,"names":{"emuLate!":23,"emuLate":3},"templates":{"emulate":20,"emulate!":6},"squad":[["MaT",26],["MSx",26],["HaRts",26],["IoRek",26],["R!Go",26]]},
+  {"org":"meet-your-makers","name":"Meet Your Makers","code":"MYM","region":"EU","str":69,"top":22,"maps":37,"names":{"Meet Your Makers":37},"templates":{"mym":36,"MYM":1},"squad":[["REAL",31],["Prb",30],["ElemeNt",27],["Juve9le",26],["DaY",15],["NoLA",9],["Naikon",6]]},
+  {"org":"pandemic","name":"Team Pandemic","code":"PAN","region":null,"str":68.6,"top":14,"maps":14,"names":{"Team Pandemic":10,"Pandemic":4},"templates":{"pandemic":14},"squad":[["Mustang",14],["Griff",14],["Juan",14],["Nickn0it",14],["Paradox (American player)",14]]},
+  {"org":"cmaxgg","name":"CMAX.gg","code":"CMAX","region":null,"str":68.6,"top":13,"maps":28,"names":{"CMAX.gg":28},"templates":{"cmax.gg":18,"cmax":10},"squad":[["Shiri",28],["TihOp",28],["Twista",28],["SPIKEONE",28],["Kuppi",13],["Kookas",10]]},
+  {"org":"roccat","name":"Team ROCCAT","code":"ROC","region":null,"str":67,"top":17,"maps":27,"names":{"Team ROCCAT":27},"templates":{"roccat":27},"squad":[["NaSu",27],["Lurppis",27],["ContE",27],["Ruuit",27],["PlastE",21]]},
+  {"org":"gravitas","name":"Gravitas Gaming","code":"GRA","region":null,"str":66,"top":18,"maps":26,"names":{"Gravitas Gaming":26},"templates":{"gravitas":16,"gravitas gaming":10},"squad":[["Whimp",19],["KK",19],["Paddy",19],["Zone",19],["MoRf4r",15],["Badapples",7],["Heatwave",7]]},
+  {"org":"virtuspro","name":"Virtus.pro","code":"VP","region":null,"str":66,"top":12,"maps":31,"names":{"Virtus.pro":31},"templates":{"vp":25,"virtus.pro":6},"squad":[["LeX (Russian player)",31],["Sally",22],["ROMJkE",21],["Edward",19],["Zeus (Ukrainian player)",17],["Groove",6]]},
+  {"org":"turmoil","name":"Turmoil","code":"TUR","region":null,"str":65.4,"top":20,"maps":20,"names":{"Turmoil":20},"templates":{"turmoil":20},"squad":[["Funshine",14],["SasquatcH",14],["Sauce",14],["Devour",5],["Classified",5],["Misty (American player)",5]]},
+  {"org":"ideal","name":"Ideal Gaming","code":"IDE","region":null,"str":61.8,"top":10,"maps":23,"names":{"Ideal Gaming":23},"templates":{"ideal gaming":20,"ideal":1,"Ideal Gaming":2},"squad":[["Xone",23],["Nexiz",23],["Nuggi",23],["Gfx",16],["Funatic",9],["Karrigan",7],["Bardi",7]]},
+  {"org":"against-all-authority","name":"against All authority","code":"AAA","region":"EU","str":60.6,"top":13,"maps":16,"names":{"against All authority":15,"against All Authority":1},"templates":{"aaa":16},"squad":[["Xp3",11],["Geno (French player)",7],["OliGan",7],["TDSI",7],["Blqcko",7],["Dr.Crow",4]]},
+  {"org":"e-stro","name":"e-STRO","code":"STR","region":null,"str":60.6,"top":11,"maps":11,"names":{"e-STRO":6,"E-STRO":5},"templates":{"e-stro":11},"squad":[["Termi",11],["Bail",11],["Hee",11],["Solo",11],["Miffy",11]]}
  ]
 }

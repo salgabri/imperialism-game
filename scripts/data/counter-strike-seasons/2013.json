@@ -301,5 +301,25 @@
   ["SuNny","suNny","fi","246","Finland",1283.5,30,7,"2013-12-15","ENCE eSports","EU"],
   ["Syndicate","Syndicate","dk","208",null,1258.1,9,1,"2013-03-30","iRAGE E-Sport","EU"],
   ["Pr1zraK","Pr1zraK","ua","804",null,1175.5,26,5,"2013-11-20","KerchNET","CIS"]
+ ],
+ "clubs": [
+  {"org":"verygames","name":"VeryGames","code":"VG","region":"EU","str":81.4,"top":127,"maps":205,"names":{"VeryGames":205},"templates":{"vg":167,"verygames":38},"squad":[["Ex6TenZ",205],["SmithZz",205],["NBK-",205],["ScreaM (Belgian player)",205],["Shox",138],["RegnaM",6]]},
+  {"org":"ninjas-in-pyjamas","name":"Ninjas in Pyjamas","code":"NIP","region":"EU","str":80.2,"top":152,"maps":203,"names":{"Ninjas in Pyjamas":203},"templates":{"nip":183,"ninjas in pyjamas":20},"squad":[["Xizt",203],["GeT RiGhT",203],["F0rest",203],["Fifflaren",203],["Friberg",203]]},
+  {"org":"copenhagen-wolves","name":"Copenhagen Wolves","code":"CW","region":null,"str":77.4,"top":40,"maps":53,"names":{"Copenhagen Wolves":53},"templates":{"cphw":17,"cw":36},"squad":[["Dupreeh",53],["FeTiSh",50],["Dev1ce",36],["Wantz",33],["Xyp9x",20],["Friis",15],["3k2",9]]},
+  {"org":"fnatic","name":"Fnatic","code":"FNC","region":"EU","str":74.8,"top":87,"maps":143,"names":{"Fnatic":118,"fnatic":25},"templates":{"fnc":115,"fnatic":28},"squad":[["MODDII",113],["JW",76],["Devilwalk",76],["Flusha",76],["Schneider",68],["Trace",67],["StingeR",34]]},
+  {"org":"astana-dragons","name":"Astana Dragons","code":"AD","region":"EU","str":74.8,"top":55,"maps":86,"names":{"Astana Dragons":86},"templates":{"astana":27,"astana dragons":50,"ad":9},"squad":[["ANGE1",86],["Dosia",86],["AdreN (Kazakh player)",86],["Markeloff",86],["Edward",43],["KUcheR",43]]},
+  {"org":"lgb","name":"LGB eSports","code":"LGB","region":"EU","str":74.6,"top":23,"maps":59,"names":{"LGB eSports":59},"templates":{"lgb":47,"lgb esports":12},"squad":[["SKYTTEN",59],["KRIMZ",59],["Dennis",57],["Olofmeister",54],["Maikelele",53]]},
+  {"org":"mystik","name":"Clan-Mystik","code":"CM","region":null,"str":74.4,"top":29,"maps":65,"names":{"Clan-Mystik":65},"templates":{"cm":37,"clan-mystik":25,"mystik":3},"squad":[["IoRek",63],["HaRts",63],["KioShiMa",62],["ApEX",55],["KQLY",54]]},
+  {"org":"n-faculty","name":"n!faculty","code":"NF","region":null,"str":73.6,"top":15,"maps":26,"names":{"n!faculty":25,"N!faculty":1},"templates":{"n!faculty":26},"squad":[["Rdl",11],["Lidde",10],["Gla1ve",8],["Karrigan",8],["Disruptor",8],["Cajunb",7],["Raalz",7]]},
+  {"org":"complexity","name":"compLexity Gaming","code":"COL","region":"NA","str":72.2,"top":13,"maps":25,"names":{"compLexity Gaming":25},"templates":{"complexity":11,"col":14},"squad":[["Semphis",25],["Sgares",25],["N0thing",25],["Swag",25],["Hiko",25]]},
+  {"org":"universal-soldiers","name":"Universal Soldiers","code":"US","region":"EU","str":72,"top":22,"maps":33,"names":{"Universal Soldiers":26,"Universal_Soldiers":7},"templates":{"us":31,"universal soldiers":2},"squad":[["NEO",33],["TaZ",33],["PashaBiceps",33],["Snax",33],["Byali",33]]},
+  {"org":"sk","name":"SK Gaming","code":"SK","region":"EU","str":71,"top":21,"maps":33,"names":{"SK Gaming":33},"templates":{"sk gaming":7,"sk":26},"squad":[["Delpan",33],["Twist",33],["Pita",33],["Xelos",27],["Pyth",22],["Cype",9],["Spitfire",6]]},
+  {"org":"reason","name":"Reason Gaming","code":"REA","region":null,"str":70,"top":19,"maps":28,"names":{"Reason Gaming":28},"templates":{"reason":28},"squad":[["Jakem",15],["LOMME",13],["SmF",13],["MSL",13],["ColoN",13],["EXR",13],["ZED",12]]},
+  {"org":"natus-vincere","name":"Natus Vincere","code":"NAVI","region":"EU","str":67.4,"top":78,"maps":129,"names":{"Natus Vincere":129},"templates":{"navi":122,"na`vi":7},"squad":[["Zeus (Ukrainian player)",129],["Starix",129],["Ceh9",108],["Seized",62],["Kibaken",30],["GuardiaN",21]]},
+  {"org":"anexis","name":"Anexis eSports","code":"ANE","region":"EU","str":67,"top":36,"maps":60,"names":{"Anexis eSports":60},"templates":{"anexis":60},"squad":[["RattlesnK",43],["RE1EASE",43],["Mx",43],["Hughsy",24],["Mole",7]]},
+  {"org":"k1ck","name":"k1ck eSports Club","code":"K1CK","region":"EU","str":67,"top":21,"maps":59,"names":{"k1ck eSports Club":24,"K1ck eSports":30,"k1ck eSports":5},"templates":{"k1ck":59},"squad":[["MUTiRiS",59],["Fox (Portuguese player)",59],["Rmn",48],["INsideR",34],["N3w",21],["Aguila",20],["Coachi",19]]},
+  {"org":"3dmax","name":"3DMAX","code":"3DM","region":"EU","str":64.6,"top":18,"maps":63,"names":{"3DMAX":63},"templates":{"3dmax":63},"squad":[["Strux1",42],["Stavros",42],["Zonixx",26],[".PhP",14],["Smn",14],["Kap1",14],["Nooky",12]]},
+  {"org":"alternate-attax","name":"Team ALTERNATE","code":"AERA","region":null,"str":63.8,"top":11,"maps":39,"names":{"Team ALTERNATE":28,"ALTERNATE aTTaX":11},"templates":{"alternate":24,"attax":11,"atn":1,"aera":3},"squad":[["Fel1x",39],["SolEk",39],["KRYSTAL",37],["Rak",23],["Asmo",17]]},
+  {"org":"esc","name":"ESC Gaming","code":"ESC","region":"EU","str":61.4,"top":49,"maps":92,"names":{"ESC Gaming":92},"templates":{"esc":92},"squad":[["Kuben",76],["BARBARR",2],["Whindanski",2],["HudzG",2],["CrZy",2]]}
  ]
 }

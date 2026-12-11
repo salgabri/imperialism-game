@@ -214,5 +214,19 @@
   ["Zaffe","zAFFe","se","752",null,1259.1,36,13,"2004-11-21","smilE","EU","1.6"],
   ["CachenchoXP","CachenchoXP","cl","152",null,1220.4,10,2,"2004-04-17","Punto cL","SA","1.6"],
   ["Fnazze","fnazze","se","752",null,1180.8,17,3,"2004-07-09","Ownage","EU","1.6"]
+ ],
+ "clubs": [
+  {"org":"sk","name":"SK Gaming","code":"SK","region":null,"str":74.8,"top":23,"maps":28,"names":{"SK Gaming":28},"templates":{"sk":20,"SK Gaming":6,"sk gaming":2},"squad":[["Ahl",28],["HeatoN",28],["Fisker",28],["SpawN",28],["Potti",15],["Hyper (Swedish player)",13]]},
+  {"org":"eyeballers","name":"Eyeballers","code":"EYE","region":null,"str":72.2,"top":18,"maps":18,"names":{"Eyeballers":18},"templates":{"Eyeballers (Counter-Strike team)":18},"squad":[["Archie",18],["Vilden",18],["GudeN",18],["Bullen",8],["Walle",8],["Bevah",5]]},
+  {"org":"noa","name":"NoA","code":"NOA","region":null,"str":72,"top":32,"maps":32,"names":{"NoA":32},"templates":{"noa":32},"squad":[["ElemeNt",32],["ShaGuar",32],["Method (American player)",32],["Naikon",28],["XeqtR",19],["Knoxville",17]]},
+  {"org":"the-titans","name":"The Titans","code":"TIT","region":null,"str":67.8,"top":20,"maps":23,"names":{"The Titans":23},"templates":{"the titans":19,"The Titans":4},"squad":[["KK",23],["EGene",23],["EraZ",22],["Drally",21],["Spx",14],["Whimp",9]]},
+  {"org":"3d","name":"Team 3D","code":"3D","region":null,"str":67.4,"top":13,"maps":19,"names":{"Team 3D":19},"templates":{"team3d":2,"team 3d":16,"team e0s":1},"squad":[["Rambo",19],["Moto",19],["KSharp",19],["Steel (Ognian Gueorguiev)",19],["Boms",12],["Volcano",7]]},
+  {"org":"death-is-eternal","name":"Death is Eternal","code":"DIE","region":null,"str":65.4,"top":12,"maps":12,"names":{"Death is Eternal":12},"templates":{"death is eternal":12},"squad":[["PaTyoJoN",12],["CuZ",12],["Kmode",12],["KEEn",12],["Slick",6]]},
+  {"org":"mouz","name":"mousesports","code":"MOU","region":null,"str":65.4,"top":10,"maps":10,"names":{"mousesports":10},"templates":{"mousesports":10},"squad":[["Roman R.",10],["Gore",10],["Neo (German player)",10],["Blizzard",10],["Johnny R.",5],["Todi",2]]},
+  {"org":"spixel","name":"spiXel","code":"SPI","region":null,"str":63.2,"top":13,"maps":18,"names":{"spiXel":18},"templates":{"spiXel":8,"spixel":10},"squad":[["Crypt",18],["ILight",12],["Hyber",12],["Miniw",6],["Rwa",6]]},
+  {"org":"united5","name":"United5","code":"U5","region":null,"str":62.6,"top":13,"maps":19,"names":{"United5":19},"templates":{"united5":16,"u5":3},"squad":[["Hare",19],["Da bears",19],["Sunman",9],["Dominator",9],["Cbz",9]]},
+  {"org":"destination-skyline","name":"Destination Skyline","code":"DSKY","region":null,"str":62.4,"top":20,"maps":23,"names":{"Destination Skyline":23},"templates":{"destination skyline":20,"dsky":3},"squad":[["Coali",23],["Natu",23],["Tico",20],["Alfa",20],["DiGitaL",19],["GuardiaN (Finnish player)",3],["TihOp",3]]},
+  {"org":"virtuspro","name":"Virtus.pro","code":"VP","region":null,"str":61.4,"top":10,"maps":17,"names":{"Virtus.pro":17},"templates":{"vp":8,"Virtus.pro":4,"virtus.pro":5},"squad":[["LeX (Russian player)",17],["Sally",17],["Snoop",17],["F 1N",17],["Groove",17]]},
+  {"org":"mibr","name":"mibr","code":"MIB","region":null,"str":61.2,"top":12,"maps":34,"names":{"mibr":34},"templates":{"mibr (Counter-Strike team)":34},"squad":[["Eduzin",34],["Pred",34],["Pava",34],["Cogu",27],["Corassa",24]]}
  ]
 }

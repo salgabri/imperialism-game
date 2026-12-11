@@ -476,7 +476,9 @@ export const SEASON_NOTES = Object.freeze({
     + 'CS:GO\'s and CS2\'s. Each year plays its own rounds: a map is first to 16 from 2005 to 2023, first to 13 before and since. A '
     + 'player plays for the nation he last played for at a national-team event (the Esports Nations Cup, WESG, the IESF\'s '
     + 'world championships), else the country Liquipedia files him under, and only if he has played five maps within the '
-    + 'year. Each nation fields its best five; one with fewer fields no team.',
+    + 'year. Each nation fields its best five; one with fewer fields no team. From 2003 a year\'s clubs are the 32 strongest '
+    + 'orgs of its S- and A-Tier events, each player at the club he settled at by the year\'s end, each club on land in its '
+    + 'org\'s home country (its Wikipedia article\'s headquarters, else its players\' country).',
   valorant: 'Elo ratings computed from every map vlr.gg records of VCT, Challengers and the off-season: to November 2026, '
     + 'and at the end of each year from 2023, each year on its own map pool. A player plays for the nation he last played for '
     + 'at the Esports Nations Cup, else the flag vlr.gg files him under, and only if he has played within the year. Each '
@@ -705,7 +707,7 @@ export const SPORT_NOTES = Object.freeze({
   'womens-tennis': 'Nations',
   'rugby-union': 'Nations · European and NRL clubs',
   'rocket-league': 'Nations · 18 clubs from 6 regions',
-  'counter-strike': 'Nations',
+  'counter-strike': 'Nations · 32 clubs from 6 regions',
   valorant: 'Nations',
   'league-of-legends': 'Nations · 32 clubs from 6 leagues',
 });

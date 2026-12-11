@@ -2,10 +2,11 @@
 
 Status: implemented 2026-11-15; its B-Tier events, the same day; each region's newcomers at that region's level (below,
 "Regions"), 2026-11-21; its earlier seasons, every year from 2001 to 2025, and the reading they asked for (women's events
-left out, renamed players joined, five maps within the year: below, "The reading of 2026-11-25"), 2026-11-25. The second esport and the eleventh sport: Counter-Strike 2, as its tier-one events
+left out, renamed players joined, five maps within the year: below, "The reading of 2026-11-25"), 2026-11-25; its clubs,
+the orgs of each year from 2003 on world maps of their own (below, "Clubs"), 2026-12-11. The second esport and the eleventh sport: Counter-Strike 2, as its tier-one events
 play their playoffs. Two nations' teams of five meet in a series of maps, best of three; a map is first to 13 rounds,
 twelve a half, the sides switching at half-time, and a map level at 12–12 goes to overtime: six rounds, three a half,
-first to four, another at 3–3. Nations only, on the world map, for now. Everything outside the match (territory, the
+first to four, another at 3–3. Nations on the world map, and clubs on world maps of their own. Everything outside the match (territory, the
 draw, targeting, conquest, signings, saves) is the game's own, unchanged.
 
 The player chose (2026-11-15): Counter-Strike after Rocket League, of the esports surveyed that day (CS2, Valorant,
@@ -301,6 +302,45 @@ today's: only its rounds and its clock differ (32 units a map in MR15, 26 in MR1
 the rounds table `src/data/counterStrikeRules.js` (`counterStrikeIn` plays it) and the audit, from the sync's
 `scripts/data/counter-strike-seasons/<year>.json`; `--check` compares them byte for byte.
 
+## Clubs
+
+Added 2026-12-11. Counter-Strike's clubs are its organisations (docs/design/esports-clubs.md, the rules every esport
+shares): Vitality, MOUZ, Spirit, FURIA… in the built-in season, SK, mTw, fnatic, Na'Vi, VeryGames, Astralis, FaZe… back
+through the years, each in the world map of its own season, on land in its org's home country.
+
+**Who is a club.** A season's clubs are the organisations whose rosters played its S- and A-Tier events, ten maps of
+them at least (an event the wiki calls a qualifier or a showmatch does not count), the strongest 32 by the five they field
+(`seasonClubs`, scripts/lib/counter-strike.mjs, on scripts/lib/liquipedia-clubs.mjs). S-Tier alone is a handful of events
+a year before 2016, so A-Tier counts too; the ten maps keep out the open qualifier's one-weekend team and the academy that
+never reached the top. A year of fewer than eight has none: 2001 and 2002, whose records are a few LANs, stay nations
+only. The built-in season's clubs are those of the year to the export's last day.
+
+**Who plays for one.** Each rated player of the season plays for the club he settled at: the one he played most maps for
+in his last ninety days of club maps of the year, so a summer transfer is his new club's and a weekend's stand-in is not.
+A club names the seven rated players who played most for it, the best first, and plays its five best, as a nation does;
+its strength is their mean. An org with two divisions at once is the one that played most at the top tier. Virtus.pro's
+CIS roster of 2013, which became Astana Dragons in the summer, is Astana Dragons' at the year's end: Virtus.pro is not a
+club of 2013.
+
+**One org, one club.** A club's id is its org's slug (`cs-natus-vincere`), the same through its renames: Team LDLC.com
+and Team LDLC, mousesports and MOUZ, ALTERNATE and ALTERNATE aTTaX, compLexity and Complexity Gaming are one each, and
+Team EnVyUs is Envy, whose Valorant team shares its line, and Team SoloMid is TSM. A team renamed within the year is one
+team of it (scripts/lib/liquipedia-clubs.mjs `divisionKey`): before, fnatic of 2010 and Complexity of 2019–2021 fell out
+as two halves. The Titans of 2004 and TitaNs eSports of 2009 are two.
+Academies and second teams (Fnatic Academy, Gambit Youngsters, MOUZ NXT, LDLC White, TYLOO.raw) and rosters without an
+org (Looking4Org, Extra Salt) are no club: their players play for nobody that season (`CLUB_ALIASES`). A club's code is
+three capitals, its scoreboard tag where it has one (NAVI's NAV).
+
+**Where it stands.** At its org's home (scripts/data/esports-org-homes.json): its headquarters as its English Wikipedia
+article gives them, the city's point from GeoNames; an org with no article, most of 1.6's clans, stands at the capital
+of the country most of its players' maps were of, and its line says so. A club plays in the region it played most of its
+regional events in (Europe, CIS, North America, South America, Asia, Oceania, Middle East, Africa), else its home's.
+
+**The maps.** `cs` for the built-in season and `cs<year>` for each earlier one (scripts/build-esports-maps.mjs): the
+Europe maps' builder on the whole world. A country's only club holds all of it, several share it along its regional
+borders (states and counties in the United States, states and municipalities in Brazil…), and a country with no club
+stays grey beneath the map.
+
 ## The match
 
 `src/sports/counterStrike.js`. A team plays at its five best players' mean, tactics and upsets included, and wins each map
@@ -367,7 +407,14 @@ best-rated player is always the one who most improves a lineup.
 
 ## Known limits
 
-- Nations only: the orgs (Vitality, Spirit, FURIA…) need a map of their own.
+- A club is placed by its org's headquarters, not where its team lived or played: FaZe stands in Los Angeles with a
+  European five. An org with no Wikipedia article stands at its players' country's capital, which for a mixed clan of
+  1.6's years is a guess the line marks.
+- Orgs of one city share its land as the world map's builder can split it (docs/design/esports-clubs.md). On the
+  built-in season's map Istanbul's FUT and Eternal Fire stand 0.4 km apart, two grounds rather than one, and the
+  split between them follows the Bosphorus: FUT keeps Thrace (24,000 km² of Turkey's 780,000).
+- A club's year is the calendar year, as a nation's is: a roster that broke up in the autumn is not its club's that
+  December, and its players play for the club they moved to.
 - The earlier seasons count only the S-, A- and B-Tier events the exports hold: 1.6's and Source's records are thin (100
   to 470 maps a year between seasoned players), and 3,082 of their series name a team with no roster of five near it
   (events the wiki lists without their players). Their rounds are a model's at one shared momentum.

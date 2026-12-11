@@ -1,7 +1,7 @@
 // Counter-Strike's earlier seasons (docs/design/counter-strike.md, "Earlier seasons"): each year from 2001 to 2025 as the
 // Elo of Liquipedia's results stood on its last day, 1.6's and Source's to 2012 and then Global Offensive's and
-// Counter-Strike 2's, built from committed snapshots; nations only, each player under the nation his record gives him; each
-// season in its own year's rounds, fitted to its real maps; the loader, the match model and its live chart, and the running
+// Counter-Strike 2's, built from committed snapshots; nations, each player under the nation his record gives him, and from
+// 2003 the year's clubs on a world map of their own, each at its org's home; each season in its own year's rounds, fitted to its real maps; the loader, the match model and its live chart, and the running
 // App choosing, launching and resuming a season.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -25,7 +25,9 @@ import {
 } from '../src/sports/counterStrike.js';
 import { buildSetupModel } from '../src/screens/setup/setupModel.js';
 import { readChallenge } from '../src/screens/setup/challenge.js';
-import { ACTIVE_DAYS, FIRST_GO_SEASON, MIN_GAMES, MIN_GAMES_OLDER, MIN_RECENT, gameRating } from './lib/counter-strike.mjs';
+import { ACTIVE_DAYS, CLUB_ALIASES, FIRST_GO_SEASON, MIN_CLUBS, MIN_GAMES, MIN_GAMES_OLDER, MIN_RECENT, SPORT, gameRating } from './lib/counter-strike.mjs';
+import { CLUB_COUNT } from './lib/liquipedia-clubs.mjs';
+import { homeOf, readHomes } from './lib/esports-homes.mjs';
 import { bundleComponents, syncAppFixture } from './lib/app-harness.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -81,7 +83,9 @@ test('the built-in seasons run from 2025 back to 2001, 1.6\'s and Source\'s sayi
     const set = BUILT_IN_SETS.find(entry => entry.id === listed.id);
     assert.deepEqual(set, listed, `${listed.id} is listed as built`);
     assert.equal(setSportOf(set.id), 'counter-strike');
-    assert.ok(setHasNations(set.id) && !setHasClubs(set.id), 'nations only');
+    assert.ok(setHasNations(set.id), 'nations');
+    assert.equal(setHasClubs(set.id), set.year >= 2003, `${set.id}: clubs from 2003`);
+    assert.equal(set.map, set.year >= 2003 ? `cs${set.year}` : undefined, `${set.id}: the listing names its map`);
     assert.equal(seasonFile(set.year).version, listed.version);
     assert.ok(isRuntimeCached(`https://imperialism-game.vercel.app/counter-strike/${listed.id}.json`), 'kept for offline play once chosen');
   }
@@ -93,7 +97,11 @@ test('every season decodes: five to seven players a nation, each his Elo of that
   for (const year of YEARS) {
     const doc = seasonFile(year);
     const set = decodeFootballSet(doc, doc.id);
-    assert.deepEqual([set.meta.year, set.meta.season, doc.clubs.length], [year, String(year), 0]);
+    assert.deepEqual([set.meta.year, set.meta.season], [year, String(year)]);
+    // From 2003 the year's clubs, on its own map; 1.6's first two years have too few to field any.
+    assert.equal(doc.map, year >= 2003 ? `cs${year}` : undefined, `${year}: its map`);
+    assert.ok(year >= 2003 ? doc.clubs.length >= MIN_CLUBS && doc.clubs.length <= CLUB_COUNT : doc.clubs.length === 0, `${year}: ${doc.clubs.length} clubs`);
+    assert.equal(doc.coverage.clubs ?? 0, doc.clubs.length);
     for (const [str, players, squad] of Object.values(doc.nations)) {
       assert.ok(squad.length >= 5 && squad.length <= 7 && players >= squad.length);
       assert.equal(str, Math.round(squad.slice(0, 5).reduce((sum, [, , rating]) => sum + rating, 0) / 5 * 10) / 10, 'its five best play');
@@ -156,6 +164,36 @@ test('each season is its day\'s: NiP\'s Sweden in 2001, mTw\'s Denmark in 2008, 
   }
   // Nor do the long retired: Zeus and Skadoodle turned out for a map in 2021.
   assert.ok(!names(2021, '804').includes('Zeus') && !names(2021, '840').includes('Skadoodle'));
+});
+
+test('each season\'s clubs are its day\'s orgs, each at its home: SK in 2003, Na\'Vi in 2010, Astralis in 2018, Spirit in 2025', async () => {
+  const homes = await readHomes(root);
+  const clubsOf = year => seasonFile(year).clubs;
+  assert.deepEqual([2003, 2010, 2015, 2018, 2025].map(year => clubsOf(year)[0].org), ['sk', 'natus-vincere', 'tsm', 'astralis', 'spirit']);
+  const dropped = Object.entries(CLUB_ALIASES).filter(([, org]) => org === '').map(([key]) => key);
+  const renamed = Object.entries(CLUB_ALIASES).filter(([key, org]) => org && org !== key).map(([key]) => key);
+  for (const year of YEARS.filter(y => y >= 2003)) {
+    const players = new Set();
+    for (const club of clubsOf(year)) {
+      assert.equal(club.id, `cs-${club.org}`);
+      assert.ok(!dropped.includes(club.org) && !renamed.includes(club.org), `${year}: ${club.org} is an org of its own`);
+      assert.equal(club.country, homeOf(homes, club.org, SPORT, year).country, `${year}: ${club.name} stands in its org's home country`);
+      assert.equal(club.str, Math.round(club.squad.slice(0, 5).reduce((sum, [, , rating]) => sum + rating, 0) / 5 * 10) / 10, 'its five best play');
+      for (const [, pos, rating, source] of club.squad) {
+        assert.equal(pos, 'PLR');
+        assert.equal(rating, gameRating(source.rawRating));
+        assert.equal(source.snapshotDate, `${year}-12-31`);
+        assert.ok(!players.has(source.id), `${year}: ${source.id} plays for one club`);
+        players.add(source.id);
+      }
+    }
+  }
+  // One org under its names of the day: mousesports in 2003 and MOUZ since, Team EnVyUs Envy's, Team SoloMid TSM's.
+  assert.equal(clubsOf(2003).find(club => club.org === 'mouz')?.name, 'mousesports');
+  assert.equal(clubsOf(2015).find(club => club.org === 'envy')?.name, 'Team EnVyUs');
+  // An org that moved stands where it was that year: Heroic in Denmark to 2020, Virtus.pro in Russia to 2021.
+  assert.equal(clubsOf(2019).find(club => club.org === 'heroic')?.country, '208');
+  assert.equal(clubsOf(2019).find(club => club.org === 'virtuspro')?.country, '643');
 });
 
 test('each season\'s regions are placed by its own maps, Global Offensive\'s first starting from the older games', () => {
@@ -291,16 +329,25 @@ test('the loader refuses a Counter-Strike season that is not the builder\'s', ()
   assert.throws(broken(d => { d.nations['752'][2] = d.nations['752'][2].slice(0, 4); }), /five to seven players/);
   assert.throws(broken(d => { d.nations['752'][2][1][1] = 'SGL'; }), /position must be PLR/);
   assert.throws(broken(d => { d.nations['752'][2].reverse(); }), /strongest first/);
-  assert.throws(broken(d => { d.clubs = [{}]; }), /a Counter-Strike season has nations only/);
+  assert.throws(broken(d => { d.clubs = [{}]; }), /clubs must be the 32 of map cs2015, found 1/);
+  assert.throws(broken(d => { d.clubs[1].code = d.clubs[0].code; }), /code \w{3} is duplicated/);
+  assert.throws(broken(d => { d.clubs.reverse(); }), /clubs must run strongest first/);
+  assert.throws(broken(d => { d.map = 'cs2016'; }), /is not the map its listing names/);
+  const older = seasonFile(2002);
+  assert.throws(() => decodeFootballSet({ ...older, clubs: seasonFile(2003).clubs }, older.id), /a Counter-Strike season has nations only/);
   assert.throws(broken(d => { delete d.territory.merged.SCO; }), /home nations in the United Kingdom, as Great Britain plays as one/);
   assert.throws(broken(d => { d.territory.inactive.pop(); }), /every nation the season neither lists nor merges/);
   assert.throws(broken(d => { d.kind = 'val'; }), /kind "val" is not the kind its id names/);
 });
 
-test('a season binds Counter-Strike to its nations; every other nation\'s land stays neutral', () => {
+test('a season binds Counter-Strike to its nations and clubs; every other nation\'s land stays neutral', () => {
   const set = decodeFootballSet(seasonFile(2008), 'cs-2008');
   const sport = seasonSport(set);
-  assert.deepEqual([sport.id, sport.dataSet, sport.dataSeason, sport.nationsOnly], ['counter-strike', 'cs-2008', '2008', true]);
+  assert.deepEqual([sport.id, sport.dataSet, sport.dataSeason, sport.nationsOnly, sport.clubMap], ['counter-strike', 'cs-2008', '2008', false, 'cs2008']);
+  assert.deepEqual(sport.clubs.map(club => club.id), seasonFile(2008).clubs.map(club => club.id));
+  // 2002's has no clubs: nations only, though the sport has clubs.
+  const nationsOnly = seasonSport(decodeFootballSet(seasonFile(2002), 'cs-2002'));
+  assert.deepEqual([nationsOnly.nationsOnly, nationsOnly.clubs.length, nationsOnly.clubMap ?? null], [true, 0, null]);
   const fielded = fieldedNations(sport);
   assert.deepEqual(fielded.slice().sort(), Object.keys(set.rosters).sort());
   const team = buildTeam('208', makeRng(2008), sport);
@@ -364,6 +411,12 @@ test('Counter-Strike\'s Season choice lists 2026 and the twenty-five earlier sea
     assert.equal(chosen.canLaunch, true);
     // Only where that year's nations play: sixteen of them, Europe's eleven among them, and no Elite 32.
     assert.deepEqual(chosen.scopes.map(scope => scope.id), ['world', 'UEFA']);
+    // With Clubs, the year's clubs on its own world map, and only the seasons that have clubs.
+    app.pickSetup('layer', 'clubs');
+    assert.deepEqual([app.state.setup.dataSet, app.state.setup.clubScope], ['cs-2008', 'domestic:cs2008'], '2008\'s clubs on its world map');
+    assert.deepEqual(modelOf(app).season.options.map(option => option.name), ['2026', ...YEARS.filter(year => year >= 2003).map(String)]);
+    app.pickSetup('dataSet', null);
+    assert.equal(app.state.setup.clubScope, 'domestic:cs', 'the built-in season plays on its own map');
     app.pickSetup('sport', 'tennis');
     assert.equal(app.state.setup.dataSet, null, 'a season stays with its sport');
   });

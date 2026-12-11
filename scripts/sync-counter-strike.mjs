@@ -14,7 +14,7 @@ import path from 'node:path';
 import { readExport } from './lib/liquipedia.mjs';
 import { ACTIVE_DAYS, EDITION, FIRST_GO_SEASON, HALF_ROUNDS, K_SCALE, LEVEL_TAU, MIN_GAMES, MIN_GAMES_OLDER, MIN_NATIONS, MIN_RECENT, ODDS_BINS, OFFSET_TAU, OLDER, TIERS, carriedOver, eventFormatOf, foldRenames, formatOf, homeEdge, homesOf, isRegionFlag,
   leftOut, nationalTeams, nationOfPlayer, nationsOf, oddsBin, older, olderGameOf, playerOf, playersAsOf, ratedPlayers, readTournaments, recentFrom,
-  regionLevels, rowOf, runElo, scoreOf, seriesInOrder } from './lib/counter-strike.mjs';
+  regionLevels, rowOf, runElo, scoreOf, seasonClubs, seriesInOrder } from './lib/counter-strike.mjs';
 
 const args = process.argv.slice(2);
 const unknown = args.filter(arg => arg !== '--tune');
@@ -203,9 +203,18 @@ const rated = ratedPlayers(players, last, people, national, homes);
 const exported = pages.reduce((latest, page) => (String(page.timestamp) > latest ? String(page.timestamp) : latest), '').slice(0, 10);
 const round3 = x => Math.round(x * 1000) / 1000;
 
-/** A snapshot file: one line a header field and one a player, so a new export's diff reads player by player. */
-const writeSnapshot = (file, head, rows) => writeFile(file, `{\n${Object.entries(head).map(([key, value]) => ` ${JSON.stringify(key)}: ${JSON.stringify(value)}`).join(',\n')},
- "players": [\n${rows.map(row => `  ${JSON.stringify(row)}`).join(',\n')}\n ]\n}\n`);
+/** A snapshot file: one line a header field, one a player and one a club, so a new export's diff reads player by player. */
+const writeSnapshot = (file, head, rows, clubs) => writeFile(file, `{\n${Object.entries(head).map(([key, value]) => ` ${JSON.stringify(key)}: ${JSON.stringify(value)}`).join(',\n')},
+ "players": [\n${rows.map(row => `  ${JSON.stringify(row)}`).join(',\n')}\n ]${clubs.length ? `,
+ "clubs": [\n${clubs.map(club => `  ${JSON.stringify(club)}`).join(',\n')}\n ]` : ''}\n}\n`);
+
+// A season's clubs (seasonClubs) as its snapshot keeps them: each its org, the name it went by last, its likeliest code,
+// the region it played most in (null: only international events), its strength, its top-tier and all maps, what was folded
+// into it (names and series' templates, by maps) and its squad, each player's key and maps for it, the most first.
+const clubRowOf = club => ({ org: club.org, name: club.name, code: club.code, region: club.league, str: club.str, top: club.top,
+  maps: club.played, names: club.names, templates: club.templates, squad: club.squad.map(player => [player.key, player.games]) });
+// The built-in season's clubs: those of the year to the export's last day.
+const CLUB_DAYS = 365;
 
 const calibration = scored.bins.filter(bin => bin.n).map(bin => [Math.round(bin.expected / bin.n * 1000) / 1000,
   Math.round(bin.won / bin.n * 1000) / 1000, bin.n]);
@@ -224,9 +233,11 @@ const snapshot = {
   players: rated.map(rowOf),
 };
 const { players: rows, ...head } = snapshot;
-await writeSnapshot(snapshotFile, head, rows);
-
 const asPlayers = snapshot.players.map((row, i) => playerOf(row, exported, i + 1));
+const clubsFrom = new Date(Date.parse(last) - (CLUB_DAYS - 1) * 86400000).toISOString().slice(0, 10);
+const clubs = seasonClubs(series, tournaments, { from: clubsFrom, to: last, rated: asPlayers });
+await writeSnapshot(snapshotFile, head, rows, clubs.map(clubRowOf));
+
 const nations = nationsOf(asPlayers);
 const { noFlag, offMap, short } = leftOut(asPlayers);
 console.log(`\nWrote ${rated.length} rated players (of ${players.size}) to ${path.relative(root, snapshotFile)}; regions' levels ${JSON.stringify(starts)}`);
@@ -240,6 +251,7 @@ console.log(`  CS2 maps from ${PLAY_FROM} whose ten players had ${MIN_GAMES} map
   + `${Object.entries(play.series).map(([key, row]) => `${key} ${row.n} at ${row.odds}: ${JSON.stringify(row.scores)}`).join('; ')}`);
 console.log(`  top: ${asPlayers.slice(0, 15).map(p => `${p.name} ${p.rating}`).join(', ')}`);
 console.log(`  ${nations.length} nations field a team: ${nations.map(n => `${n.name} ${n.str}`).join(', ')}`);
+console.log(`  ${clubs.length} clubs from ${clubsFrom}: ${clubs.map(club => `${club.name} ${club.str}`).join(', ')}`);
 console.log(`  left out: ${noFlag.length} with no country (${noFlag.slice(0, 12).map(p => p.name).join(', ')}${noFlag.length > 12 ? ' …' : ''}),`
   + ` ${offMap.length} from a country off the map, ${short.length} from a nation of fewer than five`);
 // A flag no nation answers to may be a code the aliases lack rather than a country off the map: each with its count.
@@ -324,12 +336,17 @@ for (let year = Number(pastSeries[0].date.slice(0, 4)); year < Number(last.slice
     format, formats: Object.fromEntries(Object.entries(thatYear).map(([key, row]) => [key, row.all])),
     play: { minGames, maps: played, ot: round3(ot / Math.max(1, played)), rounds: round3(rounds / Math.max(1, played)),
       favourite: round3(won / Math.max(1, played)), bins } };
-  await writeSnapshot(path.join(seasonsDir, `${year}.json`), season, rowsThen);
+  const seasonPlayers = rowsThen.map((row, i) => playerOf(row, date, i + 1));
+  const clubsThen = year < FIRST_GO_SEASON
+    ? seasonClubs(pastSeries, past.tournaments, { from: `${year}-01-01`, to: date, rated: seasonPlayers })
+    : seasonClubs(series, tournaments, { from: `${year}-01-01`, to: date, rated: seasonPlayers });
+  await writeSnapshot(path.join(seasonsDir, `${year}.json`), season, rowsThen, clubsThen.map(clubRowOf));
   const without = leftOut(ratedThen).noFlag;
   console.log(`  ${year}: ${ratedThen.length} rated${carried ? ` (${carried} with a rating carried over)` : ''}, ${fielded.length} nations`
     + ` (${fielded.slice(0, 5).map(n => `${n.name} ${n.str}`).join(', ')}…); ${format.toUpperCase()} of ${JSON.stringify(season.formats)};`
     + ` ${played} maps between seasoned players, ${season.play.rounds} rounds, ${(season.play.ot * 100).toFixed(1)}% to overtime;`
-    + ` ${without.length} with no country${without.length ? ` (${without.slice(0, 5).map(player => `${player.name} ${Math.round(player.elo)}`).join(', ')})` : ''}`);
+    + ` ${without.length} with no country${without.length ? ` (${without.slice(0, 5).map(player => `${player.name} ${Math.round(player.elo)}`).join(', ')})` : ''};`
+    + ` ${clubsThen.length} clubs (${clubsThen.slice(0, 4).map(club => `${club.name} ${club.str}`).join(', ')}${clubsThen.length > 4 ? '…' : ''})`);
 }
 
 // What another export should add, one title a line to paste into Special:Export: the pages of the players rated today or
