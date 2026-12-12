@@ -312,7 +312,9 @@ test('every cut in the manifests is sound, and a "cuts" record is of a crest of 
 
 // Crests whose picture fills its corners with white by design.
 const WHITE_CORNERS = {
-  'd191-129887': 'NK Mladost Ždralovi: a rectangle of its own, its white panels running to the corners',
+  // Its crest of today until round 6 (11 December 2026), when the club's heron drawing of 2022 took its place.
+  'f-nk-mladost-zdralovi.2019': 'NK Mladost Ždralovi\'s crest of 2019: a rectangle of its own, its white panels running to the corners',
+  'f-as-saint-priest.1994': 'A.S. Saint-Priest\'s logo of the 1990s: a rectangle whose lettering stands on white panels of its own (round 6)',
   'f-croatia-zagreb.1995': 'Croatia Zagreb\'s logo of 1993-1996, a JPG: its lettering and checkerboard reach the white round them, so a cut eats into both (round 5)',
 };
 

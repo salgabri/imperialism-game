@@ -10,7 +10,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { CREST_ERAS } from '../src/data/clubCrestEras.js';
-import { crestFile, rememberTwins } from '../src/data/crests.js';
+import { crestFile, rememberTwins, twinOf as rememberedTwin } from '../src/data/crests.js';
 import { crestCensus, crestCountry, oneClub, sameClubs } from './lib/crest-census.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -76,9 +76,12 @@ const NO_PICTURE = {
 // 1,374 (1,373 counted). On 5 December 2026 (round 5, period-marks.md) 238 season clubs were cut from a twin that was
 // another club, and Deportiva Venados lost Venados FC's file. Those with no picture of their own now show their monogram:
 // Jakarta FC (Persijatim), Mladost Univerzal Lux, Dublin City University, Profesor Miyazaki, Anyang LG Cheetahs, Selena
-// Bacău and others, +55. Xiamen Hongshi took the Blue Lions crest by the nearest-picture rule (-8), 1,420. A crest found
-// for one lowers it.
-const FOOTBALL_WITHOUT_CREST = 1420;
+// Bacău and others, +55. Xiamen Hongshi took the Blue Lions crest by the nearest-picture rule (-8), 1,420. On 11 December
+// 2026 (round 6) 24 more were cut from a twin that was another club: 13 clubs (16 ids) with no picture of their own now
+// show their monogram (A.D. Ceuta, CD Badajoz, Talavera CF, NTT Kumamoto, Atlético Celaya, Union Luxembourg and others,
+// +49), and SV Wüstenrot Salzburg's 2001/02-2003/04, which no source pictures, no longer wear Red Bull Salzburg's crest
+// of today (+3), 1,472 (751 clubs). A crest found for one lowers it.
+const FOOTBALL_WITHOUT_CREST = 1472;
 const isFootball = id => /^(f-|d[0-9A-Z]+-)/.test(id);
 // The esports' clubs (docs/design/esports-clubs.md, December 2026) are their organisations (cs-vitality, rl-vitality …):
 // an org's logo is the org's, not one game's, so it is to be fetched once and worn by its club in every esport. Until
@@ -206,13 +209,17 @@ test('a namesake\'s crest eras each name a country, and cover none of another co
 test('a namesake club of another country and season never lends its crest: twins are remembered by season', () => {
   // Uruguay's Nacional (1994/95) and Portugal's CD Nacional (2015/16) share the season id f-nacional. Kept by id alone,
   // the twin was whichever map decoded last, and a map the loader serves again from its cache is not decoded again.
+  // Since round 6 (11 December 2026) Uruguay's 1994/95-1996/97 wear the club's shield of 1994-2003, an era of their own,
+  // so the twins remembered by season are checked as such.
   const map = name => JSON.parse(readFileSync(new URL(`../public/domestic/${name}.json`, import.meta.url), 'utf8'));
   const uruguay = map('858y1995'), portugal = map('620y2016');
   const twinOf = data => data.clubs.find(club => club.id === 'f-nacional')?.twin;
   assert.deepEqual([twinOf(uruguay), twinOf(portugal)], ['d858-1921', 'd620-2433']);
   rememberTwins(uruguay.clubs, uruguay.year);
   rememberTwins(portugal.clubs, portugal.year);
-  assert.equal(crestFile('f-nacional', 1995), crestFile('d858-1921', 1995), 'Uruguay 1994/95 wears its own Nacional\'s crest');
+  assert.deepEqual([rememberedTwin('f-nacional', 1995), rememberedTwin('f-nacional', 2016)], ['d858-1921', 'd620-2433'],
+    'each season remembers its own map\'s twin');
+  assert.equal(crestFile('f-nacional', 1995), 'f-club-nacional-de-futbol.2002', 'Uruguay 1994/95 wears its own Nacional\'s crest of the day');
   assert.equal(crestFile('f-nacional', 2016), crestFile('d620-2433', 2016), 'Portugal 2015/16 its own');
-  assert.notEqual(crestFile('d858-1921', 1995), crestFile('d620-2433', 2016));
+  assert.notEqual(crestFile('f-nacional', 1995), crestFile('f-nacional', 2016));
 });

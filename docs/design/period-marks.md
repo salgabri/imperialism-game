@@ -601,7 +601,8 @@ seasons' maps (Italy's of 1999/2000 keeps two of its eleven), mostly lower-divis
 clubs whose article has no crest (Brescello), whose article is now another club's (Alzano
 Virescit's is its merged successor's, Germinal Ekeren's Beerschot's), or which have no article
 or free logo at all. They keep the monogram; `scripts/club-crests.test.mjs` holds their number
-as a ceiling. Round 5 (below) raised it to 1,420 of 60,385 (734 clubs). The clubs it cut from a
+as a ceiling. Round 5 (below) raised it to 1,420 of 60,385 (734 clubs), round 6 to 1,472 (751
+clubs). The clubs they cut from a
 twin that was another club, and that have no picture of their own, now show their monogram
 rather than another club's crest. Every one of them has now been through the Wayback search, its current articles
 read again, its matches reviewed and its other ids compared: another pass needs another
@@ -770,8 +771,8 @@ light blue F and C).
 
 A crest redrawn under its old name would show its old look for up to a month to a returning
 player (README "Caching"), so a crest's address names the drawing it asks for
-(`CREST_DRAWING` in `src/data/crests.js`: `?v=2` since the cut, `?v=3` since the fill, `?v=4` since round 5), and the
-worker caches either.
+(`CREST_DRAWING` in `src/data/crests.js`: `?v=2` since the cut, `?v=3` since the fill, `?v=4` since round 5,
+`?v=5` since round 6), and the worker caches either.
 
 ### Round 5
 
@@ -976,7 +977,163 @@ The first two make a club's crest change between 2025/26 and 2026/27.
 club-seasons) still wear their crest of today, or a monogram, in seasons no research has read
 (`data-src/crest-eras/work/round5/never-scan.mjs`). They are shown by the undated rule. 309 of
 them were researched for other seasons: Brentford's seasons of 1993/94-2015/16 show its crest of
-2017, Portsmouth's of the 1990s today's.
+2017, Portsmouth's of the 1990s today's. Round 6 (below) read most of them.
+
+### Round 6
+
+Round 5's never-scan found 4,545 football club ids of the earlier seasons' country maps
+(22,869 club-seasons) wearing their crest of today, or a monogram, in seasons no research had
+read. Round 6 put every one that wears a crest in 39 lists, grouped by real club (its country
+and the crest of today it wears; `data-src/crest-eras/work/round6/lists6.mjs`), and read 26 of
+them between 6 and 11 December 2026:
+
+- England, Japan, Russia, Poland, Croatia, Argentina, Brazil, Chile, Uruguay and Mexico, a
+  list each;
+- western Europe, central Europe, the Nordic countries and the Balkans with Greece, Cyprus and
+  Turkey, in two to four lists each;
+- five lists of the clubs earlier rounds had read for other seasons only (`gap-1` to `gap-5`:
+  England, Italy, Germany, Spain, France, Portugal and others);
+- 20 clubs whose shipped eras another list had found wrong (`fix-1`).
+
+That is 1,506 clubs under 1,730 ids. As in round 5, each club's articles were read in its own
+language first, then Commons and archived copies of the articles (the Wayback Machine), and
+each change of crest was dated by when its picture was first seen.
+
+**How a season gets its crest.** The research gives each season of an id a crest: a picture,
+today's, another id's, or none found. `assemble6.mjs` merges it into `crest-eras.json` by the
+rules above, with four changes:
+
+- The reach-back works club by club. A crest first seen by 30 June of a season covers the
+  club's earlier undated seasons, under all its ids and on every season map, but only within
+  one run: the next season must come within five years, the longest gap of the seasons the
+  game covers. A longer gap is a spell out of the covered leagues. It reaches only a picture
+  some research dated, never a crest known to differ that has no picture, and never a link
+  that no research made.
+- Seasons shipped with today's crest by such a link take the club's next dated picture by the
+  same rule (90 seasons: Standard 1994/95-1996/97, Liberec 1994/95-2003/04, Grasshopper
+  2006/07-2013/14, Ludogorets 2013/14 and others).
+- A season between two of the club's seasons that wear one older crest wears it too (20
+  seasons: Talleres, Nagoya, Verdy, Gamba Osaka, Farense, Chaves).
+- An era of an id that two countries' clubs share skips the other club's seasons. Uruguay's
+  River Plate is `f-river-plate-2` in 1994/95 and 1996/97, and Paraguay's River Plate is in
+  1995/96, between them: Uruguay's research era had covered that season too.
+
+Pictures that name the club as it was called only later, or show another club's crest, do not
+reach back: Parmalat, Videoton FC Fehérvár, Marila Příbram, Svit Zlín, SK České Budějovice,
+Büyükşehir Belediye Ankaraspor, Minerva Punjab, the J.League clubs' company sides (Tokyo Gas,
+NEC Yamagata, Fujitsu, Toshiba, NTT Kantō), the old Cape Town Spurs, Hutnik Kraków's crest
+naming the club an S.S.A. (a legal form of 1996 on), and sponsors' emblems
+(Antalyaspor's Medical Park emblem of 2010-2014, Grazer AK's Liebherr logo of 1997-2007).
+Their undated seasons keep today's crest.
+
+**Crests of today brought up to date.** 34 crests of today were an older crest of the club,
+one without its newer stars, or another club's. Each now comes from the file the club's
+article shows (`pages` in `scripts/data/club-logos.json`), and the club's earlier seasons keep
+the old picture as a period crest where they wore it:
+
+- Newer crests: Ascoli's round crest of 30 June 2026, Virtus Entella's devil and Latina's crest
+  of 2026, Rosario Central's of December 2025, Nizhny Novgorod's, Nestos's and Drita's of 2026,
+  AO Aigaleo's of 2026/27, Kaluga's of 2025, Nazillispor's of 2024, Shinnik's and Mladost
+  Ždralovi's of 2022, Zulte Waregem's and Chertanovo's of 2021, Rentistas' of 2020, Marsonia's
+  gold heron of 2018, İnegölspor's, Huracán Buceo's, Sønderjyske's FODBOLD logo, SC Cham's red
+  shield and Unión San Felipe's roundel.
+- Stars added: OFI (two, for 2026/27), Huachipato (three, from 2024), Defensa y Justicia,
+  Nueva Chicago, Atlanta and ABC.
+- Another club's crest: Club Comunicaciones of Buenos Aires had worn the logo of Mercedes's
+  club, FK Sloga Doboj HNK Sloga Uskoplje's, and Atlético La Paz La Paz F.C.'s. HNK Vukovar
+  1991, NŠ Mura, NK Nafta 1903 and Amasyaspor FK had worn the crest of the club they followed,
+  which those clubs' own seasons now wear.
+
+Mladost Ždralovi's crest of 2022 is a one-colour maroon drawing whose white, the lettering and
+the field inside its broken frame, its uploader left see-through. On dark land it all but
+vanished, so the frame's gaps are fenced and the field filled white, as the crest shows on
+paper.
+
+Nine crests of today were left as they are: TSV 1860 (the 1920s ellipse on de.wikipedia is
+the company's since 2026; the club keeps the lion), Recreativo, Las Palmas and Union Titus
+Pétange (redraws or colour variants), SV Ried (no file of the 2025 plinth), Cittadella (an
+anniversary lettering of the same crest), Fiorenzuola (its 2021 logo may be a variant only),
+Boca Juniors (whether the 2026 logo is the shirt crest is uncertain) and Újpest (fr.wikipedia
+has a cream roundel "since 2022", but its article shows no crest, and the English and
+Hungarian articles show the purple roundel the club restored on 4 July 2022).
+
+**Season clubs linked to another club.** 24 more season clubs had a twin that is another club
+and still wore its crest in some season after the merge. They are cut from it
+(`data-src/crest-eras/work/round6/cuts6.json`, 29 names in
+`scripts/data/season-club-locations.json`) and stand at their own town; 61 season maps were
+rebuilt. Ten wear a crest of their own from their own article, by the undated rule:
+Politehnica Timișoara (the original club, dissolved in 2012), FK Kumanovo (its 1924 roundel),
+Erzurumspor (1968), Malatyaspor (1966), Sarpsborg FK, Kristiansund FK, Herfølge, Guarany de
+Sobral, CS Pétange and Operário of Campo Grande. SV Salzburg wears the Casino Salzburg crest in
+1994/95-1996/97 and its monogram in 2001/02-2003/04, not Red Bull Salzburg's crest of 2005 on.
+Thirteen have no picture and show their monogram: ND Mura 05, Deportivo Cancún, Atlético
+Celaya (its only picture is the refounded club's logo of July 2026), A.D. Ceuta, CD Badajoz,
+Talavera CF, SW Bregenz, PJM Futures, NTT Kumamoto, K. Boom, Union Luxembourg, Helsingør IF and
+Roskilde B 1906.
+
+**Contact sheets.** Every new picture was looked at on dark and on light land, 100 to a sheet,
+and the doubtful ones again on their club's own map colour, which Crests mode paints behind
+them. Tuzla City's and Reggina's shields were cut from the white pages they were saved on;
+A.S. Saint-Priest's letters stand on a white ground of their own, which stays. Two crests had
+white their file leaves see-through and are filled as on paper: Slavia Prague's roundel of
+1978, halved red and white, read red and land; Amiens' crest of its 120 years is a one-colour
+drawing on a see-through shield, as Mladost Ždralovi's of today (the counters of 120 ANS above
+the shield stay clear). One-colour marks with no ground of their own are left as they are:
+St. Gallen's green letters of 1979-2008 read faintly on its green land, Monterrey's navy M and
+Oxford United's ox head clearly.
+
+**Judgement calls.**
+
+- Toluca's 1994/95-1996/97 and 2001/02-2003/04 show the crest of 2007-2014 by the reach-back,
+  with ten title stars where the club then had three to seven: no picture of the earlier crests
+  is known, and stars are a variant of one crest.
+- Rentistas' 2020 season, played on into 2021, shows the logo of July 2020.
+- Unión San Felipe's undated 2024 season shows today's roundel.
+- Marsonia's gold heron, first seen on 17 August 2018, does not reach back to 2017/18.
+- Kispest-Honvéd's 2003/04 shows the striped BUDAPEST HONVÉD shield: the club took that name
+  in 2003.
+- Politehnica Iași's 2010/11 shows today's two-horse crest by the nearest picture, though the
+  new club had no right to it until 2018. No picture of its own crest of that season exists.
+- FK Kumanovo shows its 1924 roundel, not GFK Kumanovo's tower shield of 2023: the shield's
+  lettering names the club as it was called only later.
+
+**Known limits.**
+
+- The merge cannot see when a picture was first seen. A crest first seen only in the summer
+  before its first season (the reach-back rule above) still reaches back to the undated seasons
+  before it, unless the research or the merge's tables say otherwise. The alternative, with
+  every club shown a crest, is today's crest, which is later still.
+- The never-scan counts any period crest as dated and any shipped era as covering its year.
+  It skipped 893 shipped eras that link a season straight to a crest of today (683 ids, 2,927
+  club-seasons; the map commits' twin links) and 1,949 period crests that are a crest of today
+  saved under the undated rule. The merge's second rule above reached 90 of those seasons.
+- Shipped and not changed: Gloria Buzău's period crest of 2009 is FC Buzău's logo of 2021, a
+  later club's. Maribor's 1994/95 shows today's crest (undated). Bylis' 2002/03-2007/08 show
+  today's (an owl pennant, no picture). Sporting Gijón's 2012/13-2014/15 show today's crest
+  between seasons that show the crest of 1997. Leganés' 2024/25 shows the S.A.D. lettering of
+  2017-2020 between seasons that show today's.
+
+**In all.** Round 6 added 694 period crests (466 from Wikipedia, 144 from Commons, 84 from
+archived copies; 506 non-free logos under their wiki's terms, 118 in the public domain, 36
+under Creative Commons, 34 below the threshold of originality or under trademark only). It
+dropped 5 that no season wears any longer, giving 4,342. 5,763 clubs now have eras, from
+4,310. With the basketball, rugby league, baseball and women's football crests other sessions
+added on 11 December, the registry held 4,466 crests for 5,846 clubs when round 6 was merged.
+One picture
+changed under its key: Shakhtar's emblem of 1989-1997 replaced today's crest as
+`f-shakhtyor.1995`.
+
+Football club appearances without a crest went from 1,420 to 1,472 (751 clubs): the 49 seasons of
+the cut clubs with no picture of their own, which had worn another club's crest, and SV Wüstenrot
+Salzburg's 2001/02-2003/04, which had worn Red Bull Salzburg's crest of today. No source pictures
+the crest of the Wüstenrot years.
+
+**Not yet researched.** The never-scan now finds 1,862 ids (7,177 club-seasons). 1,434 of them
+(6,136) are on the 13 lists not yet read: Colombia, Ecuador, Bolivia, Peru, Paraguay and
+Venezuela; Central America, the Caribbean, Canada and the United States; Iran, Algeria, Israel
+and the rest of the Middle East and North Africa; Australia, China and the rest of Asia;
+Belarus, Estonia, Georgia and the rest of eastern Europe; Nigeria, South Africa, Ghana and the
+rest of Africa. The other 428 (1,041) show their monogram, as no crest of today pictures them.
 
 ### Baseball before 1960
 

@@ -57,12 +57,15 @@
   "FC Lustenau": { "lon": 9.6585, "lat": 47.4264, "note": "Lustenau, Vorarlberg (GeoNames 2772173): FC Lustenau 07, the town's other club (Erste Liga then), not SC Austria Lustenau" },
   "FC Tirol Innsbruck": { "lon": 11.3945, "lat": 47.2627, "note": "Innsbruck, Tyrol (GeoNames 2775220): FC Tirol Innsbruck (1993-2002, champions 2000-02), bankrupt 2002; today's FC Wacker Innsbruck was founded in 2002 as its phoenix club (own article)" },
   "Niederosterreich": { "as": "d040-16030340", "note": "SWOS 96/97's name for FC Admira/Wacker of Mödling, Lower Austria, whose place in the 1996/97 Bundesliga it takes; not SKN St. Pölten" },
-  "SC Magna Wiener Neustadt": { "lon": 16.232, "lat": 47.8049, "note": "Wiener Neustadt, Lower Austria (GeoNames 2761353): SC Wiener Neustadt (Magna sponsor, founded 2008), Bundesliga 2009-2015; nothing to do with Vienna's Wiener Sport-Club" }
+  "SC Magna Wiener Neustadt": { "lon": 16.232, "lat": 47.8049, "note": "Wiener Neustadt, Lower Austria (GeoNames 2761353): SC Wiener Neustadt (Magna sponsor, founded 2008), Bundesliga 2009-2015; nothing to do with Vienna's Wiener Sport-Club" },
+  "SV Salzburg": { "lon": 13.044, "lat": 47.7994, "note": "Salzburg (GeoNames 2766824): SV Casino Salzburg (1978-1997) / SV Wüstenrot Salzburg (1997-2005), renamed FC Red Bull Salzburg in 2005, whose crest of today it did not wear yet; not SV Austria Salzburg, founded by its fans in 2005 (round 6)" },
+  "SW Bregenz": { "lon": 9.7471, "lat": 47.5031, "note": "Bregenz (GeoNames 2781503): SC Schwarz-Weiß Bregenz of 1919, bankrupt in 2005 and dissolved in 2007 (de 'Schwarz-Weiß Bregenz (1919)'), not today's SC Bregenz, founded in 2005 (round 6)" }
 },
 "051": {
   "FC Banants Yerevan": { "as": "d051-59145772", "note": "Banants, Urartu since 2019" }
 },
 "056": {
+  "Boom": { "lon": 4.3717, "lat": 51.0924, "note": "Boom (GeoNames 2801494): K. Boom FC (matricule 58; en 'K. Boom F.C.'), which merged with Rupel into K Rupel Boom FC in 1998 under Rupel's matricule 2138, its own erased; today's crest is Rupel Boom's (round 6)" },
   "FC Denderleeuw": { "lon": 4.0708, "lat": 50.8839, "note": "Florent Beeckmanstadion (Wikidata Q2744854): FC Denderleeuw (Q2539148), where \"FC Denderleeuw E.H.\" stands" },
   "FC Kapellen": { "as": "d056-204", "note": "Royal Cappellen FC" },
   "FC Turnhout": { "lon": 4.9428, "lat": 51.3114, "note": "KFC Turnhout (Wikidata Q1568867, which has this name): its ground, where \"KFC Turnhout\" stands" },
@@ -109,6 +112,8 @@
   "Grêmio Barueri Futebol Ltda.": { "lon": -46.8761, "lat": -23.5106, "note": "Barueri, Sao Paulo (GeoNames 3470353): Grêmio Barueri (Arena Barueri in the database), not Grêmio of Porto Alegre" },
   "Grêmio Esportivo Brasil": { "lon": -52.341, "lat": -31.77, "note": "Pelotas, Rio Grande do Sul (GeoNames 3454244): GE Brasil of Pelotas (Estádio Bento Freitas)" },
   "Grêmio Esportivo Brasil (RS)": { "lon": -52.341, "lat": -31.77, "note": "Pelotas, Rio Grande do Sul (GeoNames 3454244): GE Brasil of Pelotas (Estádio Bento Freitas)" },
+  "Guarany Sporting Clube": { "lon": -40.3497, "lat": -3.6861, "note": "Sobral, Ceará (GeoNames 3387296): Guarany Sporting Club of Sobral, not Guarany Futebol Clube of Bagé, Rio Grande do Sul (round 6)" },
+  "Operário Futebol Clube": { "lon": -54.6464, "lat": -20.4428, "note": "Campo Grande, Mato Grosso do Sul (GeoNames 3467747): Operário Futebol Clube of Campo Grande, not Operário Ferroviário Esporte Clube of Ponta Grossa, Paraná (round 6)" },
   "Real Noroeste CFC": { "lon": -40.7403, "lat": -18.9831, "note": "Águia Branca, Espirito Santo (GeoNames 3472820): Real Noroeste Capixaba FC (Estádio José Olímpio da Rocha), not EC Noroeste of Bauru" },
   "Santo André": { "lon": -46.5383, "lat": -23.6639, "note": "Santo André, Sao Paulo (GeoNames 3449701): EC Santo André, Série A 2009; not Santos" },
   "São José Esporte Clube": { "lon": -45.8869, "lat": -23.1794, "note": "São José dos Campos, Sao Paulo (GeoNames 3448636): São José EC of São José dos Campos (Estádio Martins Pereira), not EC São José of Porto Alegre" },
@@ -242,11 +247,14 @@
 "208": {
   "Boldklubben af 1909": { "lon": 10.3883, "lat": 55.3959, "note": "Odense, South Denmark (GeoNames 2615876): B 1909, the Odense club (champions 1959 and 1964), merged into FC Fyn in 2006; not Copenhagen's B.93" },
   "Boldklubben af 1913": { "lon": 10.3883, "lat": 55.3959, "note": "Odense, South Denmark (GeoNames 2615876): B 1913, the Odense club (champions 1961), merged into FC Fyn in 2006; not Copenhagen's B.93" },
+  "Helsingør IF": { "lon": 12.6136, "lat": 56.0361, "note": "Helsingør (GeoNames 2620473): Helsingør IF, one of the five Elsinore clubs that merged into Elite 3000 Fodbold, today's FC Helsingør, on 1 August 2005 (en 'FC Helsingør'): a predecessor, not FC Helsingør (round 6)" },
+  "Herfolge": { "lon": 12.1409, "lat": 55.4115, "note": "Herfølge (en.wikipedia 'Herfølge': 55.41148°N 12.14092°E; not among GeoNames' towns of 1,000): Herfølge Boldklub (1921; its own en article and crest), whose professional football merged with Køge Boldklub into HB Køge in 2009; Herfølge BK plays on as its own club (round 6)" },
   "Herfølge": { "lon": 12.1409, "lat": 55.4115, "note": "Herfølge (en.wikipedia's coordinates), Herfølge Boldklub's town: champions of 2000, merged with Køge BK into HB Køge (founded 2009, its own article) in 2009" },
   "Herfølge Boldklub": { "lon": 12.1409, "lat": 55.4115, "note": "Herfølge (en.wikipedia's coordinates), Herfølge Boldklub's town: champions of 2000, merged with Køge BK into HB Køge (founded 2009, its own article) in 2009" },
   "Køge": { "lon": 12.1821, "lat": 55.458, "note": "Køge, Zealand (GeoNames 2618415): Køge Boldklub (champions 1954 and 1975), merged with Herfølge in 2009 into HB Køge (founded 2009, own article)" },
   "Køge Boldklub": { "lon": 12.1821, "lat": 55.458, "note": "Køge, Zealand (GeoNames 2618415): Køge Boldklub, merged with Herfølge in 2009 into HB Køge (founded 2009, own article)" },
-  "Randers Freja FC": { "lon": 10.0364, "lat": 56.4607, "note": "Randers, Central Jutland (GeoNames 2615006): Randers Freja (founded 1898, own article); on 1 Jan 2003 six Randers clubs founded Randers FC on Freja's 1st Division licence and team, and Freja lives on as its reserve; all four entries carry the 2001/02 Freja squad" }
+  "Randers Freja FC": { "lon": 10.0364, "lat": 56.4607, "note": "Randers, Central Jutland (GeoNames 2615006): Randers Freja (founded 1898, own article); on 1 Jan 2003 six Randers clubs founded Randers FC on Freja's 1st Division licence and team, and Freja lives on as its reserve; all four entries carry the 2001/02 Freja squad" },
+  "Roskilde": { "lon": 12.0803, "lat": 55.6415, "note": "Roskilde (GeoNames 2614481): Roskilde Boldklub af 1906, relegated from the 1997-98 Danish 1st Division; FC Roskilde was founded on 1 July 2004 as the elite superstructure of RB 1906 and two other clubs (da and en 'FC Roskilde'), and RB 1906 plays on as its own club (round 6)" }
 },
 "218": {
   "América de Quito": { "lon": -78.5249, "lat": -0.2298, "note": "Quito, Pichincha (GeoNames 3652462): Club Deportivo América de Quito, a historic Quito club of its own; not Deportivo Quito" },
@@ -420,9 +428,10 @@
   "Koshema Ontlors": { "as": "d392-1189", "note": "SWOS's scrambled name for Kashima Antlers" },
   "Koshewa Raysol": { "as": "d392-1190", "note": "SWOS's scrambled name for Kashiwa Reysol" },
   "Koshima Roysil": { "as": "d392-1190", "note": "SWOS's scrambled name for Kashiwa Reysol, not the town of Koshima" },
+  "NTT Kumamoto FC": { "lon": 130.6918, "lat": 32.8059, "note": "Kumamoto (GeoNames 1858421): NTT Kumamoto FC, later Alouette Kumamoto, not Roasso Kumamoto, which ja ロアッソ熊本 counts as a club founded in 2005, separate from it, and beside which it plays in 2009-2012 (round 6)" },
   "NTV Kentu": { "as": "d392-107305", "note": "SWOS's scrambled name for NTT Kanto, today's Omiya Ardija" },
   "Neguya Grempas": { "as": "d392-1191", "note": "SWOS's scrambled name for Nagoya Grampus Eight" },
-  "PJN Fatares": { "as": "d392-107309", "note": "SWOS's scrambled name for PJM Futures of Tosu, which Sagan Tosu followed" },
+  "PJN Fatares": { "lon": 130.5167, "lat": 33.3667, "note": "Tosu, Saga (GeoNames 1849904): PJM Futures (Tosu Futures from 1995), dissolved in January 1997; Sagan Tosu, founded in 1997, has no legal or organisational continuity with it (ja サガン鳥栖) (round 6); an earlier pass had linked it to Sagan Tosu (\"which Sagan Tosu followed\")" },
   "Profesor Miyazaki Football Club": { "lon": 131.4167, "lat": 31.9167, "note": "Miyazaki, Miyazaki (GeoNames 1856717): Profesor Miyazaki FC (Miyazaki teachers' club of 1970; JFL 2002, then Sun Miyazaki and Estrela Miyazaki, dissolved 2010); Tegevajaro's line is Kadokawa Club, Andiamo Kadokawa and MSU FC" },
   "Shumuza S-Palse": { "as": "d392-1194", "note": "SWOS's scrambled name for Shimizu S-Pulse" },
   "Sony Sendai": { "lon": 140.8667, "lat": 38.2667, "note": "Sendai, Miyagi (GeoNames 2111149): Sony Sendai FC, the Sony works side of the JFL (founded 1968, disbanded 2024); Vegalta Sendai is another club" },
@@ -487,10 +496,14 @@
   "Vidus Riga": { "lon": 24.1059, "lat": 56.946, "note": "Riga (GeoNames 456172): not Riga FC (2015), whose name it shares" }
 },
 "442": {
+  "CS Petange": { "lon": 5.8806, "lat": 49.5583, "note": "Pétange (GeoNames 2960187): CS Pétange (1910-2015; en 'CS Pétange', lb 'CS Péiteng'), which merged with Titus Lamadelaine into Union Titus Pétange in 2015 (round 6)" },
   "Rapid Mansfeldia Hamm": { "lon": 6.1547, "lat": 49.615, "note": "FC Rapid Mansfeldia Hamm Benfica (Wikidata Q1387538): its ground, where \"FC RM Hamm Benfica\" stands" },
-  "Red Boys Differdange": { "lon": 5.8914, "lat": 49.5242, "note": "Differdange, Esch-sur-Alzette (GeoNames 2960651): FA Red Boys Differdange (1907-2003, own article, Stade du Thillenberg), merged with AS Differdange in 2003 into FC Differdange 03 (article 'founded 2003', though it lists Red Boys' honours)" }
+  "Red Boys Differdange": { "lon": 5.8914, "lat": 49.5242, "note": "Differdange, Esch-sur-Alzette (GeoNames 2960651): FA Red Boys Differdange (1907-2003, own article, Stade du Thillenberg), merged with AS Differdange in 2003 into FC Differdange 03 (article 'founded 2003', though it lists Red Boys' honours)" },
+  "Union Luxembourg": { "lon": 6.1327, "lat": 49.6098, "note": "Luxembourg (GeoNames 2960316): Union Luxembourg (1925-2005; en, fr 'Union Luxembourg', lb 'Union Lëtzebuerg'), which merged with CA Spora and CS Alliance 01 into Racing FC Union Luxembourg in 2005 (round 6)" }
 },
 "484": {
+  "Celaya": { "lon": -100.814, "lat": 20.5218, "note": "Celaya (GeoNames 4014875): Atlético Celaya (1994-2003, its own English article; refounded in July 2026), not Celaya F.C. (1954, dissolved in July 2026) (round 6)" },
+  "Club Atlético Celaya": { "lon": -100.814, "lat": 20.5218, "note": "Celaya (GeoNames 4014875): Atlético Celaya (1994-2003, its own English article; refounded in July 2026), not Celaya F.C. (1954, dissolved in July 2026) (round 6)" },
   "Club Atlético Chiapas": { "lon": -89.6232, "lat": 20.967, "note": "Mérida (GeoNames 3523349), where CM 01/02's data of 2002/03 and 2003/04 has this Primera A side play (Estadio Carlos Iturralde): not Jaguares de Chiapas of Tuxtla Gutiérrez, whose name shares only Chiapas" },
   "Club Leones de Zacatepec": { "lon": -99.192, "lat": 18.6551, "note": "Estadio Agustín \"Coruco\" Díaz, Zacatepec, Morelos (Wikidata Q3058794), its ground in CM 01/02's own data: not the Zacatepec in Puebla" },
   "Club Universitario de Nuevo León": { "as": "d484-104360", "note": "Tigres UANL of Monterrey (CM 01/02's short name Tigres, ground the Estadio Universitario): not Club León, whose name the matching found inside Nuevo León" },
@@ -498,6 +511,7 @@
   "Club de Fútbol Oaxaca": { "lon": -96.7254, "lat": 17.0603, "note": "Oaxaca (GeoNames 3522507): a Primera A side of the early 2000s, not the Alebrijes (2012)" },
   "Club de Fútbol Universidad": { "as": "d484-1260", "note": "Pumas de la UNAM (Mexico City), not Guadalajara's Leones Negros, whose Wikidata item the name matched" },
   "Club de Fútbol de la UAT": { "as": "d484-136013", "note": "Correcaminos of the Universidad Autónoma de Tamaulipas, Ciudad Victoria (CM 01/02's short name Correcaminos): no word of its name is one the matching can use" },
+  "Deportivo Cancun": { "lon": -86.8466, "lat": 21.1743, "note": "Cancún (GeoNames 3531673): a Cancún side of the 1990s, not Cancún F.C., founded in 2020 with Cafetaleros de Chiapas' franchise (round 6)" },
   "Inter de Tijuana": { "lon": -117.0037, "lat": 32.5027, "note": "Tijuana (GeoNames 3981609): not the Xolos (2007)" },
   "Linces de Celaya": { "lon": -100.814, "lat": 20.5218, "note": "Celaya (GeoNames 4014875): SWOS also has Celaya, today's Celaya FC" },
   "Marte Morelos": { "lon": -99.2308, "lat": 18.9261, "note": "Cuernavaca (GeoNames 3529947), Club Marte's city in Morelos, not Ecatepec de Morelos" },
@@ -533,6 +547,9 @@
   "Woolston WMC": { "lon": 172.6333, "lat": -43.5333, "note": "Christchurch (GeoNames 2192362), whose suburb Woolston is" }
 },
 "578": {
+  "Kristiansund FK": { "lon": 7.7279, "lat": 63.1105, "note": "Kristiansund (GeoNames 3149312): Kristiansund FK, a parent club of Kristiansund BK (founded as a new club on 2 September 2003), which kept its own club (round 6)" },
+  "Sarpsborg": { "lon": 11.1096, "lat": 59.2839, "note": "Sarpsborg (GeoNames 3140084): Sarpsborg FK (1903), a club of its own that still plays, not Sarpsborg 08 FF, formed in 2008 (round 6)" },
+  "Sarpsborg FK": { "lon": 11.1096, "lat": 59.2839, "note": "Sarpsborg (GeoNames 3140084): Sarpsborg FK (1903), a club of its own that still plays, not Sarpsborg 08 FF, formed in 2008 (round 6)" },
   "Vard-Haugesund": { "lon": 5.268, "lat": 59.4138, "note": "Haugesund, Rogaland (GeoNames 3153623): SK Vard Haugesund, Haugesund's other club (never part of FK Haugesund, which is on the same 1998 map)" }
 },
 "600": {
@@ -579,6 +596,8 @@
   "Pandurii Targu Jiu": { "lon": 23.2701, "lat": 45.0436, "note": "Pandurii Târgu Jiu (Wikidata Q585958): its ground, where \"CS Pandurii Târgu-Jiu\" stands" },
   "Pandurii Târgu-Jiu": { "lon": 23.2701, "lat": 45.0436, "note": "Pandurii Târgu Jiu (Wikidata Q585958): its ground, where \"CS Pandurii Târgu-Jiu\" stands" },
   "Politehnica": { "lon": 21.2257, "lat": 45.7537, "note": "Timişoara, Timis County (GeoNames 665087): FC Politehnica Timișoara, whose squad (Bătrînu, Vlaicu) the 1994/95 and 1995/96 databases call \"Politehnica\"; not CSM Politehnica Iași (round 5)" },
+  "Politehnica Timisoara": { "lon": 21.2257, "lat": 45.7537, "note": "Timișoara (GeoNames 665087): FC Politehnica Timișoara, the original club (Politehnica AEK in 2002-2004), dissolved in 2012 with its own English article and crest; not SSU Politehnica Timișoara, founded in 2012 (round 6)" },
+  "Politehnica Timișoara": { "lon": 21.2257, "lat": 45.7537, "note": "Timișoara (GeoNames 665087): FC Politehnica Timișoara, the original club (Politehnica AEK in 2002-2004), dissolved in 2012 with its own English article and crest; not SSU Politehnica Timișoara, founded in 2012 (round 6)" },
   "Rapid Bucharest": { "as": "d642-57171586", "lon": 26.0568, "lat": 44.4559, "note": "Stadionul Rapid-Giulești (Wikidata Q97889239), on the site of Rapid's ground since 1939: not Stadionul Regie, where it played from 2018 to 2022" },
   "Rapid Bucuresti": { "as": "d642-57171586", "lon": 26.0568, "lat": 44.4559, "note": "Stadionul Rapid-Giulești (Wikidata Q97889239), on the site of Rapid's ground since 1939, not Stadionul Regie" },
   "SC Pandurii Târgu-Jiu": { "lon": 23.2701, "lat": 45.0436, "note": "Pandurii Târgu Jiu (Wikidata Q585958): its ground, where \"CS Pandurii Târgu-Jiu\" stands" },
@@ -672,6 +691,7 @@
 "705": {
   "AM Cosmos": { "lon": 14.5051, "lat": 46.0511, "note": "Ljubljana (GeoNames 3196359)" },
   "Elektroelement": { "lon": 14.9969, "lat": 46.1318, "note": "Zagorje ob Savi (GeoNames 3186906)" },
+  "Mura": { "lon": 16.1664, "lat": 46.6626, "note": "Murska Sobota (GeoNames 3194648): ND Mura 05 (2005-2013, its own English article, no crest pictured there now); not NŠ Mura, founded in 2012 (round 6)" },
   "ND HIT Gorica": { "lon": 13.6416, "lat": 45.9559, "note": "ND Gorica (Wikidata Q637514): its ground, where \"HIT Gorica\" stands" },
   "NK Drava Dakinda Ptuj": { "lon": 15.8756, "lat": 46.4168, "note": "NK Drava Ptuj under its sponsor's name (Wikidata Q691752): its ground, where \"NK Drava Ptuj\" stands" },
   "NK Lafta Lendava": { "lon": 16.4509, "lat": 46.5649, "note": "Lendava, Municipality of Lendava (GeoNames 3196681): NK Nafta Lendava (1903-2012, own article; 'Lafta' is a typo), dissolved 2012; today's NK Nafta 1903 was founded in 2012 as its phoenix club" },
@@ -688,9 +708,13 @@
   "Vaal Reefs Stars": { "lon": 26.6727, "lat": -26.9802, "note": "Orkney (GeoNames 967476), by the Vaal Reefs mine" }
 },
 "724": {
+  "A.D. Ceuta": { "lon": -5.3204, "lat": 35.8892, "note": "Ceuta (GeoNames 6362987): Asociación Deportiva Ceuta (1996-2012, dissolved in 2012; en 'AD Ceuta', es 'Asociación Deportiva Ceuta'), not today's AD Ceuta FC, the former Atlético de Ceuta, which took its colours and a crest like its own in 2013 (round 6)" },
   "Albacete BP": { "as": "d724-1660", "note": "Albacete Balompié" },
   "Alicante C.F.‎": { "lon": -0.4815, "lat": 38.3452, "note": "Alicante, Valencia (GeoNames 2521978): Alicante CF, Alicante's second club (Segunda 2008-09, dissolved 2014); not Hércules, which is on the same map" },
+  "Badajoz": { "lon": -6.9706, "lat": 38.8779, "note": "Badajoz (GeoNames 2521420): Club Deportivo Badajoz of 1905, liquidated in 2012 (es 'Club Deportivo Badajoz (1905-2012)'), not today's CD Badajoz, founded in 2012 as CD Badajoz 1905, which bought the old club's name and crest in 2013 (round 6)" },
+  "C.D. Badajoz": { "lon": -6.9706, "lat": 38.8779, "note": "Badajoz (GeoNames 2521420): Club Deportivo Badajoz of 1905, liquidated in 2012 (es 'Club Deportivo Badajoz (1905-2012)'), not today's CD Badajoz, founded in 2012 as CD Badajoz 1905, which bought the old club's name and crest in 2013 (round 6)" },
   "C.F. Ciudad de Murcia": { "lon": -1.13, "lat": 37.987, "note": "Murcia, Murcia (GeoNames 2513416): CF Ciudad de Murcia (1999-2007), Murcia's second club, relocated as Granada 74 in 2007; not Real Murcia (on the same map)" },
+  "CD Badajoz": { "lon": -6.9706, "lat": 38.8779, "note": "Badajoz (GeoNames 2521420): Club Deportivo Badajoz of 1905, liquidated in 2012 (es 'Club Deportivo Badajoz (1905-2012)'), not today's CD Badajoz, founded in 2012 as CD Badajoz 1905, which bought the old club's name and crest in 2013 (round 6)" },
   "CF Ciudad de Murcia": { "lon": -1.13, "lat": 37.987, "note": "Murcia, Murcia (GeoNames 2513416): CF Ciudad de Murcia (1999-2007), Murcia's second club, relocated as Granada 74 in 2007; not Real Murcia (on the same map)" },
   "Club Deportivo Orense": { "lon": -7.8755, "lat": 42.3406, "note": "CD Ourense (Wikidata Q856137, which has this name): its ground, where \"Orense\" stands" },
   "Club Deportivo Toledo": { "lon": -4.0181, "lat": 39.869, "note": "Salto del Caballo: CD Toledo (Wikidata Q856179), where \"C.D. Toledo\" stands, not its reserve side's item (Q18752849), which has the same ground" },
@@ -699,6 +723,7 @@
   "Polideportivo Almería": { "lon": -2.4597, "lat": 36.8381, "note": "Almería, Andalusia (GeoNames 2521886): CP Almería ('Poli', founded 1983), Almería's other club, withdrew from Segunda B in 2001; not UD Almería" },
   "R. Sporting": { "as": "d724-1744", "note": "Real Sporting de Gijón under EA FC 25's short name" },
   "RC Deportivo": { "as": "d724-1705", "note": "RC Deportivo de La Coruña under EA FC 25's short name" },
+  "Talavera C.F.": { "lon": -4.8308, "lat": 39.9635, "note": "Talavera de la Reina (GeoNames 2510693): Talavera Club de Fútbol (1948-2010, dissolved in August 2010; es 'Talavera Club de Fútbol', en 'Talavera CF'), not CF Talavera de la Reina, registered in 2011 (round 6)" },
   "Terrasa C.F.": { "as": "d724-109023", "note": "Terrassa FC, misspelt" },
   "Unio Esportiva Lleida": { "lon": 0.6141, "lat": 41.6213, "note": "UE Lleida (Wikidata Q837218, which has this name): its ground, where \"U.E. Lleida\" stands" },
   "Universidad de Las Palmas": { "lon": -15.4157, "lat": 28.1018, "note": "Las Palmas de Gran Canaria, Canary Islands (GeoNames 2515270): Universidad de Las Palmas CF, the university club of Gran Canaria (Segunda B); not UD Las Palmas (on the same maps)" }
@@ -733,12 +758,14 @@
   "Anadolu Üsküdar 1908 Spor": { "lon": 29.0459, "lat": 41.039, "note": "Üsküdar Anadolu (Wikidata Q2315484): its ground, where \"Üsküdar Anadolu\" stands" },
   "Antalya Kepezspor": { "as": "d792-457415", "note": "Kepezspor" },
   "Darica Gençlerbirligi": { "lon": 29.3945, "lat": 40.7797, "note": "Darıca, Kocaeli (GeoNames 748636): Darıca Gençlerbirliği of Darıca, Kocaeli (Darıca ground), a lower-league namesake of Ankara's Gençlerbirliği" },
+  "Erzurumspor": { "lon": 41.2769, "lat": 39.9086, "note": "Erzurum (GeoNames 315368): Erzurumspor (1968, dissolved by court order in 2015), not Erzurumspor FK (founded 1972 as Erzurum Büyükşehir Belediyespor) (round 6)" },
   "Fatih Karagümrük": { "as": "d792-458631", "note": "Fatih Karagümrük, at the Atatürk Olympic Stadium since 2020", "eras": [{ "from": 2002, "through": 2012, "lon": 28.939, "lat": 41.0278, "note": "Vefa Stadium, Karagümrük (Wikidata Q11173914), its ground until 2020" }] },
   "Igdir Belediyespor": { "lon": 44.045, "lat": 39.9237, "note": "Iğdır, Igdir (GeoNames 311665): an older Iğdır Belediyespor of the early 2000s; Iğdır FK was founded in 2016 (as 76 Iğdır Belediyespor) per Wikipedia" },
   "İstanbul Başakşehir": { "as": "d792-130343", "lon": 28.8087, "lat": 41.1228, "note": "Başakşehir Fatih Terim Stadium (Wikidata Q17182993), its ground since July 2014 and in the Update Team's data: not the Atatürk Olympic Stadium, its ground before" },
   "İstanbul Başakşehir FK": { "as": "d792-130343", "lon": 28.7657, "lat": 41.0745, "note": "Atatürk Olympic Stadium (Wikidata Q221122), the ground of 2007/08 to 2010/11, when the club was İstanbul Büyükşehir Belediyespor (FIFA 08 to FIFA 11 as scraped under its later name)" },
   "Istanbul Büyüksehir Belediye Spor": { "as": "d792-130343", "lon": 28.7657, "lat": 41.0745, "note": "Atatürk Olympic Stadium (Wikidata Q221122), İstanbul Büyükşehir Belediyespor's ground until it became Başakşehir in 2014", "eras": [{ "from": 2002, "through": 2004, "lon": 28.9053, "lat": 41.0382, "note": "Çetin Emeç Stadium, Bayrampaşa (Wikidata Q6052650), its ground in CM 01/02's own data" }] },
   "Istanbul Büyüksehir Belediyespor": { "as": "d792-130343", "lon": 28.7657, "lat": 41.0745, "note": "Atatürk Olympic Stadium (Wikidata Q221122), İstanbul Büyükşehir Belediyespor's ground until it became Başakşehir in 2014" },
+  "Malatyaspor": { "lon": 38.3167, "lat": 38.3502, "note": "Malatya (GeoNames 304922): Malatyaspor (1966), not Yeni Malatyaspor (Malatya Belediyespor until 2010) (round 6)" },
   "Medipol Başakşehir FK": { "as": "d792-130343", "lon": 28.8087, "lat": 41.1228, "note": "Başakşehir Fatih Terim Stadium (Wikidata Q17182993), its ground since July 2014 and in the Update Team's data: not the Atatürk Olympic Stadium, its ground before" },
   "Zeytinburnu": { "lon": 28.912, "lat": 40.994, "note": "Zeytinburnuspor (Wikidata Q197093): its ground, where \"Zeytinburnuspor\" stands" }
 },
@@ -809,6 +836,7 @@
   "Zorya Lugansk": { "lon": 39.3211, "lat": 48.5594, "note": "Zorya Luhansk (Wikidata Q754307): its ground, where \"Zorya Luhansk\" stands" }
 },
 "807": {
+  "FK Kumanovo": { "lon": 21.7158, "lat": 42.1328, "note": "Kumanovo (GeoNames 788886): FK Kumanovo (1924; GFK Kumanovo since its 2023 revival), not KF Bashkimi 1947 (round 6)" },
   "Makedonija Gorce Petrov": { "as": "d807-116192", "note": "Makedonija Gjorče Petrov" }
 },
 "818": {

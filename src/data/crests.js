@@ -54,10 +54,11 @@ export function crestFile(id, year, twin = twinOf) {
  * the crests were cut out of the paper they were saved on (25 November 2026), to 3 when the white their pictures had
  * left see-through was filled again (26 November 2026), and to 4 when clubs that had worn another club's crest got their
  * own under the names the wrong ones had (CSA Steaua's had been FCSB's) and period crests their real pictures (5 December
- * 2026). Raise it when crests already shown are redrawn and must show at once; each returning player then asks once more
- * for each crest it shows.
+ * 2026), and to 5 when 34 crests of today were brought up to date or replaced by the club's own under their old names
+ * (11 December 2026). Raise it when crests already shown are redrawn and must show at once; each returning player then
+ * asks once more for each crest it shows.
  */
-export const CREST_DRAWING = 4;
+export const CREST_DRAWING = 5;
 
 /** The URL of the crest club `id` wears in season year `year`, or null when it has none (it keeps its monogram). */
 export function crestUrl(id, year) {

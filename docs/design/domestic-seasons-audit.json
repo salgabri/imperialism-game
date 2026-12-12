@@ -14461,7 +14461,7 @@
   },
   {
    "id": "076y2015",
-   "version": "076y2015-8c8cbdb5",
+   "version": "076y2015-4556ddd2",
    "name": "Brazil",
    "level": "ADM2",
    "clubs": 98,
@@ -14472,9 +14472,9 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.2
+    "max": 0
    },
-   "bytes": 240791
+   "bytes": 240811
   },
   {
    "id": "100y2015",
@@ -17938,7 +17938,7 @@
   },
   {
    "id": "392y2012",
-   "version": "392y2012-a00d1c77",
+   "version": "392y2012-ca7d4357",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 39,
@@ -17948,13 +17948,13 @@
     "Jatco TT Football Club",
     "Sagawa Printing S.C."
    ],
-   "homeInSection": 34,
+   "homeInSection": 35,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 142657
+   "bytes": 142760
   },
   {
    "id": "410y2012",
@@ -18171,7 +18171,7 @@
   },
   {
    "id": "705y2012",
-   "version": "705y2012-4b482cb2",
+   "version": "705y2012-8ebcc383",
    "name": "Slovenia",
    "level": "ADM2",
    "clubs": 12,
@@ -18184,7 +18184,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 112188
+   "bytes": 112164
   },
   {
    "id": "710y2012",
@@ -19027,7 +19027,7 @@
   },
   {
    "id": "392y2011",
-   "version": "392y2011-3800d4cb",
+   "version": "392y2011-e79753b9",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 50,
@@ -19040,13 +19040,13 @@
     "Kokushikan University Soccer Club",
     "Zunan SC"
    ],
-   "homeInSection": 41,
+   "homeInSection": 42,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 154634
+   "bytes": 154669
   },
   {
    "id": "410y2011",
@@ -20143,7 +20143,7 @@
   },
   {
    "id": "392y2010",
-   "version": "392y2010-a53cf86e",
+   "version": "392y2010-776c37d6",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 50,
@@ -20156,13 +20156,13 @@
     "Kokushikan University Soccer Club",
     "Zunan SC"
    ],
-   "homeInSection": 41,
+   "homeInSection": 42,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 154788
+   "bytes": 154823
   },
   {
    "id": "410y2010",
@@ -21290,7 +21290,7 @@
   },
   {
    "id": "392y2009",
-   "version": "392y2009-638a73f7",
+   "version": "392y2009-361375c6",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 51,
@@ -21303,13 +21303,13 @@
     "Kokushikan University Soccer Club",
     "Zunan SC"
    ],
-   "homeInSection": 42,
+   "homeInSection": 43,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 156242
+   "bytes": 156267
   },
   {
    "id": "410y2009",
@@ -22483,7 +22483,7 @@
   },
   {
    "id": "392y2008",
-   "version": "392y2008-b9ef4be1",
+   "version": "392y2008-f3e39d64",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 51,
@@ -22503,7 +22503,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 156531
+   "bytes": 156518
   },
   {
    "id": "410y2008",
@@ -22767,7 +22767,7 @@
   },
   {
    "id": "705y2008",
-   "version": "705y2008-765f3fba",
+   "version": "705y2008-1e780fbf",
    "name": "Slovenia",
    "level": "ADM2",
    "clubs": 12,
@@ -22780,7 +22780,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 111740
+   "bytes": 111691
   },
   {
    "id": "710y2008",
@@ -22929,7 +22929,7 @@
   },
   {
    "id": "807y2008",
-   "version": "807y2008-d09ed6bb",
+   "version": "807y2008-3cbfe070",
    "name": "N. Macedonia",
    "level": "ADM2",
    "clubs": 12,
@@ -22942,7 +22942,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 76097
+   "bytes": 76069
   },
   {
    "id": "826y2008",
@@ -23504,7 +23504,7 @@
   },
   {
    "id": "040y2004",
-   "version": "040y2004-6d4d7941",
+   "version": "040y2004-aa821688",
    "name": "Austria",
    "level": "ADM3",
    "clubs": 21,
@@ -23517,7 +23517,7 @@
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 130118
+   "bytes": 130059
   },
   {
    "id": "056y2004",
@@ -23909,7 +23909,7 @@
   },
   {
    "id": "392y2004",
-   "version": "392y2004-23aad476",
+   "version": "392y2004-362bbb1b",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 37,
@@ -23926,7 +23926,7 @@
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 142631
+   "bytes": 142610
   },
   {
    "id": "410y2004",
@@ -23950,7 +23950,7 @@
   },
   {
    "id": "484y2004",
-   "version": "484y2004-c79c2ff2",
+   "version": "484y2004-cc1b3b2c",
    "name": "Mexico",
    "level": "ADM2",
    "clubs": 32,
@@ -23963,7 +23963,7 @@
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 141050
+   "bytes": 140959
   },
   {
    "id": "528y2004",
@@ -23984,7 +23984,7 @@
   },
   {
    "id": "578y2004",
-   "version": "578y2004-6615ca09",
+   "version": "578y2004-a7be6fcc",
    "name": "Norway",
    "level": "ADM2",
    "clubs": 40,
@@ -24003,7 +24003,7 @@
     "p90": 0.1,
     "max": 0.5
    },
-   "bytes": 147297
+   "bytes": 147260
   },
   {
    "id": "600y2004",
@@ -24083,20 +24083,20 @@
   },
   {
    "id": "642y2004",
-   "version": "642y2004-b2ccbd1b",
+   "version": "642y2004-36e80912",
    "name": "Romania",
    "level": "ADM2",
    "clubs": 17,
    "located": 17,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 16,
+   "homeInSection": 15,
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0
+    "max": 0.2
    },
-   "bytes": 122303
+   "bytes": 122465
   },
   {
    "id": "643y2004",
@@ -24166,7 +24166,7 @@
   },
   {
    "id": "724y2004",
-   "version": "724y2004-04ff778f",
+   "version": "724y2004-1b0ff560",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 65,
@@ -24182,7 +24182,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 176256
+   "bytes": 176242
   },
   {
    "id": "752y2004",
@@ -24205,7 +24205,7 @@
   },
   {
    "id": "792y2004",
-   "version": "792y2004-81a1f393",
+   "version": "792y2004-0c86bdd0",
    "name": "Turkey",
    "level": "ADM2",
    "clubs": 100,
@@ -24234,7 +24234,7 @@
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 211437
+   "bytes": 211334
   },
   {
    "id": "804y2004",
@@ -24257,7 +24257,7 @@
   },
   {
    "id": "807y2004",
-   "version": "807y2004-5617b7d3",
+   "version": "807y2004-61f39021",
    "name": "N. Macedonia",
    "level": "ADM2",
    "clubs": 12,
@@ -24270,7 +24270,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 76971
+   "bytes": 76943
   },
   {
    "id": "826y2004",
@@ -24497,7 +24497,7 @@
   },
   {
    "id": "040y2003",
-   "version": "040y2003-196903f6",
+   "version": "040y2003-85bb6419",
    "name": "Austria",
    "level": "ADM3",
    "clubs": 22,
@@ -24510,7 +24510,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 129707
+   "bytes": 129648
   },
   {
    "id": "056y2003",
@@ -24901,7 +24901,7 @@
   },
   {
    "id": "392y2003",
-   "version": "392y2003-8e59fe2f",
+   "version": "392y2003-a5e5c920",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 37,
@@ -24918,7 +24918,7 @@
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 141130
+   "bytes": 141109
   },
   {
    "id": "410y2003",
@@ -24942,7 +24942,7 @@
   },
   {
    "id": "484y2003",
-   "version": "484y2003-c7df4ddd",
+   "version": "484y2003-115d53fd",
    "name": "Mexico",
    "level": "ADM2",
    "clubs": 32,
@@ -24955,7 +24955,7 @@
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 139492
+   "bytes": 139464
   },
   {
    "id": "528y2003",
@@ -24976,7 +24976,7 @@
   },
   {
    "id": "578y2003",
-   "version": "578y2003-8ebbbaec",
+   "version": "578y2003-c7ebfdf0",
    "name": "Norway",
    "level": "ADM2",
    "clubs": 40,
@@ -24995,7 +24995,7 @@
     "p90": 0.1,
     "max": 0.5
    },
-   "bytes": 145737
+   "bytes": 145705
   },
   {
    "id": "600y2003",
@@ -25075,20 +25075,20 @@
   },
   {
    "id": "642y2003",
-   "version": "642y2003-bf7ee568",
+   "version": "642y2003-e60e65d4",
    "name": "Romania",
    "level": "ADM2",
    "clubs": 17,
    "located": 17,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 17,
+   "homeInSection": 16,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 120526
+   "bytes": 120804
   },
   {
    "id": "643y2003",
@@ -25155,7 +25155,7 @@
   },
   {
    "id": "724y2003",
-   "version": "724y2003-21cb4c16",
+   "version": "724y2003-1eddecdd",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 65,
@@ -25171,7 +25171,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 174649
+   "bytes": 174636
   },
   {
    "id": "752y2003",
@@ -25194,7 +25194,7 @@
   },
   {
    "id": "792y2003",
-   "version": "792y2003-bebe8c50",
+   "version": "792y2003-bad27391",
    "name": "Turkey",
    "level": "ADM2",
    "clubs": 100,
@@ -25223,7 +25223,7 @@
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 209715
+   "bytes": 209611
   },
   {
    "id": "804y2003",
@@ -25246,7 +25246,7 @@
   },
   {
    "id": "807y2003",
-   "version": "807y2003-5938221a",
+   "version": "807y2003-fadbeaed",
    "name": "N. Macedonia",
    "level": "ADM2",
    "clubs": 12,
@@ -25259,7 +25259,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 75443
+   "bytes": 75415
   },
   {
    "id": "826y2003",
@@ -25467,7 +25467,7 @@
   },
   {
    "id": "040y2002",
-   "version": "040y2002-5edde06a",
+   "version": "040y2002-5d2fcfd8",
    "name": "Austria",
    "level": "ADM3",
    "clubs": 20,
@@ -25480,7 +25480,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 127541
+   "bytes": 127482
   },
   {
    "id": "056y2002",
@@ -25836,7 +25836,7 @@
   },
   {
    "id": "484y2002",
-   "version": "484y2002-9f0f3c57",
+   "version": "484y2002-154d79b1",
    "name": "Mexico",
    "level": "ADM2",
    "clubs": 21,
@@ -25849,7 +25849,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 125701
+   "bytes": 125661
   },
   {
    "id": "528y2002",
@@ -25870,7 +25870,7 @@
   },
   {
    "id": "578y2002",
-   "version": "578y2002-bad3709f",
+   "version": "578y2002-cb9736de",
    "name": "Norway",
    "level": "ADM2",
    "clubs": 40,
@@ -25887,7 +25887,7 @@
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 145434
+   "bytes": 145373
   },
   {
    "id": "600y2002",
@@ -26031,7 +26031,7 @@
   },
   {
    "id": "724y2002",
-   "version": "724y2002-a4d1325b",
+   "version": "724y2002-c582cf22",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 70,
@@ -26047,7 +26047,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 180478
+   "bytes": 180414
   },
   {
    "id": "752y2002",
@@ -26070,7 +26070,7 @@
   },
   {
    "id": "792y2002",
-   "version": "792y2002-92d80aff",
+   "version": "792y2002-37eae83a",
    "name": "Turkey",
    "level": "ADM2",
    "clubs": 100,
@@ -26101,7 +26101,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 210364
+   "bytes": 210245
   },
   {
    "id": "804y2002",
@@ -26287,7 +26287,7 @@
   },
   {
    "id": "076y2001",
-   "version": "076y2001-1af0dfd2",
+   "version": "076y2001-75e9abe1",
    "name": "Brazil",
    "level": "ADM2",
    "clubs": 100,
@@ -26302,7 +26302,7 @@
     "p90": 0,
     "max": 0.9
    },
-   "bytes": 241842
+   "bytes": 241846
   },
   {
    "id": "156y2001",
@@ -26539,7 +26539,7 @@
   },
   {
    "id": "578y2001",
-   "version": "578y2001-616eb39c",
+   "version": "578y2001-01a680bf",
    "name": "Norway",
    "level": "ADM2",
    "clubs": 31,
@@ -26556,7 +26556,7 @@
     "p90": 0.1,
     "max": 0.4
    },
-   "bytes": 136599
+   "bytes": 136567
   },
   {
    "id": "616y2001",
@@ -26675,7 +26675,7 @@
   },
   {
    "id": "724y2001",
-   "version": "724y2001-e3022e65",
+   "version": "724y2001-b98acb2d",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 67,
@@ -26691,7 +26691,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 177254
+   "bytes": 177242
   },
   {
    "id": "752y2001",
@@ -26951,7 +26951,7 @@
   },
   {
    "id": "578y2000",
-   "version": "578y2000-fe134f1b",
+   "version": "578y2000-a76fe5a2",
    "name": "Norway",
    "level": "ADM2",
    "clubs": 25,
@@ -26967,7 +26967,7 @@
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 129987
+   "bytes": 129955
   },
   {
    "id": "620y2000",
@@ -27007,7 +27007,7 @@
   },
   {
    "id": "724y2000",
-   "version": "724y2000-4f368615",
+   "version": "724y2000-ad4fdc1d",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 65,
@@ -27023,7 +27023,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 174295
+   "bytes": 174243
   },
   {
    "id": "752y2000",
@@ -27256,7 +27256,7 @@
   },
   {
    "id": "724y1999",
-   "version": "724y1999-73251f77",
+   "version": "724y1999-455215fc",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 50,
@@ -27272,7 +27272,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 156114
+   "bytes": 156080
   },
   {
    "id": "752y1999",
@@ -27364,7 +27364,7 @@
   },
   {
    "id": "208y1998",
-   "version": "208y1998-c18d076e",
+   "version": "208y1998-a15783f2",
    "name": "Denmark",
    "level": "ADM2",
    "clubs": 40,
@@ -27377,7 +27377,7 @@
     "p90": 0,
     "max": 1
    },
-   "bytes": 117415
+   "bytes": 117381
   },
   {
    "id": "250y1998",
@@ -27449,7 +27449,7 @@
   },
   {
    "id": "578y1998",
-   "version": "578y1998-7dba695f",
+   "version": "578y1998-d6b6615f",
    "name": "Norway",
    "level": "ADM2",
    "clubs": 40,
@@ -27464,7 +27464,7 @@
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 139718
+   "bytes": 139686
   },
   {
    "id": "620y1998",
@@ -27485,7 +27485,7 @@
   },
   {
    "id": "724y1998",
-   "version": "724y1998-f05a7110",
+   "version": "724y1998-97cf1489",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 39,
@@ -27498,7 +27498,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 138332
+   "bytes": 138269
   },
   {
    "id": "752y1998",
@@ -27609,7 +27609,7 @@
   },
   {
    "id": "040y1997",
-   "version": "040y1997-8131b395",
+   "version": "040y1997-95ad2600",
    "name": "Austria",
    "level": "ADM3",
    "clubs": 10,
@@ -27622,7 +27622,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 116510
+   "bytes": 116481
   },
   {
    "id": "056y1997",
@@ -27827,7 +27827,7 @@
   },
   {
    "id": "208y1997",
-   "version": "208y1997-1a8e4d6b",
+   "version": "208y1997-8518b685",
    "name": "Denmark",
    "level": "ADM2",
    "clubs": 12,
@@ -27840,7 +27840,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 89679
+   "bytes": 89647
   },
   {
    "id": "218y1997",
@@ -28063,7 +28063,7 @@
   },
   {
    "id": "392y1997",
-   "version": "392y1997-edfc3a38",
+   "version": "392y1997-b282aae7",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 28,
@@ -28078,7 +28078,7 @@
     "p90": 0,
     "max": 0.4
    },
-   "bytes": 124004
+   "bytes": 123983
   },
   {
    "id": "428y1997",
@@ -28118,24 +28118,24 @@
   },
   {
    "id": "442y1997",
-   "version": "442y1997-e8609ce7",
+   "version": "442y1997-58d4e1c4",
    "name": "Luxembourg",
    "level": "ADM2",
    "clubs": 16,
    "located": 16,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 14,
+   "homeInSection": 15,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 64412
+   "bytes": 65384
   },
   {
    "id": "484y1997",
-   "version": "484y1997-d57f1369",
+   "version": "484y1997-a2396038",
    "name": "Mexico",
    "level": "ADM2",
    "clubs": 40,
@@ -28145,13 +28145,13 @@
     "S.U.O.O.",
     "Ayense"
    ],
-   "homeInSection": 33,
+   "homeInSection": 32,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 134252
+   "bytes": 134095
   },
   {
    "id": "528y1997",
@@ -28278,7 +28278,7 @@
   },
   {
    "id": "642y1997",
-   "version": "642y1997-9b14da30",
+   "version": "642y1997-40ea7fe5",
    "name": "Romania",
    "level": "ADM2",
    "clubs": 22,
@@ -28291,7 +28291,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 122084
+   "bytes": 122090
   },
   {
    "id": "643y1997",
@@ -28388,7 +28388,7 @@
   },
   {
    "id": "724y1997",
-   "version": "724y1997-10ca3f79",
+   "version": "724y1997-e7c0eb94",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 45,
@@ -28401,7 +28401,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 137264
+   "bytes": 137295
   },
   {
    "id": "740y1997",
@@ -28695,7 +28695,7 @@
   },
   {
    "id": "040y1996",
-   "version": "040y1996-dd55e248",
+   "version": "040y1996-5b5872d0",
    "name": "Austria",
    "level": "ADM3",
    "clubs": 14,
@@ -28708,24 +28708,24 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 119653
+   "bytes": 119624
   },
   {
    "id": "056y1996",
-   "version": "056y1996-39812f3d",
+   "version": "056y1996-592c05eb",
    "name": "Belgium",
    "level": "ADM4",
    "clubs": 23,
    "located": 23,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 20,
+   "homeInSection": 21,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 98493
+   "bytes": 97377
   },
   {
    "id": "068y1996",
@@ -28913,7 +28913,7 @@
   },
   {
    "id": "208y1996",
-   "version": "208y1996-a368d82c",
+   "version": "208y1996-c143a739",
    "name": "Denmark",
    "level": "ADM2",
    "clubs": 15,
@@ -28926,7 +28926,7 @@
     "p90": 0,
     "max": 0.2
    },
-   "bytes": 92058
+   "bytes": 92010
   },
   {
    "id": "218y1996",
@@ -29149,7 +29149,7 @@
   },
   {
    "id": "392y1996",
-   "version": "392y1996-894e3f54",
+   "version": "392y1996-4022130f",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 28,
@@ -29164,7 +29164,7 @@
     "p90": 0,
     "max": 0.4
    },
-   "bytes": 123294
+   "bytes": 123273
   },
   {
    "id": "428y1996",
@@ -29204,24 +29204,24 @@
   },
   {
    "id": "442y1996",
-   "version": "442y1996-628b8c4f",
+   "version": "442y1996-76a7168f",
    "name": "Luxembourg",
    "level": "ADM2",
    "clubs": 14,
    "located": 14,
    "unlocated": [],
    "placed": [],
-   "homeInSection": 12,
+   "homeInSection": 13,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 61117
+   "bytes": 61571
   },
   {
    "id": "484y1996",
-   "version": "484y1996-39cdcc2f",
+   "version": "484y1996-9cacd220",
    "name": "Mexico",
    "level": "ADM2",
    "clubs": 40,
@@ -29231,13 +29231,13 @@
     "S.U.O.O.",
     "Ayense"
    ],
-   "homeInSection": 33,
+   "homeInSection": 32,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0
    },
-   "bytes": 133528
+   "bytes": 133443
   },
   {
    "id": "528y1996",
@@ -29488,7 +29488,7 @@
   },
   {
    "id": "724y1996",
-   "version": "724y1996-905aaf41",
+   "version": "724y1996-dbaeae74",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 41,
@@ -29501,7 +29501,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 133063
+   "bytes": 133038
   },
   {
    "id": "740y1996",
@@ -29774,7 +29774,7 @@
   },
   {
    "id": "040y1995",
-   "version": "040y1995-709f7ce2",
+   "version": "040y1995-7bc0e71b",
    "name": "Austria",
    "level": "ADM3",
    "clubs": 12,
@@ -29787,11 +29787,11 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 116481
+   "bytes": 116452
   },
   {
    "id": "056y1995",
-   "version": "056y1995-f2613fdd",
+   "version": "056y1995-e4e01971",
    "name": "Belgium",
    "level": "ADM4",
    "clubs": 22,
@@ -29804,7 +29804,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 95601
+   "bytes": 95571
   },
   {
    "id": "068y1995",
@@ -30229,7 +30229,7 @@
   },
   {
    "id": "392y1995",
-   "version": "392y1995-e96cb6b4",
+   "version": "392y1995-638de552",
    "name": "Japan",
    "level": "ADM2",
    "clubs": 28,
@@ -30244,7 +30244,7 @@
     "p90": 0,
     "max": 0.4
    },
-   "bytes": 123469
+   "bytes": 123448
   },
   {
    "id": "428y1995",
@@ -30284,7 +30284,7 @@
   },
   {
    "id": "442y1995",
-   "version": "442y1995-e557e5bb",
+   "version": "442y1995-844b792a",
    "name": "Luxembourg",
    "level": "ADM2",
    "clubs": 11,
@@ -30295,13 +30295,13 @@
    "displacementKm": {
     "median": 0,
     "p90": 0,
-    "max": 0.1
+    "max": 0
    },
-   "bytes": 58984
+   "bytes": 59384
   },
   {
    "id": "484y1995",
-   "version": "484y1995-c8b42f5a",
+   "version": "484y1995-6e022ad0",
    "name": "Mexico",
    "level": "ADM2",
    "clubs": 40,
@@ -30312,13 +30312,13 @@
     "S.U.O.O.",
     "Ayense"
    ],
-   "homeInSection": 32,
+   "homeInSection": 31,
    "displacementKm": {
     "median": 0,
     "p90": 0,
     "max": 0.1
    },
-   "bytes": 133723
+   "bytes": 133886
   },
   {
    "id": "528y1995",
@@ -30566,7 +30566,7 @@
   },
   {
    "id": "724y1995",
-   "version": "724y1995-f3d06438",
+   "version": "724y1995-4f7212a4",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 41,
@@ -30579,7 +30579,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 133272
+   "bytes": 133325
   },
   {
    "id": "740y1995",
@@ -30937,7 +30937,7 @@
   },
   {
    "id": "578y1994",
-   "version": "578y1994-4c05d1de",
+   "version": "578y1994-eccc6eb4",
    "name": "Norway",
    "level": "ADM2",
    "clubs": 14,
@@ -30952,7 +30952,7 @@
     "p90": 0.1,
     "max": 0.2
    },
-   "bytes": 117628
+   "bytes": 117594
   },
   {
    "id": "620y1994",
@@ -30975,7 +30975,7 @@
   },
   {
    "id": "724y1994",
-   "version": "724y1994-08163bee",
+   "version": "724y1994-9bf8a95a",
    "name": "Spain",
    "level": "ADM3",
    "clubs": 53,
@@ -30991,7 +30991,7 @@
     "p90": 0,
     "max": 0
    },
-   "bytes": 160093
+   "bytes": 160071
   },
   {
    "id": "752y1994",

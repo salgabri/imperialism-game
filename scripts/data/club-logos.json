@@ -948,9 +948,8 @@
       "thumb": 330
     },
     "d032-952702": {
-      "file": "Comunicaciones mercedes logo.png",
-      "sha256": "8eaf2ad58100aa793fdf4f694767e47f5dec663bc4bcde1ee5f7ccdcdd5fd6fd",
-      "thumb": 330
+      "file": "Club comunicaciones ba logo.png",
+      "sha256": "e441b2827b2a7478f30609029cc5e58c6822b9103f3e9ce3a2b96683e0c0d2ca"
     },
     "d032-952734": {
       "file": "CADU zarate.png",
@@ -1134,8 +1133,8 @@
       "thumb": 330
     },
     "d070-5780640": {
-      "file": "HNK Sloga Uskoplje Logo.png",
-      "sha256": "1a7483a836bca89c9b305d41430b751745b180a61ecb36667f4044c59608114b"
+      "file": "FK Sloga Doboj logo.svg",
+      "sha256": "6c3558394564a283db7a023681298296c592287212e3f6841ec43d9f80487561"
     },
     "d072-5340742": {
       "file": "Defence Force XI.png",
@@ -1152,9 +1151,8 @@
       "sha256": "58150abda34fa31362aea90eedab8f803136cf5376cbcab1109fd7784cedf857"
     },
     "d076-107205": {
-      "file": "ABC FC - RN.svg",
-      "sha256": "4b29e2828340c02b49e5ae69b09ad8b39e969b7aee5304f366cc94f0856c1d3b",
-      "thumb": 330
+      "file": "ABC FC (E) - RN.svg",
+      "sha256": "cd0209944a6f4046150a9b33082037bd6aadb3dc9f390bacae032c2529e41cd2"
     },
     "d076-311107": {
       "file": "Nova Iguaçu FC.svg",
@@ -1568,8 +1566,10 @@
       "sha256": "f9d0fd36d1fbd1e6a26ffb33efa69aa81c702ff9b057b2687f64ccc900a8ce0f"
     },
     "d191-129887": {
-      "file": "NK Mladost Ždralovi logo.png",
-      "sha256": "941bcc20242b4ba0e2435854911a8702d89176354ce299dc3b318c4e864a62f3"
+      "file": "NK Mladost Ždralovi.png",
+      "sha256": "3b4a2172a3cf730e5c22ceb5d8eea7344c196ab00c4ced23ac9484e467fd29ae",
+      "fill": "enclosed",
+      "fence": "526,1055 530,1165; 598,1400 722,1532; 972,1583 1186,1583; 1424,765 1424,1100"
     },
     "d191-653222": {
       "file": "NK Crikvenica.png",
@@ -1877,8 +1877,9 @@
       "thumb": 330
     },
     "d300-129657": {
-      "file": "Aigaleo FC Logo.png",
-      "sha256": "76fb55c478a6a93cde36b10a1d2cb0b9aed143e15281b189765b48d50d5988d1"
+      "file": "AO Aigaleo (logo).png",
+      "sha256": "40840684f8a883ca11b2a2cc856a38e6f24189bc714d9c42f3176738d1ffd9e1",
+      "wiki": "el"
     },
     "d300-129658": {
       "file": "Αναγέννηση Καρδίτσας.svg",
@@ -3215,9 +3216,9 @@
       "thumb": 330
     },
     "d643-58145944": {
-      "file": "FC Nizhny Novgorod emblem.svg",
-      "sha256": "836798539e84c300fc8b6254dd43e1f192e88686c6287affcc4d3f902ef73a72",
-      "thumb": 330
+      "file": "FC Nizhny Novgorod Logo 2026.svg",
+      "sha256": "0d9c92b8ab044eeb8c012b8c89d691dd1fffc0e1850db2e3712a5aad0caf6b85",
+      "wiki": "ru"
     },
     "d643-2000101878": {
       "file": "FC Dynamo Vladivostok logo.png",
@@ -3957,9 +3958,8 @@
       "wiki": "tr"
     },
     "d792-70061779": {
-      "file": "Amasyaspor.png",
-      "sha256": "d71175952bd0504be57a43b09aefa600587105491e0c0383374ce868b40790e3",
-      "thumb": 330,
+      "file": "Amasyaspor1968 logo.png",
+      "sha256": "a1dd94b4e29b31bc06ddcf8ebd62339ba6afd78654ffb5da44f826b371b0b36a",
       "wiki": "tr"
     },
     "d792-70061794": {
@@ -5898,6 +5898,127 @@
       "sha256": "90584edb58b08ef1b3d6ff5a61c565abd16ed1733a7749938c3afe5d410dc3a9",
       "thumb": 120,
       "wiki": "lt"
+    },
+    "d380-1105": {
+      "file": "Ascoli Calcio 1898 logo.svg",
+      "sha256": "f81a388b640ea9f45cae778dd1b7898a9cd9af70cb6c6dda968d79176e61c60e"
+    },
+    "d380-43036943": {
+      "file": "Virtus Entella logo.svg",
+      "sha256": "0dfc96e6e0f4d4e033eb38956e63f8f32a448c635194addc7618a90ea3390cd8"
+    },
+    "d380-700060": {
+      "file": "Latina Calcio 1932 crest.svg",
+      "sha256": "892a51028505c523e5b67bb8c17e84332d6586c374c5bffc03766af5f441ff66"
+    },
+    "d056-299": {
+      "file": "Logo SV Zulte Waregem 2021.svg",
+      "sha256": "26cdd63be76928d9497665c2211a59cf937d9a4c845cc279515da0ef5406c4f1",
+      "wiki": "fr"
+    },
+    "d032-108526": {
+      "file": "EscudoDefensayjustica.png",
+      "sha256": "6fa3133e897a893838e4d73b0aab71fd7680d5ce0eedb7c478024fb65b246294"
+    },
+    "d032-95": {
+      "file": "Logo Rosario Central 2026.svg",
+      "sha256": "7c07478c98d926405e7e1646a8475a3fd8e79f8bf0024dbbefc0d1458c10c912",
+      "wiki": "fr"
+    },
+    "d032-108517": {
+      "file": "Escudoatlanta.png",
+      "sha256": "e4dcefca5dd1a5a1b0e07c8030af37588df2161c4fc87f10b872c41c95d7e42f"
+    },
+    "d032-102486": {
+      "file": "C.A.N.C.H Nueva Chicago crest.svg",
+      "sha256": "39ba50d2de6098a42d522b4de86179bc84eb052d9b8c79d2211c931ded8fd446"
+    },
+    "d643-130510": {
+      "file": "FC Shinnik Logo 2022.svg",
+      "sha256": "5d3d3630057a3b67262b99f6192f851ce677fc4d73fe28917a32bce8b8551c12",
+      "wiki": "ru"
+    },
+    "d643-477560": {
+      "file": "Chertanovo FC logo 2021.svg",
+      "sha256": "c0d7377be79c4b2c3e9e2ced5bbe173654e27118e4d4669343b9bfc7b2ab199b"
+    },
+    "d643-58057322": {
+      "file": "FC Kaluga Logo 2025.svg",
+      "sha256": "4f696e25405b59bb480451f1872d59466d3abd40c21a29c99a2ea856ff1b8948",
+      "wiki": "ru"
+    },
+    "d208-926867": {
+      "file": "Sønderjyske Fodbold logo.png",
+      "sha256": "9d820e884021ad9aba77366ab2eec90098392680f928bbddd100771e4abd5d7f",
+      "wiki": "it"
+    },
+    "d300-980": {
+      "file": "OFI Crete 2026 logo.png",
+      "sha256": "45e6d4f45bd6e1875d78c19b6ef4588c535d74197493d9931a4dea3f6047237c",
+      "wiki": "el"
+    },
+    "d300-678209": {
+      "file": "Nestos FC 2026 logo.png",
+      "sha256": "5b0fef3323105b54fae4680ec26bb874b000231ff81f039cbfc164f4bac2838e",
+      "wiki": "el"
+    },
+    "d191-126302": {
+      "file": "HNK Vukovar 1991 logo.png",
+      "sha256": "662e5b4a558518b4a3301db90ef5ca0b31f036cc388d925f1d8bd4e42b30fe15"
+    },
+    "d191-24024682": {
+      "file": "Nk marsonia transparent logo.png",
+      "sha256": "bae102f8ef30d1be81346b5c58d6f4f45dc20965a247aff09dfc39994f35811d",
+      "wiki": "hr"
+    },
+    "d858-116315": {
+      "file": "Huracán Buceo.nuevo.logo.png",
+      "sha256": "8531001c17f6c4b1d1e79d7fda808b9681a73ee3aea1c6aebd14e0b2286275ce"
+    },
+    "d858-115039": {
+      "file": "CA Rentistas 2020.png",
+      "sha256": "6afb1387b9ad32eadf1f5c075e9db839c125c864d0879824d1619ece4d24788e"
+    },
+    "d756-5725175": {
+      "file": "SC Cham (logo).svg",
+      "sha256": "54b6402780c48f734b92618d69cc658a60ea74493c2b813e0a84d6d165dbd07a",
+      "wiki": "fr"
+    },
+    "d152-104362": {
+      "file": "Logo Huachipato FC.svg",
+      "sha256": "7d38efd3ea666b8fddf4def103c4b72824a8b70e224881efcab4f9c065fb10f7",
+      "wiki": "fr"
+    },
+    "d152-130784": {
+      "file": "UnionSanFelipe.png",
+      "sha256": "208b272f1c9b978c08f4b0629b43ec7fdc6b53d4bf69787c0f76feaf27b5d7c2",
+      "wiki": "pt"
+    },
+    "dKOS-8351583": {
+      "file": "FC Drita Official Logo.svg",
+      "sha256": "67c1ff637ac67458fbe5bd85e1aa3b79a56216c2664afb7e93b6d5b74eac5cbe"
+    },
+    "d792-453682": {
+      "file": "İnegolspor1.png",
+      "sha256": "ab9d271ca46217244f8e9fb8d824ab0de116bc63f1c17503eb8ea06cef3c10ba",
+      "wiki": "tr"
+    },
+    "d792-130351": {
+      "file": "Nazillispor (2024).png",
+      "sha256": "ef0889be1996c944eb68ff936e24658e6413ca24cfdd0be798b7fd54286140c4",
+      "wiki": "tr"
+    },
+    "d484-2000193551": {
+      "file": "Atlético La Paz Logo.svg",
+      "sha256": "f58cde0ef58b55d65c157ef4ffdfefcc313d01e607819acc6a89311a24b63a07"
+    },
+    "d705-1630": {
+      "file": "NŠ Mura.svg",
+      "sha256": "2fbbf928bfa64a9073f726fa73ca14fba22a0609fe948fc496188b9df6409b0f"
+    },
+    "d705-5410637": {
+      "file": "NK Nafta 1903 logo.svg",
+      "sha256": "0baf6b92c760d605bf490593c0a072ef4497c889e9314a0f58acd682d0f0008e"
     }
   },
   "cuts": {
@@ -6152,17 +6273,6 @@
       "image": "https://upload.wikimedia.org/wikipedia/en/thumb/1/1c/Municipal_Grecia_-_Team_Badge.png/250px-Municipal_Grecia_-_Team_Badge.png",
       "sha256": "4e40fa6a37a57fc05f524a8a59a4962099337a474b6695a340a9b499a60dc4d5",
       "fill": "enclosed"
-    },
-    "d191-126302": {
-      "image": "https://upload.wikimedia.org/wikipedia/en/thumb/c/c3/HNK_Vukovar_91.svg/250px-HNK_Vukovar_91.svg.png",
-      "sha256": "47daafe80a5be15e5e82f115849a0983a0e6592824c80b47751680216b3dd601",
-      "background": "#ffffff"
-    },
-    "d191-24024682": {
-      "image": "https://upload.wikimedia.org/wikipedia/en/c/ce/NK_Marsonia.png",
-      "sha256": "cbad4a2f71fb6288830fa3a8758ba063d20ea687f9b1a9ef5774408fe1d1469a",
-      "background": "#ffffff",
-      "tolerance": 110
     },
     "d196-26001619": {
       "image": "https://upload.wikimedia.org/wikipedia/en/7/76/AEZZakakiouLogo.png",
@@ -6587,12 +6697,6 @@
       "image": "https://upload.wikimedia.org/wikipedia/en/thumb/4/45/Gavilanes_de_Matamoros_Logo.png/250px-Gavilanes_de_Matamoros_Logo.png",
       "sha256": "38b62b132d591eecc5119c69f8c60de45ed8273546744f4babd82e9759a18cf1",
       "background": "#ffffff"
-    },
-    "d484-2000193551": {
-      "image": "https://upload.wikimedia.org/wikipedia/en/thumb/8/89/La_Paz_Fc_logo.png/250px-La_Paz_Fc_logo.png",
-      "sha256": "cde79aac66fe6761c55aa95cb76171fd76961736760fe1dc7752d898d33cebe7",
-      "background": "#ffffff",
-      "tolerance": 70
     },
     "d498-59128431": {
       "image": "https://upload.wikimedia.org/wikipedia/commons/2/2c/FCM_Ungheni.png",
@@ -7128,12 +7232,6 @@
       "background": "#ffffff",
       "tolerance": 110
     },
-    "d792-453682": {
-      "image": "https://upload.wikimedia.org/wikipedia/en/3/3a/Inegolspor.png",
-      "sha256": "66fea0f5f18e59e4a932a94580ed0d262b7765d94adb2d6f646692bcb4037233",
-      "background": "#ffffff",
-      "tolerance": 110
-    },
     "d800-5340992": {
       "image": "https://upload.wikimedia.org/wikipedia/en/thumb/9/9e/EXPRESS-FC-LOGO.png/250px-EXPRESS-FC-LOGO.png",
       "sha256": "6240874f16c989fcfee9b20d037dedbe45ef559fef63086e8b134c354f86b158",
@@ -7202,11 +7300,6 @@
     "d854-13139370": {
       "image": "https://upload.wikimedia.org/wikipedia/en/thumb/4/47/Logo_Majestic.png/250px-Logo_Majestic.png",
       "sha256": "6344416ae67e46c5e659a8a14d18ace95bb5ee28b8dd2daa519b191b68f409ca",
-      "background": "#ffffff"
-    },
-    "d858-116315": {
-      "image": "https://upload.wikimedia.org/wikipedia/en/thumb/4/44/Hurac%C3%A1n_Buceo_logo.png/250px-Hurac%C3%A1n_Buceo_logo.png",
-      "sha256": "26b1b3a538077e0532f5e550374162bfeedd587e9b20a8ef3887bf20493a6036",
       "background": "#ffffff"
     },
     "d858-5512789": {
