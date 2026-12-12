@@ -72,7 +72,8 @@ const at = (doc, ...towns) => towns.map(town => holder(doc, TOWNS[town]));
 test('each season with clubs has a map of Europe for every European club, one for the elite where there are more, and the NWSL\'s', () => {
   assert.deepEqual(theatreMapsOf('womens-football').map(map => [map.id, map.league, map.clubs]),
     [['weu', 'Europe', 68], ['weu32', `Elite ${ELITE_CLUBS}`, 32], ['nwsl', 'NWSL', 16]]);
-  assert.deepEqual(CLUB_SEASONS.map(season => season.id), ['eaw-fc-26', 'eaw-fc-25', 'eaw-fc-24', 'eaw-fifa-23']);
+  assert.deepEqual(CLUB_SEASONS.map(season => season.id), ['eaw-fc-26', 'eaw-fc-25', 'eaw-fc-24', 'eaw-fifa-23', 'wsq-2015', 'wsq-2014', 'wsq-2013',
+    'wsq-2012', 'wsq-2011']);
   for (const season of CLUB_SEASONS) {
     const { clubs } = seasonOf(season.id);
     const maps = theatreMapsOf('womens-football', season.id);

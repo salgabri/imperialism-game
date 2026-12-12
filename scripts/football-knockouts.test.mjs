@@ -42,8 +42,9 @@ test('each season plays the knockout rules of its day', () => {
   assert.deepEqual(BUILT_IN_SEASONS.filter(season => expected(season.year) === 'silver').map(season => season.id), ['cm0102-2003-10', 'cm0102-2002-11']);
   assert.equal(matchSport({ sport: 'football' }), football, 'the built-in season plays today\'s rules');
   assert.equal(matchSport({ sport: 'football', dataYear: 1966 }), football, 'a year without its data set is not a season');
-  // Women's football: the golden goal in the computed seasons of 1996/97 to 2003/04 (the 1996 Olympic tournament and the
-  // 2003 World Cup, src/sports/womensFootball.js), extra time then penalties in every other, EA's from 2015/16 among them.
+  // Women's football: the golden goal in the computed seasons of 1996/97 to 2003/04 (the 1996 Olympic tournament, the
+  // 2003 World Cup and the squad seasons between, src/sports/womensFootball.js), extra time then penalties in every
+  // other, EA's from 2015/16 among them.
   const golden = [];
   for (const season of BUILT_IN_WOMENS_SEASONS) {
     const settings = { sport: 'womens-football', dataSet: season.id, dataYear: season.year, dataSeason: season.season };
@@ -53,7 +54,7 @@ test('each season plays the knockout rules of its day', () => {
     if (rulesOf(sport) === 'golden') golden.push(season.id);
     else assert.equal(sport, womensFootball, season.id);
   }
-  assert.deepEqual(golden, ['wwc-2003', 'wol-1996']);
+  assert.deepEqual(golden, ['wwc-2003', 'wsq-2004', 'wsq-2003', 'wsq-2002', 'wsq-2001', 'wsq-2000', 'wsq-1999', 'wsq-1998', 'wsq-1997', 'wol-1996']);
   assert.equal(rulesOf(womensFootball), 'penalties');
   assert.equal(matchSport({ sport: 'womens-football' }), womensFootball, 'the built-in season plays today\'s rules');
   assert.equal(womensKnockoutIn(2004), 'golden', 'the 2003 World Cup\'s season, not the men\'s silver goal');

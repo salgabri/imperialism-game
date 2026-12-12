@@ -191,9 +191,9 @@ export function sourceTitle(player) {
   // Sensible World of Soccer rates a price step, not an ability (src/data/swosPlayers.js).
   const swos = info.source === 'swos';
   // A computed World Cup or women's Olympic player's date is the team's Elo's, the day after the final, and a computed
-  // national-team player's his team's Elo's on 1 July, not a database's (scripts/lib/world-cup-seasons.mjs,
-  // national-team-seasons.mjs, womens-tournament-seasons.mjs).
-  const worldCup = ['world-cup', 'wikidata', 'olympics'].includes(info.source);
+  // national-team or women's squad-season player's the team's Elo's of the season's day, not a database's
+  // (scripts/lib/world-cup-seasons.mjs, national-team-seasons.mjs, womens-tournament-seasons.mjs, womens-squad-seasons.mjs).
+  const worldCup = ['world-cup', 'wikidata', 'olympics', 'squads'].includes(info.source);
   const name = info.source === 'ea-fc' ? 'EA FC' : cm ? 'CM 01/02' : swos ? 'SWOS' : 'Football Manager';
   const edition = plainSourceOf(info.edition);
   const label = edition ? (/^\d+$/.test(edition) ? `${name} ${edition}` : edition) : name;

@@ -53963,6 +53963,20 @@
    "verified": "contact sheet work/round4/nrl-women/s-cand3.png: navy FCZ roundel with white stripes and a gold ring, two gold stars above; the same as the de.wikipedia PNG of 2021; today's crest (d756-1854) has no stars",
    "league": "womens"
   },
+  "w-fcr-2001-duisburg.2011": {
+   "club": "FCR 2001 Duisburg",
+   "years": "2011–2012",
+   "kind": "wikipedia",
+   "title": "Datei:FCRDuisburg.gif",
+   "page": "https://de.wikipedia.org/wiki/Datei:FCRDuisburg.gif",
+   "download": "https://upload.wikimedia.org/wikipedia/de/f/f5/FCRDuisburg.gif",
+   "licence": "logo below the threshold of originality (Bild-LogoSH), as the file page states",
+   "sha256": "3a0fbdfde1a3d776badbebae6b34452bac2a859159e201f3946bc82a70716712",
+   "cache": "data-src/crest-eras/files/womens/w-fcr-2001-duisburg/2011-FCRDuisburg.gif",
+   "evidence": "de.wikipedia FCR 2001 Duisburg, its infobox crest: the file was first uploaded on 2 January 2007 and this larger copy, from the club's own site fcr-01.de, on 15 May 2010, while the club played under that name (to 2014, when its side moved to MSV Duisburg). Seasons 2010/11 and 2011/12.",
+   "verified": "green shield with silver F C R letters, a cartoon lion with a foot on a ball, a silver \"Duisburg\" ribbon and \"01\"; the corners are transparent already",
+   "league": "womens"
+  },
   "w-glasgow-city-fc.2024": {
    "club": "Glasgow City F.C.",
    "years": "2024–2026",
@@ -54005,6 +54019,20 @@
    "cache": "data-src/crest-eras/files/womens/w-ol-lyonnes/2023-Logo_Olympique_Lyonnais_-_2022.svg",
    "evidence": "French Wikipedia Olympique lyonnais (feminines), 'Logos': 2006-2022, 2022 - 19 mai 2025, 'Depuis le 19 mai 2025' (OL Lyonnes rebrand); women wore the OL club logo of 2022",
    "verified": "shield: red OLYMPIQUE LYONNAIS band over blue field with gold lion in O and L, gold border",
+   "league": "womens"
+  },
+  "w-rossiyanka.2011": {
+   "club": "WFC Rossiyanka",
+   "years": "2011–2013",
+   "kind": "wikipedia",
+   "title": "File:Rossiyanka.png",
+   "page": "https://en.wikipedia.org/wiki/File:Rossiyanka.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/9/9a/Rossiyanka.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "2f04132212b62c263a502f211d445cb7573b0b0d6cc137467054ef08a54d81b8",
+   "cache": "data-src/crest-eras/files/womens/w-rossiyanka/2011-Rossiyanka.png",
+   "evidence": "en.wikipedia WFC Rossiyanka, its infobox crest (uploaded May 2017 from fc-ross.ru). ru.wikipedia's Россиянка (женский футбольный клуб) shows Logo_Rossiyanka.gif, uploaded on 2 March 2007 and still its emblem, the same design: so the club wore it from 2007 on. Seasons 2010/11 and 2012/13.",
+   "verified": "contact sheet: red outlined shield, a red stylised Р with a red and white ball at its foot; the same drawing as ru's 90x100 GIF of 2007",
    "league": "womens"
   },
   "w-seattle-reign.2024": {
@@ -54059,8 +54087,22 @@
    "licence": "Logo",
    "sha256": "fdc2359457485634f86c0542e6e090b8e30d1906b80add7786e2b5099adb9825",
    "cache": "data-src/crest-eras/files/womens/w-turbine-potsdam/2025-Logo_Turbine_Potsdam.svg",
-   "evidence": "de.wikipedia 1. FFC Turbine Potsdam, 'Vereinsfarben und Wappen' describes this round crest (dark-blue ring with the club name, three stars on each side, the red Brandenburg eagle, a football, the initials TP); the file (uploaded 1 April 2008) is the infobox crest of de, he and others today, and en's non-free 1._FFC_Turbine_Potsdam_logo.svg (2018) is the same drawing; no later crest is named. Season 2024-25.",
+   "evidence": "de.wikipedia 1. FFC Turbine Potsdam, 'Vereinsfarben und Wappen' describes this round crest (dark-blue ring with the club name, three stars on each side, the red Brandenburg eagle, a football, the initials TP); the file (uploaded 1 April 2008) is the infobox crest of de, he and others today, and en's non-free 1._FFC_Turbine_Potsdam_logo.svg (2018) is the same drawing; no later crest is named. Season 2024-25. Also 2013/14 (w-turbine-potsdam 2014): the same file, uploaded on 1 April 2008, was the crest then.",
    "verified": "contact sheet work/round3/el-women/sheet-w2.png: round badge, dark-blue ring '1. FFC' / 'TURBINE POTSDAM' with white stars, red eagle on white at left, red-white ball and TP at right; identical to en's copy",
+   "league": "womens"
+  },
+  "w-tyreso-ff.2013": {
+   "club": "Tyresö FF",
+   "years": "2013–2014",
+   "kind": "wikipedia",
+   "title": "File:Tyresö FF logo.svg",
+   "page": "https://en.wikipedia.org/wiki/File:Tyres%C3%B6_FF_logo.svg",
+   "download": "https://upload.wikimedia.org/wikipedia/en/4/43/Tyres%C3%B6_FF_logo.svg",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "987f40f1c2d3b5fbd35e53d4eae2fa28652c751185ef8aa9fa2f177e577f09d5",
+   "cache": "data-src/crest-eras/files/womens/w-tyreso-ff/2013-Tyresö_FF_logo.svg",
+   "evidence": "en.wikipedia Tyresö FF, its infobox crest (2019). ru.wikipedia's Tyresö_FF.png, uploaded on 22 November 2013 as \"the emblem of the women's football club Tyresö\", is the same crest: so the club wore it in 2012/13 and 2013/14.",
+   "verified": "contact sheet: red field with the yellow Tyresö Palace, \"1971\" above, \"TYRESÖ FF\" on a blue band below, in a yellow and blue frame; the same as ru's 138x100 PNG of 2013",
    "league": "womens"
   }
  },
@@ -93992,6 +94034,13 @@
     "d826-619"
    ]
   ],
+  "w-brondby-if": [
+   [
+    2013,
+    2014,
+    "d208-496"
+   ]
+  ],
   "w-carl-zeiss-jena": [
    [
     2025,
@@ -94065,6 +94114,13 @@
     "w-fc-zurich.2024"
    ]
   ],
+  "w-fcr-2001-duisburg": [
+   [
+    2011,
+    2012,
+    "w-fcr-2001-duisburg.2011"
+   ]
+  ],
   "w-glasgow-city-fc": [
    [
     2024,
@@ -94112,6 +94168,13 @@
     2024,
     2024,
     "d250-858"
+   ]
+  ],
+  "w-lsk-kvinner": [
+   [
+    2015,
+    2015,
+    "d578-1341"
    ]
   ],
   "w-marseille": [
@@ -94194,6 +94257,13 @@
     "d250-2048"
    ]
   ],
+  "w-rossiyanka": [
+   [
+    2011,
+    2013,
+    "w-rossiyanka.2011"
+   ]
+  ],
   "w-saint-etienne": [
    [
     2024,
@@ -94229,6 +94299,20 @@
     "w-soyaux.2023"
    ]
   ],
+  "w-sparta-praha": [
+   [
+    2015,
+    2015,
+    "f-ac-sparta-prague.1994"
+   ]
+  ],
+  "w-stabaek": [
+   [
+    2013,
+    2015,
+    "d578-1396"
+   ]
+  ],
   "w-stade-de-reims": [
    [
     2023,
@@ -94236,11 +94320,30 @@
     "f-stade-de-reims.2021"
    ]
   ],
+  "w-standard-liege": [
+   [
+    2014,
+    2015,
+    "d056-250"
+   ]
+  ],
   "w-turbine-potsdam": [
+   [
+    2014,
+    2014,
+    "w-turbine-potsdam.2025"
+   ],
    [
     2025,
     2025,
     "w-turbine-potsdam.2025"
+   ]
+  ],
+  "w-tyreso-ff": [
+   [
+    2013,
+    2014,
+    "w-tyreso-ff.2013"
    ]
   ],
   "w-union-berlin": [

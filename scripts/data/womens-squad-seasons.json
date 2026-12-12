@@ -1,0 +1,1546 @@
+{
+  "about": "Women's football's squad seasons (docs/design/womens-football.md, \"Squad seasons\"): every season from the first women's tournament whose squads Wikipedia lists to the last before EA rated women's clubs, its nations and clubs computed from the squads of the tournaments around it. npm run sync:womens-squad-seasons reads Wikipedia's squad pages from data-src/ into the committed facts (scripts/data/womens-squad-seasons/), with the Elo of each season's day from martj42's women's results at the commit scripts/data/womens-tournament-seasons.json pins; npm run build:womens-squad-seasons turns the facts into public/womens-football/wsq-<year>.json.",
+  "decided": "2026-12-11: the user asked to \"complete the history of women football clubs and national teams as much as possible, while not adding pointless small teams\". Claude chose the rest, which the user has not confirmed: the squads Wikipedia lists for every women's World Cup, Olympic tournament, continental championship and invitational tournament it has (no other source names women's internationals before EA rated them); the computed tournament seasons' method and constants for each nation's strength and XI; a nation fields only where a squad of hers falls within two seasons and her strength reaches the floor; a club only where eleven of its players were internationals of the day.",
+  "retrieved": "2026-12-11",
+  "licence": "CC BY-SA 4.0",
+  "seasons": {
+    "first": 1984,
+    "last": 2015,
+    "about": "The squad seasons, by end year: from 1983/84, the first women's Euro whose squads Wikipedia lists, to 2014/15, the last before EA rated women (FIFA 16, 2015/16)."
+  },
+  "sources": {
+    "wikipedia": {
+      "name": "English Wikipedia, the women's tournaments' squad pages",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/legalcode",
+      "fetched": "The article pages (https://en.wikipedia.org/wiki/<title>), 2 s apart on 2026-12-11: robots.txt disallows /w/ and /api/ to every user agent and allows /wiki/.",
+      "folder": "wikipedia-womens-squads",
+      "pages": [
+        {
+          "key": "1984-european-competition-for-women-s-football",
+          "title": "1984 European Competition for Women's Football squads",
+          "file": "1984-European-Competition-for-Women-s-Football-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "UEFA Euro",
+            "year": 1984
+          },
+          "revision": 1365908192,
+          "sha256": "dbd6584ee768545a0cf1634f6e1437cd689419a089297de829b1d9dfcc4de98c",
+          "bytes": 234546
+        },
+        {
+          "key": "1987-european-competition-for-women-s-football",
+          "title": "1987 European Competition for Women's Football squads",
+          "file": "1987-European-Competition-for-Women-s-Football-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "UEFA Euro",
+            "year": 1987
+          },
+          "revision": 1370375639,
+          "sha256": "2bcfe48326b9257cdb04174ea9a3545df0381da22fe596a112f0e7b0bfc6eac7",
+          "bytes": 202075
+        },
+        {
+          "key": "1989-european-competition-for-women-s-football",
+          "title": "1989 European Competition for Women's Football squads",
+          "file": "1989-European-Competition-for-Women-s-Football-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "UEFA Euro",
+            "year": 1989
+          },
+          "revision": 1349914338,
+          "sha256": "d059aaea06c77bcdccd41790d1b9d8b1d9fb3ac66fc9829b6d2b889aa2d50035",
+          "bytes": 202325
+        },
+        {
+          "key": "1991-fifa-women-s-world-cup",
+          "title": "1991 FIFA Women's World Cup squads",
+          "file": "1991-FIFA-Women-s-World-Cup-squads.html",
+          "kind": "world",
+          "results": {
+            "tournament": "FIFA World Cup",
+            "year": 1991
+          },
+          "revision": 1365228795,
+          "sha256": "2131c60d611c24637a828d6b79ad97d670a64224e96c2a36435f5a67fcdbed4b",
+          "bytes": 544381
+        },
+        {
+          "key": "1995-fifa-women-s-world-cup",
+          "title": "1995 FIFA Women's World Cup squads",
+          "file": "1995-FIFA-Women-s-World-Cup-squads.html",
+          "kind": "world",
+          "results": {
+            "tournament": "FIFA World Cup",
+            "year": 1995
+          },
+          "revision": 1384208407,
+          "sha256": "c5f8c1a0d0846a874895639909d5fd78e09d01ef6e1bb12e7f336b69dfd02edf",
+          "bytes": 591677
+        },
+        {
+          "key": "1999-fifa-women-s-world-cup",
+          "title": "1999 FIFA Women's World Cup squads",
+          "file": "1999-FIFA-Women-s-World-Cup-squads.html",
+          "kind": "world",
+          "results": {
+            "tournament": "FIFA World Cup",
+            "year": 1999
+          },
+          "revision": 1371379357,
+          "sha256": "8b941d6fa9b8cb3d3e74dfc2c5327a8db3eb33f0bbd3a6ad687b0617db4a2682",
+          "bytes": 755704
+        },
+        {
+          "key": "2000-african-women-s-championship",
+          "title": "2000 African Women's Championship squads",
+          "file": "2000-African-Women-s-Championship-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "African Championship",
+            "year": 2000
+          },
+          "revision": 1358233230,
+          "sha256": "7dbb7842b2e5b0855b5a5a7f08ccf1d1a7c839a00963c788bd446430d5bcb2a3",
+          "bytes": 229206
+        },
+        {
+          "key": "2003-fifa-women-s-world-cup",
+          "title": "2003 FIFA Women's World Cup squads",
+          "file": "2003-FIFA-Women-s-World-Cup-squads.html",
+          "kind": "world",
+          "results": {
+            "tournament": "FIFA World Cup",
+            "year": 2003
+          },
+          "revision": 1374719191,
+          "sha256": "07c0fe092c170f779ae2151fce491dde76ac74751a721fc3eab1c52ccdf00b7c",
+          "bytes": 764324
+        },
+        {
+          "key": "2007-fifa-women-s-world-cup",
+          "title": "2007 FIFA Women's World Cup squads",
+          "file": "2007-FIFA-Women-s-World-Cup-squads.html",
+          "kind": "world",
+          "results": {
+            "tournament": "FIFA World Cup",
+            "year": 2007
+          },
+          "revision": 1385538507,
+          "sha256": "f00204f6190e1145ec05a1fcaf522acb1f20791eb453719aecda3506bf06fa33",
+          "bytes": 798161
+        },
+        {
+          "key": "2010-afc-women-s-asian-cup",
+          "title": "2010 AFC Women's Asian Cup squads",
+          "file": "2010-AFC-Women-s-Asian-Cup-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "AFC Asian Cup",
+            "year": 2010
+          },
+          "revision": 1389493192,
+          "sha256": "4c518dd5b5e6dcc5b437dd4ab37e41247ffc465342cfcc07f0754b7d5e482d23",
+          "bytes": 406755
+        },
+        {
+          "key": "2010-african-women-s-championship",
+          "title": "2010 African Women's Championship squads",
+          "file": "2010-African-Women-s-Championship-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "African Championship",
+            "year": 2010
+          },
+          "revision": 1384399547,
+          "sha256": "cf33aa47fdb7e624b362183478737d6e4a55fc1b9e683a8b69f897cf8b1f53a5",
+          "bytes": 260357
+        },
+        {
+          "key": "2010-concacaf-women-s-world-cup-qualifying",
+          "title": "2010 CONCACAF Women's World Cup Qualifying squads",
+          "file": "2010-CONCACAF-Women-s-World-Cup-Qualifying-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "CONCACAF Gold Cup",
+            "year": 2010
+          },
+          "revision": 1384208790,
+          "sha256": "3404c0940b78ab9ad7cf7802d1e4b40ee67d31c4ce0a1b6e3ebc335411693ea7",
+          "bytes": 463252
+        },
+        {
+          "key": "2010-south-american-women-s-football-championship",
+          "title": "2010 South American Women's Football Championship squads",
+          "file": "2010-South-American-Women-s-Football-Championship-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "Copa América",
+            "year": 2010
+          },
+          "revision": 1384743952,
+          "sha256": "086c2691eb6cee0ede9606613402e78168e814b6cb9d6ac5607d1e6ef41328a9",
+          "bytes": 440308
+        },
+        {
+          "key": "2011-fifa-women-s-world-cup",
+          "title": "2011 FIFA Women's World Cup squads",
+          "file": "2011-FIFA-Women-s-World-Cup-squads.html",
+          "kind": "world",
+          "results": {
+            "tournament": "FIFA World Cup",
+            "year": 2011
+          },
+          "revision": 1384208884,
+          "sha256": "fc0b7c19f0c30d731305101fdf7a6347eaa30c545f3a1260907594ca82f3976d",
+          "bytes": 891629
+        },
+        {
+          "key": "2012-african-women-s-championship",
+          "title": "2012 African Women's Championship squads",
+          "file": "2012-African-Women-s-Championship-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "African Championship",
+            "year": 2012
+          },
+          "revision": 1366337665,
+          "sha256": "d589bad9265a81fc047ba247c9f32ff3f3bbb8eb53f0fba8980f0ffd893f6594",
+          "bytes": 403189
+        },
+        {
+          "key": "2012-algarve-cup",
+          "title": "2012 Algarve Cup squads",
+          "file": "2012-Algarve-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Algarve Cup",
+            "year": 2012
+          },
+          "revision": 1272726205,
+          "sha256": "f0effee6c9a825547b2440ebe0b3197312003562eeecef7c59a599983e3a08af",
+          "bytes": 416498
+        },
+        {
+          "key": "2012-cyprus-women-s-cup",
+          "title": "2012 Cyprus Women's Cup squads",
+          "file": "2012-Cyprus-Women-s-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Cyprus Cup",
+            "year": 2012
+          },
+          "revision": 1324355937,
+          "sha256": "0ad7f240e6f92f4fada4b8437ba70d31c6695f4d03a5b5d6fda7032fb416f55f",
+          "bytes": 675811
+        },
+        {
+          "key": "2013-algarve-cup",
+          "title": "2013 Algarve Cup squads",
+          "file": "2013-Algarve-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Algarve Cup",
+            "year": 2013
+          },
+          "revision": 1389886403,
+          "sha256": "59fa9ec000d13dbf6bc4bafce2c5867481e2c51fde05cd6e5d317809fc48a0ca",
+          "bytes": 655654
+        },
+        {
+          "key": "2013-cyprus-women-s-cup",
+          "title": "2013 Cyprus Women's Cup squads",
+          "file": "2013-Cyprus-Women-s-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Cyprus Cup",
+            "year": 2013
+          },
+          "revision": 1384208977,
+          "sha256": "6c72cb32cf5127c6e3822d3e0816f539a44feba6311fd86eea8a1b1d7a09a707",
+          "bytes": 769685
+        },
+        {
+          "key": "2014-afc-women-s-asian-cup",
+          "title": "2014 AFC Women's Asian Cup squads",
+          "file": "2014-AFC-Women-s-Asian-Cup-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "AFC Asian Cup",
+            "year": 2014
+          },
+          "revision": 1382208638,
+          "sha256": "1206e6af25a94b0712e5ee3aabd0e8d5942111827dcf702be59cbcd9514b7151",
+          "bytes": 445379
+        },
+        {
+          "key": "2014-african-women-s-championship",
+          "title": "2014 African Women's Championship squads",
+          "file": "2014-African-Women-s-Championship-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "African Championship",
+            "year": 2014
+          },
+          "revision": 1371809559,
+          "sha256": "259d5cdf71d1e0b80304fb181f7c2694226d07aca9d6a49415aa31c87dddeb97",
+          "bytes": 441683
+        },
+        {
+          "key": "2014-algarve-cup",
+          "title": "2014 Algarve Cup squads",
+          "file": "2014-Algarve-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Algarve Cup",
+            "year": 2014
+          },
+          "revision": 1389493762,
+          "sha256": "c645de18a8c886725e199a08a7c0edaaa7c1d5b2242a2b920e6943ed1f81635a",
+          "bytes": 746225
+        },
+        {
+          "key": "2014-concacaf-women-s-championship",
+          "title": "2014 CONCACAF Women's Championship squads",
+          "file": "2014-CONCACAF-Women-s-Championship-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "CONCACAF Championship",
+            "year": 2014
+          },
+          "revision": 1367681590,
+          "sha256": "5052ba183534cf3d20c2836b74f65de8966e13da606f8953ac26a8a913c6440f",
+          "bytes": 350487
+        },
+        {
+          "key": "2014-copa-america-femenina",
+          "title": "2014 Copa América Femenina squads",
+          "file": "2014-Copa-Am-rica-Femenina-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "Copa América",
+            "year": 2014
+          },
+          "revision": 1371853967,
+          "sha256": "b87dc5f517eb0e90ae595a28f8fbdd128572e1b4fb657b8268bbf5545e1668d0",
+          "bytes": 464553
+        },
+        {
+          "key": "2014-cyprus-women-s-cup",
+          "title": "2014 Cyprus Women's Cup squads",
+          "file": "2014-Cyprus-Women-s-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Cyprus Cup",
+            "year": 2014
+          },
+          "revision": 1386184598,
+          "sha256": "ee525c960a61075b1293f40a99fb765d64380850f7cfff70a0f6d94f82f724a0",
+          "bytes": 771845
+        },
+        {
+          "key": "2015-algarve-cup",
+          "title": "2015 Algarve Cup squads",
+          "file": "2015-Algarve-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Algarve Cup",
+            "year": 2015
+          },
+          "revision": 1365679911,
+          "sha256": "dbd508ddf64d2829866e92e42e61ef2a0007016ea9a20181b34ab5f7e68ef993",
+          "bytes": 749641
+        },
+        {
+          "key": "2015-cyprus-women-s-cup",
+          "title": "2015 Cyprus Women's Cup squads",
+          "file": "2015-Cyprus-Women-s-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Cyprus Cup",
+            "year": 2015
+          },
+          "revision": 1382208892,
+          "sha256": "9b715299b73f32cc75fcd30c5ca69e6ab32a264495638161231be01371bf0c2c",
+          "bytes": 757194
+        },
+        {
+          "key": "2015-fifa-women-s-world-cup",
+          "title": "2015 FIFA Women's World Cup squads",
+          "file": "2015-FIFA-Women-s-World-Cup-squads.html",
+          "kind": "world",
+          "results": {
+            "tournament": "FIFA World Cup",
+            "year": 2015
+          },
+          "revision": 1389443113,
+          "sha256": "dc019f964a5538263423aa6c482bf936f09414593856f9e0e235ab51072f3232",
+          "bytes": 1396659
+        },
+        {
+          "key": "2016-algarve-cup",
+          "title": "2016 Algarve Cup squads",
+          "file": "2016-Algarve-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Algarve Cup",
+            "year": 2016
+          },
+          "revision": 1384209233,
+          "sha256": "ac6e6b1bed0cb4461760d5f0735dea1d992808e1bce975d6485ec1e8cb32b7c2",
+          "bytes": 541483
+        },
+        {
+          "key": "2016-cyprus-women-s-cup",
+          "title": "2016 Cyprus Women's Cup squads",
+          "file": "2016-Cyprus-Women-s-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Cyprus Cup",
+            "year": 2016
+          },
+          "revision": 1373156383,
+          "sha256": "c3b5d11e3e9c906f2ce49919162d956c70b1ab55244cdc7e0625b588a2673809",
+          "bytes": 520136
+        },
+        {
+          "key": "2016-shebelieves-cup",
+          "title": "2016 SheBelieves Cup squads",
+          "file": "2016-SheBelieves-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "SheBelieves Cup",
+            "year": 2016
+          },
+          "revision": 1388014075,
+          "sha256": "40b65631c0afbb4524773533d50bdce18b8d02de13279233838b203470f58b87",
+          "bytes": 352400
+        },
+        {
+          "key": "2016-women-s-africa-cup-of-nations",
+          "title": "2016 Women's Africa Cup of Nations squads",
+          "file": "2016-Women-s-Africa-Cup-of-Nations-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "Africa Cup of Nations",
+            "year": 2016
+          },
+          "revision": 1349914400,
+          "sha256": "8366f964d3db91a55a1b8219134c7462210d4e76bb5023b620d49830e8060ddc",
+          "bytes": 405916
+        },
+        {
+          "key": "2017-algarve-cup",
+          "title": "2017 Algarve Cup squads",
+          "file": "2017-Algarve-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Algarve Cup",
+            "year": 2017
+          },
+          "revision": 1384209281,
+          "sha256": "49f70cf41e58fdb233d7fbcfb3bb815ac48153cc861e823e89e29ab74ee01226",
+          "bytes": 764010
+        },
+        {
+          "key": "2017-cyprus-women-s-cup",
+          "title": "2017 Cyprus Women's Cup squads",
+          "file": "2017-Cyprus-Women-s-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Cyprus Cup",
+            "year": 2017
+          },
+          "revision": 1382208881,
+          "sha256": "951eca9fb4d11785b132f62c045d65f98b17b3c3b21d8177efead4e0f8e50cb9",
+          "bytes": 747208
+        },
+        {
+          "key": "2017-shebelieves-cup",
+          "title": "2017 SheBelieves Cup squads",
+          "file": "2017-SheBelieves-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "SheBelieves Cup",
+            "year": 2017
+          },
+          "revision": 1349914352,
+          "sha256": "bade06ff93a98fb01f05d85497f23f3d200a6735d7f26b1ae40694b6c12f1648",
+          "bytes": 348142
+        },
+        {
+          "key": "2017-tournament-of-nations",
+          "title": "2017 Tournament of Nations squads",
+          "file": "2017-Tournament-of-Nations-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Tournament of Nations",
+            "year": 2017
+          },
+          "revision": 1289178755,
+          "sha256": "18dab945d09f27ebfbd07f843ac4738b495b4077fd254199f988344f414c67a9",
+          "bytes": 310848
+        },
+        {
+          "key": "2018-afc-women-s-asian-cup",
+          "title": "2018 AFC Women's Asian Cup squads",
+          "file": "2018-AFC-Women-s-Asian-Cup-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "AFC Asian Cup",
+            "year": 2018
+          },
+          "revision": 1382208781,
+          "sha256": "b49a83a93e4eb1182c17f7e7a765c20f908ae9ec37bba6584575d055793830b9",
+          "bytes": 543327
+        },
+        {
+          "key": "2018-algarve-cup",
+          "title": "2018 Algarve Cup squads",
+          "file": "2018-Algarve-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Algarve Cup",
+            "year": 2018
+          },
+          "revision": 1384209370,
+          "sha256": "cf88186d9b0bbaac77ab436e8e83de248e77450f16492805abac13b68e51a5e6",
+          "bytes": 794375
+        },
+        {
+          "key": "2018-concacaf-women-s-championship",
+          "title": "2018 CONCACAF Women's Championship squads",
+          "file": "2018-CONCACAF-Women-s-Championship-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "CONCACAF Championship",
+            "year": 2018
+          },
+          "revision": 1384209439,
+          "sha256": "87fe6e0d6f3934f0379150f14db22e9c2262deeb502f3f76647c2aca615e3549",
+          "bytes": 418419
+        },
+        {
+          "key": "2018-copa-america-femenina",
+          "title": "2018 Copa América Femenina squads",
+          "file": "2018-Copa-Am-rica-Femenina-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "Copa América",
+            "year": 2018
+          },
+          "revision": 1374166236,
+          "sha256": "63d4ae79fd23d6bceaf7feb5de1794787c39c49c2763b6ae85c7c5fe087d2b5a",
+          "bytes": 533917
+        },
+        {
+          "key": "2018-cyprus-women-s-cup",
+          "title": "2018 Cyprus Women's Cup squads",
+          "file": "2018-Cyprus-Women-s-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Cyprus Cup",
+            "year": 2018
+          },
+          "revision": 1389494117,
+          "sha256": "1326332a342a083a1c3234957d03624a3432e5c9eebf13b12b8b112b9c94792e",
+          "bytes": 754662
+        },
+        {
+          "key": "2018-ofc-women-s-nations-cup",
+          "title": "2018 OFC Women's Nations Cup squads",
+          "file": "2018-OFC-Women-s-Nations-Cup-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "OFC Nations Cup",
+            "year": 2018
+          },
+          "revision": 1349914378,
+          "sha256": "1aac236c8b152f89d30f2ce9de74169b963d07a1d16354032defc3025a4418a8",
+          "bytes": 373507
+        },
+        {
+          "key": "2018-shebelieves-cup",
+          "title": "2018 SheBelieves Cup squads",
+          "file": "2018-SheBelieves-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "SheBelieves Cup",
+            "year": 2018
+          },
+          "revision": 1349914376,
+          "sha256": "8537f8c7300304085c7872c1971f876d14caee8b2a2fd3b3f46716aaefa1081f",
+          "bytes": 342894
+        },
+        {
+          "key": "2018-tournament-of-nations",
+          "title": "2018 Tournament of Nations squads",
+          "file": "2018-Tournament-of-Nations-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Tournament of Nations",
+            "year": 2018
+          },
+          "revision": 1350644647,
+          "sha256": "d114893097caaee68b0c78a4f97593b1d8d29270e5d29ae68466d3e5edacd1ed",
+          "bytes": 310937
+        },
+        {
+          "key": "2018-women-s-africa-cup-of-nations",
+          "title": "2018 Women's Africa Cup of Nations squads",
+          "file": "2018-Women-s-Africa-Cup-of-Nations-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "Africa Cup of Nations",
+            "year": 2018
+          },
+          "revision": 1374375574,
+          "sha256": "23057eb2da7ea5584a175dfcb12880106f8d8fcd3c12d0f69d3469c3d040c850",
+          "bytes": 451721
+        },
+        {
+          "key": "2019-algarve-cup",
+          "title": "2019 Algarve Cup squads",
+          "file": "2019-Algarve-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Algarve Cup",
+            "year": 2019
+          },
+          "revision": 1374620653,
+          "sha256": "2d87df2445dd95b8455315f578dc282e9170dd9c907cfbabe5b6a0e2bf34128e",
+          "bytes": 844041
+        },
+        {
+          "key": "2019-cyprus-women-s-cup",
+          "title": "2019 Cyprus Women's Cup squads",
+          "file": "2019-Cyprus-Women-s-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Cyprus Cup",
+            "year": 2019
+          },
+          "revision": 1389494195,
+          "sha256": "562e2c805660159ecbaf21bdd56b5953b0547a9c92cbe8d28b0e7504d5219a93",
+          "bytes": 771537
+        },
+        {
+          "key": "2019-fifa-women-s-world-cup",
+          "title": "2019 FIFA Women's World Cup squads",
+          "file": "2019-FIFA-Women-s-World-Cup-squads.html",
+          "kind": "world",
+          "results": {
+            "tournament": "FIFA World Cup",
+            "year": 2019
+          },
+          "revision": 1387618857,
+          "sha256": "10f6985e6cfede747b40c6f2d52a7472c9ec4a7ab8eaa9dfec3a0fff675c24ad",
+          "bytes": 1459050
+        },
+        {
+          "key": "2019-shebelieves-cup",
+          "title": "2019 SheBelieves Cup squads",
+          "file": "2019-SheBelieves-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "SheBelieves Cup",
+            "year": 2019
+          },
+          "revision": 1350644642,
+          "sha256": "b5d77e747a22be61f498011ab32e921cefb18db126838a9103db0f10b327bc35",
+          "bytes": 348570
+        },
+        {
+          "key": "2020-algarve-cup",
+          "title": "2020 Algarve Cup squads",
+          "file": "2020-Algarve-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Algarve Cup",
+            "year": 2020
+          },
+          "revision": 1373783446,
+          "sha256": "28044f55fcefa9334005e4098c962512020227423b18d1ff06405b107cb1a5db",
+          "bytes": 592174
+        },
+        {
+          "key": "2020-cyprus-women-s-cup",
+          "title": "2020 Cyprus Women's Cup squads",
+          "file": "2020-Cyprus-Women-s-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Cyprus Cup",
+            "year": 2020
+          },
+          "revision": 1089890327,
+          "sha256": "c6822b754d73f5487a925c89d0d19d308de696a138fccb74b5163b37d651c3d8",
+          "bytes": 383668
+        },
+        {
+          "key": "2020-shebelieves-cup",
+          "title": "2020 SheBelieves Cup squads",
+          "file": "2020-SheBelieves-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "SheBelieves Cup",
+            "year": 2020
+          },
+          "revision": 1334340077,
+          "sha256": "c60513ae60350b408ed5bb1465f2eb220c68af119b4af7228a7167dd7b2fa4d1",
+          "bytes": 349476
+        },
+        {
+          "key": "2021-shebelieves-cup",
+          "title": "2021 SheBelieves Cup squads",
+          "file": "2021-SheBelieves-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "SheBelieves Cup",
+            "year": 2021
+          },
+          "revision": 1384209688,
+          "sha256": "e4e1388e9eb90fb76ae358360413ff30c5d547a6895ba0b074f5cf72c075806a",
+          "bytes": 375707
+        },
+        {
+          "key": "2022-afc-women-s-asian-cup",
+          "title": "2022 AFC Women's Asian Cup squads",
+          "file": "2022-AFC-Women-s-Asian-Cup-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "AFC Asian Cup",
+            "year": 2022
+          },
+          "revision": 1383769674,
+          "sha256": "cfd42daf3219672cfe121a25e449ae653caf1294e8c3f06a85a85517a71f151a",
+          "bytes": 794711
+        },
+        {
+          "key": "2022-algarve-cup",
+          "title": "2022 Algarve Cup squads",
+          "file": "2022-Algarve-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Algarve Cup",
+            "year": 2022
+          },
+          "revision": 1208749222,
+          "sha256": "3b9813c125529779acb79d7f36b921aadcc1998899aae207c54a8bd11cac7e23",
+          "bytes": 410154
+        },
+        {
+          "key": "2022-arnold-clark-cup",
+          "title": "2022 Arnold Clark Cup squads",
+          "file": "2022-Arnold-Clark-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Arnold Clark Cup",
+            "year": 2022
+          },
+          "revision": 1384209725,
+          "sha256": "30c526e84cb08c93707ed8a2b09619be65f97c15d78b01c12bdbd719f597ed8b",
+          "bytes": 343039
+        },
+        {
+          "key": "2022-concacaf-w-championship",
+          "title": "2022 CONCACAF W Championship squads",
+          "file": "2022-CONCACAF-Women-s-Championship-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "CONCACAF Championship",
+            "year": 2022
+          },
+          "revision": 1384209769,
+          "sha256": "a8c0778360c6a46d6f55da2f4f83f0afb142b77c650c45a14493338a23815f8b",
+          "bytes": 575200
+        },
+        {
+          "key": "2022-copa-america-femenina",
+          "title": "2022 Copa América Femenina squads",
+          "file": "2022-Copa-Am-rica-Femenina-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "Copa América",
+            "year": 2022
+          },
+          "revision": 1376430754,
+          "sha256": "b673bb67ae59161f444e09f6fc95aa06925bdf357a95272a35df9d87d34c95a9",
+          "bytes": 681368
+        },
+        {
+          "key": "2022-ofc-women-s-nations-cup",
+          "title": "2022 OFC Women's Nations Cup squads",
+          "file": "2022-OFC-Women-s-Nations-Cup-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "OFC Nations Cup",
+            "year": 2022
+          },
+          "revision": 1302748349,
+          "sha256": "d587d5df2c430acbf52764ae4ce43419731db071ce30fa75dae75923384d5d29",
+          "bytes": 644733
+        },
+        {
+          "key": "2022-shebelieves-cup",
+          "title": "2022 SheBelieves Cup squads",
+          "file": "2022-SheBelieves-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "SheBelieves Cup",
+            "year": 2022
+          },
+          "revision": 1334340109,
+          "sha256": "878ae65938f3fd821bc8512ec8029977a2ff83ad66a8faae3bb61a61d1f59b9b",
+          "bytes": 330976
+        },
+        {
+          "key": "2022-women-s-africa-cup-of-nations",
+          "title": "2022 Women's Africa Cup of Nations squads",
+          "file": "2022-Women-s-Africa-Cup-of-Nations-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "Africa Cup of Nations",
+            "year": 2022
+          },
+          "revision": 1390049280,
+          "sha256": "188de3bf12dbeb5ce033eb50e4ff40e9c30fea96dc16564f65284081941a6965",
+          "bytes": 902483
+        },
+        {
+          "key": "2023-arnold-clark-cup",
+          "title": "2023 Arnold Clark Cup squads",
+          "file": "2023-Arnold-Clark-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "Arnold Clark Cup",
+            "year": 2023
+          },
+          "revision": 1373578426,
+          "sha256": "1e0aa1436b7194d9931a0a1c2d0a7bb8f43460beb2b221f5b031a126701e303b",
+          "bytes": 346835
+        },
+        {
+          "key": "2023-fifa-women-s-world-cup",
+          "title": "2023 FIFA Women's World Cup squads",
+          "file": "2023-FIFA-Women-s-World-Cup-squads.html",
+          "kind": "world",
+          "results": {
+            "tournament": "FIFA World Cup",
+            "year": 2023
+          },
+          "revision": 1385546697,
+          "sha256": "7d20007fa779276c6fec4e0e6f864ebfe3f5de55084c3f924f51197ba4e6c610",
+          "bytes": 2080654
+        },
+        {
+          "key": "2023-shebelieves-cup",
+          "title": "2023 SheBelieves Cup squads",
+          "file": "2023-SheBelieves-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "SheBelieves Cup",
+            "year": 2023
+          },
+          "revision": 1384210056,
+          "sha256": "93668b2cbb7a533d76ddf98ef1fc7bb9b48ba96285215121e8f46cfe001c2702",
+          "bytes": 326484
+        },
+        {
+          "key": "2024-concacaf-w-gold-cup",
+          "title": "2024 CONCACAF W Gold Cup squads",
+          "file": "2024-CONCACAF-W-Gold-Cup-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "CONCACAF Gold Cup",
+            "year": 2024
+          },
+          "revision": 1384210118,
+          "sha256": "8f464898d3973431fa52d07d078be05c93da875eb32e0b2ad78a6ca9f7e9c96c",
+          "bytes": 735936
+        },
+        {
+          "key": "2024-shebelieves-cup",
+          "title": "2024 SheBelieves Cup squads",
+          "file": "2024-SheBelieves-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "SheBelieves Cup",
+            "year": 2024
+          },
+          "revision": 1384210175,
+          "sha256": "8c309160068f6e3bb96255d48fc8076d152ae790ce7a5efb828859100ea76046",
+          "bytes": 314522
+        },
+        {
+          "key": "2024-women-s-africa-cup-of-nations",
+          "title": "2024 Women's Africa Cup of Nations squads",
+          "file": "2024-Women-s-Africa-Cup-of-Nations-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "Africa Cup of Nations",
+            "year": 2025
+          },
+          "revision": 1370553951,
+          "sha256": "6801499811d99917b89ba4009f32412318f4ef40474b71b5509fd740c35de48d",
+          "bytes": 778777
+        },
+        {
+          "key": "2025-copa-america-femenina",
+          "title": "2025 Copa América Femenina squads",
+          "file": "2025-Copa-Am-rica-Femenina-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "Copa América",
+            "year": 2025
+          },
+          "revision": 1360664122,
+          "sha256": "43498fc40adb80e5597806b44ae2e16a505aa56b3e325baba41853ac307a9d04",
+          "bytes": 637172
+        },
+        {
+          "key": "2025-shebelieves-cup",
+          "title": "2025 SheBelieves Cup squads",
+          "file": "2025-SheBelieves-Cup-squads.html",
+          "kind": "invitational",
+          "results": {
+            "tournament": "SheBelieves Cup",
+            "year": 2025
+          },
+          "revision": 1334340165,
+          "sha256": "4099f9cb7849546b114db3742889cd726a80d5f2b5871975785c8cd379f9e3a6",
+          "bytes": 321148
+        },
+        {
+          "key": "football-at-the-1996-summer-olympics-women-s-team",
+          "title": "Football at the 1996 Summer Olympics – Women's team squads",
+          "file": "Football-at-the-1996-Summer-Olympics-Women-s-team-squads.html",
+          "kind": "world",
+          "results": {
+            "tournament": "Olympic Games",
+            "year": 1996
+          },
+          "revision": 1365228861,
+          "sha256": "cb842dd1771de401eb28767e5ef47e7465facdd3b8e1e9efcbdafc0bc27f1bf2",
+          "bytes": 468638
+        },
+        {
+          "key": "football-at-the-2000-summer-olympics-women-s-team",
+          "title": "Football at the 2000 Summer Olympics – Women's team squads",
+          "file": "Football-at-the-2000-Summer-Olympics-Women-s-team-squads.html",
+          "kind": "world",
+          "results": {
+            "tournament": "Olympic Games",
+            "year": 2000
+          },
+          "revision": 1374719932,
+          "sha256": "46582e27bb3c99246bf7dc7cf5fe8479daadd30412ce55be6d9d7967b978aa79",
+          "bytes": 435304
+        },
+        {
+          "key": "football-at-the-2004-summer-olympics-women-s-team",
+          "title": "Football at the 2004 Summer Olympics – Women's team squads",
+          "file": "Football-at-the-2004-Summer-Olympics-Women-s-team-squads.html",
+          "kind": "world",
+          "results": {
+            "tournament": "Olympic Games",
+            "year": 2004
+          },
+          "revision": 1323911771,
+          "sha256": "9ad62d741421fc826d1dd731cfc22f63966092eebe7366876d2255f04b5518ca",
+          "bytes": 621091
+        },
+        {
+          "key": "football-at-the-2008-summer-olympics-women-s-team",
+          "title": "Football at the 2008 Summer Olympics – Women's team squads",
+          "file": "Football-at-the-2008-Summer-Olympics-Women-s-team-squads.html",
+          "kind": "world",
+          "results": {
+            "tournament": "Olympic Games",
+            "year": 2008
+          },
+          "revision": 1384212408,
+          "sha256": "9cabfe3f70e00cd2fadee1a4e6d82661b12fef71f90bbaf536b744d48c6b1e96",
+          "bytes": 740371
+        },
+        {
+          "key": "football-at-the-2012-summer-olympics-women-s-team",
+          "title": "Football at the 2012 Summer Olympics – Women's team squads",
+          "file": "Football-at-the-2012-Summer-Olympics-Women-s-team-squads.html",
+          "kind": "world",
+          "results": {
+            "tournament": "Olympic Games",
+            "year": 2012
+          },
+          "revision": 1365342606,
+          "sha256": "35aad9f4e0d99026255b65ad2941e20087ca1926418c3675fb50cf9221796f89",
+          "bytes": 783821
+        },
+        {
+          "key": "football-at-the-2016-summer-olympics-women-s-team",
+          "title": "Football at the 2016 Summer Olympics – Women's team squads",
+          "file": "Football-at-the-2016-Summer-Olympics-Women-s-team-squads.html",
+          "kind": "world",
+          "results": {
+            "tournament": "Olympic Games",
+            "year": 2016
+          },
+          "revision": 1350644397,
+          "sha256": "50c46c2a8389dc820221238a34307c9572fc715240d947722c0cc65c23bcd4ab",
+          "bytes": 735512
+        },
+        {
+          "key": "football-at-the-2020-summer-olympics-women-s-team",
+          "title": "Football at the 2020 Summer Olympics – Women's team squads",
+          "file": "Football-at-the-2020-Summer-Olympics-Women-s-team-squads.html",
+          "kind": "world",
+          "results": {
+            "tournament": "Olympic Games",
+            "year": 2021
+          },
+          "revision": 1384212447,
+          "sha256": "01f3bf0dd401c1c315324b7b166493301590ce5607d0571b3af4fad45d75466d",
+          "bytes": 798105
+        },
+        {
+          "key": "football-at-the-2024-summer-olympics-women-s-team",
+          "title": "Football at the 2024 Summer Olympics – Women's team squads",
+          "file": "Football-at-the-2024-Summer-Olympics-Women-s-team-squads.html",
+          "kind": "world",
+          "results": {
+            "tournament": "Olympic Games",
+            "year": 2024
+          },
+          "revision": 1384212462,
+          "sha256": "926c0c7f470efb06c911968b4e0837dd604f2968aa412a09e85630c7f152c791",
+          "bytes": 791801
+        },
+        {
+          "key": "uefa-women-s-euro-1991",
+          "title": "UEFA Women's Euro 1991 squads",
+          "file": "UEFA-Women-s-Euro-1991-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "UEFA Euro",
+            "year": 1991
+          },
+          "revision": 1385470222,
+          "sha256": "ed50932ccad09bdf90edbe2156788659e82084fe0d4cd12fffbc86807ef997c4",
+          "bytes": 215383
+        },
+        {
+          "key": "uefa-women-s-euro-1993",
+          "title": "UEFA Women's Euro 1993 squads",
+          "file": "UEFA-Women-s-Euro-1993-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "UEFA Euro",
+            "year": 1993
+          },
+          "revision": 1385469263,
+          "sha256": "db2ac124a8ad3c36b113b6750dd108f6f4bda3c9eb36940c34eb6f314d7102d9",
+          "bytes": 206739
+        },
+        {
+          "key": "uefa-women-s-euro-1995",
+          "title": "UEFA Women's Euro 1995 squads",
+          "file": "UEFA-Women-s-Euro-1995-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "UEFA Euro",
+            "year": 1995
+          },
+          "revision": 1235523686,
+          "sha256": "90d727b742983a978122a867a0b440c850e6f8699a446983a5a44416265e2e56",
+          "bytes": 229743
+        },
+        {
+          "key": "uefa-women-s-euro-1997",
+          "title": "UEFA Women's Euro 1997 squads",
+          "file": "UEFA-Women-s-Euro-1997-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "UEFA Euro",
+            "year": 1997
+          },
+          "revision": 1385468654,
+          "sha256": "467a262f1f4dabf1c8ee9717a0adea0c24a7df15fd5a8bd40668ff5a9e1ae664",
+          "bytes": 411907
+        },
+        {
+          "key": "uefa-women-s-euro-2001",
+          "title": "UEFA Women's Euro 2001 squads",
+          "file": "UEFA-Women-s-Euro-2001-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "UEFA Euro",
+            "year": 2001
+          },
+          "revision": 1375864760,
+          "sha256": "3dab75285debddb2d3002f5274efa5b7cbf627fa68d5d768ca76a99bba22eaf9",
+          "bytes": 423525
+        },
+        {
+          "key": "uefa-women-s-euro-2005",
+          "title": "UEFA Women's Euro 2005 squads",
+          "file": "UEFA-Women-s-Euro-2005-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "UEFA Euro",
+            "year": 2005
+          },
+          "revision": 1389838475,
+          "sha256": "e3c258feac29045eb6f12968c4f77e3254fe64eebc77a1c1ac49ef7f03e37935",
+          "bytes": 438307
+        },
+        {
+          "key": "uefa-women-s-euro-2009",
+          "title": "UEFA Women's Euro 2009 squads",
+          "file": "UEFA-Women-s-Euro-2009-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "UEFA Euro",
+            "year": 2009
+          },
+          "revision": 1365228960,
+          "sha256": "626c9ab5e97882614621713ffc609eb030a51c016ef84a43be735b3b4ce84a42",
+          "bytes": 670827
+        },
+        {
+          "key": "uefa-women-s-euro-2013",
+          "title": "UEFA Women's Euro 2013 squads",
+          "file": "UEFA-Women-s-Euro-2013-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "UEFA Euro",
+            "year": 2013
+          },
+          "revision": 1366715515,
+          "sha256": "7b1b7d3379e36de7fc905cf0d2a9a27340931c3f2070b5275b4aea5949869668",
+          "bytes": 693124
+        },
+        {
+          "key": "uefa-women-s-euro-2017",
+          "title": "UEFA Women's Euro 2017 squads",
+          "file": "UEFA-Women-s-Euro-2017-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "UEFA Euro",
+            "year": 2017
+          },
+          "revision": 1365666986,
+          "sha256": "e5fcc01a9b8e20fb382efd45f2ff55e2c9808cdf814dea47992daaba5b9776d4",
+          "bytes": 901347
+        },
+        {
+          "key": "uefa-women-s-euro-2022",
+          "title": "UEFA Women's Euro 2022 squads",
+          "file": "UEFA-Women-s-Euro-2022-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "UEFA Euro",
+            "year": 2022
+          },
+          "revision": 1327508724,
+          "sha256": "dce9aa61c65625b7383dc9ff850cb18823d563b8fddf02451e8581d0d2783b1e",
+          "bytes": 1063484
+        },
+        {
+          "key": "uefa-women-s-euro-2025",
+          "title": "UEFA Women's Euro 2025 squads",
+          "file": "UEFA-Women-s-Euro-2025-squads.html",
+          "kind": "continental",
+          "results": {
+            "tournament": "UEFA Euro",
+            "year": 2025
+          },
+          "revision": 1346093009,
+          "sha256": "f37eb2254548722b5165e50858e954888b600b928aa6dc5deca11f1cd19ead84",
+          "bytes": 1081572
+        }
+      ]
+    },
+    "others": "martj42's women's results and the Fjelstul World Cup Database at the commits scripts/data/womens-tournament-seasons.json pins (its sources.results and sources.worldCup), and the computed tournament seasons' committed facts (scripts/data/womens-tournament-seasons/<id>.json) for the minutes played at the World Cups of 1991, 1995 and 2003 to 2015 and the Olympic tournaments of 1996 to 2012.",
+    "minutes": {
+      "about": "Where the minutes each squad's players played come from, by squad page: the computed tournament seasons' facts and the 2019 World Cup's.",
+      "1991-fifa-women-s-world-cup": "scripts/data/womens-tournament-seasons/wwc-1991.json",
+      "1995-fifa-women-s-world-cup": "scripts/data/womens-tournament-seasons/wwc-1995.json",
+      "football-at-the-1996-summer-olympics-women-s-team": "scripts/data/womens-tournament-seasons/wol-1996.json",
+      "2003-fifa-women-s-world-cup": "scripts/data/womens-tournament-seasons/wwc-2003.json",
+      "football-at-the-2004-summer-olympics-women-s-team": "scripts/data/womens-tournament-seasons/wol-2004.json",
+      "2007-fifa-women-s-world-cup": "scripts/data/womens-tournament-seasons/wwc-2007.json",
+      "football-at-the-2008-summer-olympics-women-s-team": "scripts/data/womens-tournament-seasons/wol-2008.json",
+      "2011-fifa-women-s-world-cup": "scripts/data/womens-tournament-seasons/wwc-2011.json",
+      "football-at-the-2012-summer-olympics-women-s-team": "scripts/data/womens-tournament-seasons/wol-2012.json",
+      "2015-fifa-women-s-world-cup": "scripts/data/womens-tournament-seasons/wwc-2015.json",
+      "2019-fifa-women-s-world-cup": "scripts/data/womens-squad-seasons/wc-2019.json"
+    }
+  },
+  "dates": {
+    "about": "A tournament martj42's results lack: its first and last match days, from its Wikipedia article.",
+    "Copa América|2014": [
+      "2014-09-11",
+      "2014-09-28"
+    ],
+    "CONCACAF Gold Cup|2024": [
+      "2024-02-20",
+      "2024-03-10"
+    ]
+  },
+  "names": {
+    "teams": {
+      "Ireland": "Republic of Ireland"
+    }
+  },
+  "people": {
+    "rule": "A player named two ways in the squads is one player: keys of one team and one date of birth whose names fold alike (accents, case and punctuation aside), and the pairs listed here, each checked against both articles: married names, nicknames and spellings.",
+    "same": [
+      [
+        "wp:Laura Kalmari",
+        "wp:Laura Österberg Kalmari"
+      ],
+      [
+        "wp:Goia Masia",
+        "wp:Gioia Masia"
+      ],
+      [
+        "nm:South Africa|Kgaelebane Mohlakoana",
+        "wp:Kgalebane Mohlakoana"
+      ],
+      [
+        "wp:Charlotte Grant",
+        "wp:Charli Grant"
+      ],
+      [
+        "wp:Francisca Nazareth",
+        "wp:Kika Nazareth"
+      ],
+      [
+        "wp:Rebecca Spencer",
+        "wp:Becky Spencer"
+      ],
+      [
+        "wp:Kalyssa Van Zanten",
+        "wp:Kiki Van Zanten"
+      ],
+      [
+        "wp:Celin Bizet Ildhusøy",
+        "wp:Celin Bizet"
+      ],
+      [
+        "wp:Meriem Houij",
+        "wp:Mariem Houij"
+      ],
+      [
+        "wp:Samia Aouni",
+        "wp:Samia Ouni"
+      ],
+      [
+        "wp:Siomala Mapepa",
+        "wp:Xiomara Mapepa"
+      ],
+      [
+        "nm:Zambia|Letisha Lungu",
+        "wp:Leticia Lungu"
+      ],
+      [
+        "wp:Lubandji Ochumba",
+        "wp:Ochumba Lubandji"
+      ],
+      [
+        "wp:María Paula Elizondo",
+        "nm:Costa Rica|María Elizondo"
+      ],
+      [
+        "wp:Luisa Agudelo",
+        "nm:Colombia|Luisa Fernanda Agudelo"
+      ],
+      [
+        "wp:Chloe Velde",
+        "wp:Chloé Vande Velde"
+      ]
+    ]
+  },
+  "strength": {
+    "best": 88,
+    "perHundredElo": 3.2,
+    "rule": "T = best − perHundredElo × (E_best − E) / 100: E is the nation's Elo, E_best the best Elo among the teams that played in the four years before.",
+    "calibration": "best is the strongest built-in women's nation's strength (EA FC 27, 2026/27: Spain 88). 3.2 points per 100 Elo is the men's seasons' line: it gives the game's football model, which women's football plays, Elo's expected score within 0.0015 for gaps of 50 to 300 Elo."
+  },
+  "method": {
+    "window": 2,
+    "decay": 0.5,
+    "unknownShare": 0.5,
+    "rule": "A season's tournaments are those whose final falls within `window` seasons of it, each weighed decay^|seasons away|. A player's figure is the sum over her squads of the weight times her share of her team's most minutes there (starts in 1996), or `unknownShare` where no source gives the tournament's minutes; 0 where it gives them and she did not play.",
+    "xi": {
+      "GK": 1,
+      "DF": 4,
+      "MF": 4,
+      "FW": 2
+    },
+    "profile": [
+      4.9,
+      2.6,
+      1.9,
+      1.2,
+      0.3,
+      -0.2,
+      -0.7,
+      -1.3,
+      -1.7,
+      -2.7,
+      -4.3
+    ],
+    "profileSource": "The mean sorted deviation from the XI's mean of the 16 strongest built-in women's XIs (EA FC 27, 2026/27: Spain to Poland), to one decimal, rounded by largest remainders so it sums to 0.",
+    "bench": [
+      -1.5,
+      -2,
+      -2.6,
+      -3,
+      -3.5,
+      -4,
+      -4.4,
+      -4.7,
+      -5.1,
+      -5.6,
+      -6.1,
+      -6.5,
+      -6.9,
+      -7.5,
+      -7.8,
+      -8.2,
+      -8.6,
+      -9,
+      -9.3,
+      -9.8
+    ],
+    "benchSource": "The mean sorted deviation from the XI's mean of the k-th player outside the XI, k = 1 to 20, of the 14 strongest built-in women's nations with 31 rated players or more (EA FC 27, 2026/27: Spain to Austria), to one decimal; the 20th's past it.",
+    "awards": {
+      "Golden Ball": 3,
+      "Silver Ball": 2,
+      "Bronze Ball": 1,
+      "Golden Boot": 2,
+      "Silver Boot": 1,
+      "Bronze Boot": 1,
+      "Golden Glove": 1,
+      "Best Young Player": 1
+    }
+  },
+  "nations": {
+    "floor": 65,
+    "rule": "A nation fields where its strength T reaches the floor, or where it played the season's World Cup or Olympic tournament, and its pool holds eleven players with a goalkeeper among them; it plays as the game nation its results name resolves to that year, which must have a federation of its own. 65 is about 720 Elo below the best side: it keeps every side that reached a World Cup by its continent's qualifiers (the weakest, Ecuador and Ivory Coast in 2015, field as finalists) and leaves out the sides that lose to those by ten goals.",
+    "aliases": {
+      "Taiwan": "158",
+      "Czech Republic": "203",
+      "Dominican Republic": "214",
+      "Equatorial Guinea": "226",
+      "Republic of Ireland": "372",
+      "Ivory Coast": "384",
+      "Trinidad and Tobago": "780"
+    },
+    "noTeam": [
+      "Martinique",
+      "Réunion",
+      "Tahiti"
+    ],
+    "merge": {
+      "Great Britain": [
+        "England",
+        "Scotland",
+        "Wales",
+        "Northern Ireland"
+      ]
+    },
+    "mergeRule": "Great Britain's Olympic squad (2012, 2020) is no side of these seasons, whose home nations field their own: its players' squads count for the home nation each also played for in the window.",
+    "noTeamRule": "French overseas departments and territories with teams of their own, which the game's map holds in France: their players play for no nation."
+  },
+  "clubs": {
+    "least": 11,
+    "minClubs": 6,
+    "rule": "A player's club is the club of her squad nearest the season's middle (31 December), within a season of it. A club fields where eleven or more of the season's rated players played for it, its eleven picked by the game's squad pick (src/data/footballSquad.js), and the season fields clubs where six or more do: fewer make no Europe map worth a campaign (2008/09 has three, 2009/10 two). Only Europe's clubs field: the game's women's club maps are Europe's and the NWSL's, and no other club reaches eleven internationals in two seasons running.",
+    "none": [
+      "^Free agent",
+      "^Unattached",
+      "Soccer Federation",
+      "^Without club",
+      "^\\{\\{\\{",
+      "^(Iceland|Sweden)$"
+    ],
+    "aliases": {
+      "1. FFC Frankfurt": "w-1-ffc-frankfurt",
+      "AFC Ajax (women)": "w-ajax",
+      "Arsenal L.F.C.": "w-arsenal",
+      "Arsenal W.F.C.": "w-arsenal",
+      "Brøndby IF (women)": "w-brondby-if",
+      "Chelsea L.F.C.": "w-chelsea",
+      "Chelsea F.C. Women": "w-chelsea",
+      "FC Bayern Munich (women)": "w-fc-bayern-munchen",
+      "FC Rosengård": "w-fc-rosengard",
+      "Malmö FF (women)": "w-fc-rosengard",
+      "FCR 2001 Duisburg": "w-fcr-2001-duisburg",
+      "FCR Duisburg": "w-fcr-2001-duisburg",
+      "Glasgow City F.C.": "w-glasgow-city-fc",
+      "Linköpings FC": "w-linkopings-fc",
+      "Linköping FC": "w-linkopings-fc",
+      "LSK Kvinner FK": "w-lsk-kvinner",
+      "Montpellier HSC (Ladies)": "w-montpellier-fc",
+      "Montpellier HSC (women)": "w-montpellier-fc",
+      "Olympique Lyonnais (Ladies)": "w-ol-lyonnes",
+      "Olympique Lyonnais Féminin": "w-ol-lyonnes",
+      "Paris Saint-Germain F.C. (Ladies)": "w-paris-saint-germain",
+      "Paris Saint-Germain Féminine": "w-paris-saint-germain",
+      "WFC Rossiyanka": "w-rossiyanka",
+      "AC Sparta Prague (women)": "w-sparta-praha",
+      "Stabæk Fotball Kvinner": "w-stabaek",
+      "Standard Liège (women)": "w-standard-liege",
+      "1. FFC Turbine Potsdam": "w-turbine-potsdam",
+      "Tyresö FF": "w-tyreso-ff",
+      "Tyresö FF (Ladies)": "w-tyreso-ff",
+      "Umeå IK": "w-umea-ik",
+      "VfL Wolfsburg (women)": "w-vfl-wolfsburg"
+    },
+    "ids": {
+      "w-1-ffc-frankfurt": {
+        "name": "1. FFC Frankfurt",
+        "league": "Frauen-Bundesliga",
+        "country": "276"
+      },
+      "w-ajax": {
+        "name": "Ajax",
+        "league": "Rest of Europe",
+        "country": "528"
+      },
+      "w-arsenal": {
+        "name": "Arsenal",
+        "names": [
+          [
+            2017,
+            "Arsenal Ladies"
+          ]
+        ],
+        "league": "Women's Super League",
+        "country": "826"
+      },
+      "w-brondby-if": {
+        "name": "Brøndby IF",
+        "league": "Rest of Europe",
+        "country": "208"
+      },
+      "w-chelsea": {
+        "name": "Chelsea",
+        "names": [
+          [
+            2018,
+            "Chelsea Ladies"
+          ]
+        ],
+        "league": "Women's Super League",
+        "country": "826"
+      },
+      "w-fc-bayern-munchen": {
+        "name": "Bayern Munich",
+        "league": "Frauen-Bundesliga",
+        "country": "276"
+      },
+      "w-fc-rosengard": {
+        "name": "FC Rosengård",
+        "names": [
+          [
+            2006,
+            "Malmö FF"
+          ],
+          [
+            2013,
+            "LdB FC Malmö"
+          ]
+        ],
+        "league": "Rest of Europe",
+        "country": "752"
+      },
+      "w-fcr-2001-duisburg": {
+        "name": "FCR 2001 Duisburg",
+        "league": "Frauen-Bundesliga",
+        "country": "276"
+      },
+      "w-glasgow-city-fc": {
+        "name": "Glasgow City",
+        "league": "Rest of Europe",
+        "country": "SCO"
+      },
+      "w-linkopings-fc": {
+        "name": "Linköpings FC",
+        "league": "Rest of Europe",
+        "country": "752"
+      },
+      "w-lsk-kvinner": {
+        "name": "LSK Kvinner",
+        "league": "Rest of Europe",
+        "country": "578"
+      },
+      "w-montpellier-fc": {
+        "name": "Montpellier",
+        "league": "Première Ligue",
+        "country": "250"
+      },
+      "w-ol-lyonnes": {
+        "name": "OL Lyonnes",
+        "names": [
+          [
+            2024,
+            "Olympique Lyonnais"
+          ]
+        ],
+        "league": "Première Ligue",
+        "country": "250"
+      },
+      "w-paris-saint-germain": {
+        "name": "Paris Saint-Germain",
+        "league": "Première Ligue",
+        "country": "250"
+      },
+      "w-rossiyanka": {
+        "name": "Rossiyanka",
+        "league": "Rest of Europe",
+        "country": "643"
+      },
+      "w-sparta-praha": {
+        "name": "Sparta Praha",
+        "league": "Rest of Europe",
+        "country": "203"
+      },
+      "w-stabaek": {
+        "name": "Stabæk",
+        "league": "Rest of Europe",
+        "country": "578"
+      },
+      "w-standard-liege": {
+        "name": "Standard Liège",
+        "league": "Rest of Europe",
+        "country": "056"
+      },
+      "w-turbine-potsdam": {
+        "name": "Turbine Potsdam",
+        "league": "Frauen-Bundesliga",
+        "country": "276"
+      },
+      "w-tyreso-ff": {
+        "name": "Tyresö FF",
+        "league": "Rest of Europe",
+        "country": "752"
+      },
+      "w-umea-ik": {
+        "name": "Umeå IK",
+        "league": "Rest of Europe",
+        "country": "752"
+      },
+      "w-vfl-wolfsburg": {
+        "name": "Wolfsburg",
+        "league": "Frauen-Bundesliga",
+        "country": "276"
+      }
+    },
+    "namesRule": "Each club plays under its name of the day (`names`: [through season-end year, name]), as EA names its clubs where EA rated it later; a club the game's built-in clubs carry on (w-ol-lyonnes, w-fc-rosengard) keeps their id, so its crest and colour follow it, and one that is gone or merged since (1. FFC Frankfurt, FCR 2001 Duisburg) has an id of its own."
+  }
+}

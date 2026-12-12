@@ -84,6 +84,12 @@ Union Berlin and Brann, whose men's crests the sync rejects for their shape. (Br
 with the country maps' crests of 17 November 2026; Glasgow City and Badalona Women wear their own logos from
 their file pages, and Costa Adeje Tenerife CD Tenerife's, since 21 November 2026.)
 
+The [squad seasons](#squad-seasons)' clubs wear the crest of their day (`scripts/data/crest-eras.json`, period-marks.md):
+their men's club's where they share it (Brøndby, Standard Liège, Stabæk, LSK Kvinner Lillestrøm's, Sparta Prague's crest before 2021), else
+their own from Wikipedia (FCR Duisburg, Rossiyanka, Tyresö). 1. FFC Frankfurt shows its monogram for now: no live wiki
+shows its logo, and the archive refused us when its archived article was to be read (`NO_PICTURE` in
+`scripts/club-crests.test.mjs`).
+
 ## In the code
 
 `REAL_PLAYERS_ONLY` in `src/data/teams.js` is what stops `buildTeam` generating players, the one
@@ -193,7 +199,8 @@ Checked before building, as asked:
 - **Not built: the 1999 World Cup and the 2000 Olympic tournament.** Neither the database, Wikipedia (the 1999 final
   only) nor RSSSF has their line-ups, and their squad pages give caps for 3 of 16 and 3 of 8 teams. Soccerdonna has
   1999's line-ups, but its terms (12.1) forbid reading it by bots or scraping and reserve text and data mining.
-- **Not built: the years between the tournaments.** Wikidata records 2,947 women's national-team stints starting by
+- **Not built here: the years between the tournaments** (built since 2026-12-11 from the tournaments' squads: [Squad
+  seasons](#squad-seasons)). Wikidata records 2,947 women's national-team stints starting by
   2015, and only 2 to 9 nations a year from 1991 to 2015 have eleven players with caps (QLever, 2026-11-14), against
   the 37 to 81 nations of men's football's computed national-team seasons. Seasons of so few nations, from caps so thin,
   would not be defensible. A fill would need the national-team stints of each squad player's Wikipedia article (about
@@ -329,6 +336,102 @@ npm run build:womens-tournament-seasons             # facts → public/womens-fo
   and any identity but Great Britain's at an Olympic tournament. `src/data/womensFootballSeasons.js` is written alike by
   both women's builders (`scripts/lib/womens-seasons-listing.mjs`).
 
+## Squad seasons
+
+Built 2026-12-11 for the user's request to "complete the history of women football clubs and national teams as much as
+possible, while not adding pointless small teams". Claude chose the rest, which the user has not confirmed (the
+manifest's `decided`). The computed tournament seasons above field a tournament's finalists only, and only in ten
+years. A squad season covers **every season from 1983/84 to 2014/15**. Each fields every nation of real strength that
+had a squad at a tournament near it, and from 2010/11 the European clubs those internationals played for. It is kind
+`wsq` (`wsq-<season end year>`), labelled "Computed · 2012/13 squads". In the Season list it stands in for the World Cup
+or Olympic season of the same years. Those ten stay built in, so saves and challenge links that name them still play.
+
+| Seasons | Nations a season | Clubs | Strongest |
+| --- | --- | --- | --- |
+| 1983/84–1988/89 | 4–6 (the Euros' semi-finalists and their rivals) | – | Sweden, England, Norway |
+| 1989/90–1990/91 | 11–12 | – | Chinese Taipei and China, Sweden, the United States |
+| 1991/92–1999/00 | 12–19 | – | United States, Norway, China |
+| 2000/01–2009/10 | 18–28 | – | United States, Germany, Norway, Brazil |
+| 2010/11–2011/12 | 30–36 | 6 | United States, Brazil, Germany, Japan |
+| 2012/13–2014/15 | 29–35 | 10–13 | United States, Germany, Japan, France |
+
+That is 583 nation-seasons of 43 nations, and 47 club-seasons of 20 clubs, among them Lyon, Frankfurt, Turbine Potsdam,
+Wolfsburg, Arsenal and Rosengård.
+
+### Sources
+
+- **Squads:** the 88 English Wikipedia articles that list a women's tournament's squads, read through their `/wiki/`
+  paths 2 s apart and pinned by revision and SHA-256 (`scripts/data/womens-squad-seasons.json`). They cover every World
+  Cup from 1991 and Olympic tournament from 1996, every women's Euro from 1984 (1984 to 1989 as the European
+  Competition), the Asian Cup, the African championship, CONCACAF's championship, the Copa América and the OFC Nations
+  Cup where Wikipedia lists them, and the invitational cups (Algarve, Cyprus, SheBelieves, the Tournament of Nations,
+  Arnold Clark). Each row gives a player's shirt, position, name, article, birth date, and often her caps, goals and
+  club. A season reaches the squads of two seasons either side, so 2014/15 takes those of 2016 and 2017 too. The pages
+  from 2018 to 2025 reach no season built here. They are pinned for the person rule and for the EA seasons' nations
+  (FIFA 16 to FIFA 22), which are not built.
+- **Minutes:** the computed tournament seasons' facts (the Fjelstul World Cup Database's and the Olympic pages' line-ups)
+  and the 2019 World Cup's from the same database. A tournament no source gives minutes for counts each of its squad
+  players at `unknownShare` (0.5) of a full share.
+- **Elo:** the computed tournament seasons' (martj42's women's results, the same constants), taken on each season's
+  day: the day after a World Cup or Olympic final that ends its season, else 1 July.
+- Credits: `public/womens-football/ATTRIBUTION-squads.txt` (CC BY-SA 4.0, each page's revision).
+
+### How a season is made (`scripts/lib/womens-squad-seasons.mjs`)
+
+1. **Pools.** A season takes every tournament whose final falls within two seasons of it, weighed `0.5^seasons away`.
+   A player's figure is the sum, over her squads, of the weight times her share of her team's most minutes there. Players
+   younger than 16 on the season's day are left out. One person under two names counts once: the same team, birth date
+   and folded name, or a pair `people.same` lists (Martina Voss and Martina Voss-Tecklenburg). Twins share a team and a
+   day, never a name. Great Britain's 2012 Olympic squad counts for each player's home nation.
+2. **Strength.** T = 88 − 3.2 × (E_best − E)/100, the tournament seasons' line, E_best the best Elo of the four years
+   before. The XI is GK 1, DF 4, MF 4, FW 2 by figure, rated on the women's XI profile, the rest of the pool on the bench
+   profile.
+3. **Who fields.** A nation fields if T reaches **65**, about 720 Elo below the best, or it played the season's World
+   Cup or Olympic tournament, and its pool holds eleven with a goalkeeper. 65 keeps every side that qualified for a World
+   Cup by its continent's rounds and leaves out the sides that lose to those by ten goals. Teams with no map nation
+   (Martinique, Réunion, Tahiti) or no federation of their own field nothing. The rest of the map is neutral land.
+4. **Clubs.** A player's club is the one her squad nearest 31 December of the season names, within a season of it.
+   A club with **eleven** or more of the season's rated players fields, its eleven picked by the game's squad pick and
+   its strength their mean. The season fields clubs only where **six** or more do: 2008/09 has three such clubs and
+   2009/10 two, too few for a map of Europe. Each club keeps the game's women's id, under the name of its day
+   (`clubs.ids`, `names`). Only Europe's clubs field, on the season's own map of Europe (`weus<year>`): the game's
+   women's club maps are Europe's and the NWSL's. The clubs elsewhere with eleven internationals (the audit's
+   `outsideEurope`: Boston Breakers in 2013/14, April 25 of North Korea, Rivers Angels of Nigeria) were never more than
+   one of a league in a season, too few for a map.
+5. **Names of the day.** West Germany plays under its own name to 1989/90. `src/data/namesOfTheDay.js` gives women's
+   football the federations of the day that football's map uses, so the Soviet Union, Yugoslavia and Czechoslovakia
+   would play under theirs too, but none of them fields in these seasons.
+
+### Checks
+
+- Every season's eleven are natural (one goalkeeper, four defenders, four midfielders, two forwards). The audit
+  (`docs/design/womens-squad-seasons-audit.json`) lists each nation's Elo, T and XI with figures, and each nation and
+  club left out and why.
+- Each season's strongest side by Elo (by strength, its rounded XI can tie others at 88): Sweden from 1983/84 to
+  1987/88 (the first Euro's champions), Norway in 1988/89, 1994/95, 1995/96 and 2000/01, China in 1990/91, Germany from
+  2003/04 to 2005/06 and in 2007/08, and the United States in every other season from 1991/92. Before 1991 the Elo
+  rests on few matches a year: 1989/90's puts Chinese Taipei first and New Zealand third.
+- Each XI's first is the era's star: Hege Riise (Norway 1995), Kristine Lilly (United States 1999, 2003), Birgit Prinz
+  (Germany 2007), Marta (Brazil 2011), Carli Lloyd (United States 2015).
+
+### Files and commands
+
+```bash
+npm run sync:womens-squad-seasons -- --fetch   # download the squad pages data-src/ lacks, 2 s apart, then sync
+npm run sync:womens-squad-seasons              # data-src/ → scripts/data/womens-squad-seasons/ (--check compares)
+npm run build:womens-squad-seasons             # facts → public/womens-football/wsq-<year>.json, the listing, the audit (--check)
+```
+
+- `scripts/data/womens-squad-seasons.json`: the manifest (pages and pins, constants, nation and club rules, names).
+- `scripts/data/womens-squad-seasons/`: each tournament's squads (`squads/<key>.json`), the 2019 World Cup's minutes and
+  each season's Elo (`elo.json`). The build reads only these and the computed tournament seasons' facts, offline.
+- `public/womens-football/wsq-<year>.json`: `nations` as the tournament seasons' (a player's source names her article or
+  her team and name, her team's Elo, her figure, her squads and her place in the XI or after it), and `clubs` as EA's
+  seasons' with the same players. `scripts/lib/womens-squad-seasons.mjs` holds the rules.
+- The loader (`KINDS.wsq`, `validateWomensSquadSeason` in `src/engine/footballSets.js`) refuses a season whose players'
+  sources do not name them, a club whose players are not its own, a league that is not built in, clubs in a season
+  with nations only, any identity, and land of an unlisted nation left active.
+
 ## Tests
 
 `scripts/womens-football.test.mjs`: the data rebuilds byte for byte; every player is EA's with
@@ -346,12 +449,16 @@ resuming a season of national teams and one of clubs on its map of Europe.
 and seasons rebuilt byte for byte, RSSSF's and Wikipedia's readers, the name rules and the reviewed names, history's spot
 checks, each season's tie-break and Great Britain, the loader's refusals, and a 2012/13 campaign launched as Great
 Britain, saved and resumed without the season's file. `scripts/football-knockouts.test.mjs` checks every women's
-season's tie-break.
+season's tie-break. `scripts/womens-squad-seasons.test.mjs`: the squad seasons' person and club rules, the facts and
+seasons rebuilt byte for byte, each season decoding with only its listed nations, history's spot checks, the clubs of
+2014/15, the Season list, the loader's refusals, and a 2014/15 clubs campaign on its map of Europe, saved and resumed
+without the season's file.
 
 ## Known limits
 
-- No game rated women before FIFA 16: the seasons before it are computed, from the World Cups and Olympic tournaments
-  alone, finalists only, and not 1999's or 2000's ([Computed seasons](#computed-seasons)).
+- No game rated women before FIFA 16: the seasons before it are computed from tournament squads and Elo
+  ([Squad seasons](#squad-seasons)), with clubs only from 2010/11 and only in Europe. Before 1991 the Elo rests on a
+  few dozen matches a year.
 - 51 of the 78 nations are short of eleven, some badly: nations follow club rosters, and EA rates
   few leagues outside Europe and the USA.
 - **The match model is the men's, not calibrated to the women's leagues.** Measured on

@@ -16,7 +16,7 @@ import { EA_SCALE } from '../src/data/eaPlayers.js';
 import { assembleWomensSeason, clubNameOf } from './lib/ea-women-seasons.mjs';
 import { parseCsv } from './lib/football-data.mjs';
 import { committedSeasons } from './lib/football-seasons-listing.mjs';
-import { womensSeasonsModule, womensTournamentSeasonIds } from './lib/womens-seasons-listing.mjs';
+import { womensSeasonsModule, womensSquadSeasonIds, womensTournamentSeasonIds } from './lib/womens-seasons-listing.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const outDir = path.join(root, 'public/womens-football');
@@ -98,8 +98,9 @@ for (const edition of manifest.editions) {
 }
 
 const computed = JSON.parse(await readFile(path.join(root, 'scripts/data/womens-tournament-seasons.json'), 'utf8'));
-const listing = womensSeasonsModule([...results.map(({ doc }) => doc), ...await committedSeasons(outDir, womensTournamentSeasonIds(computed))],
-  { ea: manifest, computed });
+const squads = JSON.parse(await readFile(path.join(root, 'scripts/data/womens-squad-seasons.json'), 'utf8'));
+const listing = womensSeasonsModule([...results.map(({ doc }) => doc), ...await committedSeasons(outDir, womensTournamentSeasonIds(computed)),
+  ...await committedSeasons(outDir, womensSquadSeasonIds(squads))], { ea: manifest, computed, squads });
 const audit = `${JSON.stringify({ generatedBy: 'scripts/build-womens-seasons.mjs', site: manifest.site, exports: manifest.exports,
   seasons: results.map(result => result.audit) }, null, 2)}\n`;
 const files = [...results.map(({ doc, text }) => [path.join(outDir, `${doc.id}.json`), text]), [listingFile, listing], [auditFile, audit]];

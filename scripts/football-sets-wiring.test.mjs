@@ -317,11 +317,17 @@ test('the Season choice names a season by its years alone, each once, never by h
   assert.deepEqual(seasonOf(optionsOf({}, [...BUILT_IN_SETS, local]), '1993/94'),
     [['cm0102-2020-11-cm93', '1993/94 · CM 01/02 · 93/94 by Cam F'], ['cm0102-1994-05', '1993/94 · CM 01/02 · 93/94']]);
   assert.deepEqual(optionsOf().slice(0, 1).map(option => [option.key, option.name, option.label]), [['built-in', '2026/27', '2026/27 · built in']]);
+  // Women's football's squad season over the Olympic tournament of its season, which a setup on it keeps.
+  const women = { sport: 'womens-football', scope: 'world' };
+  assert.deepEqual(seasonOf(optionsOf(women), '2012/13'), [['wsq-2013', '2012/13']]);
+  assert.deepEqual(seasonOf(optionsOf({ ...women, dataSet: 'wol-2012' }), '2012/13'), [['wol-2012', '2012/13']]);
 
   // Every sport's built-in seasons, as each lists those that field the teams chosen: named by their years, a season two
   // leagues share (the AFL's and the NFL's 1960s, Super League's and the ARL's 1997) by its years and league, and
-  // none by how its ratings were made.
-  const HIDDEN = ['wc-1994', 'wc-1990'];
+  // none by how its ratings were made. Women's football's squad seasons stand in for the World Cup and Olympic seasons of
+  // their years.
+  const HIDDEN = ['wc-1994', 'wc-1990', 'wwc-2015', 'wol-2012', 'wwc-2011', 'wol-2008', 'wwc-2007', 'wol-2004', 'wwc-2003', 'wol-1996',
+    'wwc-1995', 'wwc-1991'];
   for (const sport of new Set(BUILT_IN_SETS.map(set => setSportOf(set.id)))) {
     for (const layer of ['nations', 'clubs'].filter(layer => !(layer === 'clubs' ? getSport(sport).nationsOnly : getSport(sport).clubsOnly))) {
       const own = BUILT_IN_SETS.filter(set => setSportOf(set.id) === sport && setHasLayer(set.id, layer) && !HIDDEN.includes(set.id));
@@ -330,7 +336,7 @@ test('the Season choice names a season by its years alone, each once, never by h
       assert.deepEqual(names.slice(1), own.map(set => (shared(set.season) ? `${set.season} · ${plainSourceOf(set.label)}` : set.season)),
         `${sport}'s seasons of ${layer}`);
       assert.ok(names.every(name => !/computed|converted|fan-made|built in|estimate/i.test(name)), `${sport}'s ${layer}: ${names.join(', ')}`);
-      if (sport === 'football') assert.equal(new Set(names).size, names.length, `football's ${layer}: each season once`);
+      if (['football', 'womens-football'].includes(sport)) assert.equal(new Set(names).size, names.length, `${sport}'s ${layer}: each season once`);
     }
   }
   assert.deepEqual(optionsOf({ sport: 'american-football', layer: 'clubs', scope: 'world' }).slice(-2).map(option => option.name),

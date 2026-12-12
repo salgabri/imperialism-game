@@ -33,6 +33,9 @@ const CARICATURES = {
 // Clubs no Wikipedia, Commons file or archived page pictures any crest of (club id → why), outside football.
 const NO_PICTURE = {
   'el-st-petersburg-lions': 'a one-season club of 2000/01: no article, file or archived page in any language shows a logo',
+  // Not yet reached rather than not found: web.archive.org refused every request on 11 and 12 December 2026 (HTTP 429).
+  // Give it its archived crest (kind 'wayback' in scripts/data/crest-eras.json) and drop this line once it answers.
+  'w-1-ffc-frankfurt': 'its seasons 2010/11 to 2013/14 (merged into Eintracht Frankfurt in 2020): no article, file or Wikidata item in any language shows its logo today, and its archived English articles of 2011 to 2015 are still to be read',
   'nrl-sydney-university': 'the NSWRFL club of 1920-1937: its article shows only the university\'s sport wordmark of today, no club crest',
   // FIBA's European League of 1991/92 to 1999/2000 (docs/design/euroleague.md): clubs whose articles picture only a
   // later club's crest, 11 December 2026.

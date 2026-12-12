@@ -479,9 +479,9 @@ manager of the theatre's favourite, with decisions from the first match.
    WAR), with nations or with clubs on the map of their day (clubs only before 1959, 1944
    and 1945 aside). Women's football lists its
    built-in 2026/27, then its [earlier seasons](#womens-football-seasons) 2025/26
-   back to 2015/16 (EA ratings of each; national teams only before 2022/23), then the
-   World Cups and Olympic tournaments of 2014/15 back to 1991/92 (computed from each
-   finalist's Elo and its squad's minutes, finalists only), ice
+   back to 2015/16 (EA ratings of each; national teams only before 2022/23), then
+   2014/15 back to 1983/84 (computed from the squads of the tournaments around each
+   season and their Elo, with clubs from 2010/11), ice
    hockey its built-in 2026/27, then its [earlier seasons](#ice-hockey-seasons)
    2025/26 back to 1960/61 but the cancelled 2004/05 (EA's NHL ratings where an
    edition published them, else converted or computed from the players'
@@ -2764,10 +2764,10 @@ chosen. They are built as the men's are, by the same scripts with `--tour=wta`
 
 ## Women's football seasons
 
-Women's football can be played on twenty-one earlier seasons as well as the built-in
+Women's football can be played on forty-three earlier seasons as well as the built-in
 2026/27: every season from 2015/16 to 2025/26, each from that season's EA game
-(FIFA 16 to EA FC 26), the first of which was the first to rate women, and ten
-[computed](#the-world-cups-and-olympic-tournaments-1991-to-2015-computed) before them. Pick one
+(FIFA 16 to EA FC 26), the first of which was the first to rate women, and every season
+from 1983/84 to 2014/15 [computed](#the-squad-seasons-198384-to-201415-computed) before them. Pick one
 under **Season** in setup. Each season is a file in `public/womens-football/`
 (15–150 KB) that loads only when chosen.
 
@@ -2780,7 +2780,7 @@ under **Season** in setup. Each season is a file in `public/womens-football/`
   season under the name EA gave it that year (Olympique Lyonnais in 2024/25).
 - **National teams only before 2022/23:** EA rated 12 to 17 women's national
   teams a year from FIFA 16 to FIFA 22 and no club, so those campaigns are
-  small, and Clubs goes back to the built-in season.
+  small, and Clubs takes the nearest season with clubs.
 - **Sources:** FIFA 16 to EA FC 24 from the women's table of the same Kaggle
   export as the men's seasons (each edition's launch roster); EA FC 25 from an
   export of EA's ratings website at release (Kaggle `nyagami`); EA FC 26 from
@@ -2803,7 +2803,8 @@ women's World Cup or Olympic tournament before 2015/16 whose line-ups an allowed
 source gives, its finalists only. Each finalist's strength comes from its Elo the day
 after the final, by the men's seasons' line; its eleven are the players of its squad
 who played the most, ordered by their World Cup awards, goals a minute and minutes.
-The Season list names them by their years alone ("1991/92").
+The Season list now shows the [squad season](#the-squad-seasons-198384-to-201415-computed) of
+each of their years instead; saves and challenge links that name one still play it.
 
 | Season | Tournament | Finalists | Strongest |
 | --- | --- | --- | --- |
@@ -2841,6 +2842,39 @@ npm run build:womens-tournament-seasons  # the season files, the listing and the
 
 The credits CC BY-SA asks for are in `public/womens-football/ATTRIBUTION-computed.txt`,
 and [the design notes](docs/design/womens-football.md#computed-seasons) describe the method.
+
+### The squad seasons, 1983/84 to 2014/15 (computed)
+
+Every season from 1983/84, the first women's Euro, to 2014/15 is computed too, from the
+squads English Wikipedia lists for 88 women's tournaments: the World Cups, Olympic
+tournaments, Euros, the Asian, African, CONCACAF, South American and Oceanian
+championships, and the Algarve, Cyprus and SheBelieves cups. A season takes the squads
+of the tournaments within two seasons of it, each counting half as much for each season
+away.
+
+- **Nations:** each nation's strength comes from its Elo on the season's day, by the
+  tournament seasons' line, and its eleven are its squads' players who played the most.
+  A nation fields a team if it rates 65 or more, about 720 Elo below the best, or played
+  that season's World Cup or Olympic tournament. So the sides that lose to World Cup
+  qualifiers by ten goals stay out: 4 to 6 nations a season to 1988/89, 11 to 19 from
+  1989/90, 18 to 36 from 2000/01. Great Britain's 2012 Olympic players count for their home
+  nations.
+- **Clubs from 2010/11:** a European club fields where eleven or more of the season's
+  internationals played for it, with those players, on that season's
+  [map of Europe](#womens-football-on-the-europe-maps). A season has clubs only where
+  six or more do: 6 in 2010/11 and 2011/12, then 10, 13 and 12 (1. FFC Frankfurt,
+  Turbine Potsdam, Lyon, Wolfsburg, Arsenal Ladies…). Each keeps the game's id, under
+  the name and crest of its day.
+- **In the Season list** a squad season stands in for the World Cup or Olympic season of
+  its years. Those ten stay built in, for saves and challenge links that name them.
+
+```bash
+npm run sync:womens-squad-seasons   # the squads and each season's Elo, from the pinned pages in data-src/ (--fetch, --check)
+npm run build:womens-squad-seasons  # the season files, the listing and the audit (offline; --check compares byte for byte)
+```
+
+The credits are in `public/womens-football/ATTRIBUTION-squads.txt`, and
+[the design notes](docs/design/womens-football.md#squad-seasons) describe the method.
 
 ## Rugby union seasons
 
@@ -3844,7 +3878,7 @@ public/
   WORLD_ATLAS_LICENSE.txt  ISC licence for world-atlas
   domestic/            one sectioned map per country, the NBA's (nba.json, nba2000.json …), the NFL's (nfl.json) and the EuroLeague's (euroleague.json), fetched on demand
   football/            the built-in earlier football seasons (ea-*.json, cm*.json, swos-9697.json, swos-9596.json, swos-9495.json, wc-*.json, nt-*.json), fetched when chosen
-  womens-football/     the built-in earlier women's football seasons (eaw-*.json), fetched when chosen
+  womens-football/     the built-in earlier women's football seasons (eaw-*, wwc-*, wol-*, wsq-*.json), fetched when chosen
   basketball/          the built-in earlier basketball seasons (nba-2k*.json, nba-eras-*.json, nba-live-99.json, nba-stats-*.json), fetched when chosen
   american-football/   the built-in earlier NFL and AFL seasons (madden-*.json, tecmo-*.json, pfa-*.json, pfa-afl-*.json), fetched when chosen
   baseball/            the built-in earlier baseball seasons (mlb-the-show-*.json, mlb-war-*.json), fetched when chosen

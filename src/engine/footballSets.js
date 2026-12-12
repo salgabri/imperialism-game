@@ -103,6 +103,10 @@ const SET_KINDS = Object.freeze({
   // id names the tournament's year, the file its season's (`wwc-1991` is 1991/92, `wwc-1995` 1994/95).
   wwc: { prefix: 'wwc-', id: /^wwc-\d{4}$/, sport: 'womens-football', nationsOnly: /^wwc-/ },
   wol: { prefix: 'wol-', id: /^wol-\d{4}$/, sport: 'womens-football', nationsOnly: /^wol-/ },
+  // `wsq-<season end year>`: a women's season before EA rated women, its nations and clubs computed from the squads of
+  // the tournaments around it (scripts/lib/womens-squad-seasons.mjs, source.conversion): each nation its XI, each club the
+  // eleven of its internationals. Clubs from 2010/11 on, the first season six of them field eleven internationals.
+  wsq: { prefix: 'wsq-', id: /^wsq-\d{4}$/, sport: 'womens-football', nationsOnly: /^wsq-(?:19\d{2}|200\d|2010)$/ },
   // `nba-2k<nn>`: an NBA 2K edition, the NBA's clubs only.
   // Also, by the season they rate: NBA 2K's MyNBA Eras leagues (`nba-eras-<season end year>`), NBA 2K's classic teams
   // of one season (`nba-classic-<season end year>`), EA's NBA Live editions (`nba-live-<nn>`) and the seasons no game
@@ -216,16 +220,17 @@ const EA_KINDS = new Set(['ea', 'eaw']);
 const COMPUTED_NATION_KINDS = new Set(['wc', 'nt', 'wwc', 'wol']);
 
 let builtInIds = null;
-// Football's built-in sets, the ones onePerSeason chooses among.
-const builtInFootball = id => setSportOf(id) === 'football' && (builtInIds ||= new Set(BUILT_IN_SETS.map(set => set.id))).has(id);
+// Football's and women's football's built-in sets, the ones onePerSeason chooses among.
+const builtInFootball = id => ['football', 'womens-football'].includes(setSportOf(id)) && (builtInIds ||= new Set(BUILT_IN_SETS.map(set => set.id))).has(id);
 
 /**
  * Football's Season choice names each season once (docs/design/football-years.md): of `sets` (one sport's, fielding one
  * layer), a built-in football set gives way to another built-in one of its season that comes first: the set chosen
  * (`keep`), then a game's or a fan's database over a season rated from results (1993/94's and 1989/90's World Cups give
  * way to the fans' CM databases), then the first listed. The set left out stays loadable, so a campaign played on it
- * plays on. A CM 01/02 database built on this computer always stays, and other sports' sets of one season are separate
- * leagues (the AFL's and the NFL's 1960s, Super League's and the ARL's 1997) and all stay. Pure.
+ * plays on. Women's football's alike: a squad season (wsq) over the World Cup or Olympic season of its year (wwc, wol). A
+ * CM 01/02 database built on this computer always stays, and other sports' sets of one season are separate leagues (the
+ * AFL's and the NFL's 1960s, Super League's and the ARL's 1997) and all stay. Pure.
  */
 export function onePerSeason(sets, keep = null) {
   const rank = set => (set.id === keep ? 0 : COMPUTED_NATION_KINDS.has(setKindOf(set.id)) ? 2 : 1);
@@ -561,6 +566,17 @@ export function decodeFootballSet(data, id = data?.id) {
       territory: { merged: { ...territory.merged }, inactive: [...territory.inactive] },
     };
   }
+  // A women's squad season: its nations' XIs and its clubs' elevens, each player as the built-in rosters hold players.
+  if (setKindOf(data.id) === 'wsq') {
+    const { nations, clubs, territory, ...meta } = data;
+    const player = ([name, pos, rating, source]) => [name, pos, rating, { ...source }];
+    return {
+      meta,
+      rosters: Object.fromEntries(Object.entries(nations).map(([nation, [str, size, players]]) => [nation, [str, size, players.map(player)]])),
+      clubs: clubs.map(club => ({ ...club, squad: club.squad.map(player) })),
+      territory: { merged: { ...territory.merged }, inactive: [...territory.inactive] },
+    };
+  }
   if (setKindOf(data.id) === 'show' || setKindOf(data.id) === 'nhl') {
     const { nations, clubs, territory, ...meta } = data;
     return {
@@ -704,6 +720,8 @@ KINDS.wc = { size: 4,
 KINDS.nt = KINDS.wc;
 KINDS.wwc = KINDS.wc;
 KINDS.wol = KINDS.wc;
+// A women's squad season: the same source rule, its nations' and clubs' players `[name, position, rating, source]`.
+KINDS.wsq = KINDS.wc;
 // Nations and clubs, each player `[name, position, rating]`. A season no edition rated says how its ratings were made
 // (source.method 'computed' from the NHL's statistics, or 'converted' from an edition's attributes) and the rule
 // (source.conversion).
@@ -780,7 +798,7 @@ function validateFootballSet(data, id) {
   const rating = v => typeof v === 'number' && Number.isFinite(v) && v >= 1 && v <= 99;
   const nation = v => typeof v === 'string' && Object.hasOwn(NATIONS, v);
 
-  if (!isFootballSetId(id)) fail('id must look like "cm0102-<yyyy>-<mm>", "cm-<yyyy>", "swos-<yyyy>", "wc-<yyyy>", "nt-<yyyy>", "ea-fifa-<nn>", "eaw-fifa-<nn>", "wwc-<yyyy>", "wol-<yyyy>", "nba-2k<nn>", "nba-stats-<yyyy>", "nba-aba-<yyyy>", "fiba-<yyyy>", "mlb-the-show-<nn>", "mlb-war-<yyyy>", "madden-<yyyy>", "pfa-<yyyy>", "cfb-<yyyy>", "nhl-<yyyy>", "nrl-<yyyy>", "nrl-sl-<yyyy>", "ru-<yyyy>", "tennis-<yyyy>", "wta-<yyyy>", "rl-<yyyy>", "cs-<yyyy>", "val-<yyyy>" or "lol-<yyyy>"');
+  if (!isFootballSetId(id)) fail('id must look like "cm0102-<yyyy>-<mm>", "cm-<yyyy>", "swos-<yyyy>", "wc-<yyyy>", "nt-<yyyy>", "ea-fifa-<nn>", "eaw-fifa-<nn>", "wwc-<yyyy>", "wol-<yyyy>", "wsq-<yyyy>", "nba-2k<nn>", "nba-stats-<yyyy>", "nba-aba-<yyyy>", "fiba-<yyyy>", "mlb-the-show-<nn>", "mlb-war-<yyyy>", "madden-<yyyy>", "pfa-<yyyy>", "cfb-<yyyy>", "nhl-<yyyy>", "nrl-<yyyy>", "nrl-sl-<yyyy>", "ru-<yyyy>", "tennis-<yyyy>", "wta-<yyyy>", "rl-<yyyy>", "cs-<yyyy>", "val-<yyyy>" or "lol-<yyyy>"');
   if (!isObject(data)) fail('file is not a JSON object');
   if (data.format !== FOOTBALL_SET_FORMAT) fail(`unsupported format ${JSON.stringify(data.format)} (expected ${FOOTBALL_SET_FORMAT})`);
   if (data.id !== id) fail(`file id ${JSON.stringify(data.id)} does not match the requested data set`);
@@ -815,6 +833,7 @@ function validateFootballSet(data, id) {
   if (setKindOf(id) === 'wc') return validateWorldCupSeason(data, id, fail);
   if (setKindOf(id) === 'nt') return validateNationalTeamSeason(data, id, fail);
   if (setKindOf(id) === 'wwc' || setKindOf(id) === 'wol') return validateWomensTournamentSeason(data, id, fail);
+  if (setKindOf(id) === 'wsq') return validateWomensSquadSeason(data, id, fail);
   if (setKindOf(id) === 'nhl') return validateNationsAndClubsOnMap(data, id, fail, { sport: hockey, clubId: NHL_CLUB_ID,
     positions: new Set(Object.keys(hockey.formation)), clubLeast: 12, noun: 'an NHL season', clubsOnlyNoun: 'an NHL season before 1977/78' });
   if (setKindOf(id) === 'ru') return validateUnionSeason(data, id, fail);
@@ -1479,6 +1498,95 @@ function validateWomensTournamentSeason(data, id, fail) {
   validateFieldedTerritory(data, nations, fail);
 }
 
+// A squad season's player id: her English Wikipedia article, else her team and her name as the squads give them.
+const SQUAD_PLAYER_ID = /^(?:wp:\S.*|sq:[^|]+\|.+)$/;
+
+/**
+ * A women's squad season (scripts/lib/womens-squad-seasons.mjs): the nations that field a team, each with its XI
+ * strongest first, and from 2010/11 the clubs that field eleven internationals, each with its eleven. `source` names the
+ * player (her article, else her team and name), her team, its Elo, her figure (the minutes of her squads around the
+ * season), how many squads named her, and her place in her nation's XI or after it; a club's players name the club. No
+ * identities of its own: women's football's names of the day are src/data/namesOfTheDay.js's.
+ */
+function validateWomensSquadSeason(data, id, fail) {
+  const isObject = v => v != null && typeof v === 'object' && !Array.isArray(v);
+  const text = v => typeof v === 'string' && v.trim().length > 0;
+  const count = v => Number.isInteger(v) && v >= 0;
+  const nations = data.nations;
+  if (!isObject(nations)) fail('nations is missing');
+  if (data.identities !== undefined) fail('a squad season plays no identity of its own: women\'s football\'s names of the day are namesOfTheDay.js\'s');
+  if (Object.keys(nations).length < 2) fail('a squad season needs at least two nations');
+  const player = (where, tuple, { xiRank = null, club = null } = {}) => {
+    if (!Array.isArray(tuple) || tuple.length !== KINDS.wsq.size) fail(`${where} is not [name, position, rating, source]`);
+    const [name, position, rating, source] = tuple;
+    if (!text(name) || name !== name.trim()) fail(`${where} has no name`);
+    if (!WORLD_CUP_POSITIONS.has(position)) fail(`${where} position ${JSON.stringify(position)} must be GK, DF, MF or FW`);
+    if (!Number.isInteger(rating) || rating < 1 || rating > 99) fail(`${where} rating must be a whole number 1-99`);
+    const rank = source?.xiRank !== undefined ? source.xiRank : source?.benchRank;
+    if (!isObject(source) || source.source !== 'squads' || typeof source.id !== 'string' || !SQUAD_PLAYER_ID.test(source.id)
+      || source.edition !== data.source.edition || source.snapshotDate !== data.source.snapshotDate || !text(source.team)
+      || typeof source.teamElo !== 'number' || typeof source.figure !== 'number' || !(source.figure >= 0)
+      || !(Number.isInteger(source.squads) && source.squads >= 1) || (source.xiRank !== undefined) === (source.benchRank !== undefined)
+      || !(Number.isInteger(rank) && rank >= 1) || (source.xiRank !== undefined && source.xiRank > 11)
+      || (xiRank != null && source.xiRank !== xiRank)) {
+      fail(`${where} source must name the player, her team, its Elo, her figure, her squads and her place in its XI or after it`);
+    }
+    if (club != null ? source.club !== club : source.club !== undefined) fail(`${where} source club must be ${club == null ? 'absent from a nation\'s player' : JSON.stringify(club)}`);
+    if (source.caps !== undefined && !count(source.caps)) fail(`${where} caps must be a count`);
+    if (source.awardPoints !== undefined && !(typeof source.awardPoints === 'number' && source.awardPoints > 0)) fail(`${where} awardPoints must be positive`);
+    if (source.url !== undefined && !/^https:\/\/en\.wikipedia\.org\/wiki\/\S+$/.test(source.url)) fail(`${where} source url must be her Wikipedia article`);
+    if (source.dateOfBirth !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(source.dateOfBirth)) fail(`${where} date of birth ${JSON.stringify(source.dateOfBirth)} is not YYYY-MM-DD`);
+    return { name, id: source.id };
+  };
+  const eleven = (at, list, options = () => ({})) => {
+    if (!Array.isArray(list) || list.length !== 11) fail(`${at} must name its eleven`);
+    const names = new Set(), ids = new Set();
+    list.forEach((tuple, j) => {
+      const { name, id: playerId } = player(`${at}[${j}]`, tuple, options(j));
+      if (names.has(name)) fail(`${at}[${j}] repeats the name ${name}`);
+      if (ids.has(playerId)) fail(`${at}[${j}] repeats player ${playerId}`);
+      names.add(name);
+      ids.add(playerId);
+    });
+  };
+  for (const [key, entry] of Object.entries(nations)) {
+    const at = `nations[${key}]`;
+    if (!Object.hasOwn(NATIONS, key)) fail(`${at} is not a nation id`);
+    if (HISTORIC_NATIONS.includes(key)) fail(`${at} is a nation of the map's earlier years only`);
+    if (!Array.isArray(entry) || entry.length !== 3) fail(`${at} must be [strength, pool size, eleven]`);
+    const [str, size, list] = entry;
+    if (!Number.isInteger(str) || str < 1 || str > 99) fail(`${at} strength must be a rating 1-99`);
+    eleven(at, list, j => ({ xiRank: j + 1 }));
+    if (!Number.isInteger(size) || size < list.length) fail(`${at} pool of ${size} cannot hold its ${list.length}`);
+    list.forEach((tuple, j) => { if (j && tuple[2] > list[j - 1][2]) fail(`${at} must run strongest first`); });
+  }
+  if (!Array.isArray(data.clubs)) fail('clubs must be a list');
+  if (!setHasClubs(id) && data.clubs.length) fail('this season has nations only');
+  if (setHasClubs(id) && !data.clubs.length) fail('this season has clubs, and lists none');
+  const leagues = new Set(womensFootball.clubs.map(club => club.league));
+  const clubIds = new Set();
+  data.clubs.forEach((club, i) => {
+    const at = `clubs[${i}] (${JSON.stringify(club?.name ?? club?.id)})`;
+    if (!isObject(club)) fail(`${at} is not an object`);
+    if (typeof club.id !== 'string' || !WOMENS_CLUB_ID.test(club.id)) fail(`${at} id ${JSON.stringify(club.id)} must look like "w-<name>"`);
+    if (clubIds.has(club.id)) fail(`${at} id is duplicated`);
+    clubIds.add(club.id);
+    if (!text(club.name)) fail(`${at} has no name`);
+    if (typeof club.code !== 'string' || !/^[A-Z0-9]{3}$/.test(club.code)) fail(`${at} code ${JSON.stringify(club.code)} must be three capitals`);
+    if (!leagues.has(club.league)) fail(`${at} league ${JSON.stringify(club.league)} is not a built-in league`);
+    if (!Object.hasOwn(NATIONS, club.country)) fail(`${at} country ${JSON.stringify(club.country)} is not a nation id`);
+    if (!text(club.col)) fail(`${at} has no colour`);
+    if (!Number.isInteger(club.str) || club.str < 1 || club.str > 99) fail(`${at} str must be a rating 1-99`);
+    eleven(`${at} squad`, club.squad, () => ({ club: club.name }));
+  });
+  validateFieldedTerritory(data, nations, fail);
+  // A nation fields a team exactly when it is listed: the others' land stays neutral.
+  const { merged, inactive } = data.territory;
+  const unlisted = Object.keys(NATIONS).filter(key => !Object.hasOwn(nations, key) && !inactive.includes(key) && !Object.hasOwn(merged, key)
+    && !HISTORIC_NATIONS.includes(key));
+  if (unlisted.length) fail(`territory leaves ${unlisted.slice(0, 5).join(', ')} active with no players`);
+}
+
 /**
  * The territory of a season that lists only the nations fielding a team (a computed World Cup or national-team
  * season): every shape it neither lists nor merges is inactive, and a federation of the day holds its members' shapes
@@ -1835,8 +1943,8 @@ export function seasonSport(set) {
       // A rugby union season's unlisted nations field no team: nothing reads their strength in play.
       : setKindOf(meta.id) === 'ru' ? { ...rugbyUnion, rosters, clubs: [], territory, ...identity }
       // A women's season's unlisted nations are inactive, so nothing reads their strength in play; a computed one's
-      // ('wwc', 'wol') field no team, as a computed men's season's do.
-      : ['eaw', 'wwc', 'wol'].includes(setKindOf(meta.id)) ? { ...womensFootball, rosters, clubs, territory, fallbackStrength: () => EMPTY_STRENGTH, ...identity }
+      // ('wwc', 'wol', 'wsq') field no team, as a computed men's season's do.
+      : ['eaw', 'wwc', 'wol', 'wsq'].includes(setKindOf(meta.id)) ? { ...womensFootball, rosters, clubs, territory, fallbackStrength: () => EMPTY_STRENGTH, ...identity }
       // Every other football season, a computed World Cup or national-team one ('wc', 'nt') too, whose unlisted nations field
       // no team.
       : { ...football, rosters, clubs, territory,

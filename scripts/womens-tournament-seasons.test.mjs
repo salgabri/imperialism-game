@@ -207,14 +207,15 @@ test('the reviewed names: every line-up name no rule matches is reviewed by hand
 // ---------- the seasons ----------
 
 test('the ten seasons are built in after EA\'s, labelled computed, each its committed file', () => {
-  const computed = BUILT_IN_WOMENS_SEASONS.filter(set => !set.id.startsWith('eaw-'));
+  const computed = BUILT_IN_WOMENS_SEASONS.filter(set => /^w(?:wc|ol)-/.test(set.id));
   assert.deepEqual(computed.map(set => [set.id, set.season, set.label]), [
     ['wwc-2015', '2014/15', 'Computed · 2015 World Cup'], ['wol-2012', '2012/13', 'Computed · 2012 Olympics'],
     ['wwc-2011', '2010/11', 'Computed · 2011 World Cup'], ['wol-2008', '2008/09', 'Computed · 2008 Olympics'],
     ['wwc-2007', '2007/08', 'Computed · 2007 World Cup'], ['wol-2004', '2004/05', 'Computed · 2004 Olympics'],
     ['wwc-2003', '2003/04', 'Computed · 2003 World Cup'], ['wol-1996', '1996/97', 'Computed · 1996 Olympics'],
     ['wwc-1995', '1994/95', 'Computed · 1995 World Cup'], ['wwc-1991', '1991/92', 'Computed · 1991 World Cup']]);
-  assert.deepEqual(BUILT_IN_WOMENS_SEASONS.slice(-computed.length), computed, 'after EA\'s, newest first');
+  const ea = BUILT_IN_WOMENS_SEASONS.filter(set => set.id.startsWith('eaw-'));
+  assert.ok(BUILT_IN_WOMENS_SEASONS.indexOf(ea.at(-1)) < BUILT_IN_WOMENS_SEASONS.indexOf(computed[0]), 'after EA\'s, newest first');
   for (const listed of computed) {
     assert.deepEqual(BUILT_IN_SETS.find(set => set.id === listed.id), listed);
     assert.equal(setSportOf(listed.id), 'womens-football');
@@ -222,7 +223,8 @@ test('the ten seasons are built in after EA\'s, labelled computed, each its comm
     assert.ok(setHasNations(listed.id) && !setHasClubs(listed.id), 'nations only');
     assert.equal(committed(listed.id).version, listed.version);
   }
-  assert.match(SEASON_NOTES['womens-football'], /World Cups of 1991, 1995 and 2003 to 2015 and the Olympic tournaments of 1996 and 2004 to 2012 are computed/);
+  // The Season choice lists the squad season of each of their years instead (scripts/womens-squad-seasons.test.mjs).
+  assert.match(SEASON_NOTES['womens-football'], /every season from 1983\/84 to 2014\/15 is computed from the squads of the World Cups, Olympic tournaments/);
 });
 
 test('every season rebuilds byte for byte from its committed facts, with its credits', () => {

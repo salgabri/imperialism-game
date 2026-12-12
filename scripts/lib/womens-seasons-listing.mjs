@@ -1,7 +1,8 @@
 // src/data/womensFootballSeasons.js, the listing of every built-in earlier women's football season, written alike by
-// scripts/build-womens-seasons.mjs (EA's FIFA / FC seasons) and scripts/build-womens-tournament-seasons.mjs (the computed
-// World Cups and Olympic tournaments): each builds its own seasons and reads the other's from public/womens-football/,
-// so either run writes the same file.
+// scripts/build-womens-seasons.mjs (EA's FIFA / FC seasons), scripts/build-womens-tournament-seasons.mjs (the computed
+// World Cups and Olympic tournaments) and scripts/build-womens-squad-seasons.mjs (the seasons computed from the
+// tournaments' squads): each builds its own seasons and reads the others' from public/womens-football/, so any of them
+// writes the same file.
 
 /** The ids of EA's women's seasons, newest first, as scripts/data/ea-women-seasons.json lists them. */
 export const eaWomensSeasonIds = manifest => [...manifest.site, ...manifest.editions].map(edition => edition.id);
@@ -9,8 +10,12 @@ export const eaWomensSeasonIds = manifest => [...manifest.site, ...manifest.edit
 /** The ids of the computed women's seasons, as scripts/data/womens-tournament-seasons.json lists them. */
 export const womensTournamentSeasonIds = manifest => manifest.seasons.map(season => season.id);
 
+/** The ids of the squad seasons, newest first, as scripts/data/womens-squad-seasons.json bounds them. */
+export const womensSquadSeasonIds = manifest => Array.from({ length: manifest.seasons.last - manifest.seasons.first + 1 },
+  (_, i) => `wsq-${manifest.seasons.last - i}`);
+
 /** The listing module of `docs` (every built-in earlier women's season), newest first. */
-export function womensSeasonsModule(docs, { ea, computed }) {
+export function womensSeasonsModule(docs, { ea, computed, squads }) {
   const sorted = docs.slice().sort((a, b) => b.year - a.year || (a.id < b.id ? 1 : -1));
   const rows = sorted.map(doc => `  Object.freeze({ id: '${doc.id}', version: '${doc.version}', year: ${doc.year}, season: '${doc.season}', label: '${doc.label}' }),`);
   const years = test => computed.seasons.filter(test).map(season => season.tournamentYear).join(', ');
@@ -20,8 +25,10 @@ ${ea.site.map(site => `// ${site.edition}: ${site.name}
 ${computed ? `// and by npm run build:womens-tournament-seasons, computed (scripts/data/womens-tournament-seasons.json):
 // ${years(season => season.tournament)}: each women's World Cup's finalists, rated from their Elo and their players' records
 ${computed.seasons.some(season => !season.tournament) ? `// ${years(season => !season.tournament)}: each women's Olympic tournament's alike
-` : ''}` : ''}// The built-in earlier women's football seasons, newest first. Each is public/womens-football/<id>.json, loaded when a
-// setup chooses it (src/engine/footballSets.js). FIFA 16 to FIFA 22${computed ? ' and the computed seasons' : ''} have national teams only.
+` : ''}` : ''}${squads ? `// and by npm run build:womens-squad-seasons, computed (scripts/data/womens-squad-seasons.json):
+// ${squads.seasons.first - 1}/${String(squads.seasons.first % 100).padStart(2, '0')} to ${squads.seasons.last - 1}/${String(squads.seasons.last % 100).padStart(2, '0')}: each season's nations and clubs from the tournaments' squads around it, rated from their Elo
+` : ''}// The built-in earlier women's football seasons, newest first. Each is public/womens-football/<id>.json, loaded when a
+// setup chooses it (src/engine/footballSets.js). FIFA 16 to FIFA 22${computed ? ' and the computed tournament seasons' : ''} have national teams only${squads ? ', and the squad seasons\n// clubs only where six of them field eleven internationals' : ''}.
 export const BUILT_IN_WOMENS_SEASONS = Object.freeze([
 ${rows.join('\n')}
 ]);

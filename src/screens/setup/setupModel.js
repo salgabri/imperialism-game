@@ -404,9 +404,10 @@ export const SEASON_NOTES = Object.freeze({
     + 'Cup squad or its players\' caps on Wikidata and rated from its Elo (1989/90: the fans\' ratings above).',
   'womens-football': 'EA SPORTS FC ratings of the women\'s game in each season (2026/27: EA FC 27, as of 7 November 2026). '
     + 'EA rated national teams only until 2021/22. A nation with fewer than six rated players fields no team, and one '
-    + 'without eleven starts short-handed. Before EA, the World Cups of 1991, 1995 and 2003 to 2015 and the Olympic '
-    + 'tournaments of 1996 and 2004 to 2012 are computed and have their finalists only: each rated from its Elo, its eleven '
-    + 'those of its squad who played most.',
+    + 'without eleven starts short-handed. Before EA, every season from 1983/84 to 2014/15 is computed from the squads of '
+    + 'the World Cups, Olympic tournaments and continental championships around it: each nation rated from its Elo, its '
+    + 'eleven those of its squads who played most, and fielding a team if it rates 65 or more or played that season\'s '
+    + 'World Cup or Olympic tournament. From 2010/11 the clubs with eleven of those internationals play too.',
   hockey: 'EA publishes NHL 27 ratings for its top 300 players only. Everyone else\'s is an estimate from ice time and '
     + 'scoring (a goalie\'s minutes and saves), marked as one. Rosters as of 7 November 2026. Five earlier seasons use '
     + 'EA\'s ratings of that season, nothing '

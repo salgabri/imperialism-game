@@ -6,8 +6,11 @@
 // and by npm run build:womens-tournament-seasons, computed (scripts/data/womens-tournament-seasons.json):
 // 1991, 1995, 2003, 2007, 2011, 2015: each women's World Cup's finalists, rated from their Elo and their players' records
 // 1996, 2004, 2008, 2012: each women's Olympic tournament's alike
+// and by npm run build:womens-squad-seasons, computed (scripts/data/womens-squad-seasons.json):
+// 1983/84 to 2014/15: each season's nations and clubs from the tournaments' squads around it, rated from their Elo
 // The built-in earlier women's football seasons, newest first. Each is public/womens-football/<id>.json, loaded when a
-// setup chooses it (src/engine/footballSets.js). FIFA 16 to FIFA 22 and the computed seasons have national teams only.
+// setup chooses it (src/engine/footballSets.js). FIFA 16 to FIFA 22 and the computed tournament seasons have national teams only, and the squad seasons
+// clubs only where six of them field eleven internationals.
 export const BUILT_IN_WOMENS_SEASONS = Object.freeze([
   Object.freeze({ id: 'eaw-fc-26', version: 'eaw-fc-26-b82528a0', year: 2026, season: '2025/26', label: 'EA FC 26' }),
   Object.freeze({ id: 'eaw-fc-25', version: 'eaw-fc-25-e47206d2', year: 2025, season: '2024/25', label: 'EA FC 25' }),
@@ -21,13 +24,45 @@ export const BUILT_IN_WOMENS_SEASONS = Object.freeze([
   Object.freeze({ id: 'eaw-fifa-17', version: 'eaw-fifa-17-3d24a767', year: 2017, season: '2016/17', label: 'FIFA 17' }),
   Object.freeze({ id: 'eaw-fifa-16', version: 'eaw-fifa-16-7bc4dc72', year: 2016, season: '2015/16', label: 'FIFA 16' }),
   Object.freeze({ id: 'wwc-2015', version: 'wwc-2015-aae3c630', year: 2015, season: '2014/15', label: 'Computed · 2015 World Cup' }),
+  Object.freeze({ id: 'wsq-2015', version: 'wsq-2015-df0d5ab0', year: 2015, season: '2014/15', label: 'Computed · 2014/15 squads' }),
+  Object.freeze({ id: 'wsq-2014', version: 'wsq-2014-6a602297', year: 2014, season: '2013/14', label: 'Computed · 2013/14 squads' }),
+  Object.freeze({ id: 'wsq-2013', version: 'wsq-2013-5661f45f', year: 2013, season: '2012/13', label: 'Computed · 2012/13 squads' }),
   Object.freeze({ id: 'wol-2012', version: 'wol-2012-2ae3af1f', year: 2013, season: '2012/13', label: 'Computed · 2012 Olympics' }),
+  Object.freeze({ id: 'wsq-2012', version: 'wsq-2012-f22856ee', year: 2012, season: '2011/12', label: 'Computed · 2011/12 squads' }),
   Object.freeze({ id: 'wwc-2011', version: 'wwc-2011-a261443f', year: 2011, season: '2010/11', label: 'Computed · 2011 World Cup' }),
+  Object.freeze({ id: 'wsq-2011', version: 'wsq-2011-2a68633d', year: 2011, season: '2010/11', label: 'Computed · 2010/11 squads' }),
+  Object.freeze({ id: 'wsq-2010', version: 'wsq-2010-6a1f2669', year: 2010, season: '2009/10', label: 'Computed · 2009/10 squads' }),
+  Object.freeze({ id: 'wsq-2009', version: 'wsq-2009-90a10e52', year: 2009, season: '2008/09', label: 'Computed · 2008/09 squads' }),
   Object.freeze({ id: 'wol-2008', version: 'wol-2008-6008fb15', year: 2009, season: '2008/09', label: 'Computed · 2008 Olympics' }),
   Object.freeze({ id: 'wwc-2007', version: 'wwc-2007-6c4971a1', year: 2008, season: '2007/08', label: 'Computed · 2007 World Cup' }),
+  Object.freeze({ id: 'wsq-2008', version: 'wsq-2008-4fcb5868', year: 2008, season: '2007/08', label: 'Computed · 2007/08 squads' }),
+  Object.freeze({ id: 'wsq-2007', version: 'wsq-2007-49651a9f', year: 2007, season: '2006/07', label: 'Computed · 2006/07 squads' }),
+  Object.freeze({ id: 'wsq-2006', version: 'wsq-2006-156019be', year: 2006, season: '2005/06', label: 'Computed · 2005/06 squads' }),
+  Object.freeze({ id: 'wsq-2005', version: 'wsq-2005-0303613c', year: 2005, season: '2004/05', label: 'Computed · 2004/05 squads' }),
   Object.freeze({ id: 'wol-2004', version: 'wol-2004-860494fa', year: 2005, season: '2004/05', label: 'Computed · 2004 Olympics' }),
   Object.freeze({ id: 'wwc-2003', version: 'wwc-2003-7b94f8e5', year: 2004, season: '2003/04', label: 'Computed · 2003 World Cup' }),
+  Object.freeze({ id: 'wsq-2004', version: 'wsq-2004-a12659b5', year: 2004, season: '2003/04', label: 'Computed · 2003/04 squads' }),
+  Object.freeze({ id: 'wsq-2003', version: 'wsq-2003-2b1d929d', year: 2003, season: '2002/03', label: 'Computed · 2002/03 squads' }),
+  Object.freeze({ id: 'wsq-2002', version: 'wsq-2002-7e191767', year: 2002, season: '2001/02', label: 'Computed · 2001/02 squads' }),
+  Object.freeze({ id: 'wsq-2001', version: 'wsq-2001-58649005', year: 2001, season: '2000/01', label: 'Computed · 2000/01 squads' }),
+  Object.freeze({ id: 'wsq-2000', version: 'wsq-2000-1c3339de', year: 2000, season: '1999/00', label: 'Computed · 1999/00 squads' }),
+  Object.freeze({ id: 'wsq-1999', version: 'wsq-1999-e302fefc', year: 1999, season: '1998/99', label: 'Computed · 1998/99 squads' }),
+  Object.freeze({ id: 'wsq-1998', version: 'wsq-1998-c44da6e1', year: 1998, season: '1997/98', label: 'Computed · 1997/98 squads' }),
+  Object.freeze({ id: 'wsq-1997', version: 'wsq-1997-8462237d', year: 1997, season: '1996/97', label: 'Computed · 1996/97 squads' }),
   Object.freeze({ id: 'wol-1996', version: 'wol-1996-ddfeaf52', year: 1997, season: '1996/97', label: 'Computed · 1996 Olympics' }),
+  Object.freeze({ id: 'wsq-1996', version: 'wsq-1996-b16c2d9b', year: 1996, season: '1995/96', label: 'Computed · 1995/96 squads' }),
   Object.freeze({ id: 'wwc-1995', version: 'wwc-1995-66d85a90', year: 1995, season: '1994/95', label: 'Computed · 1995 World Cup' }),
+  Object.freeze({ id: 'wsq-1995', version: 'wsq-1995-e65b49da', year: 1995, season: '1994/95', label: 'Computed · 1994/95 squads' }),
+  Object.freeze({ id: 'wsq-1994', version: 'wsq-1994-51f97e7d', year: 1994, season: '1993/94', label: 'Computed · 1993/94 squads' }),
+  Object.freeze({ id: 'wsq-1993', version: 'wsq-1993-9c8530d3', year: 1993, season: '1992/93', label: 'Computed · 1992/93 squads' }),
   Object.freeze({ id: 'wwc-1991', version: 'wwc-1991-eeb5c42b', year: 1992, season: '1991/92', label: 'Computed · 1991 World Cup' }),
+  Object.freeze({ id: 'wsq-1992', version: 'wsq-1992-ebf40dfa', year: 1992, season: '1991/92', label: 'Computed · 1991/92 squads' }),
+  Object.freeze({ id: 'wsq-1991', version: 'wsq-1991-e276ffa7', year: 1991, season: '1990/91', label: 'Computed · 1990/91 squads' }),
+  Object.freeze({ id: 'wsq-1990', version: 'wsq-1990-62180923', year: 1990, season: '1989/90', label: 'Computed · 1989/90 squads' }),
+  Object.freeze({ id: 'wsq-1989', version: 'wsq-1989-ec370136', year: 1989, season: '1988/89', label: 'Computed · 1988/89 squads' }),
+  Object.freeze({ id: 'wsq-1988', version: 'wsq-1988-db4a9ec2', year: 1988, season: '1987/88', label: 'Computed · 1987/88 squads' }),
+  Object.freeze({ id: 'wsq-1987', version: 'wsq-1987-a8fb9bfd', year: 1987, season: '1986/87', label: 'Computed · 1986/87 squads' }),
+  Object.freeze({ id: 'wsq-1986', version: 'wsq-1986-a9eaba08', year: 1986, season: '1985/86', label: 'Computed · 1985/86 squads' }),
+  Object.freeze({ id: 'wsq-1985', version: 'wsq-1985-b87e33bd', year: 1985, season: '1984/85', label: 'Computed · 1984/85 squads' }),
+  Object.freeze({ id: 'wsq-1984', version: 'wsq-1984-9a8da310', year: 1984, season: '1983/84', label: 'Computed · 1983/84 squads' }),
 ]);

@@ -12,7 +12,7 @@ import { CLUBS } from '../src/data/clubs.womens-football.js';
 import { clubLogoFile } from '../src/data/clubLogos.js';
 import { CLUB_SCOPES } from '../src/data/scopes.js';
 import { HISTORIC_NATIONS, buildTeam, makeRng, NATIONS } from '../src/data/teams.js';
-import { BUILT_IN_SETS, builtInSeasonOf, decodeFootballSet, fieldedNations, seasonMapOf, seasonSport, setHasClubs, setHasNations,
+import { BUILT_IN_SETS, builtInSeasonOf, decodeFootballSet, fieldedNations, onePerSeason, seasonMapOf, seasonSport, setHasClubs, setHasNations,
   setIsMapped, setSportOf, sportOf } from '../src/engine/footballSets.js';
 import { parseCampaign } from '../src/engine/storage.js';
 import { buildSetupModel } from '../src/screens/setup/setupModel.js';
@@ -193,11 +193,12 @@ test('the women\'s Season choice lists its seasons; one of national teams keeps 
     app.pickSetup('sport', 'womens-football');
     const model = modelOf(app);
     assert.deepEqual(model.season.options.map(option => option.label),
-      ['2026/27 · built in', ...BUILT_IN_WOMENS_SEASONS.map(set => `${set.season} · ${set.label}`)], 'every season has nations');
+      ['2026/27 · built in', ...onePerSeason(BUILT_IN_WOMENS_SEASONS).map(set => `${set.season} · ${set.label}`)],
+      'every season has nations, a squad season over the World Cup or Olympic season of its year');
     assert.match(model.season.note, /national teams only until 2021\/22/);
     app.pickSetup('layer', 'clubs');
-    assert.deepEqual(modelOf(app).season.options.map(option => option.name), ['2026/27', '2025/26', '2024/25', '2023/24', '2022/23'],
-      'Clubs list the seasons EA rated clubs in');
+    assert.deepEqual(modelOf(app).season.options.map(option => option.name), ['2026/27', '2025/26', '2024/25', '2023/24', '2022/23',
+      '2014/15', '2013/14', '2012/13', '2011/12', '2010/11'], 'Clubs list the seasons EA rated clubs in, and the squad seasons with clubs');
     app.pickSetup('layer', 'nations');
 
     app.pickSetup('dataSet', 'eaw-fifa-19');
