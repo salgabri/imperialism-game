@@ -148,6 +148,10 @@ const LEAGUES = {
     eraVenues: 'Ground locations: scripts/data/rugby-league-seasons.json, every club of each season at the ground it played at (a club that shared its ground, or played at several, grows from where it trained).',
     // The seasons 1998–2007, whose defunct clubs and grounds of the day are placed and named from English Wikipedia.
     earlyVenues: 'Ground locations: scripts/data/rugby-league-seasons.json, every club of each season at the ground it played most of its home games at (a club that shared its ground, or played at several, grows from where it trained), each ground placed and named as it was then from English Wikipedia\'s articles (CC BY-SA 4.0) at the revisions the manifest\'s `wikipedia` pins; home games counted from NRL.com\'s draw.',
+    // The NSWRFL's first seasons, 1908–1959: home games counted from the Rugby League Project's results; the league's games
+    // at the SCG count for no club, and a club on another's ground grows from its own (docs/design/rugby-league.md,
+    // "Computed seasons, 1908–1959").
+    foundingVenues: 'Ground locations: scripts/data/rugby-league-seasons.json, every club of each season at the ground it played most of its home games at, leaving out those the league staged at the SCG (a club on another club\'s ground, or with every home game at the SCG, grows from its own ground of the nearest season; Annandale, Cumberland and Sydney University, which had none, from their districts), each ground placed and named as it was then from English Wikipedia\'s articles (CC BY-SA 4.0) at the revisions the manifest\'s `wikipedia` pins (Metters Sports Ground, across the road from Erskineville Oval, at the oval\'s point; Marrickville Oval, whose site no article read gives, at Marrickville\'s); home games counted from the Rugby League Project\'s results.',
     // The seasons before 1998 (the NSWRFL's, the NSWRL's, the ARL's and Super League's 1997): home games counted from the
     // Rugby League Project's results.
     rlpVenues: 'Ground locations: scripts/data/rugby-league-seasons.json, every club of each season at the ground it played most of its home games at (a club that shared its ground grows from where it trained; one whose ground was being rebuilt keeps it), each ground placed and named as it was then from English Wikipedia\'s articles (CC BY-SA 4.0) at the revisions the manifest\'s `wikipedia` pins; home games counted from the Rugby League Project\'s results, leaving out those the league staged at the SCG and the Sydney Sports Ground before 1988 (Eastern Suburbs\' own ground but for them).' },
@@ -514,7 +518,7 @@ async function nrlSpecs() {
       throw new Error(`${map.id}: ${league} is not one of LEAGUES.nrl's eraLeagues, which keep its index entry when another league is built`);
     }
     const firstYear = typeof first === 'number' ? first : Number(first.match(/\d{4}$/)[0]);
-    const venues = firstYear < 1998 ? LEAGUES.nrl.rlpVenues : firstYear < 2008 ? LEAGUES.nrl.earlyVenues : null;
+    const venues = firstYear < 1960 ? LEAGUES.nrl.foundingVenues : firstYear < 1998 ? LEAGUES.nrl.rlpVenues : firstYear < 2008 ? LEAGUES.nrl.earlyVenues : null;
     specs.push({ id: map.id, seasons: map.seasons.map(nrlSeasonIdOf), ...(league !== LEAGUES.nrl.league ? { league } : {}), ...(venues ? { venues } : {}),
       clubs: teams.map(t => ({ id: t.id, name: t.name, city: t.city, arena: t.ground, home: t.home })) });
   }

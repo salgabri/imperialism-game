@@ -785,8 +785,11 @@ function validateFootballSet(data, id) {
   if (setKindOf(id) === 'wwc' || setKindOf(id) === 'wol') return validateWomensTournamentSeason(data, id, fail);
   if (setKindOf(id) === 'nhl') return validateNationsAndClubsOnMap(data, id, fail, { sport: hockey, clubId: NHL_CLUB_ID,
     positions: new Set(Object.keys(hockey.formation)), clubLeast: 12, noun: 'an NHL season', clubsOnlyNoun: 'an NHL season before 1977/78' });
+  // A rugby league club names a side of thirteen: five clubs of the founding seasons took the field with 15 or 16 players
+  // all season (Western Suburbs in 1918), and the bench shirts they leave count as any unfilled shirt does (selectLineup).
   if (setKindOf(id) === 'nrl') return validateClubsOnMap(data, id, fail, { sport: rugbyLeague, clubId: NRL_CLUB_ID,
-    positions: new Set(Object.keys(rugbyLeague.formation)), least: rugbyLeague.squadSize, noun: 'an NRL season' });
+    positions: new Set(Object.keys(rugbyLeague.formation)), least: Object.values(rugbyLeague.formation).reduce((sum, n) => sum + n, 0),
+    noun: 'an NRL season' });
   if (['madden', 'tecmo', 'pfa'].includes(setKindOf(id))) return validateClubsOnMap(data, id, fail, { sport: americanFootball, clubId: NFL_CLUB_ID,
     positions: new Set(Object.keys(americanFootball.formation)), least: americanFootball.squadSize, noun: 'an NFL season' });
   if (setKindOf(id) === 'cfb') return validateClubsOnMap(data, id, fail, { sport: collegeFootball, clubId: CFB_CLUB_ID,

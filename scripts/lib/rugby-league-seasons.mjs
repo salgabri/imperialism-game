@@ -325,7 +325,8 @@ export function rlpSeasonList(html) {
     if (!link) continue;
     const cells = cellsOf(row);
     const { first, last } = rlpListName(link[2]);
-    const player = { id: Number(link[1]), name: `${first} ${rlpSurname(last)}`, teams: pairs(cells[column['Team(s)']]),
+    // A first name RLP does not know ("CONLON, ?": players of the 1910s) leaves the surname alone.
+    const player = { id: Number(link[1]), name: first === '?' ? rlpSurname(last) : `${first} ${rlpSurname(last)}`, teams: pairs(cells[column['Team(s)']]),
       positions: Object.fromEntries(pairs(cells[column['Position(s)']])), starts: count(cells[column.APP]), interchange: count(cells[column.INT]),
       games: count(cells[column.TOT]), won: count(cells[column.W]), lost: count(cells[column.L]), drawn: count(cells[column.D]), tries: count(cells[column.T]) };
     for (const key of ['starts', 'interchange', 'games', 'won', 'lost', 'drawn', 'tries']) {
@@ -343,15 +344,16 @@ export function rlpSeasonList(html) {
 
 /**
  * Which club of a season each of RLP's club codes is: its slug in the season's results, by name (a code keeps one club
- * throughout but for NEW, Newtown until 1983 and Newcastle from 1988).
+ * throughout but for NEW, Newtown until 1983 and Newcastle from 1988; the Newcastle of 1908 and 1909 is NWC).
  */
 export const RLP_CLUB_CODES = Object.freeze({
-  ADL: /^adelaide-rams$/, BAL: /^(balmain-tigers|sydney-tigers)$/, BRI: /^brisbane-broncos$/, CAN: /^canberra-raiders$/,
-  CBY: /^(canterbury|canterbury-bankstown|sydney-bulldogs|canterbury-bulldogs)$/, CRO: /^cronulla$/, GLD: /^gold-coast(-tweed-heads|-chargers)?$/,
-  HUN: /^hunter-mariners$/, ILL: /^illawarra-steelers$/, MAN: /^manly-warringah-sea-eagles$/, NEW: /^(newtown|newtown-jets|newcastle-knights)$/,
-  NOR: /^north-sydney(-bears)?$/, NQL: /^north-queensland-cowboys$/, PAR: /^parramatta-eels$/, PEN: /^penrith-panthers$/,
-  PER: /^(western-reds|perth-reds)$/, SOU: /^south-sydney-rabbitohs$/, SQL: /^south-queensland-crushers$/, STG: /^st-george-dragons$/,
-  SYD: /^(eastern-suburbs|easts|sydney-city)$/, WAR: /^auckland$/, WES: /^western-suburbs-magpies$/,
+  ADL: /^adelaide-rams$/, ANN: /^annandale$/, BAL: /^(balmain-tigers|sydney-tigers)$/, BRI: /^brisbane-broncos$/, CAN: /^canberra-raiders$/,
+  CBY: /^(canterbury|canterbury-bankstown|sydney-bulldogs|canterbury-bulldogs)$/, CMB: /^cumberland--aus-$/, CRO: /^cronulla$/,
+  GLD: /^gold-coast(-tweed-heads|-chargers)?$/, GLE: /^glebe$/, HUN: /^hunter-mariners$/, ILL: /^illawarra-steelers$/, MAN: /^manly-warringah-sea-eagles$/,
+  NEW: /^(newtown|newtown-jets|newcastle-knights)$/, NOR: /^north-sydney(-bears)?$/, NQL: /^north-queensland-cowboys$/, NWC: /^newcastle$/,
+  PAR: /^parramatta-eels$/, PEN: /^penrith-panthers$/, PER: /^(western-reds|perth-reds)$/, SOU: /^south-sydney-rabbitohs$/,
+  SQL: /^south-queensland-crushers$/, STG: /^st-george-dragons$/, SYD: /^(eastern-suburbs|easts|sydney-city)$/, UNI: /^university$/, WAR: /^auckland$/,
+  WES: /^western-suburbs-magpies$/,
 });
 
 /**

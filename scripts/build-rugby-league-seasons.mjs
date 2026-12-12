@@ -131,7 +131,7 @@ function buildSeason(entry, snapshot, manifest) {
   return { doc, text: serializeFootballSet(doc), audit };
 }
 
-/** Computed season `entry` of the manifest (1960–2007, 2009–2024): its data set document and its audit row. */
+/** Computed season `entry` of the manifest (1908–2007, 2009–2024): its data set document and its audit row. */
 function buildComputedSeason(entry, snapshot, manifest) {
   const { id, year } = entry;
   const key = seasonKeyOf(entry);
@@ -150,7 +150,10 @@ function buildComputedSeason(entry, snapshot, manifest) {
     const row = snapshot.clubs.find(club => club.id === team.id);
     if (!row) throw new Error(`${id}: the snapshot has no ${team.name}`);
     const pool = players.filter(p => p.club === team.id);
-    if (pool.length < 17) throw new Error(`${id}: ${team.name} has ${pool.length} players`);
+    // A matchday 17; before 1960 a full side of 13 will do: five clubs used 15 or 16 players all season (Western Suburbs in
+    // 1918 and 1925, Balmain and North Sydney in 1921, Eastern Suburbs in 1937), whose unfilled bench shirts count 40, as
+    // the game counts them (src/data/teams.js selectLineup).
+    if (pool.length < (year < 1960 ? 13 : 17)) throw new Error(`${id}: ${team.name} has ${pool.length} players`);
     // Its move: every player its whole number, its `plus` best (overall, then value, then id) one more.
     const best = new Set(pool.map(p => ({ id: p.nrlId, rating: p.overall, value: p.value })).sort(bestFirst).slice(0, row.team.plus).map(p => p.id));
     if (pool.some(p => p.shift !== row.team.shift + (best.has(p.nrlId) ? 1 : 0))) throw new Error(`${id}: ${team.name}'s players do not carry its move`);

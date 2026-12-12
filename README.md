@@ -485,7 +485,7 @@ manager of the theatre's favourite, with decisions from the first match.
    statistics), nations or clubs on the map of their day, tennis its 2026 (Elo of 2 November) then its
    [earlier seasons](#tennis-seasons) 2025 back to 1960, women's tennis its 2026 (Elo of
    2 November) then its [earlier seasons](#womens-tennis-seasons) 2025 back to 1963, rugby's NRL (rugby league) its built-in 2025
-   (Rugby League 26) then [its earlier seasons](#rugby-league-seasons) 2024 back to 1960 (computed from
+   (Rugby League 26) then [its earlier seasons](#rugby-league-seasons) 2024 back to 1908 (computed from
    NRL.com's match statistics, but 2008: Rugby League 2, the overall ours; before 1998 from the Rugby League
    Project's team lists), the premiership's clubs on the map of their day, Rocket League its 2026 then its
    [earlier seasons](#rocket-league-seasons) 2025 back to 2016 (the Elo of Liquipedia's results at each year's end),
@@ -1892,8 +1892,8 @@ territory or region its ground stands in and nothing else. New South Wales (ten 
 Queensland (four) are divided between their clubs; the Storm hold Victoria, the Raiders the Australian Capital Territory
 and the Warriors the Auckland Region, and every other state and region stays empty. The map is `public/domestic/nrl.json`
 (134 KB); grounds are in `scripts/data/nrl-teams.json`. The [earlier seasons](#rugby-league-seasons) play on maps of
-their day, `nrl1960` to `nrl2020` and Super League's `sl1997`, built by the same command (Sydney's clubs alone in the
-1960s; the Adelaide Rams hold South Australia in 1997 and 1998).
+their day, `nrl1908` to `nrl2020` and Super League's `sl1997`, built by the same command (Sydney's clubs alone from
+1910 to 1981, Newcastle beside them in 1908 and 1909; the Adelaide Rams hold South Australia in 1997 and 1998).
 
 ```bash
 npm run build:nrl-map                      # boundaries + grounds → public/domestic/nrl.json and its index entry (seconds)
@@ -2812,16 +2812,19 @@ and [the design notes](docs/design/womens-football.md#computed-seasons) describe
 
 ## Rugby league seasons
 
-Rugby's NRL, rugby league, can be played on sixty-six earlier seasons, every premiership
-season from 1960, as well as the built-in 2025: 2008, from Rugby League 2: World
+Rugby's NRL, rugby league, can be played on 118 earlier seasons, every premiership
+season from the first, 1908, as well as the built-in 2025: 2008, from Rugby League 2: World
 Cup Edition's own database (Sidhe, 2008), extracted by Wouldubeinta and kept by
 the Wayback Machine's copy of rugbyleaguemods.net; 1998 to 2007 and 2009 to 2024,
 which no game rated, computed from NRL.com's match centre (below); and before
-1998, the NSWRFL's premierships from 1960, the NSWRL's from 1984 and the ARL's
+1998, the NSWRFL's premierships from 1908, the NSWRL's from 1984 and the ARL's
 from 1995, with Super League's beside the ARL's in 1997, computed from the Rugby
 League Project's record of who started, where and how often (below). Pick one
 under **Season** in setup, the NRL chosen; it plays the clubs of that season, clubs only, on the
-map of their day: Sydney's ten of the 1960s, twelve from 1967 (Cronulla-Sutherland,
+map of their day: the NSWRFL's nine of 1908 (Newcastle and Cumberland among them), eight to
+ten from 1909 to 1959 with the clubs gone since (Glebe to 1929, Annandale 1910–1920, Sydney
+University 1920–1937) and those that came (St. George 1921, Canterbury-Bankstown 1935,
+Parramatta and Manly 1947), Sydney's ten of the 1960s, twelve from 1967 (Cronulla-Sutherland,
 Penrith), Canberra and Illawarra from 1982, Brisbane, the Gold Coast and Newcastle
 from 1988, the ARL's twenty of 1995 and 1996, the ARL's twelve and Super League's
 ten of 1997, the twenty of 1998 (St. George and Illawarra apart, the Adelaide Rams,
@@ -2829,10 +2832,10 @@ the Gold Coast Chargers, the North Sydney Bears, Balmain and Western Suburbs), t
 seventeen of 1999, the fourteen of 2000 and 2001 (the Wests Tigers and the Northern
 Eagles, no South Sydney), the fifteen of 2002 to 2006, the sixteen of 2007 to 2022
 (no Dolphins) and the seventeen of 2023 and 2024, each under its name of that
-season (the Newtown Bluebags, the Canterbury-Bankstown Berries, the Eastern Suburbs
+season (the North Sydney Shoremen, the Glebe Dirty Reds, the Newtown Bluebags, the Canterbury-Bankstown Berries, the Eastern Suburbs
 Roosters, the Sydney Tigers, the Gold Coast Seagulls, the Canterbury Bulldogs, the
 Bulldogs, the Sydney City Roosters, the Auckland Warriors, the Sharks). Each season
-is a file in `public/rugby-league/` (9–18 KB) that loads only when chosen.
+is a file in `public/rugby-league/` (8–18 KB) that loads only when chosen.
 
 - **2008's players:** every one is checked against the Rugby League Project's 2008
   records, so 414 of the database's 462 NRL players are kept and the game's
@@ -2869,7 +2872,7 @@ is a file in `public/rugby-league/` (9–18 KB) that loads only when chosen.
   from the Rugby League Project. Run on 2025, the
   method agrees with Rugby League 26 at a rank correlation of 0.76 within
   position.
-- **1960 to 1997 are computed from selection** (labelled "NSWRFL (computed)",
+- **1908 to 1997 are computed from selection** (labelled "NSWRFL (computed)",
   "NSWRL (computed)", "ARL (computed)" or "Super League (computed)"): NRL.com keeps
   nothing before 1998, and the Rugby League Project keeps every game's team lists
   but no tackles or metres. A player's value is his selections, the games he
@@ -2878,14 +2881,17 @@ is a file in `public/rugby-league/` (9–18 KB) that loads only when chosen.
   rate of four tries a team game, scaled to his season's, per club game, the
   season before at half weight; then the overall and the club shift as above. Run
   on 2025, it agrees with Rugby League 26 at 0.73 within position, against the
-  stats method's 0.76. The setup and the campaign name each season's
+  stats method's 0.76. Five clubs of the founding seasons used only 15 or 16
+  players all season: they play with their bench shirts unfilled, as the game counts any
+  unfilled shirt. The setup and the campaign name each season's
   premiership: "10 NSWRFL clubs" and "NSWRFL · Australia and New Zealand" in
   1962, the NSWRL from 1984, the ARL from 1995 and Super League for its 1997;
   from 1998 the NRL.
 - **Rules by era:** each season plays the points of its day, a try three until
   1983 and a field goal two until 1971, and scores as its league did: its tries,
   field goals and points a team a game, from the Rugby League Project's lists
-  before 1998 and NRL.com's stats from 1998. So the 1960s score 12 to 16 points a
+  before 1998 and NRL.com's stats from 1998. So the founding seasons score 10 to 19
+  points a team and the 1960s 12 to 16 points a
   team, and the four-tackle seasons of 1967 to 1970 kick a field goal and a half
   a game. Golden point came in 2003; before it a game level at full time was a
   draw, so a campaign plays the finals' twenty minutes of extra time, in full,
@@ -2895,10 +2901,12 @@ is a file in `public/rugby-league/` (9–18 KB) that loads only when chosen.
 - **Maps:** each club grows from its ground, or from its training base where it
   shares one, and three rules keep the maps few: a ground being rebuilt stays its
   club's (R1), COVID-19 relocations are ignored (R2), and a rename on the same
-  site does not split a map (R3). Before 1998, eighteen maps (`nrl1960` to
-  `nrl1997`, and Super League's `sl1997`): Sydney's clubs alone until 1982, and the
-  games the league staged at the SCG and the Sydney Sports Ground before 1988 count
-  for no club's ground but Eastern Suburbs'. From 1998 to 2007 the clubs changed
+  site does not split a map (R3). Before 1998, 55 maps (`nrl1908` to
+  `nrl1997`, and Super League's `sl1997`): Sydney's clubs alone until 1982 but for
+  Newcastle in 1908 and 1909, and the games the league staged at the SCG and the
+  Sydney Sports Ground before 1988 count for no club's ground but Eastern Suburbs'. A
+  founding-era club playing on another club's ground grows from its own, and the
+  clubs that had none (Annandale, Cumberland, University) from their districts. From 1998 to 2007 the clubs changed
   nearly every season: 1998, 1999, 2000, 2001, 2002, 2006 and 2007 each have a map
   of their own (`nrl1998` …), 2003 to 2005 share `nrl2003`, and the clubs since
   gone (the Newtown Jets, the Adelaide Rams, the North Sydney Bears, the Western
@@ -2916,14 +2924,15 @@ is a file in `public/rugby-league/` (9–18 KB) that loads only when chosen.
   npm run sync:rugby-league-seasons -- --fetch   # missing inputs into data-src/ (the database, RLP pages, NRL.com's games), then scripts/data/rugby-league-seasons/nrl-<year>.json (--check)
   npm run build:rugby-league-seasons             # the season files, their listing and the audit (--check; --realism plays them, each by its own rules)
   npm run build:nrl-league                       # each season's tries, field goals and points, and the scoring that plays them (--check)
-  npm run build:nrl-map                          # today's map and the era maps nrl1960 … nrl1997, sl1997, nrl1998 … nrl2007, nrl2008, nrl2010, nrl2012 and nrl2020
+  npm run build:nrl-map                          # today's map and the era maps nrl1908 … nrl1997, sl1997, nrl1998 … nrl2007, nrl2008, nrl2010, nrl2012 and nrl2020
   ```
 
 The [design notes](docs/design/rugby-league.md#earlier-seasons) give the
 weights and their reasons, the club shift, the computed seasons
 ([2009–2024](docs/design/rugby-league.md#computed-seasons-20092024),
 [1998–2007](docs/design/rugby-league.md#computed-seasons-19982007),
-[1960–1997](docs/design/rugby-league.md#computed-seasons-19601997)) and the
+[1960–1997](docs/design/rugby-league.md#computed-seasons-19601997),
+[1908–1959](docs/design/rugby-league.md#computed-seasons-19081959)) and the
 known limits.
 
 ## Rocket League seasons

@@ -331,6 +331,39 @@ test('rugby league 1960 to 1997: every club wears the crest of its day, the era 
   ]) assert.equal(crestFile(id, year), file, `${id} ${year}`);
 });
 
+test('rugby league 1908 to 1959: every club wears the crest of its day or the one it wore next, University its monogram', () => {
+  const files = new Set(readdirSync(new URL('public/club-logos/', root)).filter(name => name.endsWith('.webp')).map(name => name.slice(0, -5)));
+  // Sydney University's article shows only the university's sport wordmark of today (scripts/club-crests.test.mjs
+  // NO_PICTURE); every other club of the founding seasons shows a picture.
+  const seasons = readdirSync(new URL('public/rugby-league/', root)).filter(name => /^nrl-19(?:0[89]|[1-5]\d)\.json$/.test(name));
+  assert.equal(seasons.length, 52, 'nrl-1908 ... nrl-1959');
+  for (const name of seasons) {
+    const { year, clubs } = JSON.parse(read(`public/rugby-league/${name}`));
+    for (const { id } of clubs) {
+      const file = crestFile(id, year);
+      if (id === 'nrl-sydney-university') assert.equal(file, null, `${year}: University's monogram`);
+      else assert.ok(file && files.has(file), `${id} ${year}: a crest the game ships`);
+    }
+  }
+  for (const [id, year, file] of [
+    // The clubs gone: the lettered shields their articles show, Newcastle's dated 1908.
+    ['nrl-glebe-dirty-reds', 1908, 'nrl-glebe-dirty-reds.1908'], ['nrl-glebe-dirty-reds', 1929, 'nrl-glebe-dirty-reds.1908'],
+    ['nrl-newcastle-rebels', 1909, 'nrl-newcastle-rebels.1908'], ['nrl-cumberland-fruitpickers', 1908, 'nrl-cumberland-fruitpickers.1908'],
+    ['nrl-annandale-dales', 1920, 'nrl-annandale-dales.1910'],
+    // Crests reaching back: Newtown's N shield, Canterbury-Bankstown's CB of 1935 under both its names, Souths' rabbit
+    // (from 1959, the seasons before showing it as the crest worn next), Manly's sea eagle (from 1957, likewise).
+    ['nrl-newtown-bluebags', 1908, 'nrl-newtown-bluebags.1960'], ['nrl-canterbury-bankstown', 1935, 'nrl-canterbury-bankstown-berries.1960'],
+    ['nrl-canterbury-bankstown-berries', 1945, 'nrl-canterbury-bankstown-berries.1960'], ['nrl-south-sydney-rabbitohs', 1908, 'nrl-south-sydney-rabbitohs.1960'],
+    ['nrl-south-sydney-rabbitohs', 1959, 'nrl-south-sydney-rabbitohs.1960'], ['nrl-manly-warringah-sea-eagles', 1947, 'nrl-manly-warringah-sea-eagles.1960'],
+    // The crest worn next, as in the 1960s: Eastern Suburbs' first logo (1967), Norths' bear for the Shoremen too,
+    // Parramatta's eel (today's crest), Balmain's, Wests' and St. George's of 1978.
+    ['nrl-eastern-suburbs', 1908, 'nrl-eastern-suburbs-roosters.1967'], ['nrl-north-sydney-shoremen', 1958, 'nrl-north-sydney-bears.1978'],
+    ['nrl-north-sydney-bears', 1959, 'nrl-north-sydney-bears.1978'], ['nrl-parramatta', 1947, clubLogoFile('nrl-parramatta-eels')],
+    ['nrl-balmain-tigers', 1908, 'nrl-balmain-tigers.1978'], ['nrl-western-suburbs-magpies', 1908, 'nrl-western-suburbs-magpies.1978'],
+    ['nrl-st-george-dragons', 1921, 'nrl-st-george-dragons.1978'],
+  ]) assert.equal(crestFile(id, year), file, `${id} ${year}`);
+});
+
 test('round 3: crests of the day in every sport, retired caricatures as monograms, crests of today brought up to date', () => {
   const today = id => clubLogoFile(id);
   for (const [id, year, file] of [

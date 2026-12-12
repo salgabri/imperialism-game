@@ -31,6 +31,7 @@ const CARICATURES = {
 // Clubs no Wikipedia, Commons file or archived page pictures any crest of (club id → why), outside football.
 const NO_PICTURE = {
   'el-st-petersburg-lions': 'a one-season club of 2000/01: no article, file or archived page in any language shows a logo',
+  'nrl-sydney-university': 'the NSWRFL club of 1920-1937: its article shows only the university\'s sport wordmark of today, no club crest',
   // FIBA's European League of 1991/92 to 1999/2000 (docs/design/euroleague.md): clubs whose articles picture only a
   // later club's crest, 11 December 2026.
   'el-caserta': 'Juvecaserta of 1991/92, bankrupt in 1998: en.wiki and it.wiki picture only the crest of the club founded in 2004',

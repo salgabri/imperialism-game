@@ -307,6 +307,23 @@ and 1996 too), Norths, St. George before 1998, Wests after 1989, Newtown and the
 Reds have logos of the time that no source dates, so they keep their monogram: most of
 these clubs still play under those names, and their articles show today's logos.
 
+Rugby league's founding seasons of 1908-1959 came on 11 December 2026, with the clubs
+gone before 1960 (`nrl-glebe-dirty-reds.1908`, `nrl-newcastle-rebels.1908`,
+`nrl-cumberland-fruitpickers.1908`, `nrl-annandale-dales.1910`). Their articles' infoboxes
+show a lettered shield each: Commons drawings of 2023 (own work, CC BY-SA 4.0) for Glebe,
+a white G on red, and Annandale, a gold A on maroon, and English Wikipedia files for
+Newcastle, an N on red its file page dates to 1908, and Cumberland, a gold C on navy,
+uploaded in 2024. Undated but Newcastle's, they stand for all their clubs' seasons by the
+undated rule. Sydney University's article shows only the university's sport wordmark of
+today, no club crest: it keeps its monogram (`NO_PICTURE`). The clubs of 1960 reach back
+with the era of their first crest: Newtown's N shield, whose file is named for 1908, from
+1908; Canterbury-Bankstown's CB shield from 1935, its gallery's first year (under the
+club's own id, `nrl-canterbury-bankstown`, until the Berries of 1945); Souths' rabbit from
+1959, when it first appeared on the jersey; Manly's sea eagle from 1957, its gallery's
+first logo of 1957-1960 being the same at chip size. Before those, and for Balmain, Wests,
+St. George, Norths (the Shoremen to 1958), Eastern Suburbs and Parramatta throughout, the
+crest worn next shows, as in their seasons of the 1960s.
+
 The EuroLeague's seasons of 2000/01 to 2025/26 came next (15 November 2026): the 69
 clubs not in today's EuroLeague, which until then showed their code, and today's 20
 where their crest of those seasons was another. Each club's articles in its own

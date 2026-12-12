@@ -171,7 +171,8 @@ which no game rated, are computed from NRL.com's match stats ([Computed seasons]
 ([Computed seasons, 1998–2007](#computed-seasons-19982007), built 2026-11-13): every NRL season from 1998 is playable.
 Before it, the premierships of 1960–1997 (the NSWRFL's, the NSWRL's, the ARL's and Super League's of 1997) are computed
 from the Rugby League Project's record of who started, where and how often
-([Computed seasons, 1960–1997](#computed-seasons-19601997), built 2026-11-14): every premiership season from 1960.
+([Computed seasons, 1960–1997](#computed-seasons-19601997), built 2026-11-14), and so are the NSWRFL's first, 1908–1959
+([Computed seasons, 1908–1959](#computed-seasons-19081959), built 2026-12-11): every premiership season from the first.
 
 - **The database.** `RLDatabase.xml`, the game's own database, extracted from its data pak by Wouldubeinta and posted on
   rugbyleaguemods.net (thread "Data pak File", post 570, 30 March 2012, attachment 56), read from the Wayback Machine's raw
@@ -978,6 +979,170 @@ Super League's David Peachey, Ian Roberts and Stacey Jones.
   of those seasons shows the club's nearest picture, the logo it wore next (period-marks.md, "No club without a crest").
 - **Clubs only**, as every earlier season: a nations game plays the built-in nations.
 
+## Computed seasons, 1908–1959
+
+Status: built 2026-12-11. The NSWRFL's first fifty-two premierships, **1908 to 1959**, by the method of 1960–1997 from
+the Rugby League Project's record, labelled "NSWRFL (computed)", each on a Sydney map of its day with the clubs of its
+day, named as they were then: rugby league now has every premiership season from the first, 1908, to 2025. The user
+asked on 2026-12-11 to "complete the history of rugby clubs and national teams as much as possible, while not adding
+pointless small teams": each season fields its premiership's clubs and no other, so the short-lived ones (Cumberland's
+one season, Newcastle's two, Annandale's eleven, University's eighteen) come in because they were the premiership, and no
+reserve grade, country club or touring side does.
+
+### The source
+
+- **The Rugby League Project**, some 280 requests on 2026-12-11, every reply 200, through `scripts/lib/polite-fetch.mjs`
+  (robots.txt as before: the season, competition, calendar and venue pages are allowed), one every three seconds: each
+  season's players list and results, 1908 to 1958 (1959's were read for 1960), the calendar of each year, each year's
+  representative pages, and the venue pages of the five grounds no article placed (Hurstville Oval, Marrickville Oval,
+  Metters Sports Ground, the Newcastle Showground and Trumper Oval). It keeps the founding seasons as fully as the later
+  ones: every game's team lists by position (all 3,500 of them), scorers and ground.
+- **English Wikipedia**, 72 articles more, pinned by revision (`wikipedia`): the 52 season articles; the clubs' articles
+  for their names of the day (South Sydney, Parramatta) and the clubs gone (Glebe, the Newcastle Rebels, Cumberland,
+  Annandale, Sydney University); the grounds no club plays at today (Birchgrove Park, Drummoyne Oval, Earl Park,
+  Erskineville Oval, Hurstville Oval, Trumper Park Oval, Wentworth Park, the Newcastle Showground, the Sydney Showground at
+  Moore Park); and the districts of the clubs with no ground of their own, and of Marrickville Oval (Annandale, Homebush,
+  the University of Sydney, Marrickville).
+- **Pins**: 217 inputs more in `scripts/data/rugby-league-seasons-sources.json`.
+
+### The method
+
+The 1960–1997 method unchanged (selections and tries a club game, the season before at half weight, the percentile at the
+position read off Rugby League 26 by the quota, the club shift by the season's Simple Rating System), with what the era
+needs:
+
+- **Representative games**: the Tests, the interstate series and NSW City v Country, as RLP lists them. None are
+  listed for 1916–1918; City v Country from 1928, but not in 1933, 1934, 1937 and 1948, whose pages list no
+  teams (a player's selection there cannot be read).
+- **1908 has no season before**, so its values are its own season's alone.
+- **A side of thirteen.** Five clubs used only 15 or 16 players all season (Western Suburbs in 1918 and 1925, Balmain and
+  North Sydney in 1921, Eastern Suburbs in 1937): the build asks for thirteen players before 1960 (seventeen after), and
+  the game counts the bench shirts left unfilled at 40, as it counts any unfilled shirt (`selectLineup`), without
+  inventing a player.
+- **RLP's codes**: NEW stays Newtown's; the Newcastle of 1908 and 1909, another club than the Knights, is NWC, and the
+  clubs gone are GLE, CMB, ANN and UNI (`RLP_CLUB_CODES`).
+- **Names**: a player whose first name RLP does not know ("CONLON, ?", a few of the 1910s) plays under his surname alone.
+
+Of 11,407 players placed, 11,378 by their own season, 24 by a season either side and 5 by two; 33 left out, fringe
+players who never started.
+
+### The clubs
+
+| Seasons | Clubs |
+| --- | --- |
+| 1908 | nine: Balmain, Cumberland, Eastern Suburbs, Glebe, Newcastle, Newtown, North Sydney, South Sydney, Western Suburbs |
+| 1909 | eight: Cumberland gone |
+| 1910–1919 | eight: Annandale in, Newcastle gone |
+| 1920 | nine: Sydney University |
+| 1921–1929 | nine: St. George in, Annandale gone |
+| 1930–1934 | eight: Glebe gone |
+| 1935–1937 | nine: Canterbury-Bankstown |
+| 1938–1946 | eight: University gone |
+| 1947–1959 | ten: Parramatta and Manly-Warringah |
+
+- **Names of the day**, from the clubs' articles: Eastern Suburbs with no nickname (`nrl-eastern-suburbs`, EAS; its first
+  logo and the rooster came in 1967), North Sydney the Shoremen to 1958 (`nrl-north-sydney-shoremen`, NSS; "known as the
+  Shoremen", the Bears from 1959), Canterbury-Bankstown with none from 1935 to 1944 (`nrl-canterbury-bankstown`; "known
+  only as Canterbury-Bankstown", the Berries "by the mid-1940s", so from 1945), Parramatta with none
+  (`nrl-parramatta`; "no official nickname", the Eels from the mid-1960s), the Newtown Bluebags throughout. Balmain,
+  South Sydney, Western Suburbs, St. George and Manly keep the names their seasons of 1960 give them.
+- **The clubs gone** (`defunct`, five more, each under its own id and RLP code, in a colour of its own): the Glebe Dirty
+  Reds (GLE, 1908–1929), the Newcastle Rebels (NWC, 1908–1909, "sometimes called the Rebels"), the Cumberland
+  Fruitpickers (CMB, 1908; officially Central Cumberland), the Annandale Dales (ANN, 1910–1920) and Sydney University
+  (UNI, 1920–1937).
+
+### Grounds and maps
+
+A club grows from the ground of most of its regular-round home games by RLP's results, as from 1960, with the founding
+era's own rules (the manifest's `teams` and each map's `note` carry the result):
+
+- **The league's grounds.** The league staged its big games at the SCG (and the SCG No. 2) throughout: those count for no
+  club unless every home game it played was there (South Sydney in 1925 and 1938). In the first seasons it staged most
+  others at a few grounds too, Wentworth Park, Birchgrove Oval and the RAS Showground among them, whoever was at home.
+- **A tie** goes to the club's own ground, then to the season before's, then to the first one played.
+- **A club on another's ground grows from its own**, the one of its nearest season (the earlier of two as near): a ground
+  is another club's when that club plays the season (Wentworth Park Glebe's to 1929, Birchgrove Oval Balmain's,
+  Erskineville, Metters, Marrickville and Henson Park Newtown's, Pratten Park and St Luke's Park Western Suburbs', Earl
+  Park, Hurstville Oval and Kogarah St. George's, Redfern Oval South Sydney's, the Sports Ground, the RAS Showground and
+  Trumper Oval Eastern Suburbs', Belmore Canterbury-Bankstown's, Cumberland Oval Parramatta's, Brookvale Manly's, the
+  Newcastle Showground Newcastle's). So Newcastle's first season, played in Sydney at Wentworth Park, grows from the
+  Newcastle Showground, North Sydney's of 1908 from North Sydney Oval, and South Sydney's at the league's grounds from
+  Redfern Oval until it played there, from 1948.
+- **Clubs with no ground** grow from their districts: Annandale (it played at Wentworth Park), Cumberland, formed at
+  Homebush, and Sydney University, which was kept off the University Oval and trained with Eastern Suburbs at
+  the Sports Ground: its ground is the Sports Ground, its land the University of Sydney's.
+- **Places**: Metters Sports Ground, across the road from Erskineville Oval, at the oval's point; Marrickville Oval, whose
+  site no article read gives, at Marrickville's (RLP places it in the suburb); St Luke's Park at Concord Oval's (whose
+  article records Western Suburbs there in 1910–1911, 1915–1919 and 1942, as the results do but for 1911).
+  Grounds still played at keep their names of today (Jubilee Stadium for Kogarah, 4 Pines Park for Brookvale).
+
+37 maps, `nrl1908` to `nrl1959`, one for each run of seasons whose clubs and grounds stay the same, Sydney's clubs alone
+but for Newcastle in 1908 and 1909: `nrl1916` (1916–1917), `nrl1918` (1918–1919), `nrl1928` (1928–1929), `nrl1931`
+(1931–1932), `nrl1940` (1940–1941), `nrl1943` (1943–1944), `nrl1945` (1945–1946), `nrl1948` (1948–1949), `nrl1950`
+(1950–1953) and `nrl1954` (1954–1958) serve two or more; the others one. Each map's `note` names what sets it apart
+(Annandale joining at Wentworth Park, from Annandale, in 1910; Balmain at Drummoyne Oval in 1933; St. George at Kogarah
+from 1950). Map scores: no ground outside its club's land, no look-alike neighbours (`docs/design/map-score.json`).
+
+### The seasons
+
+| Seasons | Clubs | Regular games | Players a season | Left out | Shifts | Reliability | Clubs against wins: selections → shifted | Tries a team game | Real points a team |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1908–1919 | 8–9 | 40–56 | 168–232 | 0–5 | −5 to +4 | 0.82–0.95 | 0.41–0.80 → 0.79–0.99 | 2.09–3.00 | 10.4–14.0 |
+| 1920–1929 | 9 | 36–72 | 162–240 | 0–3 | −5 to +6 | 0.29–0.96 | −0.10–0.84 → 0.81–0.98 | 2.51–3.73 | 11.5–16.5 |
+| 1930–1946 | 8–9 | 36–72 | 182–235 | 0 | −5 to +4 | 0.00–0.95 | 0.13–0.83 → 0.31–0.99 | 2.50–3.72 | 12.2–18.7 |
+| 1947–1959 | 10 | 90 | 235–290 | 0 | −4 to +2 | 0.46–0.93 | 0.36–0.92 → 0.75–0.98 | 2.67–3.63 | 15.3–19.3 |
+
+The selections alone rank the clubs loosely against their wins (median 0.69), the shift by the season's results brings
+them to a median of 0.92. The clubs furthest apart: the 1935 Eastern Suburbs (15 wins of 16, 24.4 points a game
+better than the average club) at a model strength of 89.5, and that season's Canterbury-Bankstown, in its first year
+(2 wins), and Sydney University of 1921 and 1937 near 77. Three seasons sit apart:
+
+- **1933 plays level.** Its record spread as luck alone would (a win% spread of 0.114, eight clubs, 14 rounds), so its
+  reliability is 0 and every club's target the season's mean: its clubs differ only by their players' whole-number moves,
+  and its shifted strengths rank against its wins at 0.31. That is the method's answer for a season whose margins say
+  nothing beyond luck, and it is kept.
+- **1924 played a single round** (36 games, as 1921 and 1937 did) and its margins say little: its reliability is 0.29,
+  so its clubs play closer than its ladder.
+- **1935** ranks at 0.65 after the shift: its margins and wins parted (St. George won 8 of 16 by a margin second only to
+  Eastern Suburbs'), and the shift follows the margins.
+
+**Realism** (40 seeded seasons of each under its own rules, `--realism`, 24 games at a neutral venue; "Rules by era"):
+each season scores as its record, 10.4–19.3 points a team (real 10.4–19.3), within 0.06 of its tries and 0.01 of its
+field goals, and all but four within 0.2 points a team: 1908 and 1909 half a point and more above (no penalty goal left
+to take away: "Not modelled" under "Rules by era"), 1920 and 1957 a quarter. Its mean margin of 9.2–18.9 points sits by
+the real 6.4–19.7, a point above on average. Its standings spread narrower than the record's, 0.100–0.264 against
+0.114–0.303: a club played 8–18 games a season, the model plays 24, and a short season's ladder holds more luck. Given
+the luck of 24 games in place of its own, the record's spread lies a mean 0.020 from the model's, 10 of the 52 seasons
+more than 0.03 off, 1928 the furthest (0.178 against 0.246). A game is level at full time 2.1–7.4% of the time (real
+0.0–9.7%), most in the low-scoring 1920s. The model's wins rank against the real season's at a median 0.92, over the 40
+seasons and by each club's expected wins alike; by expected wins 0.66 in 1935 and 0.20 in 1933, the season that plays
+level (above).
+
+**Spot checks.** The best-rated of each season are its stars: South Sydney's Jack Leveson and Billy Cann in the first
+season, Eastern Suburbs' Arthur Halloway and Wally Messenger and Glebe's Frank Burge (1912), North Sydney's Duncan
+Thompson and Herman Peters in its premierships of 1921 and 1922, St. George's Len Kelly and Eastern Suburbs' Dave Brown
+and Andy Norval (1935, 1937), Newtown's Kevin Considine and Western Suburbs' Keith Holman (1956), and St. George's Bobby
+Bugden, Billy Wilson, Reg Gasnier and Norm Provan in 1959.
+
+### Crests
+
+Each club wears its crest of the day where a source shows one, else its nearest picture
+([period-marks.md](period-marks.md), "No club without a crest"): the clubs gone wear the lettered shields their
+articles show (Glebe's white G on red, Newcastle's N of 1908, Cumberland's C, Annandale's A), Newtown the blue-N shield
+named for 1908, Canterbury-Bankstown its CB shield from 1935, South Sydney its rabbit from 1959 and Manly its sea eagle
+from 1957, each standing for the club's seasons before it too; Balmain, Western Suburbs, St. George, North Sydney
+(as the Shoremen too), Eastern Suburbs and Parramatta show the crest they wore next, as their seasons of the 1960s do.
+Sydney University keeps its monogram: its article shows only the university's sport wordmark of today.
+
+### Limits
+
+- **Selection, not play**, as from 1960: and the founding seasons were short (40 to 90 games), so a season's spread and
+  its stars rest on few games.
+- **The nicknames of the 1960s** stand for Balmain, South Sydney, Western Suburbs and St. George before them: the
+  articles read date no earlier ones.
+- **Grounds by count**: where the league staged a club's games on several grounds, the club grows from the one it played
+  most at, which in 1908–1910 and the early 1920s is often another club's: it then grows from its own.
+
 ## Rules by era
 
 Status: built 2026-11-14, so that the computed seasons score like their record (the user's request of 2026-11-13 to
@@ -987,8 +1152,9 @@ version 2). The built-in 2025 plays today's rules: `rugbyLeague` itself, version
 99,384 points of the live chart compared before and after, every one the same).
 
 **Points** (`rulesOf`). A try was worth three points until 1983, a field goal two until 1971; a conversion and a penalty
-goal two throughout. The Rugby League Project's season lists add up so: in every season from 1960 to 1997 a list's points
-are its tries at three to 1982 and four from 1983, its goals at two, and its field goals at two to 1970 and one from 1971.
+goal two throughout. The Rugby League Project's season lists add up so: in every season from 1908 to 1997 a list's points
+are its tries at three to 1982 and four from 1983, its goals at two, and its field goals at two to 1970 and one from 1971
+(1908's list counts three points more than its tries, goals and field goals make).
 A score effect's reach is the converted try of the day (five points before 1983): a side a converted try or less behind
 chases, a leader that close protects, and a late field goal is kicked for what it does (level, to edge ahead; a converted
 try up, to lead by more than one; two up, by more than two; a field goal or less behind, to level or lead), the same
@@ -1046,6 +1212,10 @@ a draw, extra time deciding only who wins.
 
 | Seasons | Points a team | Tries a team | Field goals a team | Level at full time | Mean margin | Win% spread | Best and worst records (wins of 24) | Wins against the real: 40 seasons / expected |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1908–1919 | 10.4–14.1 (10.4–14.0) | 2.11–3.06 (2.11–3.04) | 0.02–0.18 (0.02–0.17) | 2.8–5.3% (0.0–8.9%) | 9.9–14.4 (8.6–14.1) | 0.190–0.256 (0.204–0.303) | 18.1–21.4 and 1.9–4.9 (18.9–22.3 and 0.0–5.1) | 0.82–0.97 / 0.78–0.99 |
+| 1920–1929 | 11.7–16.7 (11.5–16.5) | 2.54–3.70 (2.51–3.73) | 0.00–0.03 (0.00–0.03) | 2.8–7.4% (0.0–9.7%) | 9.2–17.4 (6.4–17.6) | 0.120–0.249 (0.182–0.290) | 16.9–21.1 and 0.9–7.7 (18.0–24.9 and 0.0–6.2) | 0.80–0.96 / 0.82–0.98 |
+| 1930–1946 | 12.2–18.8 (12.2–18.7) | 2.43–3.78 (2.44–3.78) | 0.00–0.04 (0.00–0.03) | 2.1–5.2% (0.0–8.9%) | 9.5–18.9 (8.3–19.7) | 0.100–0.264 (0.114–0.268) | 15.9–22.4 and 0.9–8.4 (15.4–22.5 and 0.0–6.9) | −0.45–0.99 / 0.20–0.99 |
+| 1947–1959 | 15.3–19.3 (15.3–19.3) | 2.67–3.65 (2.66–3.64) | 0.00–0.05 (0.00–0.05) | 2.1–3.9% (1.1–7.8%) | 10.7–14.5 (8.6–13.6) | 0.128–0.217 (0.119–0.242) | 16.9–21.9 and 2.9–7.3 (14.7–22.7 and 2.7–6.7) | 0.68–0.97 / 0.75–0.99 |
 | 1960–1966 | 12.4–15.7 (12.3–15.7) | 2.10–2.94 (2.10–2.91) | 0.00–0.03 (0.00–0.03) | 2.9–3.8% (0.0–7.8%) | 10.7–12.5 (8.6–11.6) | 0.161–0.209 (0.170–0.247) | 18.7–22.2 and 2.5–5.9 (17.3–20.0 and 0.0–5.3) | 0.85–0.97 / 0.89–0.98 |
 | 1967–1970 | 14.2–16.2 (14.2–16.3) | 2.08–2.75 (2.08–2.77) | 0.47–0.76 (0.46–0.74) | 2.5–3.2% (1.5–6.1%) | 10.4–11.5 (9.5–10.5) | 0.166–0.197 (0.179–0.199) | 18.4–19.7 and 3.2–6.0 (17.5–19.6 and 2.2–5.5) | 0.90–0.98 / 0.94–0.98 |
 | 1971–1982 | 15.3–17.4 (15.2–17.3) | 2.84–3.30 (2.82–3.28) | 0.04–0.13 (0.04–0.12) | 2.2–2.8% (1.5–5.3%) | 10.7–13.1 (10.4–12.5) | 0.137–0.216 (0.143–0.236) | 17.4–20.4 and 1.4–6.6 (16.4–21.8 and 2.2–6.5) | 0.77–0.99 / 0.78–0.99 |
@@ -1058,12 +1228,14 @@ a draw, extra time deciding only who wins.
 | 2008 | 21.6 (21.5) | 3.78 | 0.05 | golden point 2.8% | 15.1 (14.7) | 0.165 (0.153) | 19.9 and 5.3 (17.0 and 5.0) | 0.35 / 0.34 |
 | 2009–2024 | 19.7–23.4 (19.6–23.4) | 3.32–4.09 (3.33–4.10) | 0.06–0.12 (0.06–0.12) | golden point 2.3–3.0% | 13.6–18.6 (12.8–18.3) | 0.132–0.212 (0.124–0.226) | 17.5–21.2 and 3.0–6.5 (16.0–21.6 and 1.0–8.0) | 0.82–0.97 / 0.77–0.98 |
 
-Every season's points a team land within 0.2 of its record, and since 2026-11-15 its standings spread as its record's
-([The spread](#the-spread): 0.13–0.19 before, whatever the record's). **The ranking holds:** the last column's first figure
+Every season's points a team land within 0.2 of its record but four founding seasons' (1908 +0.51, 1909 +0.65, 1920
++0.26, 1957 +0.22), and since 2026-11-15 its standings spread as its record's ([The spread](#the-spread): 0.13–0.19
+before, whatever the record's; the founding seasons' records, of 8–18 games, spread wider than 24 games would). **The ranking holds:** the last column's first figure
 is the 40 seasons' tally, the realism's measure before; the second ranks each club's expected wins, its chance against
 every other club over 2,000 games each way (`expectedWins`), which no seed moves. A tally swaps close neighbours from one
 seed to the next, most in a level season: 1986's reads 0.74, 0.58 before its clubs spread as its own results did. By
-expected wins every computed season ranks at 0.70 or better, median 0.93: 2007 at 0.70, when margins and wins parted
+expected wins every computed season since 1960 ranks at 0.70 or better, median 0.93 (the founding seasons' median 0.92,
+1933's level season 0.20): 2007 at 0.70, when margins and wins parted
 most ("Computed seasons, 1998–2007"; 0.49 before), 1986 at 0.71; 2008, rated by a game, at 0.34. A season's own scoring
 changes no club's expected order beyond a neighbour's swap. `npm run simulation:realism` plays five eras whole on their own
 schedules (1968, 1977, 1986, 1995, 2005: `NRL_ERAS`), each within 0.25 of its points a team, 0.05 of its tries and 0.04 of
@@ -1072,7 +1244,9 @@ its standings' spread.
 **Not modelled.** One conversion rate in every season, today's 75.5%: RLP's lists give each goal's kick only from 1986
 (60–70% of all kicks then, 77–79% in 2024 and 2025), so a season's goals beyond its conversions at today's rate are its
 penalty goals, and a season whose kickers converted fewer (1997's ARL: 0.1 penalty goals a side) plays its goals as
-conversions. The 2-point field goal from 40 metres (2021 on) counts as one, as today's model counts it. A level game is
+conversions. Four founding seasons kicked so few goals that they need no penalty goal at all (1908, 1909, 1920, 1930), and
+two of them still score more than their record at today's conversion rate: 1908 by half a point a team, 1909 by three
+quarters. The 2-point field goal from 40 metres (2021 on) counts as one, as today's model counts it. A level game is
 never left a draw.
 
 **Saves.** A campaign of an earlier season saved before plays its next matches under version 2: their scores, extra time
@@ -1185,7 +1359,7 @@ first-order margin at any scoring.
 the map's state rule with Australian and New Zealand towns. `npm run smoke` adds an NRL duel with the live ticker, its map
 chosen on Rugby's card (until 2026-11-19 it also ran a rugby league nations blitz of Asia and Oceania, now union's).
 
-`scripts/rugby-league-seasons.test.mjs` covers the earlier seasons: all sixty-six rebuild byte for byte, and their
+`scripts/rugby-league-seasons.test.mjs` covers the earlier seasons: all 118 rebuild byte for byte, and their
 snapshots from the pinned inputs when `data-src/rugby-league-seasons/` is present. For 2008, the reader, the naming
 check, the weights and every overall, the club shift and the map. For the computed seasons: NRL Fantasy's eleven
 weights with a reason each and the season before at half weight; the stats each season counts, NRL.com's census of
@@ -1200,20 +1374,21 @@ from; the City of Parramatta cut only while the Bulldogs trained at Olympic Park
 played 40 times with the model's wins ranking against the real ones at 0.6 or better and their standings spreading within
 0.035 of their record's; the spread's 0.9 measured again on the model, six seasons' slope over their luck within 0.04; the loader's rules; and the App
 launching a 2015 campaign on `nrl2012` and a 1998 one with its twenty clubs on `nrl1998`, saving and resuming each, and
-a 2023 one on today's map. For the seasons before 1998: the 39 of them, their labels, kind and RLP seasons, Super League's
+a 2023 one on today's map. For the seasons before 1998: the 91 of them, their labels, kind and RLP seasons, Super League's
 1997 under its own id and map; the reading of RLP's lists (starts by position, the bench no start, surnames as written, a
 list checked against its results, every club code's slugs); every value recomputed from starts, representative games
 and tries at the season's try rate, every overall and shift; the names of the day, the clubs gone, every ground rule (the
-showpiece grounds, R1, the bases) and every cited article pinned; the eighteen maps, each club holding the point it grows
-from (or, its ground on an estuary, the section of its town), Sydney's clubs alone until 1982 and the Territory empty
-until Canberra moved to Bruce; each season's clubs, and each map's file, index entry and attribution, naming its
-premiership; and the App launching a 1975 campaign on `nrl1973` and saving and resuming it, and Super League's 1997 on
-`sl1997`, each playing its own rules, and the setup and campaign naming the NSWRFL in 1962, the NSWRL in 1990, the ARL
+showpiece grounds, R1, the bases; the founding seasons' grounds, the league's and the districts) and every cited article
+pinned; the founding seasons' clubs of 15 or 16 named as they are, their bench shirts unfilled; the 55 maps, each club holding the point it grows
+from (or, its ground on an estuary, the section of its town), Sydney's clubs alone but for Newcastle's two founding seasons until 1982 and the Territory
+empty until Canberra moved to Bruce; each season's clubs, and each map's file, index entry and attribution, naming its
+premiership; and the App launching a 1975 campaign on `nrl1973` and saving and resuming it, Super League's 1997 on
+`sl1997` and 1908 on `nrl1908`, each playing its own rules, and the setup and campaign naming the NSWRFL in 1925 and 1962, the NSWRL in 1990, the ARL
 and Super League in 1997 and the NRL in 1998 and 2024. The rules by era: every season's points its snapshot's, its
 tries and field goals its record's (recomputed from NRL.com's stats, and from RLP's pinned lists when they are on the
 computer, each list adding up as its day scored), its scoring the solver's for 1968, 1997 and 2008; every season's clubs
-scoring within 0.45 of its points, 0.1 of its tries and 0.05 of its field goals under its own rules, level at full time
-1–6% of the time before 2003; the seasons played 40 times scoring within 0.6 of their points; and 1980, 1986, 2007 and
+scoring within 0.45 of its points (1908 and 1909 up to 0.9 above them), 0.1 of its tries and 0.05 of its field goals under its own rules, level at full time
+1–6% of the time before 2003 (the low-scoring 1920s up to 8%); the seasons played 40 times scoring within 0.6 of their points; and 1980, 1986, 2007 and
 2009, the lowest, ranking their clubs at 0.6 or better by expected wins.
 
 ## Known limits
@@ -1232,8 +1407,6 @@ scoring within 0.45 of its points, 0.1 of its tries and 0.05 of its field goals 
   two, smaller even than Washington's District of Columbia; Parramatta and Penrith take the west of the state.
 - **One conversion rate.** Every kicker converts 75.5%: the game's overall says nothing of goal-kicking.
 - **No two-point field goals, sin bins or penalty counts:** a try, a goal and a field goal are all there is.
-- **Nothing before 1960**, the floor the other sports keep: the Rugby League Project's record goes back to 1908, and the
-  selection method of 1960–1997 would run on it.
 - **One conversion rate in every season**, today's: a season's other goals are its penalty goals ("Rules by era").
 - **Extra time stands in for the replay.** Before 2003 a campaign plays the finals' twenty minutes of extra time, and
   again where the finals replayed a game; a level game is never a draw.

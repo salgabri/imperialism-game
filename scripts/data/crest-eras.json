@@ -51911,6 +51911,20 @@
    "background": "#ffffff",
    "clear": "enclosed"
   },
+  "nrl-annandale-dales.1910": {
+   "club": "Annandale Dales",
+   "years": "1910–1920",
+   "kind": "commons",
+   "title": "File:Annandale_Logo.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Annandale_Logo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Annandale_Logo.png",
+   "licence": "CC BY-SA 4.0, own work of B-rad16786 (uploaded 30 January 2023), as the file page states",
+   "sha256": "ec30aa395981592f928da7ed832c88a6cbb2daa128d65d6410bf8c55a190701b",
+   "cache": "data-src/crest-eras/files/nrl/nrl-annandale-dales/1910-Annandale_Logo.png",
+   "evidence": "English Wikipedia Annandale (rugby league team) (revision 1377611397) shows this file as the club's logo (\"Annandale RLFC Logo\"); the file is undated (own work): the undated rule (docs/design/period-marks.md, \"No club without a crest\") gives a club of the earlier seasons with no crest of its own the one its article shows, in all its seasons, 1910-1920. The club's colours were red and gold (the article), as the shield's are",
+   "verified": "gold \"A\" on a maroon heater shield edged in gold, no other lettering",
+   "league": "nrl"
+  },
   "nrl-auckland-warriors.1995": {
    "club": "Auckland Warriors",
    "years": "1995–1998",
@@ -52015,7 +52029,7 @@
   },
   "nrl-canterbury-bankstown-berries.1960": {
    "club": "Canterbury-Bankstown Berries",
-   "years": "1960–1977",
+   "years": "1935–1977",
    "kind": "wikipedia",
    "title": "File:Bulldogs_1935_Logo.svg",
    "page": "https://en.wikipedia.org/wiki/File:Bulldogs_1935_Logo.svg",
@@ -52023,7 +52037,7 @@
    "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
    "sha256": "4f399782d8d05db5342f247e4e352a613b9e3a28feddb23dd73c169ab4c9ea08",
    "cache": "data-src/crest-eras/files/nrl/nrl-canterbury-bankstown-berries/1960-Bulldogs_1935_Logo.svg",
-   "evidence": "English Wikipedia Canterbury-Bankstown Bulldogs (revision 1385128812), \"Name and emblem\": \"The initial crest was a 'CB' in a shield. The adoption of the 'Bulldogs' name and mascot took place in 1978\"; gallery caption 1935-1977",
+   "evidence": "English Wikipedia Canterbury-Bankstown Bulldogs (revision 1385128812), \"Name and emblem\": \"The initial crest was a 'CB' in a shield. The adoption of the 'Bulldogs' name and mascot took place in 1978\"; gallery caption 1935-1977. It covers the club's first seasons of 1935-1944 too, as Canterbury-Bankstown with no nickname (its own id, nrl-canterbury-bankstown)",
    "verified": "navy \"CB\" monogram on a white shield edged in navy",
    "league": "nrl"
   },
@@ -52145,6 +52159,20 @@
    "league": "nrl",
    "background": "#ffffff"
   },
+  "nrl-cumberland-fruitpickers.1908": {
+   "club": "Cumberland Fruitpickers",
+   "years": "1908",
+   "kind": "wikipedia",
+   "title": "File:Cumberland_Fruitpickers_Logo.png",
+   "page": "https://en.wikipedia.org/wiki/File:Cumberland_Fruitpickers_Logo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/0/07/Cumberland_Fruitpickers_Logo.png",
+   "licence": "public domain in the United States (PD-ineligible-USonly), as the file page states; not to be copied to Commons",
+   "sha256": "42f265f44cf265087936a924c695101ca97a52059a104392d39bb0b0ddef7df6",
+   "cache": "data-src/crest-eras/files/nrl/nrl-cumberland-fruitpickers/1908-Cumberland_Fruitpickers_Logo.png",
+   "evidence": "English Wikipedia Cumberland (rugby league team) (revision 1371631668) shows this file as the club's logo (\"Central Cumberland Fruitpickers logos\"); the file is dated only by its upload, 12 November 2024: the undated rule (docs/design/period-marks.md, \"No club without a crest\") gives a club of the earlier seasons with no crest of its own the one its article shows, in its one season, 1908",
+   "verified": "gold serif \"C\" on a navy heater shield, no other lettering",
+   "league": "nrl"
+  },
   "nrl-eastern-suburbs-roosters.1967": {
    "club": "Eastern Suburbs Roosters",
    "years": "1967–1977",
@@ -52175,6 +52203,20 @@
    "league": "nrl",
    "background": "#ffffff",
    "clear": "184,25 243,26 97,18 226,18 184,17 243,17 32,21"
+  },
+  "nrl-glebe-dirty-reds.1908": {
+   "club": "Glebe Dirty Reds",
+   "years": "1908–1929",
+   "kind": "commons",
+   "title": "File:Glebe_Dirty_Reds_Logo.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Glebe_Dirty_Reds_Logo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Glebe_Dirty_Reds_Logo.png",
+   "licence": "CC BY-SA 4.0, own work of Tarantosaurus (uploaded 1 April 2023), as the file page states",
+   "sha256": "02656e8816d57285d714af3403920f8497f47c497b51aa4b46a1231c23f73d4c",
+   "cache": "data-src/crest-eras/files/nrl/nrl-glebe-dirty-reds/1908-Glebe_Dirty_Reds_Logo.png",
+   "evidence": "English Wikipedia Glebe Dirty Reds (revision 1388219067) shows this file as the club's logo; the file is undated (own work, uploaded while editing that article): the undated rule (docs/design/period-marks.md, \"No club without a crest\") gives a club of the earlier seasons with no crest of its own the one its article shows, in all its seasons, 1908-1929. It is a lettered shield like Newtown's of 1908 (Newtown_1908.jpg, the National Rugby League article as captured on 25 Jun 2006)",
+   "verified": "white serif \"G\" on a red heater shield edged in white and black, no other lettering",
+   "league": "nrl"
   },
   "nrl-gold-coast-chargers.1996": {
    "club": "Gold Coast Chargers",
@@ -52279,7 +52321,7 @@
   },
   "nrl-manly-warringah-sea-eagles.1960": {
    "club": "Manly Warringah Sea Eagles",
-   "years": "1960–1979",
+   "years": "1957–1979",
    "kind": "wayback",
    "title": "File:Manly-Warringah_logo_of_the_1970s.jpg",
    "page": "https://web.archive.org/web/20161110100631/https://en.wikipedia.org/wiki/Manly-Warringah_Sea_Eagles",
@@ -52287,7 +52329,7 @@
    "licence": "non-free logo: an English Wikipedia upload, deleted since; its file page was not archived",
    "sha256": "0f031dff6ec184fdac7c910fc33fa4066d5f0451c8951365217647749fcc509f",
    "cache": "data-src/crest-eras/files/nrl/nrl-manly-warringah-sea-eagles/1960-Manly-Warringah_logo_of_the_1970s.jpg",
-   "evidence": "English Wikipedia Manly Warringah Sea Eagles (revision 1384045064), \"Emblem and colours\": \"The 'Sea Eagle' has appeared on all jerseys since the mid-1950s. Several iterations of the sea eagle logo would appear over the years\", before the circle of 1980-1997. The article as captured on 10 Nov 2016 dated them in a gallery: 1957-1960 (Manly_logo_1957.jpg), 1960-1979 (this file), 1980-1997, 1998-1999. The logo of 1957-1960 is the same at 20-60 px (a white sea eagle over an MW football on a maroon disc, the eagle redrawn), so this file covers 1960 too. The original as captured on 29 Apr 2013; the file is deleted from Wikipedia now",
+   "evidence": "English Wikipedia Manly Warringah Sea Eagles (revision 1384045064), \"Emblem and colours\": \"The 'Sea Eagle' has appeared on all jerseys since the mid-1950s. Several iterations of the sea eagle logo would appear over the years\", before the circle of 1980-1997. The article as captured on 10 Nov 2016 dated them in a gallery: 1957-1960 (Manly_logo_1957.jpg), 1960-1979 (this file), 1980-1997, 1998-1999. The logo of 1957-1960 is the same at 20-60 px (a white sea eagle over an MW football on a maroon disc, the eagle redrawn), so this file covers 1960 too. The original as captured on 29 Apr 2013; the file is deleted from Wikipedia now. So it stands for 1957-1959 too; the club's first seasons, 1947-1956, before the sea eagle, show it as the crest worn right after them",
    "verified": "white sea eagle with spread wings over a white football lettered \"MW\", on a maroon disc",
    "league": "nrl",
    "background": "#ffffff"
@@ -52451,9 +52493,23 @@
    "background": "#ffffff",
    "clear": "160,210"
   },
+  "nrl-newcastle-rebels.1908": {
+   "club": "Newcastle Rebels",
+   "years": "1908–1909",
+   "kind": "wikipedia",
+   "title": "File:Newcastle_1908.png",
+   "page": "https://en.wikipedia.org/wiki/File:Newcastle_1908.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/e/ed/Newcastle_1908.png",
+   "licence": "public domain in the United States (PD-ineligible-USonly), as the file page states; not to be copied to Commons",
+   "sha256": "29eb6ab134cd3671b5e3df639b167d104fa18c055bb9c43f16ae8e3e0ba15754",
+   "cache": "data-src/crest-eras/files/nrl/nrl-newcastle-rebels/1908-Newcastle_1908.png",
+   "evidence": "English Wikipedia Newcastle Rebels (revision 1345110569) shows this file as the club's logo; its file page dates it 1908. The club played 1908 and 1909 in red and white (the article)",
+   "verified": "white serif \"N\" on a red heater shield, no other lettering",
+   "league": "nrl"
+  },
   "nrl-newtown-bluebags.1960": {
    "club": "Newtown Bluebags",
-   "years": "1960–1972",
+   "years": "1908–1972",
    "kind": "wayback",
    "title": "File:Newtown_1908.jpg",
    "page": "https://web.archive.org/web/20060625013301/http://en.wikipedia.org/wiki/National_Rugby_League",
@@ -52461,7 +52517,7 @@
    "licence": "non-free logo: an English Wikipedia upload, deleted since; its file page was not archived",
    "sha256": "ec6fd682410917f2e0e1fcec94a272b77482115c96dc09b405b93e85e5d26b0c",
    "cache": "data-src/crest-eras/files/nrl/nrl-newtown-bluebags/1960-50px-Newtown_1908.jpg",
-   "evidence": "English Wikipedia's season articles (1960 NSWRFL season to 1999 NRL season, \"Teams\") show each club in a Commons drawing of its jersey of that season (own work by Spunkwinkle, 2021, CC BY-SA 4.0, described \"<club> Jersey from <year>\"): Newtown's of 1960-1975 (Newtown_Jersey_1915.png, \"Newtown jersey from 1915\"), 1976 and 1977 carry a blue \"N\" on a white shield; the 1978 one has the \"JETS\" oval. The National Rugby League article as captured on 25 Jun 2006 shows this shield (Newtown_1908.jpg) for Newtown, \"1908 - 1983\", in its history table. Only the article's 50 px thumbnail survives: neither the original nor its file page was archived (CDX of 15 Nov 2026)",
+   "evidence": "English Wikipedia's season articles (1960 NSWRFL season to 1999 NRL season, \"Teams\") show each club in a Commons drawing of its jersey of that season (own work by Spunkwinkle, 2021, CC BY-SA 4.0, described \"<club> Jersey from <year>\"): Newtown's of 1960-1975 (Newtown_Jersey_1915.png, \"Newtown jersey from 1915\"), 1976 and 1977 carry a blue \"N\" on a white shield; the 1978 one has the \"JETS\" oval. The National Rugby League article as captured on 25 Jun 2006 shows this shield (Newtown_1908.jpg) for Newtown, \"1908 - 1983\", in its history table. Only the article's 50 px thumbnail survives: neither the original nor its file page was archived (CDX of 15 Nov 2026). The file's own name dates the shield to 1908, the first season, and the jersey drawing of 1960-1975 is named \"Newtown jersey from 1915\", so it stands for 1908-1959 too",
    "verified": "blue serif \"N\" on a white heater shield with a grey edge, no other lettering; the same design as the badge of the 1915-1977 jersey drawings. 50 x 48 px only",
    "league": "nrl",
    "background": "#ffffff",
@@ -52706,7 +52762,7 @@
   },
   "nrl-south-sydney-rabbitohs.1960": {
    "club": "South Sydney Rabbitohs",
-   "years": "1960–1979",
+   "years": "1959–1979",
    "kind": "wayback",
    "title": "File:Souths_emblem_orig.JPG",
    "page": "https://web.archive.org/web/20070703033222/http://en.wikipedia.org/wiki/Image:Souths_emblem_orig.JPG",
@@ -52714,7 +52770,7 @@
    "licence": "non-free logo, as the file page states (Wikipedia's non-free content)",
    "sha256": "c38d0a5cda0c4fc23dc34bd29b2dd6064d020cc3262d33adb73dfed6d4e0586d",
    "cache": "data-src/crest-eras/files/nrl/nrl-south-sydney-rabbitohs/1960-Souths_emblem_orig.JPG",
-   "evidence": "English Wikipedia South Sydney Rabbitohs (revision 1384517706), \"Emblem\": \"The \"Rabbitoh\" emblem, a running white rabbit, first appeared on the team's jersey in 1959 ... The original \"Rabbitoh\" emblem design that appeared on the team's jerseys throughout the 1960s and 1970s\". The article as captured from 3 Jul 2007 to 22 Oct 2013 shows this file captioned \"The original Rabbitohs emblem introduced in 1959\", and from 2009 the red and green oval after it as \"A later version of the Rabbitohs' logo\". The original as captured on 3 Jul 2007; the file is deleted from Wikipedia now",
+   "evidence": "English Wikipedia South Sydney Rabbitohs (revision 1384517706), \"Emblem\": \"The \"Rabbitoh\" emblem, a running white rabbit, first appeared on the team's jersey in 1959 ... The original \"Rabbitoh\" emblem design that appeared on the team's jerseys throughout the 1960s and 1970s\". The article as captured from 3 Jul 2007 to 22 Oct 2013 shows this file captioned \"The original Rabbitohs emblem introduced in 1959\", and from 2009 the red and green oval after it as \"A later version of the Rabbitohs' logo\". The original as captured on 3 Jul 2007; the file is deleted from Wikipedia now. It stands for 1959, when the emblem first appeared on the jersey, too; the seasons before, 1908-1958, whose emblem no source pictures, show it as the crest worn right after them",
    "verified": "white running rabbit on a green oval in a red ring lettered \"RABBITOHS\" and \"EST.1908\"",
    "league": "nrl",
    "background": "#ffffff"
@@ -91893,6 +91949,13 @@
     "nrl-adelaide-rams.1997"
    ]
   ],
+  "nrl-annandale-dales": [
+   [
+    1910,
+    1920,
+    "nrl-annandale-dales.1910"
+   ]
+  ],
   "nrl-auckland-warriors": [
    [
     1995,
@@ -91902,7 +91965,7 @@
   ],
   "nrl-balmain-tigers": [
    [
-    1960,
+    1908,
     1977,
     "nrl-balmain-tigers.1978"
    ],
@@ -91948,9 +92011,16 @@
     "nrl-canberra-raiders.2020"
    ]
   ],
+  "nrl-canterbury-bankstown": [
+   [
+    1935,
+    1944,
+    "nrl-canterbury-bankstown-berries.1960"
+   ]
+  ],
   "nrl-canterbury-bankstown-berries": [
    [
-    1960,
+    1945,
     1977,
     "nrl-canterbury-bankstown-berries.1960"
    ]
@@ -92006,6 +92076,20 @@
     "nrl-cronulla-sutherland-sharks.1998"
    ]
   ],
+  "nrl-cumberland-fruitpickers": [
+   [
+    1908,
+    1908,
+    "nrl-cumberland-fruitpickers.1908"
+   ]
+  ],
+  "nrl-eastern-suburbs": [
+   [
+    1908,
+    1959,
+    "nrl-eastern-suburbs-roosters.1967"
+   ]
+  ],
   "nrl-eastern-suburbs-roosters": [
    [
     1960,
@@ -92021,6 +92105,13 @@
     1978,
     1994,
     "nrl-eastern-suburbs-roosters.1978"
+   ]
+  ],
+  "nrl-glebe-dirty-reds": [
+   [
+    1908,
+    1929,
+    "nrl-glebe-dirty-reds.1908"
    ]
   ],
   "nrl-gold-coast-chargers": [
@@ -92072,7 +92163,12 @@
   ],
   "nrl-manly-warringah-sea-eagles": [
    [
-    1960,
+    1947,
+    1956,
+    "nrl-manly-warringah-sea-eagles.1960"
+   ],
+   [
+    1957,
     1979,
     "nrl-manly-warringah-sea-eagles.1960"
    ],
@@ -92148,9 +92244,16 @@
     "nrl-newcastle-knights.2008"
    ]
   ],
+  "nrl-newcastle-rebels": [
+   [
+    1908,
+    1909,
+    "nrl-newcastle-rebels.1908"
+   ]
+  ],
   "nrl-newtown-bluebags": [
    [
-    1960,
+    1908,
     1972,
     "nrl-newtown-bluebags.1960"
    ]
@@ -92181,7 +92284,7 @@
   ],
   "nrl-north-sydney-bears": [
    [
-    1960,
+    1959,
     1977,
     "nrl-north-sydney-bears.1978"
    ],
@@ -92196,6 +92299,13 @@
     "nrl-north-sydney-bears.1997"
    ]
   ],
+  "nrl-north-sydney-shoremen": [
+   [
+    1908,
+    1958,
+    "nrl-north-sydney-bears.1978"
+   ]
+  ],
   "nrl-northern-eagles": [
    [
     2000,
@@ -92206,6 +92316,13 @@
     2001,
     2002,
     "nrl-northern-eagles.2001"
+   ]
+  ],
+  "nrl-parramatta": [
+   [
+    1947,
+    1959,
+    "nrl-parramatta-eels"
    ]
   ],
   "nrl-parramatta-eels": [
@@ -92280,7 +92397,12 @@
   ],
   "nrl-south-sydney-rabbitohs": [
    [
-    1960,
+    1908,
+    1958,
+    "nrl-south-sydney-rabbitohs.1960"
+   ],
+   [
+    1959,
     1979,
     "nrl-south-sydney-rabbitohs.1960"
    ],
@@ -92292,7 +92414,7 @@
   ],
   "nrl-st-george-dragons": [
    [
-    1960,
+    1921,
     1977,
     "nrl-st-george-dragons.1978"
    ],
@@ -92349,7 +92471,7 @@
   ],
   "nrl-western-suburbs-magpies": [
    [
-    1960,
+    1908,
     1973,
     "nrl-western-suburbs-magpies.1978"
    ],
