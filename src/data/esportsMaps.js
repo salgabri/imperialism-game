@@ -6,7 +6,7 @@
 // { id, sport, league, name, seasons?, clubs, sections, countries, version, top: three strongest clubs }
 
 export const ESPORTS_MAPS = [
-  {"id":"cs","sport":"counter-strike","league":"Top 32","name":"World","clubs":32,"sections":32,"countries":17,"version":"cs-d76c11a6","top":["Team Vitality","MOUZ","Team Spirit"]},
+  {"id":"cs","sport":"counter-strike","league":"Top 32","name":"World","clubs":32,"sections":32,"countries":17,"version":"cs-6aafb318","top":["Team Vitality","MOUZ","Team Spirit"]},
   {"id":"cs2025","sport":"counter-strike","league":"Top 32","name":"World","seasons":["cs-2025"],"clubs":32,"sections":32,"countries":16,"version":"cs2025-aefc2745","top":["Team Spirit","FURIA","Team Vitality"]},
   {"id":"cs2024","sport":"counter-strike","league":"Top 32","name":"World","seasons":["cs-2024"],"clubs":32,"sections":32,"countries":16,"version":"cs2024-ed5c8eb9","top":["G2 Esports","Team Vitality","Team Spirit"]},
   {"id":"cs2023","sport":"counter-strike","league":"Top 32","name":"World","seasons":["cs-2023"],"clubs":32,"sections":32,"countries":18,"version":"cs2023-41587478","top":["Team Vitality","Cloud9","FaZe Clan"]},
@@ -45,7 +45,7 @@ export const ESPORTS_MAPS = [
   {"id":"lol2024","sport":"league-of-legends","league":"Top 32","name":"World","seasons":["lol-2024"],"clubs":32,"sections":32,"countries":9,"version":"lol2024-30d5f158","top":["Gen.G","Bilibili Gaming","Hanwha Life Esports"]},
   {"id":"lol2023","sport":"league-of-legends","league":"Top 32","name":"World","seasons":["lol-2023"],"clubs":32,"sections":32,"countries":5,"version":"lol2023-e7d29bf7","top":["JD Gaming","Gen.G","T1"]},
   {"id":"lol2022","sport":"league-of-legends","league":"Top 32","name":"World","seasons":["lol-2022"],"clubs":32,"sections":32,"countries":6,"version":"lol2022-0bafa91b","top":["Gen.G","JD Gaming","Top Esports"]},
-  {"id":"lol2021","sport":"league-of-legends","league":"Top 32","name":"World","seasons":["lol-2021"],"clubs":32,"sections":32,"countries":7,"version":"lol2021-3e2b8860","top":["DWG KIA","EDward Gaming","FunPlus Phoenix"]},
+  {"id":"lol2021","sport":"league-of-legends","league":"Top 32","name":"World","seasons":["lol-2021"],"clubs":32,"sections":32,"countries":7,"version":"lol2021-4511d670","top":["DWG KIA","EDward Gaming","FunPlus Phoenix"]},
   {"id":"lol2020","sport":"league-of-legends","league":"Top 32","name":"World","seasons":["lol-2020"],"clubs":32,"sections":32,"countries":7,"version":"lol2020-efca2892","top":["DAMWON Gaming","Top Esports","G2 Esports"]},
   {"id":"lol2019","sport":"league-of-legends","league":"Top 32","name":"World","seasons":["lol-2019"],"clubs":32,"sections":32,"countries":7,"version":"lol2019-dd33325a","top":["FunPlus Phoenix","SK Telecom T1","Royal Never Give Up"]},
   {"id":"lol2018","sport":"league-of-legends","league":"Top 32","name":"World","seasons":["lol-2018"],"clubs":32,"sections":32,"countries":8,"version":"lol2018-3dbeb1df","top":["Invictus Gaming","Griffin","Royal Never Give Up"]},

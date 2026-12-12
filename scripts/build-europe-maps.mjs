@@ -655,9 +655,10 @@ function ownGrounds(units, owner, moved, homes) {
  * each per club. With `apart` (the esports' maps), each club starts on its outline's land (onshore), and a pair at one
  * ground starts apart about it (spreadGrounds); a lone club near a crowd at one ground shares it, then takes the crowd's
  * share holding its own (joinCrowds, ownGrounds). A crowd of three or more at one ground is split both on the grid and
- * on a circle (`circles`), and the better kept (crowdScore).
+ * on a circle (`circles`), and the better kept (crowdScore). A split that still leaves a club crumbs is tried again with
+ * land across a city's straits a neighbour's (`straits`, rescueSplit).
  */
-function splitCountry(country, shape, clubs, log, apart = false, circles = false) {
+function splitCountry(country, shape, clubs, log, apart = false, circles = false, straits = false) {
   const joined = apart ? joinCrowds(clubs.map(club => onshore(club.home, shape.polys))) : { points: null, moved: new Map() };
   const homes = apart ? spreadGrounds(joined.points, shape.polys, circles ? Infinity : APART_MAX) : clubs.map(club => club.home);
   const list = regionalUnits(country, homes);
@@ -671,6 +672,7 @@ function splitCountry(country, shape, clubs, log, apart = false, circles = false
   const { units, topo, owner, shift, dropped, fans } = partitionCountry(rawUnits, homes, {
     sections: clubs.length, maxGapKm: MAX_GAP_KM, allowed: (club, unit) => !unit.zone || unit.zone.has(club),
     fair: { minKm2: Math.max(MIN_CLUB_KM2, MIN_SHARE * total / clubs.length) }, fan: 'units', balance: BALANCE,
+    ...(straits ? { waterKm: CITY_LINK_KM } : {}),
   });
   if (fans.length) log(`    ${shape.name}: fanned ${fans.map(fan => fan.members.map(c => clubs[c].name).join(' + ')).join('; ')}`);
   if (joined.moved.size) {
@@ -698,13 +700,47 @@ function splitCountry(country, shape, clubs, log, apart = false, circles = false
   // everywhere: on the grid, NiP's few km² by Stockholm's ground (2015) were an island the map drops, and two of
   // Washington's three of 2009 got 45 and 83 km²; on a circle, Washington's four of 2011 left Ultimax 44.
   const crowd = c => joined.points.filter((p, d) => d !== c && kmBetween(p, joined.points[c]) <= SAME_GROUND_KM).length >= 2;
-  if (!apart || circles || !clubs.some((_, c) => crowd(c))) return split;
+  if (!apart || circles || straits) return split;
+  const crowded = clubs.some((_, c) => crowd(c));
+  if (!crowded) return rescueSplit(country, shape, clubs, log, split, false);
   const circle = splitCountry(country, shape, clubs, log, apart, true);
   const [grid, round] = [split, circle].map(one => crowdScore(one.land, clubs, crowd));
   const better = round.lost < grid.lost || (round.lost === grid.lost && round.low > grid.low);
-  const said = score => `${score.lost ? `${score.lost} grounds lost, ` : ''}smallest ${Math.round(score.low)} km²`;
-  log(`    ${shape.name}: a crowd at one ground on ${better ? 'a circle' : 'the grid'} (grid: ${said(grid)}; circle: ${said(round)})`);
-  return better ? circle : split;
+  log(`    ${shape.name}: a crowd at one ground on ${better ? 'a circle' : 'the grid'} (grid: ${saidScore(grid)}; circle: ${saidScore(round)})`);
+  return rescueSplit(country, shape, clubs, log, better ? circle : split, true);
+}
+
+const saidScore = score => `${score.lost ? `${score.lost} grounds lost, ` : ''}smallest ${Math.round(score.low)} km²`;
+
+// On the esports' maps a country's split that leaves a club under this share of the country's land per club (Istanbul's
+// FUT on Thrace alone, 24,000 km² of Turkey's 780,000) is tried again (rescueSplit).
+const CRUMB_SHARE = 0.1;
+
+/**
+ * An esports country's split (`split`, splitCountry's best on the grid and, for a crowd at one ground, on a circle) that
+ * leaves a club crumbs (under CRUMB_SHARE of the country's land per club), tried again each way it was tried with land
+ * across up to CITY_LINK_KM of water a neighbour's, as a city's clubs cross its strait by its bridges. The partition links
+ * a city's straits only between landmasses (cityStraits), and Çanakkale's province, on both shores of the Dardanelles,
+ * makes Thrace and Anatolia one: Istanbul's clubs were not linked across the Bosphorus, and the one that went round by
+ * Gallipoli took all of Anatolia. The split whose grounds are all held (every club's, crowdScore) and whose smallest club
+ * holds the most is kept; the first split where none does better.
+ */
+function rescueSplit(country, shape, clubs, log, split, crowded) {
+  const areas = split.land.map(polys => polysAreaKm2(polys));
+  const share = areas.reduce((a, b) => a + b, 0) / clubs.length;
+  if (clubs.length < 2 || Math.min(...areas) >= CRUMB_SHARE * share) return split;
+  const everyone = () => true;
+  let best = { split, score: crowdScore(split.land, clubs, everyone), way: null };
+  const tried = [`as split: ${saidScore(best.score)}`];
+  for (const circles of crowded ? [false, true] : [false]) {
+    const next = splitCountry(country, shape, clubs, log, true, circles, true);
+    const score = crowdScore(next.land, clubs, everyone);
+    const way = `across straits${crowded ? (circles ? ' on a circle' : ' on the grid') : ''}`;
+    tried.push(`${way}: ${saidScore(score)}`);
+    if (score.lost < best.score.lost || (score.lost === best.score.lost && score.low > best.score.low)) best = { split: next, score, way };
+  }
+  log(`    ${shape.name}: a club left crumbs, ${best.way ? `split again ${best.way}` : 'kept as split'} (${tried.join('; ')})`);
+  return best.split;
 }
 
 /**

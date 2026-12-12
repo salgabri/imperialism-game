@@ -56,12 +56,21 @@ Monica beside Los Angeles' clubs). Three or more at one point are split both way
 it and fanned on a circle, and the build keeps the better: every ground held, then the most land for the country's
 smallest club (`crowdScore`). Neither wins everywhere: on the grid NiP's few km² by Stockholm's ground (2015) were an
 island the map drops, and two of Washington's three orgs with no recorded base (2009) got 45 and 83 km²; on a circle
-Washington's four of 2011 left Ultimax 44 km². A ground the 1:50m outline passes as sea (Stockholm's centre, 0.8 km out;
-Copenhagen's) starts 0.4 km inside its nearest coast (`onshore`), so the clubs about it share land the outline keeps;
-the ground check still reads the real point, a shared ground within 2 km. Russia's clubs hold European Russia, as on the
-Europe maps. The maps are
-indexed in src/data/esportsMaps.js, which the game reads beside src/data/clubMaps.js: a sport's built-in map is its
-`clubMapOf`, an earlier season's its listing's `map`.
+Washington's four of 2011 left Ultimax 44 km². A country's split that still leaves a club under a tenth of the
+country's land per club is tried again each way with land across up to 3.5 km of water a neighbour's (`rescueSplit`,
+the partition's `waterKm`), and kept only where its smallest club holds more, every ground held: the partition links
+a city's straits only between landmasses, and Çanakkale's province, on both shores of the Dardanelles, makes Thrace and
+Anatolia one, so Istanbul's clubs were not linked across the Bosphorus and the one that went round by Gallipoli took
+Anatolia, the other keeping Thrace (FUT, 24,000 km² of Turkey's 780,000 on Counter-Strike's built-in map). Across its
+straits the pair hold 514,000 and 265,000 km². Shanghai's LPL crowd it barely helps (League of Legends' Known limits):
+China's units are its prefectures, Shanghai one of them, and with Suzhou's team 85 km off one of the crowd takes the way
+inland whichever way it is split, the rest keeping a few hundred to a few thousand km² of the city (2020, all four
+ways: smallest 69 to 163 km²); only 2021's split changes, its seven holding 125,000 km² rather than 41,000. A ground the
+1:50m outline passes as sea (Stockholm's centre, 0.8 km out; Copenhagen's) starts 0.4 km inside its nearest coast
+(`onshore`), so the clubs about it share land the outline keeps; the ground check still reads the real point, a shared
+ground within 2 km. Russia's clubs hold European Russia, as on the Europe maps. The maps are indexed in
+src/data/esportsMaps.js, which the game reads beside src/data/clubMaps.js: a sport's built-in map is its `clubMapOf`, an
+earlier season's its listing's `map`.
 
 Run `node scripts/build-esports-maps.mjs --only=<sport>` after a sport's clubs change; `--check` rebuilds offline and
 compares byte for byte (it needs the boundary cache, data-src/boundaries).

@@ -411,8 +411,9 @@ best-rated player is always the one who most improves a lineup.
   European five. An org with no Wikipedia article stands at its players' country's capital, which for a mixed clan of
   1.6's years is a guess the line marks.
 - Orgs of one city share its land as the world map's builder can split it (docs/design/esports-clubs.md). On the
-  built-in season's map Istanbul's FUT and Eternal Fire stand 0.4 km apart, two grounds rather than one, and the
-  split between them follows the Bosphorus: FUT keeps Thrace (24,000 km² of Turkey's 780,000).
+  built-in season's map Istanbul's FUT and Eternal Fire stand 0.4 km apart, two grounds rather than one: they had split
+  Turkey along the Bosphorus, FUT keeping Thrace (24,000 km² of its 780,000), and since the builder links a city's
+  straits for a club left crumbs (`rescueSplit`) they hold 514,000 and 265,000 km², split across Anatolia.
 - A club's year is the calendar year, as a nation's is: a roster that broke up in the autumn is not its club's that
   December, and its players play for the club they moved to.
 - The earlier seasons count only the S-, A- and B-Tier events the exports hold: 1.6's and Source's records are thin (100

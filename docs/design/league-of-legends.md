@@ -429,7 +429,9 @@ km² of the United States. Macau, Victory Five's of 2018 to 2020, is the smalles
 - A city's crowd of clubs holds less of its country than a club alone in another city, as on the Europe maps, and
   Shanghai's most of all. Its four to eight LPL teams' land, hemmed in by the Suzhou team's (85 km off) and Hangzhou's
   (165 km), is about 200,000 km², mostly a strip running inland: one team takes the strip, and neither the grid nor the
-  circle leaves the others more than the city. In every season but 2025 two to eight Shanghai teams hold under a tenth of
+  circle leaves the others more than the city, nor does linking the city's straits for a team left crumbs
+  (docs/design/esports-clubs.md), which changes only 2021: its seven hold 125,000 km² rather than 41,000, the smallest
+  814 rather than 685. In every season but 2025 two to eight Shanghai teams hold under a tenth of
   China's even share, from 150 to 4,600 km² as drawn (Top Esports, Suning, Invictus and EDward Gaming under 1,000 in
   2020); Chengdu's one team holds four million.
 

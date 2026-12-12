@@ -3401,15 +3401,17 @@ export const gapLimitKm = units => Math.max(3, grainKm(units) / 2);
  * same, with `fair`'s room and no unit halved, so their borders stay administrative; their clubs start at home, two
  * clubs of one city are fanned too, and balanceSections shares each fan's land out (shareFan), crosses a city's straits
  * and rescues a club left shut in.
+ * `waterKm` (WATER_KM unless given): land across at most this much water is a neighbour's on the grouped and balanced
+ * maps (joinWater); the esports' world maps widen it to a city's straits where a club is left crumbs.
  */
-export function partitionCountry(rawUnits, rawHomes, { maxGapKm, reach, places = [], extraPlaces = places, sections = rawHomes.length, joinKm = 0, allowed = null, spare = false, fair = null, fan: fanMode = 'cut', balance = null, ownHomes = false, log = () => {} } = {}) {
+export function partitionCountry(rawUnits, rawHomes, { maxGapKm, reach, places = [], extraPlaces = places, sections = rawHomes.length, joinKm = 0, allowed = null, spare = false, fair = null, fan: fanMode = 'cut', balance = null, waterKm = WATER_KM, ownHomes = false, log = () => {} } = {}) {
   const n = rawHomes.length;
   // Grouped maps (country and Europe maps) link land across narrow water (joinWater); club maps keep shared borders.
   const topologyOf = list => {
     const unitTopo = unitTopology(list);
     let { adjacency } = unitTopo;
     if (joinKm) adjacency = joinRealms(list, adjacency, joinKm);
-    if (fair || balance) adjacency = joinWater(list, unitTopo.topo, adjacency, WATER_KM);
+    if (fair || balance) adjacency = joinWater(list, unitTopo.topo, adjacency, waterKm);
     return { ...unitTopo, adjacency };
   };
   const frame = (list, shift) => {
