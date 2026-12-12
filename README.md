@@ -179,6 +179,7 @@ npm run build:nhl-map    # rebuild the NHL's maps of the USA and Canada, today's
 npm run build:nhl-league # each earlier NHL season's goals and scoring factor, and the playoff overtimes (--fetch saves missing NHL.com pages; --check compares byte for byte)
 npm run sync:rugby-union # snapshot RugbyPass's games of 2023/24–2025/26 (the Premiership, Top 14, URC, both European cups, Super Rugby Pacific, League One and every Test) into scripts/data/rugby-union-2025-26.json (--fetch downloads what data-src/rugby-union/ lacks; network, cached)
 npm run build-rugby-union # compute rugby union's clubs, nations and audit from that snapshot (--check compares byte for byte)
+npm run sync:rugby-union -- --earlier # the same for the earlier club seasons, every game of 2021/22–2024/25, into scripts/data/rugby-union-2021-25.json (read by npm run build:rugby-union-seasons)
 npm run sync:nrl         # snapshot Rugby League 26's NRL ratings, Zero Tackle's profiles and NRL.com's 2025 team lists into scripts/data/rugby-league-26.json (network, cached)
 npm run build-rugby-league # rebuild the NRL clubs and the rugby league nations from that snapshot (--check compares byte for byte)
 npm run build:nrl-map    # rebuild the NRL's map of Australia and New Zealand (seconds; --check compares byte for byte)
@@ -489,7 +490,8 @@ manager of the theatre's favourite, with decisions from the first match.
    [earlier seasons](#tennis-seasons) 2025 back to 1960, women's tennis its 2026 (Elo of
    2 November) then its [earlier seasons](#womens-tennis-seasons) 2025 back to 1963, rugby's nations (union) its built-in
    2025/26 then [their earlier seasons](#rugby-union-seasons) 2024/25 back to 1905/06 but the wars' (computed from World
-   Rugby's record of each Test, nations only), rugby's NRL (rugby league) its built-in 2025
+   Rugby's record of each Test), its European clubs 2024/25 back to 2021/22 too (computed from RugbyPass's team sheets) on
+   the map of their day, rugby's NRL (rugby league) its built-in 2025
    (Rugby League 26) then [its earlier seasons](#rugby-league-seasons) 2024 back to 1908 (computed from
    NRL.com's match statistics, but 2008: Rugby League 2, the overall ours; before 1998 from the Rugby League
    Project's team lists), the premiership's clubs on the map of their day, Rocket League its 2026 then its
@@ -1892,7 +1894,10 @@ Europe maps divide theirs ([the Europe maps](#the-europe-maps)): England among t
 three and Ulster on Northern Ireland, Wales among four, Scotland and Italy among two each; every other country stays grey.
 The URC's four South African sides are rated (their players play for South Africa) but play on no map. The map is
 `public/domestic/rugbyeurope.json`; clubs, grounds and homes are in `scripts/data/rugby-union-clubs.json`, built by
-`npm run build:europe-maps` ([design notes](docs/design/rugby-union.md#the-map)).
+`npm run build:europe-maps` ([design notes](docs/design/rugby-union.md#the-map)). The [earlier seasons](#rugby-union-seasons)
+2024/25 to 2021/22 play on maps of their own, `rugbyeurope2025` to `rugbyeurope2022` (36, 36, 37 and 39 clubs), each
+club at the ground it played most of its league's home games at that season: the Ospreys at the Swansea.com Stadium,
+Leinster at the RDS to 2023/24.
 
 ### The NRL map
 
@@ -2893,7 +2898,7 @@ Rugby's nations, rugby union, can be played on a hundred and eight earlier seaso
 No game has rated the sport, and RugbyPass's team sheets begin in 2021/22, so every one is computed from World Rugby's
 own record of each Test: both team lists and every scorer
 ([design notes](docs/design/rugby-union-history.md)). Pick one under **Season** in setup, Nations chosen; it fields
-nations only, the nations of real standing in their day (at most sixteen, the World Cup's size of 1987 to 1995: within
+the nations of real standing in their day (at most sixteen, the World Cup's size of 1987 to 1995: within
 reach of the eight best by their Tests of the season and the two before, active, and having met one of them or the
 Lions; before 1960/61, when Tests were few, a nation's own Tests of up to three seasons more count where its window's
 leave it unlinked). Thirty-one nations field in one season or more, five to nine a season before the Second World War;
@@ -2916,6 +2921,17 @@ South Africa sits out the seasons it played no Test, its isolation among them.
   npm run sync:rugby-union-tests -- --fetch   # every Test's listing, sides and summary into data-src/, then the snapshots
   npm run build:rugby-union-seasons           # the season files, their listing, the scoring table and the audit (--check)
   ```
+
+Rugby's European clubs can be played on four earlier seasons, 2024/25 back to 2021/22, the first season RugbyPass holds
+team sheets for: pick one under **Season** with Clubs chosen. Each fields the Premiership's, the Top 14's and the URC's
+European clubs of its day (39 in 2021/22, 37 in 2022/23, 36 after), the clubs gone since among them: Wasps and
+Worcester Warriors in 2021/22, London Irish to 2022/23, Biarritz, Brive, Oyonnax and Vannes in their Top 14 seasons,
+Newcastle as the Falcons. Each is rated as the built-in season's clubs are, from RugbyPass's team sheets and match stats
+of the season and the two before it held (2021/22's alone), each club moved by its results, and plays at its three
+leagues' own scoring (`src/data/unionClubScoring.js`), on a map of Europe of its own with each club at its ground of the
+day ([the rugby Europe map](#the-rugby-europe-map)), under its crest of the day (the gone clubs', the Falcons', thirteen
+in all: `scripts/data/crest-eras.json`). Every game of those seasons is in `scripts/data/rugby-union-2021-25.json`
+(`npm run sync:rugby-union -- --earlier --fetch`), and the clubs are built into the same season files as the nations.
 
 ## Rugby league seasons
 

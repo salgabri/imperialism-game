@@ -64,5 +64,24 @@
     "1886": { "id": "ru-toyota-verblitz", "name": "Toyota Verblitz", "code": "VER", "league": "League One", "country": "392", "ground": "Paloma Mizuho Rugby Field", "europe": false },
     "4788": { "id": "ru-urayasu-d-rocks", "name": "Urayasu D-Rocks", "code": "URA", "league": "League One", "country": "392", "ground": "Chichibunomiya", "europe": false },
     "2008": { "id": "ru-yokohama-canon-eagles", "name": "Yokohama Canon Eagles", "code": "EAG", "league": "League One", "country": "392", "ground": "Chichibunomiya", "europe": false }
+  },
+  "earlier": {
+    "about": "The clubs of the earlier seasons, 2021/22 to 2024/25 (docs/design/rugby-union-history.md, \"The clubs\"). `clubs`: those of the three leagues then that are not among 2025/26's, keyed by RugbyPass's team id as above, `ground` the one each played most of its league's home games at in its last season there. `names`: a club's earlier name, `through` the end year of the last season it was so called. `grounds`: RugbyPass's name for a ground a club played most of its league's home games at in a season that is not the ground its spec names (a sponsor's name for that ground is the same place and needs no entry).",
+    "clubs": {
+      "2186": { "id": "ru-wasps", "name": "Wasps", "code": "WAS", "league": "Premiership", "country": "826", "home": "Coventry", "ground": "Coventry Building Society Arena", "at": [52.4481, -1.4956] },
+      "2750": { "id": "ru-worcester-warriors", "name": "Worcester Warriors", "code": "WOR", "league": "Premiership", "country": "826", "home": "Worcester", "ground": "Sixways Stadium", "at": [52.2156, -2.1625] },
+      "1479": { "id": "ru-london-irish", "name": "London Irish", "code": "LIR", "league": "Premiership", "country": "826", "home": "Brentford", "ground": "Brentford Community Stadium", "at": [51.4908, -0.2886] },
+      "1610": { "id": "ru-biarritz-olympique", "name": "Biarritz Olympique", "code": "BIA", "league": "Top 14", "country": "250", "home": "Biarritz", "ground": "Parc des Sports Aguiléra", "at": [43.4819, -1.5378] },
+      "4136": { "id": "ru-ca-brive", "name": "CA Brive", "code": "CAB", "league": "Top 14", "country": "250", "home": "Brive-la-Gaillarde", "ground": "Stade Amédée-Domenech", "at": [45.1617, 1.5486] },
+      "2426": { "id": "ru-oyonnax-rugby", "name": "Oyonnax Rugby", "code": "OYO", "league": "Top 14", "country": "250", "home": "Oyonnax", "ground": "Stade Charles-Mathon", "at": [46.2536, 5.6447] },
+      "5020": { "id": "ru-rc-vannes", "name": "RC Vannes", "code": "VAN", "league": "Top 14", "country": "250", "home": "Vannes", "ground": "Stade de la Rabine", "at": [47.6519, -2.7611] }
+    },
+    "names": {
+      "2038": [{ "through": 2025, "name": "Newcastle Falcons" }]
+    },
+    "grounds": {
+      "Swansea.com Stadium": { "ground": "Swansea.com Stadium", "home": "Swansea", "at": [51.6422, -3.9351] },
+      "Laya Arena": { "ground": "RDS Arena", "home": "Dublin", "at": [53.3256, -6.2294] }
+    }
   }
 }

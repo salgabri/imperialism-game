@@ -1,7 +1,8 @@
 // Build rugby union's earlier seasons, 1905/06 to 2024/25 but for the wars' (docs/design/rugby-union-history.md).
 //
 //   node scripts/build-rugby-union-seasons.mjs                 writes public/rugby-union/ru-<yyyy>.json,
-//                                                              src/data/rugbyUnionSeasons.js, src/data/unionScoring.js and
+//                                                              src/data/rugbyUnionSeasons.js, src/data/unionScoring.js,
+//                                                              src/data/unionClubScoring.js and
 //                                                              docs/design/rugby-union-seasons-audit.json
 //   node scripts/build-rugby-union-seasons.mjs --check         builds every file and compares it byte for byte, writes nothing
 //   node scripts/build-rugby-union-seasons.mjs --only=1975,1990 builds those seasons and prints their audits, writes nothing
@@ -12,6 +13,11 @@
 // lists and every scorer, the season and the two before. scripts/lib/rugby-union-seasons.mjs's unionSeasonOf does the
 // rest: the nations of real standing it fields, each player's position and rating from his selection and his tries, each
 // nation moved toward its Tests, and the season's scoring, solved so that its nations score as its Tests did.
+//
+// The seasons from 2021/22, the first RugbyPass holds team sheets for, carry their clubs too ("The clubs"): the
+// Premiership's, the Top 14's and the URC's of the season, from RugbyPass's team sheets and match stats
+// (scripts/data/rugby-union-2021-25.json, node scripts/sync-rugby-union.mjs --earlier) as the built-in season's are,
+// scripts/lib/rugby-union-club-seasons.mjs, with their own scoring, solved so its clubs score as its three leagues did.
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -20,6 +26,8 @@ import { contentHash, serializeFootballSet } from '../src/data/footballSetBuild.
 import { ROSTERS } from '../src/data/rosters.rugby-union.js';
 import { buildTeam, fieldsRealSide, selectLineup } from '../src/data/teams.js';
 import { RULES_TODAY, rugbyUnion, rugbyUnionStrength } from '../src/sports/rugbyUnion.js';
+import { colourFor } from './lib/club-identity.mjs';
+import { clubAuditOf, clubEntriesOf, clubSeasonsOf } from './lib/rugby-union-club-seasons.mjs';
 import { BUILT_SEASONS, SNAPSHOT_FROM, ratedSeasonsOf, seasonName, spreadSeasonsOf } from './lib/rugby-union-history.mjs';
 import { unionSeasonOf } from './lib/rugby-union-seasons.mjs';
 
@@ -29,6 +37,9 @@ const outDir = path.join(root, 'public/rugby-union');
 const listingFile = path.join(root, 'src/data/rugbyUnionSeasons.js');
 const scoringFile = path.join(root, 'src/data/unionScoring.js');
 const auditFile = path.join(root, 'docs/design/rugby-union-seasons-audit.json');
+const clubScoringFile = path.join(root, 'src/data/unionClubScoring.js');
+const clubSnapshotFile = path.join(root, 'scripts/data/rugby-union-2021-25.json');
+const clubSpecsFile = path.join(root, 'scripts/data/rugby-union-clubs.json');
 
 const check = process.argv.includes('--check');
 const onlyArg = process.argv.find(arg => arg.startsWith('--only='));
@@ -49,6 +60,37 @@ function anchorOf() {
   return strengths.slice(0, 8).reduce((sum, x) => sum + x, 0) / 8;
 }
 
+const CLUB_LABEL = 'Computed from World Rugby Test records and RugbyPass team sheets';
+
+/**
+ * Season `result` with its clubs (`club`, clubSeasonsOf's): the file's `clubs`, their source (`clubSource`, RugbyPass's)
+ * and their counts, the audit's `clubs`. The nations stay as they are.
+ */
+function withClubs(result, club, snapshot) {
+  const { source, nations, clubs: none, territory, coverage, ...head } = result.doc;
+  if (none.length) throw new Error(`${head.id}: clubs twice`);
+  const clubs = clubEntriesOf(club, colourFor);
+  const [first, last] = [club.window.at(-1), club.window[0]];
+  const clubSource = {
+    provider: 'RugbyPass',
+    edition: `RugbyPass's team sheets and match stats of ${first === last ? last : `${first} to ${last}`}: the Premiership, the Top 14, the United Rugby Championship, the European cups and the Tests`,
+    compiler: 'computed by imperialism-game from RugbyPass\'s team sheets and match stats',
+    url: 'https://www.rugbypass.com/', retrieved: snapshot.source.retrieved, method: 'computed', computed: true,
+    metric: 'each player\'s share of his club\'s minutes, his Test minutes and his production (the Six Nations fantasy game\'s points) a game, '
+      + `the season's at 3, ${first === last ? 'with no season before it held' : 'the two seasons before at 2 and 1'}`,
+    conversion: 'Value: the three signals blended by how well each held from one season to the next'
+      + `${first === last ? ' (2022/23\'s holds, as 2021/22 is the first season held)' : ''}. `
+      + 'Rating: the value\'s rank within the position among the three leagues\' players, read off the built-in season\'s shape. '
+      + 'Club: every player moved by one whole number, the best by one more, so that its matchday 23 plays at its results\' level, '
+      + 'its Simple Rating System gap (its league\'s and the European cups\' games) taken at the reliability of the season\'s results, '
+      + '÷ the season\'s points of margin a point of strength.',
+  };
+  result.doc = { ...head, label: CLUB_LABEL, source, clubSource, nations, clubs, territory,
+    coverage: { ...coverage, clubs: clubs.length, clubPlayers: clubs.reduce((n, c) => n + c.squad.length, 0) } };
+  result.audit.clubs = clubAuditOf(club);
+  result.club = { id: head.id, target: club.target, scoring: club.scoring };
+}
+
 function listingModule(docs) {
   const rows = docs.map(doc => `  Object.freeze({ id: '${doc.id}', version: '${doc.version}', year: ${doc.year}, season: '${doc.season}', label: '${doc.label}' }),`);
   return `// GENERATED by scripts/build-rugby-union-seasons.mjs; do not edit.
@@ -58,6 +100,23 @@ function listingModule(docs) {
 export const BUILT_IN_RUGBY_UNION_SEASONS = Object.freeze([
 ${rows.join('\n')}
 ]);
+`;
+}
+
+function clubScoringModule(rows) {
+  const figure = x => Number(x.toFixed(4));
+  const lines = rows.map(({ id, target, scoring }) => `  '${id}': Object.freeze({ games: ${target.games}, points: ${figure(target.points)}, tries: ${figure(target.tries)}, `
+    + `conversions: ${figure(target.conversions)}, penalties: ${figure(target.penalties)}, drops: ${figure(target.drops)},\n`
+    + `    scoring: Object.freeze({ tries: ${scoring.tries}, penalties: ${scoring.penalties}, fieldGoals: ${scoring.fieldGoals}, `
+    + `openFieldGoals: ${scoring.openFieldGoals}, conversions: ${scoring.conversions} }) }),`);
+  return `// GENERATED by scripts/build-rugby-union-seasons.mjs; do not edit.
+// Each earlier rugby union season with clubs (from 2021/22): its three leagues' games (\`games\` of them, the Premiership's,
+// the Top 14's and the URC's), a team a game: points, tries, conversions a try, penalty goals and drop goals; and
+// \`scoring\`, the match model's level that brings its clubs to them under the day's points and replacements, which its
+// clubs play at (src/sports/rugbyUnion.js rulesIn), as its nations play at their Tests' (src/data/unionScoring.js).
+export const UNION_CLUB_SCORING = Object.freeze({
+${lines.join('\n')}
+});
 `;
 }
 
@@ -91,15 +150,20 @@ async function main() {
     snapshots.set(season, JSON.parse(await readFile(file, 'utf8')));
   }
   const anchor = anchorOf();
+  // The seasons with clubs: those the RugbyPass snapshot holds.
+  const clubSnapshot = JSON.parse(await readFile(clubSnapshotFile, 'utf8'));
+  const clubSeasons = clubSeasonsOf(clubSnapshot, JSON.parse(await readFile(clubSpecsFile, 'utf8')), wanted);
   const built = [];
   for (const season of wanted) {
     const started = Date.now();
     const result = unionSeasonOf({ season, snapshots, anchor });
+    if (clubSeasons.has(season)) withClubs(result, clubSeasons.get(season), clubSnapshot);
     result.doc.version = `${result.doc.id}-${contentHash(result.doc)}`;
     result.audit.version = result.doc.version;
     built.push(result);
     const nations = Object.keys(result.doc.nations).length;
-    console.log(`${result.doc.id}: ${nations} nations, ${result.doc.coverage.players} players (${((Date.now() - started) / 1000).toFixed(1)} s)`);
+    const clubs = result.doc.clubs.length ? `, ${result.doc.clubs.length} clubs` : '';
+    console.log(`${result.doc.id}: ${nations} nations, ${result.doc.coverage.players} players${clubs} (${((Date.now() - started) / 1000).toFixed(1)} s)`);
     if (only && !check) console.log(JSON.stringify(result.audit, null, 1));
   }
   if (only && check) {
@@ -120,6 +184,7 @@ async function main() {
   const files = new Map(built.map(result => [path.join(outDir, `${result.doc.id}.json`), serializeFootballSet(result.doc)]));
   files.set(listingFile, listingModule(docs));
   files.set(scoringFile, scoringModule(built.map(result => ({ id: result.doc.id, target: result.target, scoring: result.scoring }))));
+  files.set(clubScoringFile, clubScoringModule(built.filter(result => result.club).map(result => result.club)));
   files.set(auditFile, `${JSON.stringify(built.map(result => result.audit), null, 1)}\n`);
   const stale = existsSync(outDir) ? (await readdir(outDir)).filter(name => /^ru-\d{4}\.json$/.test(name) && !files.has(path.join(outDir, name))) : [];
 

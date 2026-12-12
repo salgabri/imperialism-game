@@ -161,18 +161,20 @@ test('the seasons run from 1905/06 but the wars\', and before 1960/61 a nation\'
 
 // ---------- the seasons ----------
 
-test('the built-in earlier seasons are 1905/06 to 2024/25 but the wars\', newest first, nations only, each its own file and version', () => {
+test('the built-in earlier seasons are 1905/06 to 2024/25 but the wars\', newest first, each its own file and version; their clubs from 2021/22', () => {
   assert.deepEqual(BUILT_IN_RUGBY_UNION_SEASONS.map(entry => entry.year), YEARS.slice().reverse());
   for (const entry of BUILT_IN_RUGBY_UNION_SEASONS) {
     assert.equal(entry.id, `ru-${entry.year}`);
     assert.equal(entry.season, seasonName(entry.year));
     assert.equal(setKindOf(entry.id), 'ru');
-    assert.deepEqual([setHasNations(entry.id), setHasClubs(entry.id)], [true, false]);
+    // 2021/22 to 2024/25 field their clubs too (scripts/rugby-union-club-seasons.test.mjs).
+    const clubs = entry.year >= 2022;
+    assert.deepEqual([setHasNations(entry.id), setHasClubs(entry.id)], [true, clubs]);
     assert.deepEqual(BUILT_IN_SETS.find(set => set.id === entry.id).version, entry.version);
     const doc = docOf(entry.id);
     assert.equal(doc.version, entry.version);
     assert.equal(doc.version, `${doc.id}-${contentHash(doc)}`);
-    assert.deepEqual([doc.year, doc.season, doc.label, doc.local, doc.clubs], [entry.year, entry.season, entry.label, false, []]);
+    assert.deepEqual([doc.year, doc.season, doc.label, doc.local, doc.clubs.length > 0], [entry.year, entry.season, entry.label, false, clubs]);
     assert.deepEqual([doc.source.provider, doc.source.method, doc.source.computed], ['World Rugby', 'computed', true]);
     assert.ok(Object.hasOwn(UNION_SCORING, entry.id), `${entry.id} has its scoring`);
   }

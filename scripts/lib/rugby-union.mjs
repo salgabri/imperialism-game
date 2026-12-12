@@ -114,7 +114,7 @@ const bump = (map, key, by = 1) => { map[key] = (map[key] ?? 0) + by; };
  * The snapshot of the window's games (`games`: [{ fixture, game }], fixture.kind 'club' or 'test'; `seasons`: [{ key,
  * from, to }] newest first). → { seasons, teams, games, players }: see docs/design/rugby-union.md "The snapshot".
  */
-export function snapshotOf({ seasons, competitions, games, source = {} }) {
+export function snapshotOf({ seasons, competitions, games, source = {}, keep = { seasons: [0], leagues: [...LEAGUES, ...POOL_LEAGUES] } }) {
   const seasonOfDate = at => seasons.findIndex(season => at >= season.from && at < season.to);
   const ordered = games.slice().sort((a, b) => a.fixture.epoch - b.fixture.epoch || a.fixture.id - b.fixture.id);
   const teams = new Map();
@@ -170,11 +170,11 @@ export function snapshotOf({ seasons, competitions, games, source = {} }) {
       }
     }
   }
-  // Only the players of the clubs the season rates: those of the 2025/26 leagues, the map's and the pools'.
-  const rated = new Set(rows.filter(row => row[1] === 0 && (LEAGUES.includes(row[2]) || POOL_LEAGUES.includes(row[2])))
-    .flatMap(row => [row[4], row[5]]));
-  const kept = [...players.values()].filter(player => player.seasons[0] && [...player.seasons[0].stints.keys()].some(id => rated.has(id)))
-    .sort((a, b) => a.id - b.id);
+  // Only the players of the clubs the season rates: those of the 2025/26 leagues, the map's and the pools'. The earlier
+  // seasons' snapshot keeps every season's players of the three leagues' clubs (`keep`), each season's own.
+  const rated = keep.seasons.map(s => new Set(rows.filter(row => row[1] === s && keep.leagues.includes(row[2])).flatMap(row => [row[4], row[5]])));
+  const kept = [...players.values()].filter(player => keep.seasons.some((s, k) => player.seasons[s]
+    && [...player.seasons[s].stints.keys()].some(id => rated[k].has(id)))).sort((a, b) => a.id - b.id);
   return {
     format: 1,
     source,
@@ -279,6 +279,13 @@ export function rosterOf(pool) {
 /** The strength the match model plays a pool at: its matchday 23's (rugbyUnionStrength). */
 const strengthOf = pool => rugbyUnionStrength(selectLineup({ sport: SPORT, squad: pool.map(fielded) }));
 
+/** A club as the builders write it: its spec, its squad (`rosterOf`), its lineup's rating and the places it fills out of its units. */
+function clubOf(rpid, spec, pool) {
+  const { squad, lineup } = rosterOf(pool);
+  const crossing = lineup.slots.filter(slot => !slot.player || slot.penalty > RUGBY_NEAR_PENALTY);
+  return { rpid, ...spec, str: lineup.rating, strength: strengthOf(squad), squad, crossing: crossing.map(slot => slot.position) };
+}
+
 /** A place a nation's own players cannot fill within their units: the game fields a generated player there. */
 const isOpen = slot => !slot.player || slot.penalty > RUGBY_NEAR_PENALTY;
 
@@ -361,17 +368,39 @@ function solve(a, b) {
 }
 
 /**
+ * A league season's clubs (`games`: its snapshot rows): every club that played at least half as many of its games as its
+ * clubs' median, so that one that folded early in the season, its games struck from the table (Wasps and Worcester
+ * Warriors in the autumn of 2022), is none of its clubs.
+ */
+export function leagueClubsOf(games, leagues) {
+  const clubs = new Set();
+  for (const league of leagues) {
+    const played = new Map();
+    for (const row of games) if (row[2] === league) for (const id of [row[4], row[5]]) played.set(id, (played.get(id) ?? 0) + 1);
+    const typical = median([...played.values()]);
+    for (const [id, n] of played) if (n * 2 >= typical) clubs.add(id);
+  }
+  return clubs;
+}
+
+/**
  * The season (docs/design/rugby-union.md "The method"): `snapshot` and the clubs (`clubs`: RugbyPass team id → the
  * spec in scripts/data/rugby-union-clubs.json). → { players, clubs, nations, report }.
+ *
+ * An earlier club season (docs/design/rugby-union-history.md, "The clubs") is built `clubsOnly`: its three leagues' clubs
+ * alone, rated and moved as the built-in season's are; a player who played most for a Super Rugby or League One club is
+ * left out, and no nation is built (the season's nations are World Rugby's). `reliability` (position → { selection,
+ * tests, production }) stands in for a signal's own where the window holds a single season, so none can be measured.
  */
-export function seasonOf(snapshot, clubs, { perPoint = null, offsets: fixed = null } = {}) {
+export function seasonOf(snapshot, clubs, { perPoint = null, offsets: fixed = null, clubsOnly = false, reliability: fixedReliability = null } = {}) {
   const teams = snapshot.teams;
   const s0Games = snapshot.games.filter(row => row[1] === 0);
   const teamsIn = competitions => new Set(s0Games.filter(row => competitions.includes(row[2])).flatMap(row => [row[4], row[5]]));
-  const leagueTeams = teamsIn(LEAGUES);
+  const fullSeason = leagueClubsOf(s0Games, LEAGUES);
+  const leagueTeams = new Set([...teamsIn(LEAGUES)].filter(id => fullSeason.has(id)));
   // Each pool league's 2025/26 clubs.
   const poolLeagueOf = new Map(POOL_LEAGUES.flatMap(league => [...teamsIn([league])].map(id => [id, league])));
-  for (const id of [...leagueTeams, ...poolLeagueOf.keys()]) if (!clubs[id]) throw new Error(`No club spec for ${teams[id]?.[0]} (${id})`);
+  for (const id of [...leagueTeams, ...(clubsOnly ? [] : poolLeagueOf.keys())]) if (!clubs[id]) throw new Error(`No club spec for ${teams[id]?.[0]} (${id})`);
   // The games RugbyPass holds no team sheets for: their scores count among the results, but as no minutes were recorded in
   // them, they count toward no club's minutes and no nation's Tests.
   const sheetless = new Set(snapshot.sheetless ?? []);
@@ -397,6 +426,7 @@ export function seasonOf(snapshot, clubs, { perPoint = null, offsets: fixed = nu
     const club = clubOfStints(ratedStints.map(stint => ({ club: stint.team, minutes: stint.minutes, games: stint.games })));
     if (club == null) { left.push({ id, name, why: 'no 2025/26 game for a club of the leagues rated' }); continue; }
     const scale = poolLeagueOf.get(club) ?? EUROPE;
+    if (clubsOnly && scale !== EUROPE) { left.push({ id, name, why: 'played most for a Super Rugby or League One club' }); continue; }
     const started = seasons.find(season => any(season?.starts));
     const benched = seasons.find(season => any(season?.bench));
     const pos = started ? most(started.starts) : benched ? most(benched.bench) : null;
@@ -450,7 +480,7 @@ export function seasonOf(snapshot, clubs, { perPoint = null, offsets: fixed = nu
   const groups = {};
   const pools = Object.fromEntries(POOL_LEAGUES.map(league => [league, { groups: {} }]));
   const readings = [];
-  for (const scale of [EUROPE, ...POOL_LEAGUES]) {
+  for (const scale of clubsOnly ? [EUROPE] : [EUROPE, ...POOL_LEAGUES]) {
     const into = scale === EUROPE ? groups : pools[scale].groups;
     for (const pos of POSITIONS) {
       const group = players.filter(player => player.scale === scale && player.pos === pos);
@@ -464,7 +494,7 @@ export function seasonOf(snapshot, clubs, { perPoint = null, offsets: fixed = nu
         if (key === 'tests') return r.tests.events;
         return r.production.events / r.production.exposure;
       };
-      const reliability = Object.fromEntries(['selection', 'tests', 'production'].map(key => [key,
+      const reliability = fixedReliability?.[pos] ?? Object.fromEntries(['selection', 'tests', 'production'].map(key => [key,
         both.length >= 8 ? seasonReliability(both.map(p => single(p, 0, key)), both.map(p => single(p, 1, key))) : 0.5]));
       // Production shrinks toward replacement level by a prior from its reliability at a typical season's games.
       const typical = median(group.filter(p => p.records[0]?.minutes >= QUARTER_SEASON).map(p => p.records[0].minutes / 80)) || 10;
@@ -533,6 +563,13 @@ export function seasonOf(snapshot, clubs, { perPoint = null, offsets: fixed = nu
     return { squads, srs, scale, level };
   };
   const europe = moveClubs(leagueTeams, s0Games.filter(row => LEAGUES.includes(row[2]) || CUPS.includes(row[2])));
+  if (clubsOnly) {
+    const builtClubs = [...europe.squads.entries()].map(([id, pool]) => clubOf(id, clubs[id], pool))
+      .sort((a, b) => b.str - a.str || a.name.localeCompare(b.name));
+    return { players, clubs: builtClubs, nations: [], left,
+      report: { groups, srs: { homeEdge: europe.srs.homeEdge, sigma: europe.srs.sigma, reliability: europe.srs.reliability }, perPoint: m,
+        scale: europe.scale, level: europe.level, moves, window: WINDOW } };
+  }
 
   // A nation's team plays at its Test results' level (docs/design/computed-ratings.md, "National teams drawn from many
   // leagues": the order inside from the club evidence, the team from its results): its players, at their own ratings
@@ -699,12 +736,8 @@ export function seasonOf(snapshot, clubs, { perPoint = null, offsets: fixed = nu
   }
 
   // The clubs' squads, strongest first.
-  const builtClubs = [...squads.entries()].map(([id, pool]) => {
-    const spec = clubs[id];
-    const { squad, lineup } = rosterOf(pool);
-    const crossing = lineup.slots.filter(slot => !slot.player || slot.penalty > RUGBY_NEAR_PENALTY);
-    return { rpid: id, ...spec, str: lineup.rating, strength: strengthOf(squad), squad, crossing: crossing.map(slot => slot.position) };
-  }).sort((a, b) => b.str - a.str || a.name.localeCompare(b.name));
+  const builtClubs = [...squads.entries()].map(([id, pool]) => clubOf(id, clubs[id], pool))
+    .sort((a, b) => b.str - a.str || a.name.localeCompare(b.name));
 
   const nations = [...nationPools.entries()].map(([id, pool]) => {
     const { squad, lineup } = rosterOf(pool);

@@ -1460,16 +1460,19 @@ Thin, pinched, hooked and wrapped land and the colours are on the page and in
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Today's country maps | 128 | 4,184 | 1.27 | 1,245 | 151 | 82 | 26 | 0 | 17.0 | 751 | 8.5 | 279 | 40 | 648 | | 0 |
 | Earlier seasons' | 1,718 | 41,076 | 1.02 | 9,454 | 1,403 | 801 | 221 | 0 | 18.3 | 8,071 | 8.5 | 2,353 | 272 | 4,936 | | 0 |
-| Europe maps in play | 99 | 5,976 | 0.66 | 335 | 50 | 67 | 182 | 0 | 19.0 | 1,329 | 3.4 | 124 | 17 | 458 | | 0 |
-| League maps | 362 | 9,841 | 1.43 | 2,167 | 569 | 229 | 153 | 239 | 14.6 | 1,594 | 4.7 | 328 | 73 | 912 | | 0 |
+| Europe maps in play | 117 | 6,346 | 0.66 | 361 | 54 | 75 | 198 | 0 | 19.1 | 1,432 | 3.2 | 126 | 17 | 480 | | 0 |
+| League maps | 392 | 10,321 | 1.50 | 2,307 | 594 | 259 | 153 | 239 | 14.5 | 1,658 | 4.6 | 328 | 73 | 997 | | 0 |
 | Today's maps cut | 228 | 3,676 | 0.93 | 760 | 146 | 85 | 25 | 0 | 21.4 | 1,357 | 10.7 | 557 | 77 | 684 | 82 | 0 |
 | (cut, before the top-20 maps) | 228 | 3,676 | 0.96 | 800 | 150 | 97 | 25 | 0 | 22.2 | 1,415 | 11.2 | 599 | 72 | 747 | 102 | 0 |
 
 The league maps' row is of 2026-12-12 (222 maps and 7,086 clubs on 2026-12-05, spread 1.40), with the esports' and
-rugby league's club maps of 2026-12-11 and 12 and college football's 37 maps before 2004, whose few schools each hold a
-state, the rest empty land. The cuts' first row is since the maps of the top 20 and the choice of map for each
+rugby league's club maps of 2026-12-11 and 12, college football's 37 maps before 2004, whose few schools each hold a
+state, the rest empty land, and baseball's era maps back to 1901. The cuts' first row is since the maps of the top 20 and the choice of map for each
 smaller count, the same day ("Maps of the top 20"); the findings below are those of
-the cuts before them.
+the cuts before them. The Europe maps' row is of 12 December 2026 too (99 maps and 5,976
+clubs on 2026-12-05), with the EuroLeague's maps of the 1990s, rugby union's four season
+maps, `rugbyeurope2022` to `rugbyeurope2025`, and women's football's of 2010/11 to 2014/15,
+`weus2011` to `weus2015`.
 
 **What it found:**
 

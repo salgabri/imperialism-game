@@ -357,7 +357,9 @@ EuroLeague's), built by `scripts/build-europe-maps.mjs` from `scripts/data/rugby
 own country, a country divided between its clubs as the football Europe maps divide theirs; Ulster's is Northern Ireland's.
 The URC's four South African sides, Super Rugby Pacific's 11 clubs and League One's 12 are rated but play on no map. The
 map's section numbers and version follow the clubs' order by strength, so a ratings change that reorders two clubs means
-`node scripts/build-europe-maps.mjs --only=rugbyeurope` again (it did on 2026-11-19; the land did not move).
+`node scripts/build-europe-maps.mjs --only=rugbyeurope` again (it did on 2026-11-19; the land did not move). The earlier
+seasons with clubs, 2021/22 to 2024/25, have maps of their own, `rugbyeurope2022` to `rugbyeurope2025`, each club at its
+ground of that season ([rugby-union-history.md, "The clubs"](rugby-union-history.md#the-clubs-202122-to-202425)).
 
 ## Tests
 
@@ -393,6 +395,8 @@ Tonga and Samoa among them. The smoke plays a Six Nations campaign and one of th
 - The model's margins: too few close games (27.9% won by seven or fewer against 32–39%) and too many teams held scoreless.
 - Sudden death's scoring and the second half's share of the points are estimates; RugbyPass's key events kept here carry no
   half-time score.
-- The clubs have one season only (2025/26): earlier ones are a possible follow-up from the same source (back to 2021/22 at
-  least). The nations have every season back to 1905/06 but the wars', computed from World Rugby's record of their Tests
+- The clubs go back to 2021/22 only, the first season RugbyPass holds team sheets for: 2021/22 to 2024/25 are computed
+  from the same source by the same method, on maps of their day
+  ([rugby-union-history.md, "The clubs"](rugby-union-history.md#the-clubs-202122-to-202425)). The nations have every
+  season back to 1905/06 but the wars', computed from World Rugby's record of their Tests
   ([rugby-union-history.md](rugby-union-history.md)).

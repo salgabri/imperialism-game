@@ -41184,7 +41184,146 @@
     "conversions": 0.7
    }
   },
-  "version": "ru-2022-3d09befa"
+  "clubs": {
+   "seasons": [
+    "2021/22"
+   ],
+   "perPoint": 3.128,
+   "scale": 0.3004,
+   "level": 80.69,
+   "srs": {
+    "homeEdge": 6.22,
+    "sigma": 14.63,
+    "reliability": 0.8828
+   },
+   "reliability": {
+    "PR": {
+     "selection": 0.298,
+     "tests": 0.781,
+     "production": 0.692
+    },
+    "HK": {
+     "selection": 0.491,
+     "tests": 0.743,
+     "production": 0.619
+    },
+    "LK": {
+     "selection": 0.329,
+     "tests": 0.616,
+     "production": 0.539
+    },
+    "FL": {
+     "selection": 0.372,
+     "tests": 0.793,
+     "production": 0.644
+    },
+    "N8": {
+     "selection": 0.432,
+     "tests": 0.616,
+     "production": 0.631
+    },
+    "SH": {
+     "selection": 0.198,
+     "tests": 0.776,
+     "production": 0.437
+    },
+    "FH": {
+     "selection": 0.393,
+     "tests": 0.691,
+     "production": 0.676
+    },
+    "CE": {
+     "selection": 0.462,
+     "tests": 0.651,
+     "production": 0.511
+    },
+    "WG": {
+     "selection": 0.259,
+     "tests": 0.684,
+     "production": 0.444
+    },
+    "FB": {
+     "selection": 0.247,
+     "tests": 0.782,
+     "production": 0.58
+    }
+   },
+   "clubs": [
+    "Leinster (URC) 86: squad 30; SRS 21.25, target 87.08, move -2 (+1 for 7), 88.66 → 87.07",
+    "Munster (URC) 83.4: squad 30; SRS 12.26, target 84.38, move +1 (+1 for 15), 82.68 → 84.37",
+    "Bulls (URC, on no map) 82.9: squad 30; SRS 9.99, target 83.69, move +4 (+1 for 22), 78.73 → 83.68",
+    "Leicester Tigers (Premiership) 82.7: squad 30; SRS 11.07, target 84.02, move -1 (+1 for 9), 84.48 → 83.99",
+    "Stormers (URC, on no map) 82.6: squad 30; SRS 10.62, target 83.88, move +2 (+1 for 1), 81.81 → 83.87",
+    "Saracens (Premiership) 82.5: squad 30; SRS 10.43, target 83.83, move -1 (+1 for 1), 84.76 → 83.81",
+    "Sharks (URC, on no map) 82.5: squad 30; SRS 10.32, target 83.79, move +1 (+1 for 2), 82.67 → 83.78",
+    "Ulster (URC) 82.4: squad 30; SRS 8.52, target 83.25, move +2 (+1 for 6), 80.92 → 83.25",
+    "Edinburgh (URC) 81.7: squad 30; SRS 8.57, target 83.27, move -1 (+1 for 6), 83.91 → 83.24",
+    "Gloucester (Premiership) 81.4: squad 30; SRS 6.41, target 82.62, move -1 (+1 for 1), 83.58 → 82.63",
+    "Stade Rochelais (Top 14) 81: squad 30; SRS 4.96, target 82.18, move +3 (+1 for 7), 78.81 → 82.19",
+    "Exeter Chiefs (Premiership) 80.6: squad 30; SRS 3.79, target 81.83, move -2 (+1 for 21), 82.94 → 81.83",
+    "Sale Sharks (Premiership) 80.5: squad 30; SRS 2.92, target 81.57, move +0 (+1 for 2), 81.44 → 81.56",
+    "Racing 92 (Top 14) 80.4: squad 30; SRS 4.19, target 81.95, move +1 (+1 for 28), 79.97 → 81.95",
+    "Montpellier Hérault Rugby (Top 14) 80.3: squad 30; SRS 0.83, target 80.94, move +0 (+1 for 3), 80.79 → 80.97",
+    "Northampton Saints (Premiership) 80.3: squad 30; SRS 3.15, target 81.64, move -2 (+1 for 1), 83.58 → 81.65",
+    "Wasps (Premiership) 80.3: squad 30; SRS 0.97, target 80.98, move +2 (+1 for 3), 78.85 → 81.01",
+    "Harlequins (Premiership) 80: squad 30; SRS 3.95, target 81.88, move +0 (+1 for 16), 81.12 → 81.89",
+    "Lions (URC, on no map) 80: squad 30; SRS 0.83, target 80.94, move +3 (+1 for 12), 77.34 → 80.92",
+    "Stade Toulousain (Top 14) 80: squad 30; SRS 4.16, target 81.94, move -2 (+1 for 6), 83.62 → 81.94",
+    "ASM Clermont Auvergne (Top 14) 79.8: squad 30; SRS 1.17, target 81.05, move +2 (+1 for 12), 78.42 → 81.04",
+    "Glasgow Warriors (URC) 79.7: squad 30; SRS -0.24, target 80.62, move -3 (+1 for 9), 83.19 → 80.62",
+    "London Irish (Premiership) 79.7: squad 30; SRS 1.84, target 81.25, move -1 (+1 for 10), 81.69 → 81.22",
+    "Lyon OU (Top 14) 79.7: squad 30; SRS 1.92, target 81.27, move -1 (+1 for 12), 81.63 → 81.28",
+    "Connacht (URC) 79.4: squad 30; SRS -0.43, target 80.57, move +1 (+1 for 5), 79.28 → 80.56",
+    "Castres Olympique (Top 14) 79.3: squad 30; SRS -1.36, target 80.29, move +5 (+1 for 15), 74.62 → 80.3",
+    "Union Bordeaux Bègles (Top 14) 79.3: squad 30; SRS 1.98, target 81.29, move +1 (+1 for 9), 79.79 → 81.29",
+    "RC Toulon (Top 14) 79: squad 30; SRS 0.08, target 80.72, move -1 (+1 for 6), 81.39 → 80.73",
+    "Bristol Bears (Premiership) 78.8: squad 30; SRS -3.77, target 79.56, move -2 (+1 for 2), 81.44 → 79.56",
+    "Benetton (URC) 78.3: squad 30; SRS -4.68, target 79.29, move -8 (+1 for 6), 86.96 → 79.3",
+    "Scarlets (URC) 78.3: squad 30; SRS -4.77, target 79.26, move -4 (+1 for 6), 82.93 → 79.27",
+    "Ospreys (URC) 77.8: squad 30; SRS -5.79, target 78.95, move -4 (+1 for 9), 82.47 → 78.95",
+    "Section Paloise (Top 14) 77.3: squad 30; SRS -6.11, target 78.86, move +1 (+1 for 17), 77.05 → 78.86",
+    "Stade Français Paris (Top 14) 77.2: squad 30; SRS -7.07, target 78.57, move +3 (+1 for 4), 75.37 → 78.57",
+    "Newcastle Falcons (Premiership) 76.6: squad 30; SRS -9.66, target 77.79, move +1 (+1 for 20), 75.93 → 77.8",
+    "Cardiff Rugby (URC) 76.5: squad 30; SRS -9.05, target 77.97, move -3 (+1 for 6), 80.62 → 77.96",
+    "USA Perpignan (Top 14) 76.3: squad 30; SRS -10.33, target 77.59, move +0 (+1 for 6), 77.3 → 77.58",
+    "Bath (Premiership) 75.8: squad 30; SRS -11.98, target 77.09, move -1 (+1 for 19), 77.34 → 77.1",
+    "CA Brive (Top 14) 75.5: squad 30; SRS -10.42, target 77.56, move -2 (+1 for 4), 79.33 → 77.57",
+    "Worcester Warriors (Premiership) 75.4: squad 30; SRS -13.35, target 76.68, move -2 (+1 for 7), 78.3 → 76.69",
+    "Dragons RFC (URC) 75.2: squad 30; SRS -12.15, target 77.04, move -3 (+1 for 3), 79.85 → 77.03",
+    "Biarritz Olympique (Top 14) 74.5: squad 30; SRS -16.54, target 75.73, move +0 (+1 for 10), 75.21 → 75.75",
+    "Zebre Parma (URC) 73.9: squad 30; SRS -18.45, target 75.15, move -4 (+1 for 1), 79.06 → 75.12"
+   ],
+   "players": 2076,
+   "left": [
+    "3: played most for a Super Rugby or League One club"
+   ],
+   "scoring": {
+    "real": {
+     "games": 494,
+     "points": 23.882,
+     "tries": 2.842,
+     "conversions": 0.741,
+     "penalties": 1.769,
+     "drops": 0.05
+    },
+    "model": {
+     "games": 8092,
+     "points": 23.908,
+     "tries": 2.838,
+     "conversions": 0.742,
+     "penalties": 1.789,
+     "drops": 0.047
+    },
+    "final": {
+     "tries": 0.7725,
+     "penalties": 1.8148,
+     "fieldGoals": 1,
+     "openFieldGoals": 0.0387,
+     "conversions": 0.7415
+    }
+   }
+  },
+  "version": "ru-2022-085a1427"
  },
  {
   "id": "ru-2023",
@@ -41570,7 +41709,145 @@
     "conversions": 0.7749
    }
   },
-  "version": "ru-2023-4d325cff"
+  "clubs": {
+   "seasons": [
+    "2022/23",
+    "2021/22"
+   ],
+   "perPoint": 3.3077,
+   "scale": 0.2707,
+   "level": 80.66,
+   "srs": {
+    "homeEdge": 7.52,
+    "sigma": 14.65,
+    "reliability": 0.8016
+   },
+   "reliability": {
+    "PR": {
+     "selection": 0.298,
+     "tests": 0.781,
+     "production": 0.692
+    },
+    "HK": {
+     "selection": 0.491,
+     "tests": 0.743,
+     "production": 0.619
+    },
+    "LK": {
+     "selection": 0.329,
+     "tests": 0.616,
+     "production": 0.539
+    },
+    "FL": {
+     "selection": 0.372,
+     "tests": 0.793,
+     "production": 0.644
+    },
+    "N8": {
+     "selection": 0.432,
+     "tests": 0.616,
+     "production": 0.631
+    },
+    "SH": {
+     "selection": 0.198,
+     "tests": 0.776,
+     "production": 0.437
+    },
+    "FH": {
+     "selection": 0.393,
+     "tests": 0.691,
+     "production": 0.676
+    },
+    "CE": {
+     "selection": 0.462,
+     "tests": 0.651,
+     "production": 0.511
+    },
+    "WG": {
+     "selection": 0.259,
+     "tests": 0.684,
+     "production": 0.444
+    },
+    "FB": {
+     "selection": 0.247,
+     "tests": 0.782,
+     "production": 0.58
+    }
+   },
+   "clubs": [
+    "Leinster (URC) 85: squad 30; SRS 19.64, target 85.94, move -3 (+1 for 21), 88.05 → 85.94",
+    "Ulster (URC) 82.8: squad 30; SRS 9.81, target 83.27, move +2 (+1 for 6), 80.96 → 83.26",
+    "Munster (URC) 82.7: squad 30; SRS 10.64, target 83.5, move +2 (+1 for 6), 81.16 → 83.47",
+    "Stormers (URC, on no map) 82.1: squad 30; SRS 9.16, target 83.1, move +1 (+1 for 15), 81.38 → 83.12",
+    "Bulls (URC, on no map) 81.5: squad 30; SRS 7.28, target 82.59, move +4 (+1 for 14), 77.96 → 82.58",
+    "Stade Toulousain (Top 14) 81.5: squad 30; SRS 8.9, target 83.03, move -2 (+1 for 2), 84.92 → 83.04",
+    "Glasgow Warriors (URC) 81.1: squad 30; SRS 5.26, target 82.04, move -3 (+1 for 17), 84.31 → 82.02",
+    "Stade Rochelais (Top 14) 81.1: squad 30; SRS 6.64, target 82.42, move +2 (+1 for 14), 79.72 → 82.41",
+    "Sale Sharks (Premiership) 81: squad 30; SRS 5.32, target 82.06, move +3 (+1 for 3), 78.91 → 82.08",
+    "Saracens (Premiership) 81: squad 30; SRS 5.72, target 82.17, move -2, 84.17 → 82.17",
+    "Connacht (URC) 80.7: squad 30; SRS 4.89, target 81.94, move +1 (+1 for 7), 80.53 → 81.92",
+    "Lions (URC, on no map) 79.9: squad 30; SRS 0.01, target 80.62, move +4 (+1 for 2), 76.53 → 80.64",
+    "Edinburgh (URC) 79.8: squad 30; SRS 2.47, target 81.29, move -3 (+1 for 3), 84.12 → 81.28",
+    "Leicester Tigers (Premiership) 79.7: squad 30; SRS 2.58, target 81.32, move -3 (+1 for 11), 83.75 → 81.34",
+    "Sharks (URC, on no map) 79.7: squad 30; SRS 3.3, target 81.51, move -1 (+1 for 10), 81.97 → 81.51",
+    "Benetton (URC) 79.4: squad 30; SRS -1.03, target 80.34, move -6 (+1 for 7), 85.96 → 80.34",
+    "Bristol Bears (Premiership) 79.2: squad 30; SRS -1.44, target 80.23, move -3 (+1 for 26), 82.27 → 80.25",
+    "RC Toulon (Top 14) 79.2: squad 30; SRS 0.96, target 80.88, move -1 (+1 for 17), 81.05 → 80.86",
+    "Stade Français Paris (Top 14) 79.2: squad 30; SRS 0.65, target 80.8, move +2 (+1 for 22), 77.86 → 80.78",
+    "Cardiff Rugby (URC) 79.1: squad 30; SRS 1.26, target 80.96, move -2 (+1 for 21), 82.01 → 80.95",
+    "Exeter Chiefs (Premiership) 79.1: squad 30; SRS -0.22, target 80.56, move -2 (+1 for 15), 81.84 → 80.56",
+    "Montpellier Hérault Rugby (Top 14) 79.1: squad 30; SRS -1.99, target 80.08, move -1 (+1 for 8), 80.65 → 80.07",
+    "Harlequins (Premiership) 79: squad 30; SRS 0.26, target 80.69, move -1 (+1 for 14), 80.98 → 80.69",
+    "Lyon OU (Top 14) 79: squad 30; SRS 0.17, target 80.67, move -2 (+1 for 17), 81.83 → 80.68",
+    "Northampton Saints (Premiership) 79: squad 30; SRS -1.62, target 80.18, move -2 (+1 for 3), 82.04 → 80.2",
+    "Ospreys (URC) 79: squad 30; SRS -2.38, target 79.98, move -4 (+1 for 15), 83.25 → 79.98",
+    "Racing 92 (Top 14) 79: squad 30; SRS -0.75, target 80.42, move +0 (+1 for 19), 79.6 → 80.41",
+    "London Irish (Premiership) 78.9: squad 30; SRS 0.87, target 80.86, move -2 (+1 for 4), 82.61 → 80.84",
+    "Bath (Premiership) 78.8: squad 30; SRS -1.82, target 80.13, move +1 (+1 for 20), 78.23 → 80.12",
+    "Scarlets (URC) 78.7: squad 30; SRS -1.8, target 80.13, move -1 (+1 for 2), 81 → 80.12",
+    "Union Bordeaux Bègles (Top 14) 78.7: squad 30; SRS -1.02, target 80.34, move +2 (+1 for 1), 78.31 → 80.36",
+    "Gloucester (Premiership) 78.4: squad 30; SRS -4.05, target 79.52, move -4 (+1 for 13), 82.89 → 79.52",
+    "ASM Clermont Auvergne (Top 14) 78.1: squad 30; SRS -2.64, target 79.9, move +2 (+1 for 1), 77.83 → 79.89",
+    "Dragons RFC (URC) 77.7: squad 30; SRS -5.95, target 79.01, move -1 (+1 for 25), 79.05 → 79.03",
+    "Section Paloise (Top 14) 77.7: squad 30; SRS -4.65, target 79.36, move +0 (+1 for 7), 78.95 → 79.33",
+    "Aviron Bayonnais (Top 14) 77.4: squad 30; SRS -7.23, target 78.66, move +2 (+1 for 3), 76.52 → 78.69",
+    "Castres Olympique (Top 14) 77.3: squad 30; SRS -7.72, target 78.53, move +3 (+1 for 4), 75.32 → 78.55",
+    "USA Perpignan (Top 14) 76.4: squad 30; SRS -10.5, target 77.78, move -1 (+1 for 15), 78.04 → 77.77",
+    "Newcastle Falcons (Premiership) 76.3: squad 30; SRS -10.94, target 77.66, move -1 (+1 for 14), 78.04 → 77.68",
+    "CA Brive (Top 14) 75.7: squad 30; SRS -13.37, target 77, move +1 (+1 for 1), 75.91 → 76.97",
+    "Zebre Parma (URC) 74.4: squad 30; SRS -18.01, target 75.74, move -1, 76.73 → 75.73"
+   ],
+   "players": 2007,
+   "left": [
+    "7: played most for a Super Rugby or League One club"
+   ],
+   "scoring": {
+    "real": {
+     "games": 451,
+     "points": 24.879,
+     "tries": 3.038,
+     "conversions": 0.762,
+     "penalties": 1.653,
+     "drops": 0.033
+    },
+    "model": {
+     "games": 7980,
+     "points": 24.933,
+     "tries": 3.041,
+     "conversions": 0.764,
+     "penalties": 1.661,
+     "drops": 0.032
+    },
+    "final": {
+     "tries": 0.8324,
+     "penalties": 1.6848,
+     "fieldGoals": 1,
+     "openFieldGoals": 0.0216,
+     "conversions": 0.7624
+    }
+   }
+  },
+  "version": "ru-2023-e1a4b562"
  },
  {
   "id": "ru-2024",
@@ -41992,7 +42269,145 @@
     "conversions": 0.7609
    }
   },
-  "version": "ru-2024-b4c08970"
+  "clubs": {
+   "seasons": [
+    "2023/24",
+    "2022/23",
+    "2021/22"
+   ],
+   "perPoint": 3.351,
+   "scale": 0.2712,
+   "level": 80.69,
+   "srs": {
+    "homeEdge": 7.96,
+    "sigma": 14.93,
+    "reliability": 0.8261
+   },
+   "reliability": {
+    "PR": {
+     "selection": 0.246,
+     "tests": 0.758,
+     "production": 0.616
+    },
+    "HK": {
+     "selection": 0.374,
+     "tests": 0.621,
+     "production": 0.53
+    },
+    "LK": {
+     "selection": 0.27,
+     "tests": 0.773,
+     "production": 0.626
+    },
+    "FL": {
+     "selection": 0.374,
+     "tests": 0.758,
+     "production": 0.744
+    },
+    "N8": {
+     "selection": 0.546,
+     "tests": 0.769,
+     "production": 0.693
+    },
+    "SH": {
+     "selection": 0.559,
+     "tests": 0.701,
+     "production": 0.543
+    },
+    "FH": {
+     "selection": 0.114,
+     "tests": 0.63,
+     "production": 0.539
+    },
+    "CE": {
+     "selection": 0.358,
+     "tests": 0.834,
+     "production": 0.539
+    },
+    "WG": {
+     "selection": 0.339,
+     "tests": 0.593,
+     "production": 0.477
+    },
+    "FB": {
+     "selection": 0.231,
+     "tests": 0.743,
+     "production": 0.513
+    }
+   },
+   "clubs": [
+    "Leinster (URC) 83.1: squad 30; SRS 13.76, target 84.3, move -3 (+1 for 13), 86.68 → 84.3",
+    "Stade Toulousain (Top 14) 82.6: squad 30; SRS 12.35, target 83.92, move -3 (+1 for 10), 86.35 → 83.91",
+    "Bulls (URC, on no map) 82.3: squad 30; SRS 9.67, target 83.19, move +3 (+1 for 10), 79.69 → 83.18",
+    "Northampton Saints (Premiership) 82.1: squad 30; SRS 10.01, target 83.28, move +0 (+1 for 7), 82.89 → 83.3",
+    "Glasgow Warriors (URC) 81.8: squad 30; SRS 8.39, target 82.84, move -3 (+1 for 8), 85.38 → 82.82",
+    "Munster (URC) 81.8: squad 30; SRS 8.01, target 82.74, move +1 (+1 for 14), 81.15 → 82.75",
+    "Bristol Bears (Premiership) 81.2: squad 30; SRS 6.29, target 82.27, move +0 (+1 for 24), 81.28 → 82.28",
+    "Bath (Premiership) 81.1: squad 30; SRS 6.97, target 82.46, move +3 (+1 for 1), 79.4 → 82.47",
+    "Exeter Chiefs (Premiership) 81: squad 30; SRS 4.35, target 81.75, move +2 (+1 for 21), 78.87 → 81.77",
+    "Lions (URC, on no map) 80.9: squad 30; SRS 5.28, target 82, move +6 (+1 for 6), 75.63 → 81.98",
+    "RC Toulon (Top 14) 80.8: squad 30; SRS 5.15, target 81.96, move -1 (+1 for 1), 82.9 → 81.96",
+    "Stade Rochelais (Top 14) 80.8: squad 30; SRS 5.21, target 81.98, move +2 (+1 for 6), 79.65 → 81.99",
+    "Stormers (URC, on no map) 80.8: squad 30; SRS 6.08, target 82.21, move +2 (+1 for 13), 79.56 → 82.22",
+    "Saracens (Premiership) 80.7: squad 30; SRS 6.86, target 82.43, move -4 (+1 for 9), 85.94 → 82.45",
+    "Sale Sharks (Premiership) 80.4: squad 30; SRS 3.25, target 81.45, move +1 (+1 for 6), 80.08 → 81.42",
+    "Union Bordeaux Bègles (Top 14) 80.3: squad 30; SRS 6.47, target 82.32, move +0, 82.33 → 82.33",
+    "Harlequins (Premiership) 80.1: squad 30; SRS 3.29, target 81.46, move -1 (+1 for 7), 82.08 → 81.49",
+    "Racing 92 (Top 14) 80.1: squad 30; SRS 2.94, target 81.36, move -1 (+1 for 3), 82.2 → 81.36",
+    "Benetton (URC) 80: squad 30; SRS 1.45, target 80.96, move -6 (+1 for 9), 86.48 → 80.98",
+    "Castres Olympique (Top 14) 79.7: squad 30; SRS -0.98, target 80.3, move +5 (+1 for 13), 74.69 → 80.29",
+    "Leicester Tigers (Premiership) 79.7: squad 30; SRS 2.32, target 81.19, move -3 (+1 for 22), 83.3 → 81.21",
+    "Ulster (URC) 79.7: squad 30; SRS -0.22, target 80.51, move +0 (+1 for 13), 79.91 → 80.51",
+    "Sharks (URC, on no map) 79.5: squad 30; SRS -0.2, target 80.51, move -1 (+1 for 17), 80.76 → 80.54",
+    "Stade Français Paris (Top 14) 79.3: squad 30; SRS -0.22, target 80.51, move +1 (+1 for 15), 78.75 → 80.49",
+    "Edinburgh (URC) 79.2: squad 30; SRS 0.72, target 80.76, move -4 (+1 for 8), 84.35 → 80.75",
+    "Connacht (URC) 79.1: squad 30; SRS -1.6, target 80.13, move +0 (+1 for 6), 79.78 → 80.11",
+    "Ospreys (URC) 78.9: squad 30; SRS -2.47, target 79.9, move -2 (+1 for 5), 81.6 → 79.88",
+    "Aviron Bayonnais (Top 14) 78.6: squad 30; SRS -3.02, target 79.75, move +0 (+1 for 34), 78.74 → 79.74",
+    "ASM Clermont Auvergne (Top 14) 78.5: squad 30; SRS 0.06, target 80.58, move +0 (+1 for 12), 79.96 → 80.61",
+    "Gloucester (Premiership) 78.5: squad 30; SRS -4.88, target 79.24, move -3 (+1 for 4), 82.05 → 79.24",
+    "Montpellier Hérault Rugby (Top 14) 78.4: squad 30; SRS -3.25, target 79.69, move -1 (+1 for 4), 80.45 → 79.69",
+    "Section Paloise (Top 14) 78.3: squad 30; SRS -1.71, target 80.1, move +0 (+1 for 29), 79.08 → 80.08",
+    "USA Perpignan (Top 14) 78.2: squad 30; SRS -4.35, target 79.39, move +0 (+1 for 9), 78.91 → 79.38",
+    "Lyon OU (Top 14) 78.1: squad 30; SRS -3.82, target 79.53, move -2 (+1 for 3), 81.39 → 79.56",
+    "Cardiff Rugby (URC) 77.6: squad 30; SRS -6.81, target 78.72, move -3 (+1 for 2), 81.63 → 78.72",
+    "Oyonnax Rugby (Top 14) 76.2: squad 30; SRS -10.37, target 77.75, move +1 (+1 for 16), 75.99 → 77.73",
+    "Zebre Parma (URC) 75: squad 30; SRS -16.17, target 76.18, move -2 (+1 for 18), 77.39 → 76.16",
+    "Dragons RFC (URC) 74.8: squad 30; SRS -17.31, target 75.87, move -1 (+1 for 15), 76.18 → 75.88",
+    "Newcastle Falcons (Premiership) 74.8: squad 30; SRS -16.32, target 76.14, move +0 (+1 for 3), 75.95 → 76.12",
+    "Scarlets (URC) 74.3: squad 30; SRS -16.54, target 76.08, move -3 (+1 for 14), 78.36 → 76.06"
+   ],
+   "players": 1902,
+   "left": [
+    "11: played most for a Super Rugby or League One club"
+   ],
+   "scoring": {
+    "real": {
+     "games": 431,
+     "points": 24.432,
+     "tries": 3.046,
+     "conversions": 0.758,
+     "penalties": 1.493,
+     "drops": 0.034
+    },
+    "model": {
+     "games": 8192,
+     "points": 24.404,
+     "tries": 3.049,
+     "conversions": 0.757,
+     "penalties": 1.48,
+     "drops": 0.034
+    },
+    "final": {
+     "tries": 0.8319,
+     "penalties": 1.5007,
+     "fieldGoals": 1,
+     "openFieldGoals": 0.0235,
+     "conversions": 0.7582
+    }
+   }
+  },
+  "version": "ru-2024-886628f5"
  },
  {
   "id": "ru-2025",
@@ -42402,6 +42817,144 @@
     "conversions": 0.7739
    }
   },
-  "version": "ru-2025-56a3be4c"
+  "clubs": {
+   "seasons": [
+    "2024/25",
+    "2023/24",
+    "2022/23"
+   ],
+   "perPoint": 3.5399,
+   "scale": 0.2599,
+   "level": 80.75,
+   "srs": {
+    "homeEdge": 8.34,
+    "sigma": 14.65,
+    "reliability": 0.8464
+   },
+   "reliability": {
+    "PR": {
+     "selection": 0.33,
+     "tests": 0.661,
+     "production": 0.609
+    },
+    "HK": {
+     "selection": 0.481,
+     "tests": 0.713,
+     "production": 0.679
+    },
+    "LK": {
+     "selection": 0.335,
+     "tests": 0.672,
+     "production": 0.609
+    },
+    "FL": {
+     "selection": 0.301,
+     "tests": 0.571,
+     "production": 0.726
+    },
+    "N8": {
+     "selection": 0.332,
+     "tests": 0.692,
+     "production": 0.635
+    },
+    "SH": {
+     "selection": 0.392,
+     "tests": 0.677,
+     "production": 0.663
+    },
+    "FH": {
+     "selection": 0.351,
+     "tests": 0.651,
+     "production": 0.635
+    },
+    "CE": {
+     "selection": 0.207,
+     "tests": 0.534,
+     "production": 0.621
+    },
+    "WG": {
+     "selection": 0.321,
+     "tests": 0.706,
+     "production": 0.568
+    },
+    "FB": {
+     "selection": 0.207,
+     "tests": 0.835,
+     "production": 0.684
+    }
+   },
+   "clubs": [
+    "Stade Toulousain (Top 14) 84.7: squad 30; SRS 20.51, target 85.85, move +0 (+1 for 9), 85.39 → 85.87",
+    "Leinster (URC) 83.9: squad 30; SRS 17.64, target 85.11, move -3 (+1 for 1), 88.06 → 85.12",
+    "Union Bordeaux Bègles (Top 14) 82.5: squad 30; SRS 13.04, target 83.92, move +1 (+1 for 2), 82.81 → 83.91",
+    "Bath (Premiership) 82.3: squad 30; SRS 11.31, target 83.46, move +1 (+1 for 6), 82.15 → 83.49",
+    "Glasgow Warriors (URC) 81: squad 30; SRS 5.31, target 81.9, move -4 (+1 for 1), 85.87 → 81.93",
+    "Bulls (URC, on no map) 80.7: squad 30; SRS 6.01, target 82.09, move +2 (+1 for 7), 79.69 → 82.08",
+    "Montpellier Hérault Rugby (Top 14) 80.7: squad 30; SRS 5.13, target 81.86, move +0 (+1 for 21), 80.93 → 81.87",
+    "RC Toulon (Top 14) 80.7: squad 30; SRS 6.37, target 82.18, move -2 (+1 for 17), 83.33 → 82.17",
+    "ASM Clermont Auvergne (Top 14) 80.5: squad 30; SRS 4.93, target 81.81, move +3 (+1 for 3), 78.65 → 81.82",
+    "Racing 92 (Top 14) 80.5: squad 30; SRS 4.8, target 81.77, move +0 (+1 for 4), 81.55 → 81.78",
+    "Aviron Bayonnais (Top 14) 80.3: squad 30; SRS 3.94, target 81.55, move +2 (+1 for 14), 78.83 → 81.54",
+    "Munster (URC) 80: squad 30; SRS 3.03, target 81.31, move +1 (+1 for 17), 79.53 → 81.31",
+    "Stade Rochelais (Top 14) 80: squad 30; SRS 3.6, target 81.46, move +3 (+1 for 15), 77.74 → 81.45",
+    "Leicester Tigers (Premiership) 79.9: squad 30; SRS 2.76, target 81.24, move -3 (+1 for 13), 83.58 → 81.24",
+    "Sale Sharks (Premiership) 79.9: squad 30; SRS 2.47, target 81.17, move -1 (+1 for 23), 81.21 → 81.17",
+    "Stormers (URC, on no map) 79.9: squad 30; SRS 3.01, target 81.31, move +4 (+1 for 1), 77.27 → 81.33",
+    "Edinburgh (URC) 79.7: squad 30; SRS 2.62, target 81.21, move -2 (+1 for 13), 82.56 → 81.21",
+    "Gloucester (Premiership) 79.7: squad 30; SRS 1.28, target 80.86, move -2 (+1 for 22), 81.95 → 80.88",
+    "Lyon OU (Top 14) 79.6: squad 30; SRS 1.9, target 81.02, move -2 (+1 for 1), 82.95 → 81",
+    "Saracens (Premiership) 79.5: squad 30; SRS 1.52, target 80.92, move -5 (+1 for 12), 85.3 → 80.92",
+    "Bristol Bears (Premiership) 79.3: squad 30; SRS 0.68, target 80.7, move -2 (+1 for 7), 82.32 → 80.72",
+    "Castres Olympique (Top 14) 79.3: squad 30; SRS 1.31, target 80.86, move +5 (+1 for 13), 75.02 → 80.86",
+    "Connacht (URC) 79.3: squad 30; SRS 0.72, target 80.71, move -1 (+1 for 4), 81.47 → 80.69",
+    "Lions (URC, on no map) 79.3: squad 30; SRS -1.84, target 80.05, move +2 (+1 for 14), 77.42 → 80.05",
+    "Section Paloise (Top 14) 79.3: squad 30; SRS 0.44, target 80.64, move +1 (+1 for 11), 79.06 → 80.65",
+    "Northampton Saints (Premiership) 79.1: squad 30; SRS 2.49, target 81.17, move -3 (+1 for 1), 84.13 → 81.18",
+    "Scarlets (URC) 79.1: squad 30; SRS -0.39, target 80.42, move +0 (+1 for 1), 80.4 → 80.45",
+    "Stade Français Paris (Top 14) 79: squad 30; SRS -3.43, target 79.63, move +2 (+1 for 9), 77.24 → 79.65",
+    "Harlequins (Premiership) 78.7: squad 30; SRS -2.23, target 79.95, move -2 (+1 for 8), 81.52 → 79.95",
+    "Ospreys (URC) 78.7: squad 30; SRS -1.69, target 80.09, move +1 (+1 for 2), 78.98 → 80.1",
+    "Sharks (URC, on no map) 78.7: squad 30; SRS -1.41, target 80.16, move -3 (+1 for 12), 82.5 → 80.15",
+    "RC Vannes (Top 14) 78.5: squad 30; SRS -3.83, target 79.53, move +1 (+1 for 7), 78.14 → 79.54",
+    "Ulster (URC) 78.5: squad 30; SRS -4.48, target 79.36, move +0 (+1 for 2), 79.26 → 79.37",
+    "Cardiff Rugby (URC) 78.1: squad 30; SRS -5.77, target 79.02, move -2 (+1 for 5), 80.74 → 79.01",
+    "Benetton (URC) 78: squad 30; SRS -4.43, target 79.37, move -6 (+1 for 7), 85 → 79.39",
+    "USA Perpignan (Top 14) 78: squad 30; SRS -2.93, target 79.76, move +1 (+1 for 17), 77.93 → 79.77",
+    "Exeter Chiefs (Premiership) 76.3: squad 30; SRS -10.84, target 77.71, move -2 (+1 for 17), 78.9 → 77.73",
+    "Zebre Parma (URC) 75.7: squad 30; SRS -12.3, target 77.33, move -3 (+1 for 10), 79.78 → 77.3",
+    "Dragons RFC (URC) 75: squad 30; SRS -16.69, target 76.19, move -1 (+1 for 30), 76.28 → 76.19",
+    "Newcastle Falcons (Premiership) 74.3: squad 30; SRS -20.36, target 75.23, move +0 (+1 for 18), 74.45 → 75.23"
+   ],
+   "players": 1917,
+   "left": [
+    "6: played most for a Super Rugby or League One club"
+   ],
+   "scoring": {
+    "real": {
+     "games": 431,
+     "points": 25.643,
+     "tries": 3.288,
+     "conversions": 0.739,
+     "penalties": 1.406,
+     "drops": 0.042
+    },
+    "model": {
+     "games": 8192,
+     "points": 25.956,
+     "tries": 3.339,
+     "conversions": 0.742,
+     "penalties": 1.394,
+     "drops": 0.043
+    },
+    "final": {
+     "tries": 0.9174,
+     "penalties": 1.4204,
+     "fieldGoals": 1,
+     "openFieldGoals": 0.0318,
+     "conversions": 0.7392
+    }
+   }
+  },
+  "version": "ru-2025-74cc6ea1"
  }
 ]

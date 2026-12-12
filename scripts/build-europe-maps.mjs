@@ -2,9 +2,9 @@
 // TOP_CLUBS and one for the strongest ELITE_CLUBS, for the built-in season and for each earlier season with clubs; and the
 // women's game's, one for every European club and one for its ELITE_CLUBS strongest, likewise; and the ones the
 // EuroLeague's basketball clubs play on (docs/design/euroleague.md), all of its clubs, by the same rules: the built-in
-// season's, and one for each run of earlier seasons with the same clubs, 2000/01 to 2025/26; and the one rugby union's
-// European clubs of 2025/26 play on (docs/design/rugby-union.md), the Premiership's, the Top 14's and the URC's European
-// sides. A club holds land only in its own country. A country's only club holds all of it; several clubs share it along
+// season's, and one for each run of earlier seasons with the same clubs, 2000/01 to 2025/26; and the ones rugby union's
+// European clubs play on (docs/design/rugby-union.md), the Premiership's, the Top 14's and the URC's European sides: 2025/26's,
+// and each earlier season's from 2021/22 (docs/design/rugby-union-history.md, "The clubs"). A club holds land only in its own country. A country's only club holds all of it; several clubs share it along
 // its administrative borders, level by level (scripts/lib/admin-levels.mjs): a region goes whole to one club unless it
 // holds two or more, and then its provinces, departments or counties are split between them the same way, and theirs down
 // to the communes; a country with no club is not on the map at all, so it stays grey beneath it, like any neighbour of a
@@ -29,12 +29,13 @@
 //          src/data/clubs.euroleague.js and, for its earlier seasons, scripts/lib/euroleague-seasons.mjs (from
 //          scripts/data/euroleague-seasons/); where they stand, in
 //          scripts/data/europe-clubs.json; rugby union's clubs and their grounds in scripts/data/rugby-union-clubs.json,
-//          strongest first by src/data/clubs.rugby-union.js once it rates them; geoBoundaries gbOpen layers, Natural Earth admin-1 (the home nations'
+//          strongest first by src/data/clubs.rugby-union.js once it rates them, and an earlier season's in
+//          public/rugby-union/ru-<yyyy>.json at the grounds of its day (RugbyPass's fixtures, scripts/data/rugby-union-2021-25.json); geoBoundaries gbOpen layers, Natural Earth admin-1 (the home nations'
 //          counties) and the ONS's districts (England's), cached under the gitignored data-src/boundaries/;
 //          the game's world map public/countries-50m.json, whose outlines every country keeps, so territories meet
 //          each other and the grey neighbours on the very borders the rest of the game draws.
 // Outputs: public/domestic/eu<clubs>[s<season year>].json, the women's weu[32][s<season year>].json, the EuroLeague's
-//          euroleague.json and el<season year>.json, rugby union's rugbyeurope.json, public/domestic/ATTRIBUTION-europe.txt
+//          euroleague.json and el<season year>.json, rugby union's rugbyeurope[<season end year>].json, public/domestic/ATTRIBUTION-europe.txt
 //          and src/data/europeMaps.js.
 import { existsSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -49,12 +50,14 @@ import { CLUBS as EUROLEAGUE_CLUBS } from '../src/data/clubs.euroleague.js';
 import { BUILT_IN_SEASONS } from '../src/data/footballSeasons.js';
 import { BUILT_IN_WOMENS_SEASONS } from '../src/data/womensFootballSeasons.js';
 import { BUILT_IN_BASKETBALL_SEASONS } from '../src/data/basketballSeasons.js';
+import { BUILT_IN_RUGBY_UNION_SEASONS } from '../src/data/rugbyUnionSeasons.js';
 import { BIG_LEAGUES } from '../src/data/footballLeagues.js';
 import { euroleagueSeasons, gameYearOf } from './lib/euroleague-seasons.mjs';
 import { ELITE_CLUBS, TOP_CLUBS, isEuropeanClub, strongestClubs } from '../src/data/scopes.js';
 import { decodeDomestic } from '../src/engine/domestic.js';
 import { BUILT_IN_SEASON } from '../src/engine/footballSets.js';
 import { todayMapTag } from './lib/today-field.mjs';
+import { clubSpecsOf, groundsOf } from './lib/rugby-union-club-seasons.mjs';
 import { checkLevels, COUNTRIES, naturalEarthGroups, nestLevels, ONS_DISTRICTS, WITHIN } from './lib/admin-levels.mjs';
 import { createBoundarySource, GB_CITATION, NE_URL, ONS_LAD_LICENSE, ONS_LAD_SOURCE, ONS_LAD_URL } from './lib/domestic-boundaries.mjs';
 import { colourSections, contentHash, serialize } from './lib/domestic-output.mjs';
@@ -74,6 +77,7 @@ const worldFile = path.join(root, 'public/countries-50m.json');
 const setFile = (id, sport = 'football') => path.join(root, `public/${sport}/${id}.json`);
 const rugbyUnionFile = path.join(root, 'scripts/data/rugby-union-clubs.json');
 const rugbyUnionRatings = path.join(root, 'src/data/clubs.rugby-union.js');
+const rugbyUnionSnapshot = path.join(root, 'scripts/data/rugby-union-2021-25.json');
 
 // Each country's levels, from its regions down to its communes, and Russia's European part: scripts/lib/admin-levels.mjs.
 // A region whose clubs would each have under this share of the country's land per club is too small to hold them (a
@@ -1106,7 +1110,7 @@ export function dedupeLayers(layers) {
 
 function indexModule(entries) {
   return `// GENERATED by scripts/build-europe-maps.mjs from public/domestic/eu*.json, weu*.json, euroleague.json, el*.json and
-// rugbyeurope.json; do not edit.
+// rugbyeurope*.json; do not edit.
 // The maps football clubs play on (docs/design/domestic-campaigns.md, "The Europe maps"): Europe's strongest clubs, each on
 // land in its own country; women's football's (sport 'womens-football') every European club and its elite; and, with no
 // \`theatre\`, basketball's EuroLeague clubs' and rugby union's European clubs' (sport 'rugby-union'). The setup
@@ -1123,7 +1127,7 @@ ${entries.map(entry => `  ${JSON.stringify(entry)},`).join('\n')}
 
 function attributionText(entries, docs) {
   const lines = [
-    'Europe maps (public/domestic/eu*.json, weu*.json, euroleague.json, el*.json and rugbyeurope.json)',
+    'Europe maps (public/domestic/eu*.json, weu*.json, euroleague.json, el*.json and rugbyeurope*.json)',
     'Generated by scripts/build-europe-maps.mjs; do not edit.',
     '',
     `Maps: ${entries.map(entry => entry.version).join(', ')}`,
@@ -1138,7 +1142,8 @@ function attributionText(entries, docs) {
     `  ${GB_CITATION}`,
     'Club grounds: scripts/data/europe-clubs.json (from the country maps, public/domestic/ATTRIBUTION.txt, and by hand);',
     "rugby union's: scripts/data/rugby-union-clubs.json (each club's ground of 2025/26 by RugbyPass's fixtures, placed by",
-    'hand and checked against Wikidata, CC0).',
+    'hand and checked against Wikidata, CC0); an earlier season\'s, the ground of its day by RugbyPass\'s fixtures of that',
+    'season, placed by hand from Wikipedia where it is not the one of 2025/26.',
   ];
   for (const layer of dedupeLayers(docs.flatMap(doc => doc.boundaries.layers))) {
     lines.push('', `${layer.iso3} ${layer.level}${layer.use === 'grouping' ? ' (only groups the units into regions)' : ''}`);
@@ -1190,8 +1195,10 @@ async function mapSpecs() {
     if (clubs.length) women.push({ tag: `s${season.year}`, set: season.id, clubs });
   }
   const rugbyUnion = await rugbyUnionField();
+  const unionSeasons = await rugbyUnionSeasonFields();
   // A map is drawn on the world map of its seasons' year (`years`: their end years; none for the built-in season's).
-  const yearOf = id => [...BUILT_IN_SEASONS, ...BUILT_IN_WOMENS_SEASONS, ...BUILT_IN_BASKETBALL_SEASONS].find(season => season.id === id)?.year;
+  const yearOf = id => [...BUILT_IN_SEASONS, ...BUILT_IN_WOMENS_SEASONS, ...BUILT_IN_BASKETBALL_SEASONS, ...BUILT_IN_RUGBY_UNION_SEASONS]
+    .find(season => season.id === id)?.year;
   const withYears = spec => ({ ...spec, years: (spec.seasons ?? []).map(id => {
     if (!Number.isInteger(yearOf(id))) throw new Error(`${spec.id}: no year for season ${id}`);
     return yearOf(id);
@@ -1211,8 +1218,9 @@ async function mapSpecs() {
     { id: 'euroleague', sport: 'basketball', league: 'EuroLeague', seasons: null, clubs: field(EUROLEAGUE_CLUBS, EUROLEAGUE_CLUBS.length) },
     ...euroleagueSeasons(root).maps.map(map => ({ id: map.id, sport: 'basketball', league: 'EuroLeague', seasons: map.years.map(nbaSeasonOf),
       clubs: field(map.clubs, map.clubs.length) })),
-    // Rugby union's European clubs of 2025/26, the built-in season's only.
+    // Rugby union's European clubs of 2025/26, the built-in season's, then each earlier season's of its own.
     { id: 'rugbyeurope', sport: 'rugby-union', league: 'European clubs', seasons: null, ranked: rugbyUnion.ranked, clubs: rugbyUnion.clubs },
+    ...unionSeasons.map(({ id, year, clubs }) => ({ id: `rugbyeurope${year}`, sport: 'rugby-union', league: 'European clubs', seasons: [id], clubs })),
   ].map(withYears);
 }
 
@@ -1237,6 +1245,32 @@ async function rugbyUnionField() {
       return { id: club.id, name: club.name, city: home, home: [at[1], at[0]], shape: country };
     }),
   };
+}
+
+/**
+ * Each earlier rugby union season's European clubs (docs/design/rugby-union-history.md, "The clubs"), the seasons whose
+ * file holds clubs: strongest first, each at the ground it played most of its league's home games at that season
+ * (scripts/lib/rugby-union-club-seasons.mjs groundsOf), its land named after that ground's town.
+ */
+async function rugbyUnionSeasonFields() {
+  const seasons = [];
+  let snapshot = null, specs = null;
+  for (const season of BUILT_IN_RUGBY_UNION_SEASONS) {
+    const set = JSON.parse(await readFile(setFile(season.id, 'rugby-union'), 'utf8'));
+    if (!set.clubs.length) continue;
+    snapshot ??= JSON.parse(await readFile(rugbyUnionSnapshot, 'utf8'));
+    specs ??= JSON.parse(await readFile(rugbyUnionFile, 'utf8'));
+    const s = snapshot.seasons.indexOf(set.season);
+    if (s < 0) throw new Error(`${path.relative(root, rugbyUnionSnapshot)} holds no ${set.season}`);
+    const rpidOf = new Map(Object.entries(clubSpecsOf(specs, season.year)).map(([rpid, spec]) => [spec.id, rpid]));
+    const grounds = groundsOf(snapshot, specs, s);
+    seasons.push({ id: season.id, year: season.year, clubs: strongestClubs(set.clubs, set.clubs.length).map(club => {
+      const ground = grounds[rpidOf.get(club.id)];
+      if (!ground) throw new Error(`${season.id}: no ground for ${club.name}`);
+      return { id: club.id, name: club.name, city: ground.home, home: [ground.at[1], ground.at[0]], shape: club.country };
+    }) });
+  }
+  return seasons;
 }
 
 /** The built-in NBA season a EuroLeague season is played beside (2009/10's: NBA 2K10). */

@@ -4,25 +4,31 @@
 // seasons, each with both team sheets, its scores and each player's stats. Each reply's part read is cached in the ignored
 // data-src/rugby-union/ (fixtures/, games/), so a rerun reads the cache instead of the site; only the snapshot is committed.
 //
-// Usage: node scripts/sync-rugby-union.mjs [--fetch] [--refresh-fixtures]
+// With --earlier, the same for the club seasons before the built-in one (docs/design/rugby-union-history.md, "The clubs"):
+// every game of 2021/22, the first season RugbyPass holds team sheets for, to 2024/25, kept for every player who took the
+// field for a club of the Premiership, the Top 14 or the URC in any of them.
+//
+// Usage: node scripts/sync-rugby-union.mjs [--earlier] [--fetch] [--refresh-fixtures]
+//   --earlier           the earlier seasons' window and snapshot, not the built-in season's
 //   --fetch             download whatever the cache lacks, then write the snapshot
 //   --refresh-fixtures  read every competition's season lists and games again (finished games are never fetched again)
 // Without --fetch the sync reads the cache alone and stops on anything missing.
-// Output: scripts/data/rugby-union-2025-26.json (committed), read by scripts/build-rugby-union.mjs.
+// Output: scripts/data/rugby-union-2025-26.json (committed), read by scripts/build-rugby-union.mjs; with --earlier,
+// scripts/data/rugby-union-2021-25.json (committed), read by scripts/build-rugby-union-seasons.mjs.
 import { existsSync } from 'node:fs';
 import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { politeFetch } from './lib/polite-fetch.mjs';
 import { RUGBYPASS, fixturesOf, gameOf, seasonsOf } from './lib/rugbypass.mjs';
-import { snapshotOf, snapshotText } from './lib/rugby-union.mjs';
+import { LEAGUES, snapshotOf, snapshotText } from './lib/rugby-union.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const cacheDir = path.join(root, 'data-src/rugby-union');
-const output = path.join(root, 'scripts/data/rugby-union-2025-26.json');
 const args = new Set(process.argv.slice(2));
 const FETCH = args.has('--fetch');
 const REFRESH_FIXTURES = args.has('--refresh-fixtures');
+const EARLIER = args.has('--earlier');
 
 /**
  * The competitions read, by RugbyPass's address: the clubs' leagues and European cups, Super Rugby Pacific and Japan
@@ -36,12 +42,16 @@ export const COMPETITIONS = Object.freeze({
     'pacific-nations-cup', 'rugby-world-cup', 'rugby-europe-championship', 'british-irish-lions'],
 });
 /** The seasons read, each from 1 August to 31 July: the built-in season and the two before it (the window, 3:2:1). */
-export const SEASONS = Object.freeze([
-  { key: '2025/26', from: Date.UTC(2025, 7, 1), to: Date.UTC(2026, 7, 1) },
-  { key: '2024/25', from: Date.UTC(2024, 7, 1), to: Date.UTC(2025, 7, 1) },
-  { key: '2023/24', from: Date.UTC(2023, 7, 1), to: Date.UTC(2024, 7, 1) },
-]);
-const FIRST = Math.min(...SEASONS.map(season => season.from)), LAST = Math.max(...SEASONS.map(season => season.to));
+const seasonFrom = year => ({ key: `${year}/${String(year + 1).slice(2)}`, from: Date.UTC(year, 7, 1), to: Date.UTC(year + 1, 7, 1) });
+export const SEASONS = Object.freeze([2025, 2024, 2023].map(seasonFrom));
+/**
+ * The earlier club seasons' window (--earlier), newest first: 2021/22, the first season whose games RugbyPass holds team
+ * sheets for (its pages of 2020/21 and before carry the score alone), to 2024/25, the season before the built-in one.
+ */
+export const EARLIER_SEASONS = Object.freeze([2024, 2023, 2022, 2021].map(seasonFrom));
+const WINDOW = EARLIER ? EARLIER_SEASONS : SEASONS;
+const output = path.join(root, EARLIER ? 'scripts/data/rugby-union-2021-25.json' : 'scripts/data/rugby-union-2025-26.json');
+const FIRST = Math.min(...WINDOW.map(season => season.from)), LAST = Math.max(...WINDOW.map(season => season.to));
 const YEARS = new Set(Array.from({ length: new Date(LAST).getUTCFullYear() - new Date(FIRST).getUTCFullYear() + 1 },
   (_, i) => new Date(FIRST).getUTCFullYear() + i));
 // One request at a time per worker, two workers, and a pause after each.
@@ -65,6 +75,11 @@ async function request(url, init) {
     try {
       const response = await politeFetch(url, init);
       await log(url, response.status);
+      // A bot challenge is the site saying no: stop, and fetch nothing more.
+      if (response.headers.get('cf-mitigated') || ((response.status === 403 || response.status === 503)
+        && /challenge-platform|Just a moment|cf_chl/i.test(await response.clone().text()))) {
+        throw Object.assign(new Error(`a bot challenge answered ${url}: stopping`), { fatal: true });
+      }
       if (response.ok) {
         const text = await response.text();
         await sleep(PAUSE_MS);
@@ -120,6 +135,8 @@ async function main() {
       try {
         await cached(`games/${game.id}.json`, async () => gameOf(await request(game.url)));
       } catch (error) {
+        // A refusal (robots.txt, a bot challenge) stops every worker; anything else skips the game.
+        if (error.fatal) { queue.length = 0; throw error; }
         console.warn(`  ${game.id} ${game.url}: ${error.message}`);
       }
       if (++done % 50 === 0) console.log(`  ${done} of ${missing.length}`);
@@ -130,14 +147,19 @@ async function main() {
     const at = path.join(cacheDir, `games/${fixture.id}.json`);
     if (existsSync(at)) games.push({ fixture, game: JSON.parse(await readFile(at, 'utf8')) });
   }
-  // The days the cached replies were read, from the fetch log.
-  const days = (await readFile(path.join(cacheDir, 'FETCH-LOG.tsv'), 'utf8')).split('\n').filter(Boolean).map(line => line.slice(0, 10)).sort();
+  // The days the window's games were read, from the fetch log (which every window's requests share).
+  const urls = new Set(games.map(({ fixture }) => fixture.url));
+  const days = (await readFile(path.join(cacheDir, 'FETCH-LOG.tsv'), 'utf8')).split('\n').filter(Boolean)
+    .filter(line => urls.has(line.split('\t')[2])).map(line => line.slice(0, 10)).sort();
   const source = {
     provider: 'RugbyPass', url: RUGBYPASS, retrieved: days.at(-1), read: [days[0], days.at(-1)],
-    terms: 'robots.txt (read 2026-11-18) disallows none of the paths read and allows ClaudeBot and anthropic-ai by name; its llms.txt asks that results, fixtures and player statistics be attributed to RugbyPass, World Rugby\'s own site',
-    competitions: COMPETITIONS, window: SEASONS.map(season => season.key),
+    terms: `robots.txt (read ${EARLIER ? '2026-11-18 and again 2026-12-11' : '2026-11-18'}) disallows none of the paths read and allows ClaudeBot and anthropic-ai by name; its llms.txt asks that results, fixtures and player statistics be attributed to RugbyPass, World Rugby's own site`,
+    competitions: COMPETITIONS, window: WINDOW.map(season => season.key),
   };
-  const snapshot = snapshotOf({ seasons: SEASONS, competitions: COMPETITIONS, games, source });
+  // The built-in season keeps the players of its own clubs; the earlier seasons' snapshot those of any season's European
+  // clubs (the three leagues'), for the club seasons built from it.
+  const keep = EARLIER ? { seasons: WINDOW.map((_, s) => s), leagues: LEAGUES } : undefined;
+  const snapshot = snapshotOf({ seasons: WINDOW, competitions: COMPETITIONS, games, source, keep });
   await writeFile(output, snapshotText(snapshot));
   console.log(`Wrote ${path.relative(root, output)}: ${snapshot.games.length} games, ${snapshot.players.length} players`);
 }

@@ -4,6 +4,7 @@ import { rulesMemo, rulesYear } from './eras.js';
 import { selectLineup } from '../data/teams.js';
 import { clamp, gauss, poisson } from '../engine/random.js';
 import { UNION_SCORING } from '../data/unionScoring.js';
+import { UNION_CLUB_SCORING } from '../data/unionClubScoring.js';
 
 // Rugby union ("Rugby" in the game; docs/design/rugby-union.md). Two forty-minute halves, told in five-minute slices as
 // rugby league's are (src/sports/rugbyLeague.js), so the score can decide how each is played. A try is five points and
@@ -471,28 +472,37 @@ export function rugbyUnionWith(rules) {
 
 /**
  * The rules of season `id` ending in `year`: its day's points and replacements (`rulesOf`) at its Tests' scoring level
- * (UNION_SCORING's `scoring`, solved so its nations score as its Tests did); a season the table does not list plays
- * today's level.
+ * (UNION_SCORING's `scoring`, solved so its nations score as its Tests did), or with `clubs` at its three leagues'
+ * (UNION_CLUB_SCORING's, solved so its clubs score as the Premiership, the Top 14 and the URC did); a season the table
+ * does not list plays today's level.
  */
-export function rulesIn(id, year) {
-  const level = Object.hasOwn(UNION_SCORING, id) ? UNION_SCORING[id].scoring : null;
+export function rulesIn(id, year, { clubs = false } = {}) {
+  const table = clubs ? UNION_CLUB_SCORING : UNION_SCORING;
+  const level = Object.hasOwn(table, id) ? table[id].scoring : null;
   return Object.freeze({ ...RULES_TODAY, ...rulesOf(year), season: id || String(year), ...(level ?? {}) });
 }
 
-/** One sport object per season ('ru-1975@1975', its data set and year), under that season's rules (`rulesIn`). */
+const CLUBS_KEY = 'clubs:';
+/**
+ * One sport object per season and side ('ru-1975@1975', its data set and year; 'clubs:ru-2024@2024' its clubs'), under
+ * that season's rules (`rulesIn`).
+ */
 const seasonRugbyUnion = rulesMemo(key => {
+  const clubs = key.startsWith(CLUBS_KEY);
   const at = key.lastIndexOf('@');
-  return rugbyUnionWith(rulesIn(key.slice(0, at), Number(key.slice(at + 1))));
+  return rugbyUnionWith(rulesIn(key.slice(clubs ? CLUBS_KEY.length : 0, at), Number(key.slice(at + 1)), { clubs }));
 });
 
 /**
- * Rugby union as a setup's or campaign's season played it (`settings`: `dataSet`, `dataYear`; matchSport): 1974/75
- * with its four-point tries, injury replacements and its Tests' own scoring. The built-in season, which has no data set,
- * plays today's rules exactly (`rugbyUnion` itself).
+ * Rugby union as a setup's or campaign's season played it (`settings`: `dataSet`, `dataYear`, `layer`; matchSport):
+ * 1974/75 with its four-point tries, injury replacements and its Tests' own scoring; a season's clubs (from 2021/22) at
+ * their leagues' scoring. The built-in season, which has no data set, plays today's rules exactly (`rugbyUnion` itself).
  */
 export function rugbyUnionIn(settings) {
   const year = rulesYear(settings);
-  return year == null ? rugbyUnion : seasonRugbyUnion(`${settings.dataSet}@${year}`);
+  if (year == null) return rugbyUnion;
+  const clubs = settings.layer === 'clubs' && Object.hasOwn(UNION_CLUB_SCORING, settings.dataSet);
+  return seasonRugbyUnion(`${clubs ? CLUBS_KEY : ''}${settings.dataSet}@${year}`);
 }
 
 /**

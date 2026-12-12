@@ -168,8 +168,10 @@ const SET_KINDS = Object.freeze({
   nrl: { prefix: 'nrl-', id: /^nrl-(?:sl-)?\d{4}$/, sport: 'rugby-league', nations: false, mapped: true, calendar: true },
   // `ru-<season end year>`: a rugby union season before the built-in one (`ru-1975` is 1974/75), no game rated: its
   // nations computed from World Rugby's record of its Tests, who was picked where and how often and the results
-  // (source.method 'computed', source.conversion), nations only.
-  ru: { prefix: 'ru-', id: /^ru-\d{4}$/, sport: 'rugby-union', nationsOnly: /^ru-/ },
+  // (source.method 'computed', source.conversion). From 2021/22 (`ru-2022`), the first season RugbyPass holds team
+  // sheets for, its European clubs too, the Premiership's, the Top 14's and the URC's, computed from those sheets as the
+  // built-in season's are (`clubSource`), on a map of Europe of their own; before, nations only.
+  ru: { prefix: 'ru-', id: /^ru-\d{4}$/, sport: 'rugby-union', nationsOnly: /^ru-(?:1\d{3}|20[01]\d|202[01])$/ },
   // `cm-<season>`: a Championship Manager edition's database before CM 01/02 (CM 97/98 → `cm-9798`, CM 99/00 →
   // `cm-9900`, CM 00/01 → `cm-0001`), its players CM 01/02's tuples.
   cm: { prefix: 'cm-', id: /^cm-\d{4}$/, sport: 'football' },
@@ -518,15 +520,16 @@ export function decodeFootballSet(data, id = data?.id) {
     const playerOf = club => (club.league === EUROLEAGUE && setKindOf(data.id) === 'nba2k' ? player => [...player, euroleagueEstimate()] : player => [...player]);
     return { meta, rosters: null, clubs: clubs.map(club => ({ ...club, squad: club.squad.map(playerOf(club)) })), territory: NO_TERRITORY };
   }
-  // A rugby union season: nations only, each player the built-in shape, his rating marked as the estimate it is
-  // (src/data/estimates.js), as the built-in season's are, with the goals he kicked where he kicked any (the kicker).
+  // A rugby union season: its nations and, from 2021/22, its European clubs, each player the built-in shape, his rating
+  // marked as the estimate it is (src/data/estimates.js), as the built-in season's are, with the goals he kicked where he
+  // kicked any (the kicker).
   if (setKindOf(data.id) === 'ru') {
     const { nations, clubs, territory, ...meta } = data;
     const player = ([name, pos, rating, goals]) => [name, pos, rating, { ...unionEstimate(), ...(goals ? { goals } : {}) }];
     return {
       meta,
       rosters: Object.fromEntries(Object.entries(nations).map(([nation, [str, real, players]]) => [nation, [str, real, players.map(player)]])),
-      clubs: [],
+      clubs: clubs.map(club => ({ ...club, squad: club.squad.map(player) })),
       territory: { merged: { ...territory.merged }, inactive: [...territory.inactive] },
     };
   }
@@ -789,6 +792,11 @@ const euroleagueEstimate = () => ({ source: 'estimate', edition: 'Estimated', le
 
 /** A rugby union player's rating in a season's file is the game's estimate, as every union rating is. */
 const unionEstimate = () => ({ source: 'estimate', edition: 'Estimated', league: 'Rugby union' });
+
+/** The map of Europe a rugby union season's clubs play on (src/data/europeMaps.js), or null: one with nations only has none. */
+const unionMapOf = id => EUROPE_MAPS.find(entry => entry.sport === 'rugby-union' && !entry.theatre && !!entry.seasons?.includes(id)) || null;
+// The built-in rugby union clubs' `ru-<slug>` ids, with the same guard against Object.prototype names.
+const UNION_CLUB_ID = /^ru-[a-z0-9-]{1,62}$/;
 
 /** The EuroLeague's map of Europe that serves basketball season `id` (src/data/europeMaps.js), or null. */
 const euroleagueMapOf = (id, map) => EUROPE_MAPS.find(entry => entry.id === map && entry.sport === 'basketball' && !entry.theatre
@@ -1273,57 +1281,6 @@ function validateTennisSeason(data, id, fail, rules = TENNIS_SEASON, { clubs = f
   if (JSON.stringify(territory.inactive) !== JSON.stringify(inactive)) fail('territory.inactive must be every nation the season neither lists nor merges');
 }
 
-/**
- * A rugby union season before the built-in one: nations only (`nations`, those that field a side; every other nation's
- * land stays neutral, as in the built-in season), each `[strength, players, squad]` with its squad's players
- * `[name, positions, rating]` or `[name, positions, rating, goals]` (positions the sport's, 'PR' or 'PR/HK'; goals the
- * conversions and penalty goals he kicked in the Tests of the season and the two before, which pick the goal-kicker).
- * Northern Ireland plays in Ireland, as the built-in season merges it, and a federation of the day's members in its
- * holder (the Soviet Union's, Czechoslovakia's), which fields a team.
- */
-// A rugby union season's nation needs a starting fifteen of its own players; the game generates the rest of its 23.
-const UNION_LEAST_PLAYERS = 15;
-function validateUnionSeason(data, id, fail) {
-  const isObject = v => v != null && typeof v === 'object' && !Array.isArray(v);
-  const text = v => typeof v === 'string' && v.trim().length > 0;
-  const positions = new Set(Object.keys(rugbyUnion.formation));
-  const nations = data.nations;
-  if (!isObject(nations) || !Object.keys(nations).length) fail('nations is missing');
-  if (!Array.isArray(data.clubs) || data.clubs.length) fail('a rugby union season before 2025/26 has nations only');
-  for (const [key, entry] of Object.entries(nations)) {
-    const at = `nations[${key}]`;
-    if (!Object.hasOwn(NATIONS, key)) fail(`${at} is not a nation id`);
-    if (!Array.isArray(entry) || entry.length !== 3) fail(`${at} must be [strength, players, squad]`);
-    const [str, real, squad] = entry;
-    if (!Number.isInteger(str) || str < 1 || str > 99) fail(`${at} strength must be a whole number 1-99`);
-    if (!Array.isArray(squad) || squad.length < UNION_LEAST_PLAYERS) fail(`${at} needs at least ${UNION_LEAST_PLAYERS} players, a starting fifteen`);
-    if (real !== squad.length) fail(`${at} counts ${real} players but names ${squad.length}`);
-    const names = new Set();
-    squad.forEach((player, j) => {
-      const where = `${at}[${j}]`;
-      if (!Array.isArray(player) || (player.length !== 3 && player.length !== 4)) fail(`${where} is not [name, positions, rating] or [name, positions, rating, goals]`);
-      const [name, listed, rating, goals] = player;
-      if (!text(name) || name !== name.trim() || names.has(name)) fail(`${where} has no name, or repeats one`);
-      names.add(name);
-      const roles = String(listed).split('/');
-      if (!roles.every(role => positions.has(role)) || new Set(roles).size !== roles.length) fail(`${where} positions ${JSON.stringify(listed)} are not the sport's`);
-      if (!Number.isInteger(rating) || rating < 1 || rating > 99) fail(`${where} rating must be a whole number 1-99`);
-      if (player.length === 4 && (!Number.isInteger(goals) || goals < 1)) fail(`${where} goals must be a whole number from 1`);
-    });
-  }
-  const territory = data.territory;
-  if (!isObject(territory) || !isObject(territory.merged) || !Array.isArray(territory.inactive)) {
-    fail('territory must be { merged: { shape: holder }, inactive: [shape] }');
-  }
-  if (territory.merged.NIR !== '372') fail('territory.merged must put Northern Ireland in Ireland, as rugby union plays it');
-  for (const [shape, holder] of Object.entries(territory.merged)) {
-    if (!Object.hasOwn(NATIONS, shape) || !Object.hasOwn(NATIONS, holder) || holder === shape) fail(`territory.merged ${shape} names no other nation as its holder`);
-    if (Object.hasOwn(nations, shape)) fail(`territory.merged ${shape} fields a team of its own`);
-    if (!Object.hasOwn(nations, holder)) fail(`territory.merged ${shape}'s holder ${holder} fields no team`);
-  }
-  if (!territory.inactive.every(shape => Object.hasOwn(NATIONS, shape) && !Object.hasOwn(nations, shape))) fail('territory.inactive lists a shape that is not a nation, or one that fields a team');
-}
-
 // An esports club's id: its sport's prefix (src/data/esportsClubMaps.js), then its org's slug (cs-natus-vincere).
 const ESPORTS_CLUB_ID = { rl: /^rl-[a-z0-9-]{1,62}$/, cs: /^cs-[a-z0-9-]{1,62}$/, val: /^val-[a-z0-9-]{1,62}$/, lol: /^lol-[a-z0-9-]{1,62}$/ };
 // The shapes an esports club may stand on though no nation plays there (scripts/lib/esports-homes.mjs CLUB_ONLY_SHAPES).
@@ -1377,6 +1334,100 @@ function validateEsportsSeason(data, id, fail, rules) {
       if (!Number.isInteger(rating) || rating < 1 || rating > 99) fail(`${where} rating must be a whole number 1-99`);
       if (!isObject(source) || !text(source.id) || !text(source.source) || typeof source.rawRating !== 'number') fail(`${where} source must name the player and his Elo`);
     });
+  });
+}
+
+/**
+ * A rugby union season before the built-in one: its nations (`nations`, those that field a side; every other nation's
+ * land stays neutral, as in the built-in season), each `[strength, players, squad]` with its squad's players
+ * `[name, positions, rating]` or `[name, positions, rating, goals]` (positions the sport's, 'PR' or 'PR/HK'; goals the
+ * conversions and penalty goals he kicked in the Tests of the season and the two before, which pick the goal-kicker).
+ * Northern Ireland plays in Ireland, as the built-in season merges it, and a federation of the day's members in its
+ * holder (the Soviet Union's, Czechoslovakia's), which fields a team. From 2021/22 its European clubs too (`clubs`, as
+ * many as its map of Europe holds, `{ id, name, code, league, country, col, str, squad }` with players as the nations'
+ * and at least a matchday's fifteen, the built-in leagues'), rated from RugbyPass's sheets (`clubSource`); before, none.
+ */
+// A rugby union season's nation needs a starting fifteen of its own players; the game generates the rest of its 23.
+const UNION_LEAST_PLAYERS = 15;
+function validateUnionSeason(data, id, fail) {
+  const isObject = v => v != null && typeof v === 'object' && !Array.isArray(v);
+  const text = v => typeof v === 'string' && v.trim().length > 0;
+  const positions = new Set(Object.keys(rugbyUnion.formation));
+  const nations = data.nations;
+  if (!isObject(nations) || !Object.keys(nations).length) fail('nations is missing');
+  const players = (at, squad) => {
+    const names = new Set();
+    squad.forEach((player, j) => {
+      const where = `${at}[${j}]`;
+      if (!Array.isArray(player) || (player.length !== 3 && player.length !== 4)) fail(`${where} is not [name, positions, rating] or [name, positions, rating, goals]`);
+      const [name, listed, rating, goals] = player;
+      if (!text(name) || name !== name.trim() || names.has(name)) fail(`${where} has no name, or repeats one`);
+      names.add(name);
+      const roles = String(listed).split('/');
+      if (!roles.every(role => positions.has(role)) || new Set(roles).size !== roles.length) fail(`${where} positions ${JSON.stringify(listed)} are not the sport's`);
+      if (!Number.isInteger(rating) || rating < 1 || rating > 99) fail(`${where} rating must be a whole number 1-99`);
+      if (player.length === 4 && (!Number.isInteger(goals) || goals < 1)) fail(`${where} goals must be a whole number from 1`);
+    });
+  };
+  for (const [key, entry] of Object.entries(nations)) {
+    const at = `nations[${key}]`;
+    if (!Object.hasOwn(NATIONS, key)) fail(`${at} is not a nation id`);
+    if (!Array.isArray(entry) || entry.length !== 3) fail(`${at} must be [strength, players, squad]`);
+    const [str, real, squad] = entry;
+    if (!Number.isInteger(str) || str < 1 || str > 99) fail(`${at} strength must be a whole number 1-99`);
+    if (!Array.isArray(squad) || squad.length < UNION_LEAST_PLAYERS) fail(`${at} needs at least ${UNION_LEAST_PLAYERS} players, a starting fifteen`);
+    if (real !== squad.length) fail(`${at} counts ${real} players but names ${squad.length}`);
+    players(at, squad);
+  }
+  validateUnionClubs(data, id, fail, players);
+  const territory = data.territory;
+  if (!isObject(territory) || !isObject(territory.merged) || !Array.isArray(territory.inactive)) {
+    fail('territory must be { merged: { shape: holder }, inactive: [shape] }');
+  }
+  if (territory.merged.NIR !== '372') fail('territory.merged must put Northern Ireland in Ireland, as rugby union plays it');
+  for (const [shape, holder] of Object.entries(territory.merged)) {
+    if (!Object.hasOwn(NATIONS, shape) || !Object.hasOwn(NATIONS, holder) || holder === shape) fail(`territory.merged ${shape} names no other nation as its holder`);
+    if (Object.hasOwn(nations, shape)) fail(`territory.merged ${shape} fields a team of its own`);
+    if (!Object.hasOwn(nations, holder)) fail(`territory.merged ${shape}'s holder ${holder} fields no team`);
+  }
+  if (!territory.inactive.every(shape => Object.hasOwn(NATIONS, shape) && !Object.hasOwn(nations, shape))) fail('territory.inactive lists a shape that is not a nation, or one that fields a team');
+}
+
+/** A rugby union season's clubs (validateUnionSeason): none before 2021/22, from then its map's, with their source. */
+function validateUnionClubs(data, id, fail, players) {
+  const isObject = v => v != null && typeof v === 'object' && !Array.isArray(v);
+  const text = v => typeof v === 'string' && v.trim().length > 0;
+  if (!Array.isArray(data.clubs)) fail('clubs must be a list');
+  if (!setHasClubs(id)) {
+    if (data.clubs.length || data.clubSource !== undefined) fail('a rugby union season before 2021/22 has nations only');
+    return;
+  }
+  const src = data.clubSource;
+  if (!isObject(src) || !['provider', 'edition', 'compiler', 'retrieved', 'conversion', 'metric'].every(key => text(src[key]))
+    || src.method !== 'computed' || src.computed !== true || typeof src.url !== 'string' || !/^https?:\/\/\S+$/i.test(src.url)) {
+    fail('clubSource must name the provider, the edition, who compiled it, when it was read, the measure ranked, how the ratings were derived and a link, the ratings computed');
+  }
+  const map = unionMapOf(id);
+  if (!map) fail('no map of Europe lists this season\'s clubs');
+  if (data.clubs.length !== map.clubs) fail(`clubs must be the ${map.clubs} of map ${map.id}, found ${data.clubs.length}`);
+  const leagues = new Set(rugbyUnion.clubs.map(club => club.league));
+  const ids = new Set(), codes = new Set();
+  data.clubs.forEach((club, i) => {
+    const at = `clubs[${i}] (${JSON.stringify(club?.name ?? club?.id)})`;
+    if (!isObject(club)) fail(`${at} is not an object`);
+    if (typeof club.id !== 'string' || !UNION_CLUB_ID.test(club.id)) fail(`${at} id ${JSON.stringify(club.id)} must look like the built-in clubs'`);
+    if (ids.has(club.id)) fail(`${at} id is duplicated`);
+    ids.add(club.id);
+    if (!text(club.name)) fail(`${at} has no name`);
+    if (typeof club.code !== 'string' || !/^[A-Z0-9]{3}$/.test(club.code)) fail(`${at} code ${JSON.stringify(club.code)} must be three capitals`);
+    if (codes.has(club.code)) fail(`${at} code ${club.code} is duplicated`);
+    codes.add(club.code);
+    if (!leagues.has(club.league)) fail(`${at} league ${JSON.stringify(club.league)} is not a built-in league`);
+    if (typeof club.country !== 'string' || !Object.hasOwn(NATIONS, club.country)) fail(`${at} country ${JSON.stringify(club.country)} is not a nation id`);
+    if (!text(club.col)) fail(`${at} has no colour`);
+    if (typeof club.str !== 'number' || !(club.str >= 1 && club.str <= 99)) fail(`${at} str must be a rating 1-99`);
+    if (!Array.isArray(club.squad) || club.squad.length < UNION_LEAST_PLAYERS) fail(`${at} squad needs at least ${UNION_LEAST_PLAYERS} players, a starting fifteen`);
+    players(`${at} squad`, club.squad);
   });
 }
 
@@ -1945,8 +1996,9 @@ export function seasonSport(set) {
       : setKindOf(meta.id) === 'lol' ? { ...leagueOfLegends, rosters, territory, ...esportsClubs(clubs, meta), ...identity }
       : setKindOf(meta.id) === 'nhl' ? { ...hockey, rosters, clubs, territory, clubMap: meta.map, ...identity }
       : setKindOf(meta.id) === 'nrl' ? { ...rugbyLeague, clubs, clubMap: meta.map, ...identity }
-      // A rugby union season's unlisted nations field no team: nothing reads their strength in play.
-      : setKindOf(meta.id) === 'ru' ? { ...rugbyUnion, rosters, clubs: [], territory, ...identity }
+      // A rugby union season's unlisted nations field no team: nothing reads their strength in play. Its clubs, from
+      // 2021/22, play on its own map of Europe.
+      : setKindOf(meta.id) === 'ru' ? { ...rugbyUnion, rosters, clubs, territory, ...identity }
       // A women's season's unlisted nations are inactive, so nothing reads their strength in play; a computed one's
       // ('wwc', 'wol', 'wsq') field no team, as a computed men's season's do.
       : ['eaw', 'wwc', 'wol', 'wsq'].includes(setKindOf(meta.id)) ? { ...womensFootball, rosters, clubs, territory, fallbackStrength: () => EMPTY_STRENGTH, ...identity }

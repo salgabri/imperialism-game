@@ -3,10 +3,11 @@
 Rugby union's built-in season is 2025/26 ([rugby-union.md](rugby-union.md)): RugbyPass's team sheets and match stats rate
 the European clubs and, through them and Super Rugby's and League One's players, the nations. RugbyPass holds nothing
 before 2021/22 and no game has ever rated the sport, so every earlier season is computed from the one record that runs
-back to the 1870s: World Rugby's own of every Test, both team lists and every scorer. The seasons hold **nations only**,
+back to the 1870s: World Rugby's own of every Test, both team lists and every scorer. The seasons hold their **nations**,
 those of real standing in their day, from 1905/06, the first season that joined another nation to the four home ones
 (New Zealand's first tour of the British Isles and France, and France's first Test, on 1 January 1906), to 2024/25, but
-the seasons of the two world wars.
+the seasons of the two world wars; and from 2021/22, the first season RugbyPass holds team sheets for, to 2024/25 their
+**European clubs** too, rated from RugbyPass's sheets as the built-in season's are ([The clubs](#the-clubs-202122-to-202425)).
 
 Built 2026-12-11 on the user's request to "complete the history of rugby clubs and national teams as much as possible,
 while not adding pointless small teams": first the 65 seasons from 1960/61, then, the same day, the 43 before it
@@ -23,8 +24,12 @@ each, about 1.2 MB together, and load only when chosen.
 | Method | `scripts/lib/rugby-union-history.mjs` (the record, who plays), `scripts/lib/rugby-union-seasons.mjs` (the ratings) |
 | Seasons | `public/rugby-union/ru-<yyyy>.json`, listed in `src/data/rugbyUnionSeasons.js` |
 | Each season's scoring | `src/data/unionScoring.js` (UNION_SCORING) |
-| Audit | `docs/design/rugby-union-seasons-audit.json` |
-| Tests | `scripts/rugby-union-seasons.test.mjs` |
+| Audit | `docs/design/rugby-union-seasons-audit.json` (a season with clubs: its `clubs` too) |
+| Tests | `scripts/rugby-union-seasons.test.mjs`, the clubs' `scripts/rugby-union-club-seasons.test.mjs` |
+| The clubs' snapshot (committed), 2021/22 to 2024/25 | `scripts/data/rugby-union-2021-25.json`, `node scripts/sync-rugby-union.mjs --earlier [--fetch]` |
+| The clubs' method | `scripts/lib/rugby-union-club-seasons.mjs` (`scripts/lib/rugby-union.mjs` seasonOf, `clubsOnly`) |
+| The clubs' scoring | `src/data/unionClubScoring.js` (UNION_CLUB_SCORING) |
+| The clubs' maps | `public/domestic/rugbyeurope<yyyy>.json`, `node scripts/build-europe-maps.mjs --only=rugbyeurope2022,…` |
 
 ## The source
 
@@ -245,6 +250,58 @@ more of World Rugby's, through polite-fetch.
   tennis seasons of 1923–1959; the others fly today's: Ireland its tricolour throughout (the IRFU's side is the whole
   island's), Fiji its flag of 1970, and Germany today's, as tennis does, the game showing no flag of the Nazi state.
 
+## The clubs, 2021/22 to 2024/25
+
+RugbyPass's match centre, the built-in season's source ([rugby-union.md](rugby-union.md#the-source)), holds team sheets
+and match stats from 2021/22: its Premiership pages of 2020/21 and 2017/18 carry the score alone (no player, empty stats),
+and its Top 14's and URC's season lists begin in 2021/22. So the four seasons from 2021/22 to 2024/25 field their clubs
+beside their nations, in the same file (`ru-2022` to `ru-2025`); every earlier one has nations only.
+
+- **The download.** `node scripts/sync-rugby-union.mjs --earlier --fetch`, on 2026-12-11, its robots.txt read again that
+  day (ClaudeBot and anthropic-ai `Allow: /`; no Cloudflare challenge met, which would have stopped the run): every game of
+  the same competitions as the built-in season's, 2021/22 to 2024/25, 3,339 games, 1,607 of them not already cached for the
+  built-in season (1,636 requests that day with the probes, every one answered 200). The snapshot, `scripts/data/rugby-union-2021-25.json` (1.1 MB, committed), has the built-in's shape,
+  its players those who took the field for a club of the three leagues in any of the four seasons (3,099).
+- **A season's clubs** are those of its three leagues that played at least half its league's median of games
+  (`leagueClubsOf`): Wasps and Worcester, who went into administration in September and October 2022, are 2021/22's and not 2022/23's,
+  whose few games of theirs still count among the results. 2021/22 has 39 European clubs (the Premiership's thirteen),
+  2022/23 37 (London Irish's last), 2023/24 and 2024/25 36. The Top 14's of the day: Biarritz in 2021/22, Bayonne from
+  2022/23, Brive to 2022/23, Oyonnax in 2023/24, Vannes in 2024/25. The URC's four South African sides play their
+  league's games, but on no map, as in the built-in season.
+- **Their names and grounds of the day.** The clubs gone since 2025/26 have specs of their own
+  (`scripts/data/rugby-union-clubs.json` `earlier.clubs`: Wasps, Worcester Warriors, London Irish, Biarritz Olympique, CA
+  Brive, Oyonnax Rugby, RC Vannes, their grounds placed from Wikipedia), and a club renamed since its earlier name
+  (`earlier.names`: Newcastle Falcons to 2024/25, the Red Bulls' id kept). A club's ground is the one it played most of its
+  league's home games at that season by RugbyPass's fixtures, a sponsor's name for it the same place; where that is not
+  its ground of 2025/26 it is placed by hand (`earlier.grounds`): the Ospreys at the Swansea.com Stadium to 2024/25 (Brewery
+  Field, Bridgend, from 2025/26), Leinster at the RDS Arena to 2023/24 (RugbyPass's "Laya Arena"; the Aviva Stadium in
+  2024/25, as in 2025/26).
+- **The ratings** are the built-in season's method on the season's own window (`clubSeasonOf`): the season and the two
+  before that the snapshot holds, at 3, 2 and 1, so 2022/23's has two seasons and 2021/22's itself alone. Each player's
+  share of his club's minutes, his Test minutes and his production a game, blended by how well each held from one season
+  to the next (2021/22, whose window holds no season before it, at 2022/23's reliabilities, read between the two), ranked
+  within his position among the three leagues' players onto the built-in season's shape, and each club moved toward its
+  season's results (its league's and the European cups' games, a Simple Rating System) at the season's points of margin a
+  point of strength. A player who played most for a Super Rugby or League One club that season is left out: those leagues
+  field no clubs here, and the seasons' nations stay World Rugby's ([The method](#the-method)), so a player can rate a
+  point or two differently for his club and his country, as in the built-in season.
+- **Each season's scoring.** The clubs play at their own three leagues' figures, not their Tests': a team a game, the
+  Premiership's, the Top 14's and the URC's tries, conversions a try, penalty goals and drop goals (`realFigures`), solved
+  on the season's clubs paired within their leagues as `scoringOf` solves the nations', the clubs moved again at the solved
+  scoring, twice. The table is `src/data/unionClubScoring.js`; `rulesIn(id, year, { clubs: true })` reads it, and
+  `rugbyUnionIn` picks it for a season's clubs (`layer` 'clubs'). Each season's model scores within 1.3% of its
+  leagues' points: 23.9 a team a game in 2021/22, 24.9, 24.4, then 25.6 in 2024/25 (2.84 tries to 3.29).
+- **The maps.** Each season's clubs play on a map of Europe of their own, `rugbyeurope2022` to `rugbyeurope2025` (the
+  season's end year; `seasons: ['ru-2022']`), drawn as the built-in season's is, each club at its ground of the day
+  (`build-europe-maps.mjs` `rugbyUnionSeasonFields`). The setup offers it, with the NRL's map of the built-in season beside
+  it on Rugby's card, once Clubs and the season are chosen.
+- **Their crests of the day** (`scripts/data/crest-eras.json`, docs/design/period-marks.md "Rugby union's clubs"):
+  thirteen period crests, from English and French Wikipedia's file pages and dated galleries. The seven gone clubs wear
+  theirs; Newcastle Falcons the Falcons' crest to 2024/25; the Dragons their crest of 2017 in 2021/22, Northampton theirs
+  of the 1950s to 2023/24, Zebre their logos of 2020 and 2022 in 2021/22 and 2022/23, and Bordeaux-Bègles their starred
+  crest in 2024/25. The crest census (`scripts/lib/crest-census.mjs`) reads union's season files and years, so
+  `scripts/club-crests.test.mjs` holds every club of these seasons to a crest.
+
 ## Known limits
 
 - Selection measures a player within his nation: it cannot tell a great side's regular from a weak side's, and so every
@@ -262,7 +319,6 @@ more of World Rugby's, through polite-fetch.
   name apart by spelled out ("Justinski (number eight)", beside "Justinski (lock)"); a second of one name in one squad is
   told apart by his position ("John Bevan (fly-half)", Wales's two of 1974/75), as the game keeps a squad's names apart.
 - Old records name some players by surname alone (Poland's, Morocco's, Spain's of the 1970s and 1980s).
-- Clubs are not covered: RugbyPass's team sheets go back to 2021/22 only, a possible follow-up for 2021/22 to 2024/25.
 - Before 1960/61 a nation's place rests on few Tests: a touring side met each home nation once every few years, and a
   season of close Five Nations results and tourists linked by an old Test or two (1928/29 to 1931/32, 1936/37 to 1938/39)
   plays its nations within five to eight points of one another. France sits out 1936/37 to 1938/39, its Tests of them
@@ -272,3 +328,8 @@ more of World Rugby's, through polite-fetch.
   1990 and before (no colonies, Alsace-Lorraine French throughout).
 - Before 1960/61 the bench counts nothing (no replacements), and a nation short of a full matchday 23 fields generated
   players at its Test level, as in the 1960s.
+- Clubs go back to 2021/22 only, where RugbyPass's team sheets begin; 2021/22's ratings hold one season of evidence, at
+  2022/23's reliabilities.
+- A crest is dated by the file pages and galleries that show it; a logo first seen after 30 June does not reach back, so a
+  club whose new crest came that summer wears its old one in the season before (the Dragons', Northampton's, Zebre's).
+- Super Rugby's and League One's clubs of these seasons are not played, as in the built-in season.

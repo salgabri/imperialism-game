@@ -135,26 +135,32 @@ export function modelScoring(sport, pools, { games = 8000, seed = 'ru', fills = 
   const rosters = Object.fromEntries(ids.map(id => [id, rosterEntryOf(pools.get(id), fills.get(id) ?? null)]));
   const playing = { ...sport, rosters };
   const teams = ids.map(id => buildTeam(id, makeRng(hashStr(`${seed} team ${id}`)), playing));
-  const eff = teams.map(teamEff);
-  const pairings = ids.length * (ids.length - 1);
-  const draws = Math.max(1, Math.round(games / pairings));
+  return teamsScoring(sport, teams, { games, seed });
+}
+
+/**
+ * How `teams` (built) score under `sport`'s rules over `pairs` ([i, j]: every ordered pairing unless named), about `games`
+ * games at Balanced at a neutral venue, a team a game, at full time: tries, conversions a try, penalty goals, drop goals
+ * and points. A nation's season pairs its nations (`modelScoring`), a club season the clubs of each league
+ * (scripts/lib/rugby-union-club-seasons.mjs).
+ */
+export function teamsScoring(sport, teams, { pairs = null, games = 8000, seed = 'ru', eff = teams.map(teamEff) } = {}) {
+  const pairings = pairs ?? teams.flatMap((_, i) => teams.map((__, j) => [i, j])).filter(([i, j]) => i !== j);
+  const draws = Math.max(1, Math.round(games / pairings.length));
   let played = 0, points = 0, tries = 0, conversions = 0, penalties = 0, drops = 0;
-  for (let i = 0; i < teams.length; i++) {
-    for (let j = 0; j < teams.length; j++) {
-      if (i === j) continue;
-      const prepared = sport.prepareMatch(teams[i], teams[j], eff[i], eff[j]);
-      for (let k = 0; k < draws; k++) {
-        const result = sport.sampleResult(makeRng(hashStr(`${seed}|${i}|${j}|${k}`)), prepared, 6);
-        played++;
-        points += result.regA + result.regD;
-        for (const score of result.scores) {
-          if (score.slice >= SLICE_MODEL.SLICES) continue;
-          if (score.kind === 'try') {
-            tries++;
-            if (score.pts > sport.rules.tryPoints) conversions++;
-          } else if (score.kind === 'field') drops++;
-          else penalties++;
-        }
+  for (const [i, j] of pairings) {
+    const prepared = sport.prepareMatch(teams[i], teams[j], eff[i], eff[j]);
+    for (let k = 0; k < draws; k++) {
+      const result = sport.sampleResult(makeRng(hashStr(`${seed}|${i}|${j}|${k}`)), prepared, 6);
+      played++;
+      points += result.regA + result.regD;
+      for (const score of result.scores) {
+        if (score.slice >= SLICE_MODEL.SLICES) continue;
+        if (score.kind === 'try') {
+          tries++;
+          if (score.pts > sport.rules.tryPoints) conversions++;
+        } else if (score.kind === 'field') drops++;
+        else penalties++;
       }
     }
   }
@@ -170,10 +176,18 @@ export function modelScoring(sport, pools, { games = 8000, seed = 'ru', fills = 
  * today's) and, beyond them, open play's. Each round moves each part by how far the last fell short.
  */
 export function scoringOf(id, year, pools, target, { games = 8000, rounds = 6, fills = new Map() } = {}) {
+  return solveScoring(id, year, target, sport => modelScoring(sport, pools, { games, seed: id, fills }), { rounds });
+}
+
+/**
+ * The scoring of season `id` ending in `year` at which `model` (sport → its figures, as `teamsScoring` gives them) scores
+ * `target`'s figures, solved as `scoringOf` solves a season's nations'.
+ */
+export function solveScoring(id, year, target, model, { rounds = 6 } = {}) {
   let scoring = { tries: 1, penalties: RULES_TODAY.penalties, fieldGoals: 1, openFieldGoals: RULES_TODAY.openFieldGoals,
     conversions: target.conversions };
   for (let r = 0; r < rounds; r++) {
-    const m = modelScoring(rugbyUnionWith(rulesAt(id, year, scoring)), pools, { games, seed: id, fills });
+    const m = model(rugbyUnionWith(rulesAt(id, year, scoring)));
     const tries = m.tries > 0 ? scoring.tries * target.tries / m.tries : scoring.tries;
     const penalties = m.penalties > 0 ? scoring.penalties * target.penalties / m.penalties : target.penalties;
     let { fieldGoals, openFieldGoals } = scoring;

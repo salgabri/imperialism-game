@@ -361,6 +361,24 @@ The table is as of round 4. Seasons added since then are not in it: football's e
 seasons on the country maps, and college football's of 2004-2025, whose logos round 5
 dated (below).
 
+### Rugby union's clubs
+
+Rugby union's club seasons of 2021/22 to 2024/25 (12 December 2026,
+docs/design/rugby-union-history.md) brought 148 club-seasons of 43 clubs, seven of them
+gone since 2025/26. Each club's crest of today was checked against its English file
+page's history and French Wikipedia's dated galleries, under the 30 June rule above (a
+logo first seen after a season's 30 June does not reach back to it). Thirteen period
+crests, 20 club-seasons, differ from today's: the gone clubs' (Wasps' logo of 2021,
+Worcester Warriors', London Irish's of 2019, Biarritz's, Brive's, Oyonnax's of 2018,
+Vannes' of 2022), Newcastle Falcons' to 2024/25, the Dragons' of 2017 in 2021/22 (the
+fleurs-de-lis first seen in July 2022), Northampton's of the 1950s to 2023/24 (the
+2024 logo first seen in July 2024), Zebre's of July 2020 and August 2022 in 2021/22
+and 2022/23 (the 2023 logo first seen in July 2023), and Bordeaux-Bègles' with the
+champions' star of 24 May 2025 in 2024/25. The other 128 wear today's crest, the same
+drawing in those seasons: Pau's logo of 2021, Exeter's of June 2022, Saracens' of 2021,
+Clermont's of 2019, La Rochelle's of 2016, Toulon's three stars of 2020, and the rest
+older.
+
 ### Round 3
 
 On 15 November 2026 the user asked: "for clubs and countries, all of them, in all

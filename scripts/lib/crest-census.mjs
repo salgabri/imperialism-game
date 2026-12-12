@@ -14,6 +14,7 @@ import { BUILT_IN_AMERICAN_FOOTBALL_SEASONS } from '../../src/data/americanFootb
 import { BUILT_IN_BASEBALL_SEASONS } from '../../src/data/baseballSeasons.js';
 import { BUILT_IN_HOCKEY_SEASONS } from '../../src/data/hockeySeasons.js';
 import { BUILT_IN_RUGBY_LEAGUE_SEASONS } from '../../src/data/rugbyLeagueSeasons.js';
+import { BUILT_IN_RUGBY_UNION_SEASONS } from '../../src/data/rugbyUnionSeasons.js';
 import { BUILT_IN_COLLEGE_FOOTBALL_SEASONS } from '../../src/data/collegeFootballSeasons.js';
 import { CLUBS as FOOTBALL } from '../../src/data/clubs.football.js';
 import { CLUBS as BASKETBALL } from '../../src/data/clubs.basketball.js';
@@ -30,11 +31,13 @@ const root = new URL('../../', import.meta.url);
 const json = path => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
 
 const SEASONS = [BUILT_IN_SEASONS, BUILT_IN_WOMENS_SEASONS, BUILT_IN_BASKETBALL_SEASONS, BUILT_IN_AMERICAN_FOOTBALL_SEASONS,
-  BUILT_IN_BASEBALL_SEASONS, BUILT_IN_HOCKEY_SEASONS, BUILT_IN_RUGBY_LEAGUE_SEASONS, BUILT_IN_COLLEGE_FOOTBALL_SEASONS];
-// The sports whose earlier seasons bring their clubs onto a map of today from the season's own file (the NBA's since 2014/15).
+  BUILT_IN_BASEBALL_SEASONS, BUILT_IN_HOCKEY_SEASONS, BUILT_IN_RUGBY_LEAGUE_SEASONS, BUILT_IN_COLLEGE_FOOTBALL_SEASONS,
+  BUILT_IN_RUGBY_UNION_SEASONS];
+// The sports whose earlier seasons bring their clubs onto a map of today from the season's own file (the NBA's since 2014/15),
+// or onto a map of their own (rugby union's from 2021/22; its earlier seasons hold nations only).
 const FOLDERS = { basketball: BUILT_IN_BASKETBALL_SEASONS, 'american-football': BUILT_IN_AMERICAN_FOOTBALL_SEASONS,
   baseball: BUILT_IN_BASEBALL_SEASONS, hockey: BUILT_IN_HOCKEY_SEASONS, 'rugby-league': BUILT_IN_RUGBY_LEAGUE_SEASONS,
-  'college-football': BUILT_IN_COLLEGE_FOOTBALL_SEASONS };
+  'college-football': BUILT_IN_COLLEGE_FOOTBALL_SEASONS, 'rugby-union': BUILT_IN_RUGBY_UNION_SEASONS };
 const TODAY = [FOOTBALL, BASKETBALL, EUROLEAGUE, NFL, MLB, NHL, NRL, WOMENS, CFB, RUGBY_UNION];
 
 /** An earlier season's country map (`<country>y<year>.json`), whose clubs remember their twins. */

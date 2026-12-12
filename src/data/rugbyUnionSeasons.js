@@ -3,10 +3,10 @@
 // from World Rugby's record of their Tests (who was picked, where and how often, his tries, each nation's results). Each is
 // public/rugby-union/<id>.json, loaded when a setup chooses it (src/engine/footballSets.js).
 export const BUILT_IN_RUGBY_UNION_SEASONS = Object.freeze([
-  Object.freeze({ id: 'ru-2025', version: 'ru-2025-56a3be4c', year: 2025, season: '2024/25', label: 'Computed from World Rugby Test records' }),
-  Object.freeze({ id: 'ru-2024', version: 'ru-2024-b4c08970', year: 2024, season: '2023/24', label: 'Computed from World Rugby Test records' }),
-  Object.freeze({ id: 'ru-2023', version: 'ru-2023-4d325cff', year: 2023, season: '2022/23', label: 'Computed from World Rugby Test records' }),
-  Object.freeze({ id: 'ru-2022', version: 'ru-2022-3d09befa', year: 2022, season: '2021/22', label: 'Computed from World Rugby Test records' }),
+  Object.freeze({ id: 'ru-2025', version: 'ru-2025-74cc6ea1', year: 2025, season: '2024/25', label: 'Computed from World Rugby Test records and RugbyPass team sheets' }),
+  Object.freeze({ id: 'ru-2024', version: 'ru-2024-886628f5', year: 2024, season: '2023/24', label: 'Computed from World Rugby Test records and RugbyPass team sheets' }),
+  Object.freeze({ id: 'ru-2023', version: 'ru-2023-e1a4b562', year: 2023, season: '2022/23', label: 'Computed from World Rugby Test records and RugbyPass team sheets' }),
+  Object.freeze({ id: 'ru-2022', version: 'ru-2022-085a1427', year: 2022, season: '2021/22', label: 'Computed from World Rugby Test records and RugbyPass team sheets' }),
   Object.freeze({ id: 'ru-2021', version: 'ru-2021-1aa344ac', year: 2021, season: '2020/21', label: 'Computed from World Rugby Test records' }),
   Object.freeze({ id: 'ru-2020', version: 'ru-2020-bb10fa73', year: 2020, season: '2019/20', label: 'Computed from World Rugby Test records' }),
   Object.freeze({ id: 'ru-2019', version: 'ru-2019-8e099d18', year: 2019, season: '2018/19', label: 'Computed from World Rugby Test records' }),
