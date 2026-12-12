@@ -246,13 +246,19 @@ the scale; 2004 to 2008, which no roster lists in full, on rosters rebuilt from 
 ([Rebuilt rosters](#rebuilt-rosters)). They play their own day's scoring and overtime ([Rules by era](#rules-by-era)) on
 maps of their own ([domestic-campaigns.md](domestic-campaigns.md), "The FBS map": era maps 2004–2025).
 
+Thirty-seven seasons before them, 1966 and 1968 to 2003, were added on 2026-12-11 on the user's request that day
+("complete the history of college football clubs and national teams as much as possible, while not adding pointless
+small teams"; college football has no national teams). Each fields only the major schools whose real players its
+sources name in full, 11 to 43 a season ([Seasons before 2004](#seasons-before-2004)).
+
 **Why 2004.** A season needs every school's players with their positions. CollegeFootballData.com's rosters hold them
 (about 100 a school, positions for 91–99%) from 2009. Its 2004–2008 rosters list only the players with a box-score line
 (26–28 a school: no linemen, few defenders), so those five seasons are rebuilt from the box scores and the recruiting
 classes ([Rebuilt rosters](#rebuilt-rosters)). Before 2004 nothing names a school's players season by season: ESPN's box
 scores begin with 2004, College Football Reference is off limits, and stats.ncaa.org, ESPN's site and footballdb refuse
-Anthropic's agents. A season before 2004 would need another kind of source — each school's NFL draft picks and
-all-conference players — and could field only the schools those name enough players for; that is not built.
+Anthropic's agents. A season before 2004 needs another kind of source — each school's team-season article, its
+All-America and all-conference players and its NFL draft picks — and fields only the schools those name enough players
+for ([Seasons before 2004](#seasons-before-2004)).
 
 - **Sources.** sportsdataverse (https://github.com/sportsdataverse), each repository pinned at one commit in
   `scripts/data/cfb-seasons-sources.json` (cfbfastR-data at 3fac3565, cfbfastR-cfb-data at 83ff6d04, read
@@ -365,8 +371,8 @@ all-conference players — and could field only the schools those name enough pl
   points a team above it and has a point more luck about its own SRS (15.2 against 14.2): [Luck and form](#luck-and-form). The audit (`docs/design/college-football-seasons-audit.json`) lists every school with
   its conference, record, points, SRS and move, every documented lineup gap (an option offence's tight end: Army, Navy,
   Georgia Tech) and the schools left out.
-- **Checks.** `npm run audit:rosters -- --sport=college-football`: the 22 seasons and the built-in one, 0 errors, 0
-  warnings (names lose the sources' bracketed tags and underscores: "Joe (player) Cox", "John_ Mackey"). Spot checks: Tim Tebow 2009 95, Ndamukong Suh 2009 96, Mark Ingram 2009 94, Marcus Mariota 2014 98, Derrick
+- **Checks.** `npm run audit:rosters -- --sport=college-football`: the 22 seasons and the built-in one (with the 37 before
+  2004 since 2026-12-11), 0 errors, 0 warnings (names lose the sources' bracketed tags and underscores: "Joe (player) Cox", "John_ Mackey"). Spot checks: Tim Tebow 2009 95, Ndamukong Suh 2009 96, Mark Ingram 2009 94, Marcus Mariota 2014 98, Derrick
   Henry 2015 97, Joe Burrow 2019 97, Jeremiah Smith 2025 99; Aaron Donald 2013 79 shows the early seasons' weak defensive
   evidence.
 - **Size.** The season files are 107–138 KB each (2.7 MB), loaded only when chosen and cached for offline play
@@ -490,12 +496,135 @@ srsOf's to the last bit, so the other 21 seasons rebuild byte for byte.
   own games place its conferences. Decided 2026-11-21 (the coordinating session, for the user): no pooling beyond the
   rule for a loose conference.
 
+### Seasons before 2004
+
+Status: built 2026-12-11, on the user's request that day ("complete the history of college football clubs and national
+teams as much as possible, while not adding pointless small teams"). College football has no national teams: the sport
+is its schools only. Thirty-seven seasons before 2004 now ship (`cfb-<year>`, the same kind, label and Season list as
+the later ones), 1966 and 1968 to 2003. Nothing names every player of these seasons, so each fields only the major
+schools whose **real players the sources name**, enough of them to fill the lineup of the day: 11 schools in 1966, then
+15 (1969) to 43 (1980 and 1989) a season, 1,008 school-seasons in all, of the 104 to 144 major schools a season James
+Howell counts. None is invented, and no school below the major colleges plays: the schools without a place in College
+Football 27 (the Ivy League, Richmond, Furman …) are left out, as the game leaves them out today.
+
+- **Sources** (all in the ignored `data-src/cfb-early/`, each group pinned by the SHA-256 of its files' list in
+  `scripts/data/cfb-early-sources.json`; `npm run sync:cfb-early -- --fetch` downloads what is missing through
+  `scripts/lib/polite-fetch.mjs`, robots.txt obeyed; Sports-Reference's sites are not read):
+  - James Howell's scores (https://jhowell.net/cf/scores/): which schools were major each season (his list), each
+    one's conference and every game between two of them, from both schools' pages (a game on one page only counts
+    once; the few scores the two pages disagree on are listed by the sync and the home page's kept);
+  - English Wikipedia: each major school's team-season article (4,894 articles from each season's category: the
+    roster template, the depth chart, or a listed roster, a table of letter winners or a list of players with their
+    positions; the schedule's home stadium), the yearly All-America and all-conference team pages (each honoured
+    player's position and school), and each home stadium's article (its place and name);
+  - Pro Football Archives (https://www.profootballarchives.com/): every NFL and AFL team-season page's draft list
+    (each pick's college, position and overall number) and roster (each pro player's college, the undrafted too);
+  - the NCAA's FBS records book (its "Major-College Statistics Trends": points, touchdowns and kicks a team-game
+    each year), for the scoring of the day (`scripts/data/cfb-early/ncaa-trends.json`, `--trends`).
+- **Who played for whom.** A draft pick of year D played for his college in the three seasons before it to 1971
+  (freshmen could not play varsity football), the four from 1972; a pro roster's undrafted player likewise before his
+  first pro season. A school's people are merged across the sources by name (one spelling's initial, a nickname a letter
+  or two apart: "Lee Roy" and "Leroy" Selmon are one player; initials however spaced: "O. J." and "O.J." Simpson; a
+  jersey number before a name, a nickname or note in quotes or brackets and a mark after it dropped: Ohio State's "28
+  Maurice Hall", Tennessee's "Kevin Mays (C)", Iowa State's "Sage Rosenfels *** C"), each taking his position from the
+  best source (roster, depth chart, honours, draft, pro roster in that order). An article roster of 50 or more lists the
+  squad in full and keeps only those it names; picks it does not name were not on the squad. Positions of the
+  one-platoon years (a tackle, an end, a halfback) are two-way, and each such player takes the place his school most
+  needs.
+- **Who fields.** A school whose named players fill the lineup of the day (a quarterback, two backs, two receivers, a
+  tight end and five offensive linemen; four defensive linemen, three linebackers, two corners and two safeties; a
+  kicker) short of at most two places, with 23 players or more (the game's lineup, which a season's loader asks of every
+  squad), and which has a place in College Football 27. A season that fields fewer than eight schools is not offered
+  (`MIN_SCHOOLS`): 1962, 1963, 1964, 1965 and 1967, whose articles seldom list a roster, field three to six schools each
+  and are left out (1966 fields eleven).
+- **The value.** A player's value is his class (freshman to graduate), his best draft pick (by the overall pick: to 64,
+  to 160, later) or else a pro career, and his best honour of the season (All-America, all-conference): a table fitted
+  by least squares on the computed seasons 2004 to 2008, whose players' drafts and pro rosters of the four years after
+  the sources hold (Pro Football Archives to 2012) (`EARLY_VALUES`, `--tune` refits it). A school's best at each
+  position are then ranked across the season as the best of every major school's full depth, as the later seasons are,
+  and read off College Football 27's ratings there.
+- **The move.** Each school moves toward its results as the later seasons' do: its Simple Rating System over every game
+  between two major schools of the season (Howell's), 3.1 (1966) to 4.4 (2001) points of margin a point of played
+  strength under the season's lower-scoring rules, the whole major-college field held at the computed seasons' 2004–2008
+  mean (79.99). A loose conference all of whose schools the game lacks (the Ivy League in 1969, 1973 and 1979, when it
+  met no other major school; the SWAC in 1977) is left out of the fit, as no game links it to the rest.
+- **Venues.** Each fielded school plays, on its season's era map, at the stadium its season's article has most of its
+  home games at (its schedule's sites; the infobox's first stadium where the schedule names none, or the nearest
+  season's within three years), placed from that stadium's own article at the revision pinned in the manifest. A stadium
+  other than today's must name the schedule's town in its article's Location (or lie within 25 km of it) and lie within
+  400 km of today's stadium; a few links to the wrong article are mended in `STADIUM_LINKS`. So Alabama plays at Legion
+  Field in Birmingham in the seasons it played most of its home games there (1966, 1970, 1972, 1974–1976, 1978, 1983),
+  Arkansas at War Memorial Stadium in Little Rock, Ole Miss and Mississippi State in Jackson, Washington State at Joe
+  Albi Stadium in Spokane, and Syracuse in 1979, while the Carrier Dome rose on Archbold Stadium's site, at Giants
+  Stadium (300 km away, the furthest); Miami at the Orange Bowl, UCLA at the Coliseum, SMU at the Cotton Bowl and Texas
+  Stadium, Minnesota at the Metrodome, Pittsburgh at Pitt Stadium and Kentucky at McLean Stadium keep their own towns. A
+  stadium further than 25 km from today's names its own town on the map; were that town another fielded school's that
+  season, the section would carry the school's name too, as the NFL's shared towns do (no season needs it). Each season
+  has its own era map (`cfb1966` … `cfb2003`), since the schools that field change from one season to the next.
+- **Scoring and overtime.** The scoring of the day is 2004's ESPN row moved by the NCAA's trends against 2004
+  ([Rules by era](#rules-by-era)); a season before 1996 had no overtime, a level game standing as a tie, and a
+  conquest needs a winner, so it plays 1996's first overtime (a possession each from the 25, no touchdown made to go
+  for two).
+
+Each season (major schools: those of Howell's majors that season; the SRS's reliability and the margin a point of
+played strength as the move takes them; the strongest three after the move; the built file):
+
+| Season | Major schools | Fielded | Players | SRS reliability | Margin a point | Strongest three | File |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1966 | 118 | 11 | 341 | 0.865 | 3.123 | Notre Dame, Alabama, Michigan State | 12 KB |
+| 1968 | 118 | 26 | 799 | 0.887 | 3.701 | Texas, Georgia, Kansas | 25 KB |
+| 1969 | 121 | 15 | 459 | 0.887 | 3.748 | Ohio State, Texas, Michigan | 15 KB |
+| 1970 | 122 | 33 | 1031 | 0.892 | 3.706 | Texas, Notre Dame, Nebraska | 31 KB |
+| 1971 | 127 | 25 | 776 | 0.867 | 3.557 | Nebraska, Oklahoma, Alabama | 24 KB |
+| 1972 | 126 | 25 | 790 | 0.883 | 3.572 | Nebraska, Oklahoma, USC | 24 KB |
+| 1973 | 128 | 36 | 1139 | 0.914 | 3.632 | Oklahoma, Ohio State, Alabama | 34 KB |
+| 1974 | 128 | 25 | 772 | 0.867 | 3.513 | Oklahoma, Ohio State, Michigan | 24 KB |
+| 1975 | 136 | 21 | 639 | 0.867 | 3.419 | Alabama, Oklahoma, Nebraska | 20 KB |
+| 1976 | 136 | 24 | 753 | 0.853 | 3.442 | Michigan, USC, Nebraska | 23 KB |
+| 1977 | 144 | 27 | 849 | 0.844 | 3.533 | Notre Dame, Pittsburgh, Alabama | 26 KB |
+| 1978 | 137 | 25 | 760 | 0.868 | 3.552 | Oklahoma, Nebraska, Alabama | 23 KB |
+| 1979 | 139 | 41 | 1278 | 0.862 | 3.429 | Alabama, USC, Ohio State | 38 KB |
+| 1980 | 137 | 43 | 1349 | 0.881 | 3.505 | Nebraska, Florida State, Pittsburgh | 40 KB |
+| 1981 | 136 | 27 | 800 | 0.884 | 3.469 | Penn State, Nebraska, Georgia | 25 KB |
+| 1982 | 113 | 25 | 762 | 0.895 | 3.647 | Nebraska, Penn State, USC | 24 KB |
+| 1983 | 112 | 26 | 800 | 0.859 | 3.667 | Nebraska, Auburn, Florida | 25 KB |
+| 1984 | 110 | 29 | 891 | 0.843 | 3.613 | Nebraska, Florida, Florida State | 27 KB |
+| 1985 | 110 | 32 | 972 | 0.871 | 3.711 | Michigan, Oklahoma, Iowa | 30 KB |
+| 1986 | 105 | 34 | 1068 | 0.891 | 3.748 | Oklahoma, Miami, Nebraska | 33 KB |
+| 1987 | 104 | 30 | 924 | 0.9 | 3.788 | Florida State, Oklahoma, Miami | 29 KB |
+| 1988 | 105 | 32 | 982 | 0.905 | 3.861 | Miami, Notre Dame, USC | 30 KB |
+| 1989 | 106 | 43 | 1351 | 0.919 | 3.941 | Florida State, Colorado, Notre Dame | 41 KB |
+| 1990 | 107 | 24 | 744 | 0.881 | 3.989 | Miami, Washington, Florida State | 23 KB |
+| 1991 | 107 | 21 | 649 | 0.89 | 3.885 | Washington, Miami, Penn State | 21 KB |
+| 1992 | 107 | 32 | 962 | 0.865 | 3.779 | Florida State, Nebraska, Notre Dame | 30 KB |
+| 1993 | 106 | 28 | 832 | 0.887 | 4.049 | Florida State, Tennessee, Florida | 26 KB |
+| 1994 | 107 | 17 | 538 | 0.895 | 4.031 | Penn State, Florida State, Nebraska | 17 KB |
+| 1995 | 108 | 25 | 765 | 0.902 | 4.155 | Nebraska, Florida State, Florida | 24 KB |
+| 1996 | 111 | 32 | 958 | 0.901 | 4.176 | Nebraska, Florida, Ohio State | 30 KB |
+| 1997 | 112 | 19 | 592 | 0.899 | 4.157 | Florida State, Nebraska, Florida | 19 KB |
+| 1998 | 112 | 19 | 593 | 0.9 | 4.113 | Kansas State, Ohio State, Florida State | 19 KB |
+| 1999 | 114 | 27 | 849 | 0.852 | 4.13 | Florida State, Virginia Tech, Nebraska | 27 KB |
+| 2000 | 116 | 23 | 733 | 0.901 | 4.247 | Florida State, Miami, Nebraska | 23 KB |
+| 2001 | 117 | 26 | 835 | 0.889 | 4.372 | Miami, Florida, Nebraska | 26 KB |
+| 2002 | 117 | 32 | 975 | 0.899 | 4.369 | Kansas State, USC, Oklahoma | 30 KB |
+| 2003 | 117 | 28 | 883 | 0.878 | 4.304 | Oklahoma, USC, Florida State | 28 KB |
+
+1,008 school-seasons of 84 schools, 31,193 players.
+
+**Limits.** Most of each season's major schools do not field: their articles list no roster or too short a one
+(of 104–144 a season, 11 to 43 field). 1962–1965 and 1967 are not offered. A squad is its named players alone, thinner
+than the real roster, and up to two places of the lineup are filled by players of other positions. A player's value
+rests on his class, draft and honours only: a senior never drafted nor honoured rates as any such senior. Schools
+without a place in College Football 27 (the Ivy League, Richmond, Furman, The Citadel …) never field, though their
+games count toward the others' results. The scoring is the NCAA's division-wide trend applied to 2004's row, not each
+season's own box scores. The schools show today's logos.
+
 ## Interface
 
 - **Setup.** The fifth sport tile, "College football", a helmet, after American football: "138 FBS schools". Choosing it
   switches Teams to clubs and disables Nations ("College football is played by FBS schools only": a sport may name its
   division and its word for its clubs, `clubLeague` and `clubNoun`); the one theatre is **FBS · USA**, the Season list
-  holds the built-in 2026 and the [earlier seasons](#earlier-seasons) 2025 back to 2004 ("2013"), each on its
+  holds the built-in 2026 and the [earlier seasons](#earlier-seasons) 2025 back to 1966 ("2013"; 1967 is not offered), each on its
   era's map. Twelve sports (Counter-Strike came in the same day) still sit in three rows of four; measured in Chromium, setup's steps fit without
   scrolling at 360×640, 390×664, 390×844, 768×1024, 1024×768 and 1440×900.
 - **Squad, match, ledger.** American football's field, units, profile (Offence, Defence, Kicking) and feed, through
@@ -512,7 +641,7 @@ grow by them.
 
 Status: built 2026-11-18 (simulation version 2, the earlier seasons only; version 3 since the luck recalibration of the
 same day, [Luck and form](#luck-and-form), which made the built-in season's version 2). Every earlier FBS season (data set
-`cfb-<year>`, 2004 to 2025; 2004–2008 since 2026-11-20) plays its own day's scoring and the NCAA overtime of its day. `matchSport` asks the sport for
+`cfb-<year>`, 2004 to 2025; 2004–2008 since 2026-11-20; 1966 and 1968–2003 since 2026-12-11) plays its own day's scoring and the NCAA overtime of its day. `matchSport` asks the sport for
 a campaign's rules (`rulesFor`), and `collegeFootballIn(settings)` gives one sport object per season, under
 `collegeSeasonRules(year, dataSet)`. The built-in season (no data set) gets `collegeFootball` itself: today's rules, its
 draws unchanged by the seasons' rules coming in. The NFL's results are unchanged too, by either.
@@ -598,6 +727,20 @@ change of possession, when the ball was marked ready (2007 went back), and 12.5 
 in and the clock restarted, outside each half's last two minutes, once a runner out of bounds was spotted. Field goals
 were made less often (66.5% in 2004 to 72.4% in 2007, 73–77% since), touchdowns a possession rarer (0.24–0.26).
 
+**Before 2004** (since 2026-12-11, [Seasons before 2004](#seasons-before-2004)). ESPN's tables begin with 2004, so a
+season before it is 2004's row moved by the NCAA's national trends (its FBS records book's "Major-College Statistics
+Trends", every game of a major school; `scripts/data/cfb-early/ncaa-trends.json`, `earlyFigures` in
+`scripts/build-college-scoring.mjs`): its touchdowns, points and field goals made a team-game sit from 2004's as the
+NCAA's do, its field goals tried at the NCAA's share made (tries from 1965; 1965–1967's share before), its extra points
+at 2004's share of the touchdowns made at the NCAA's kick rate. No source counts possessions or safeties, which stay
+2004's, and there is no overtime before 1996. A team-game: 15.6 points in 1962 and 14.4 in 1964 (the last season of
+limited substitution, the lowest), 20.3 in 1970, 19.6 in 1980, 23.3 in 1990, 25.7 in 2003 (2004: 25.4); field goals tried
+0.46 in 1962, made 45%, 1.68 in 1985 at 64%, 1.53 in 2003 at 68%. Seasons from 1962 carry a row (`FIRST_COLLEGE_SEASON`),
+those without a file of their own (1962–1965, 1967) none played. Such a season sits further from today's rates than the
+spread allowance's second-order reading holds, so its touchdown and field-goal shifts at the average matchup are widened
+by κ = √(1 + π s²V/8) (s the edge's slope, V today's spread of pairings): a league's mean rate moves in log odds 1/κ as
+far as the rate at the average matchup does across a normal spread of pairings. The seasons from 2004 are not widened.
+
 **How a season's figures become its rules** (`collegeSeasonRules`). The possession model is today's (late-game
 play-calling, the college scale, the home edge); only its rates move, each by as far as the season's sits from 2024 and
 2025's, measured the same way from the same tables:
@@ -632,12 +775,15 @@ they were, draw for draw.
 
 | Seasons | A possession each from the 25 | Touchdowns go for two | Two-point plays, one each from the 3 |
 | --- | --- | --- | --- |
-| 2004–2018 (the 1997 rules) | every period | from the third period | none |
+| To 1996 (1996's rules; before 1996 a level game stood as a tie) | every period | never | none |
+| 1997–2018 (the 1997 rules) | every period | from the third period | none |
 | 2019 and 2020 | the first four periods | in the third and fourth | from the fifth period |
 | 2021 on, and the built-in season | the first two periods | in the second | from the third period |
 
 The first period's touchdowns are kicked in every era (the rules left the try to the team, and the model kicks), and
-under the 1997 rules the second's too. The 1997 rules have no shoot-out: periods of possessions go on until one decides
+under the 1997 rules the second's too. A season before 1996 had no overtime: its level games stood as ties, which a
+conquest cannot settle, so it plays the first overtime, 1996's, in which every touchdown's try is kicked (the
+[seasons before 2004](#seasons-before-2004)). The 1997 rules have no shoot-out: periods of possessions go on until one decides
 the game, here at most `maxOvertimes` (8) and then the decisive two-point play, as today. Between two of 2013's average
 schools 61% of overtimes end in the first period, 24% in the second, 11% in the third and 4% go on; under today's rules
 the forced two-point try of the second period ends 31% there and only 12% reach the third.
@@ -680,7 +826,12 @@ today's as their league did from 2024 and 2025's, within +0.09 to +0.47 points a
 today's rules were fitted, the seasons score up to 1.2 points above (+0.40 to +1.17): their computed schools differ more
 within a conference than College Football 27's (the spread of a conference pairing's edge 13.3 to 20.5, against 11.4),
 and the allowance is for all pairings, as the NFL's is. On their own schedules, mostly conference games, they score 1.0
-point a team above their real seasons ([Luck and form](#luck-and-form)).
+point a team above their real seasons ([Luck and form](#luck-and-form)). The seasons before 2004 (2026-12-11, each with its file,
+measured the same way, as many draws a pairing as make about 19,000 games): within −0.10 to +0.58 points a team-game and
+−0.5% to +2.4% touchdowns, except 1966, whose 11 schools' defences outweigh their offences more than any other season's
+(a mean edge of 0.8 points against 1.0 to 1.8): −0.57 points and −3.3% touchdowns, which the test allows a field of
+fewer than 12 schools (4%). 1962 and 1964, on the built-in schools, +0.12 and +0.19. They are not replayed on their own
+schedules: their fielded schools played too few games against each other.
 
 **Estimated, not measured:** the overtime possessions' odds (as today's, moved with the season); two-point tries
 (today's); 2011's extra points (its neighbours'). ESPN's drives do name overtime's possessions from the 25: from 2014 to
@@ -692,8 +843,10 @@ so they are not fitted, and today's estimates stand so the built-in season's dra
 
 - No game-rated season but College Football 27's. EA's site keeps only the current edition, and the one full copy of
   College Football 26 found forbids automated copying; 2004–2025 are computed ([Earlier seasons](#earlier-seasons)).
-- No season before 2004: ESPN's box scores begin then. Seasons from each school's NFL draft picks and all-conference
-  players could go further back, fielding only the schools those name enough players for.
+- Before 2004 a season fields only the major schools whose players its sources name ([Seasons before
+  2004](#seasons-before-2004)): of each season's 104–144 major schools 11 to 43 field, 1,008 school-seasons
+  in all, and 1962–1965 and 1967 (three to six schools each) are not offered. Generated players could field the rest, and are not used: nothing is
+  invented. Their schools show today's logos (no period logo is researched for them yet).
 - 2004–2008 play rebuilt rosters ([Rebuilt rosters](#rebuilt-rosters)): about one squad player in eight was not on his
   school's roster that season (a signing who never enrolled or had left), 2004's and 2005's squads hold under half the
   players their real rosters would give (few of their senior linemen, whose classes of 2000 and 2001 the source lacks),
@@ -753,3 +906,16 @@ the conferences of its day, Idaho playing 2004–2008 and none after, Hawaii eve
 out; the loader's refusals; the sport bound to a season; and the running App listing the seasons ("2013"),
 launching 2010's and 2021's schools on their era's maps, saving and resuming. `scripts/parquet.test.mjs` holds the Parquet reader
 to files a minimal writer makes; `scripts/club-maps.test.mjs` holds the era maps.
+
+`scripts/cfb-early.test.mjs` ([Seasons before 2004](#seasons-before-2004)): the readers on invented pages (Howell's index
+and a school's page, a season's games from both schools' pages and a score they disagree on, Pro Football Archives' draft
+list and roster, an honours line and a heading's position, an article's roster template, depth chart and four kinds of
+listed roster, a schedule's home stadium in both template forms, the infobox's stadium and a stadium's page); one player
+however his sources spell or place him, a full roster closed to the rest, each two-way player where his school most
+needs him, a value; every early snapshot's squads (23 named players or more, the lineup of the day short of at most two
+places, the game's gaps documented, the move never reordering a position), its left-out schools, its SRS and moves
+recomputed from its own games with a conference of absent schools left apart; each fielded national champion among its
+season's eight strongest by the SRS, most among the five (1968's Ohio State sixth, 1980's Georgia and 2002's Ohio State
+eighth, who won close games); and, where `data-src/cfb-early/` holds the pinned sources, the value table refitted to the
+same figures (`--tune`), three snapshots and the manifest rebuilt byte for byte (`npm run sync:cfb-early -- --check`
+does every season).

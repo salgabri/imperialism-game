@@ -1,6 +1,43 @@
 {
-  "note": "The earlier college football seasons (docs/design/college-football.md, \"Earlier seasons\"): the FBS seasons 2009 to 2025, computed from the facts sportsdataverse publishes (scripts/sync-cfb-seasons.mjs). `espn` is each school's ESPN team id, by which the sources name it; `schools` the FBS schools of those seasons the game's built-in season does not have (Idaho, FBS to 2017, whose rosters are too thin for it to field any season); `conferences` the sources' conference names as the game shows them; `venues` a school's stadium in the seasons it played most of its home games elsewhere than today; `maps` the era maps the seasons play on.",
+  "note": "The earlier college football seasons (docs/design/college-football.md, \"Earlier seasons\"): the FBS seasons 2004 to 2025, computed from the facts sportsdataverse publishes (scripts/sync-cfb-seasons.mjs), and before them the seasons whose schools field, computed from the players their sources name (scripts/sync-cfb-early.mjs, which writes `seasons` and the maps and venues of those seasons). `espn` is each school's ESPN team id, by which the sources of 2004–2025 name it; `schools` the FBS schools of those seasons the game's built-in season does not have; `conferences` the sources' conference names as the game shows them; `venues` a school's stadium in the seasons it played most of its home games elsewhere than today (before 2004 as its season's Wikipedia article has it, `evidence` naming the nearest season's article where the season's own names none), `article` the stadium's article and `revision` the revision it was placed from, `city` its town where that is not today's; `maps` the era maps the seasons play on.",
   "seasons": [
+    1966,
+    1968,
+    1969,
+    1970,
+    1971,
+    1972,
+    1973,
+    1974,
+    1975,
+    1976,
+    1977,
+    1978,
+    1979,
+    1980,
+    1981,
+    1982,
+    1983,
+    1984,
+    1985,
+    1986,
+    1987,
+    1988,
+    1989,
+    1990,
+    1991,
+    1992,
+    1993,
+    1994,
+    1995,
+    1996,
+    1997,
+    1998,
+    1999,
+    2000,
+    2001,
+    2002,
+    2003,
     2004,
     2005,
     2006,
@@ -231,7 +268,176 @@
         }
       }
     ],
+    "cfb-alabama": [
+      {
+        "from": 1966,
+        "to": 1966,
+        "stadium": "Legion Field",
+        "city": "Birmingham",
+        "home": [
+          -86.8428,
+          33.5114
+        ],
+        "article": "Legion Field",
+        "revision": 1378606779
+      },
+      {
+        "from": 1970,
+        "to": 1970,
+        "stadium": "Legion Field",
+        "city": "Birmingham",
+        "home": [
+          -86.8428,
+          33.5114
+        ],
+        "article": "Legion Field",
+        "revision": 1378606779
+      },
+      {
+        "from": 1972,
+        "to": 1972,
+        "stadium": "Legion Field",
+        "city": "Birmingham",
+        "home": [
+          -86.8428,
+          33.5114
+        ],
+        "article": "Legion Field",
+        "revision": 1378606779
+      },
+      {
+        "from": 1974,
+        "to": 1976,
+        "stadium": "Legion Field",
+        "city": "Birmingham",
+        "home": [
+          -86.8428,
+          33.5114
+        ],
+        "article": "Legion Field",
+        "revision": 1378606779
+      },
+      {
+        "from": 1978,
+        "to": 1978,
+        "stadium": "Legion Field",
+        "city": "Birmingham",
+        "home": [
+          -86.8428,
+          33.5114
+        ],
+        "article": "Legion Field",
+        "revision": 1378606779
+      },
+      {
+        "from": 1983,
+        "to": 1983,
+        "stadium": "Legion Field",
+        "city": "Birmingham",
+        "home": [
+          -86.8428,
+          33.5114
+        ],
+        "article": "Legion Field",
+        "revision": 1378606779
+      }
+    ],
+    "cfb-arkansas": [
+      {
+        "from": 1968,
+        "to": 1968,
+        "stadium": "War Memorial Stadium",
+        "city": "Little Rock",
+        "home": [
+          -92.33,
+          34.7499
+        ],
+        "article": "War Memorial Stadium (Arkansas)",
+        "revision": 1379233535
+      },
+      {
+        "from": 1973,
+        "to": 1973,
+        "stadium": "War Memorial Stadium",
+        "city": "Little Rock",
+        "home": [
+          -92.33,
+          34.7499
+        ],
+        "article": "War Memorial Stadium (Arkansas)",
+        "revision": 1379233535
+      },
+      {
+        "from": 1976,
+        "to": 1976,
+        "stadium": "War Memorial Stadium",
+        "city": "Little Rock",
+        "home": [
+          -92.33,
+          34.7499
+        ],
+        "article": "War Memorial Stadium (Arkansas)",
+        "revision": 1379233535
+      },
+      {
+        "from": 1979,
+        "to": 1979,
+        "stadium": "War Memorial Stadium",
+        "city": "Little Rock",
+        "home": [
+          -92.33,
+          34.7499
+        ],
+        "article": "War Memorial Stadium (Arkansas)",
+        "revision": 1379233535
+      },
+      {
+        "from": 1988,
+        "to": 1988,
+        "stadium": "War Memorial Stadium",
+        "city": "Little Rock",
+        "home": [
+          -92.33,
+          34.7499
+        ],
+        "article": "War Memorial Stadium (Arkansas)",
+        "revision": 1379233535
+      }
+    ],
     "cfb-baylor": [
+      {
+        "from": 1973,
+        "to": 1973,
+        "stadium": "Baylor Stadium",
+        "home": [
+          -97.1487,
+          31.5313
+        ],
+        "article": "Floyd Casey Stadium",
+        "revision": 1376874233
+      },
+      {
+        "from": 1976,
+        "to": 1976,
+        "stadium": "Baylor Stadium",
+        "home": [
+          -97.1487,
+          31.5313
+        ],
+        "article": "Floyd Casey Stadium",
+        "revision": 1376874233
+      },
+      {
+        "from": 1979,
+        "to": 1980,
+        "stadium": "Baylor Stadium",
+        "home": [
+          -97.1487,
+          31.5313
+        ],
+        "article": "Floyd Casey Stadium",
+        "revision": 1376874233
+      },
       {
         "from": 2004,
         "to": 2013,
@@ -383,6 +589,32 @@
         }
       }
     ],
+    "cfb-idaho": [
+      {
+        "from": 1969,
+        "to": 1970,
+        "stadium": "Rogers Field",
+        "home": [
+          -117.16,
+          46.732
+        ],
+        "article": "Rogers Field (Washington)",
+        "revision": 1384446530
+      }
+    ],
+    "cfb-iowa-state": [
+      {
+        "from": 1973,
+        "to": 1974,
+        "stadium": "Clyde Williams Field",
+        "home": [
+          -93.653,
+          42.024
+        ],
+        "article": "Clyde Williams Field",
+        "revision": 1372076613
+      }
+    ],
     "cfb-kansas": [
       {
         "from": 2024,
@@ -400,7 +632,119 @@
         }
       }
     ],
+    "cfb-kentucky": [
+      {
+        "from": 1968,
+        "to": 1968,
+        "stadium": "McLean Stadium",
+        "home": [
+          -84.5022,
+          38.0386
+        ],
+        "article": "Stoll Field/McLean Stadium",
+        "revision": 1372236652
+      },
+      {
+        "from": 1970,
+        "to": 1970,
+        "stadium": "McLean Stadium",
+        "home": [
+          -84.5022,
+          38.0386
+        ],
+        "article": "Stoll Field/McLean Stadium",
+        "revision": 1372236652
+      }
+    ],
     "cfb-miami": [
+      {
+        "from": 1970,
+        "to": 1970,
+        "stadium": "Miami Orange Bowl",
+        "home": [
+          -80.22,
+          25.778
+        ],
+        "article": "Miami Orange Bowl",
+        "revision": 1379928522
+      },
+      {
+        "from": 1972,
+        "to": 1973,
+        "stadium": "Miami Orange Bowl",
+        "home": [
+          -80.22,
+          25.778
+        ],
+        "article": "Miami Orange Bowl",
+        "revision": 1379928522
+      },
+      {
+        "from": 1977,
+        "to": 1977,
+        "stadium": "Miami Orange Bowl",
+        "home": [
+          -80.22,
+          25.778
+        ],
+        "article": "Miami Orange Bowl",
+        "revision": 1379928522
+      },
+      {
+        "from": 1979,
+        "to": 1985,
+        "stadium": "Miami Orange Bowl",
+        "home": [
+          -80.22,
+          25.778
+        ],
+        "article": "Miami Orange Bowl",
+        "revision": 1379928522
+      },
+      {
+        "from": 1986,
+        "to": 1986,
+        "stadium": "Orange Bowl Stadium",
+        "home": [
+          -80.22,
+          25.778
+        ],
+        "article": "Miami Orange Bowl",
+        "revision": 1379928522
+      },
+      {
+        "from": 1987,
+        "to": 1991,
+        "stadium": "Miami Orange Bowl",
+        "home": [
+          -80.22,
+          25.778
+        ],
+        "article": "Miami Orange Bowl",
+        "revision": 1379928522
+      },
+      {
+        "from": 1996,
+        "to": 1996,
+        "stadium": "Miami Orange Bowl",
+        "home": [
+          -80.22,
+          25.778
+        ],
+        "article": "Miami Orange Bowl",
+        "revision": 1379928522
+      },
+      {
+        "from": 1998,
+        "to": 2003,
+        "stadium": "Miami Orange Bowl",
+        "home": [
+          -80.22,
+          25.778
+        ],
+        "article": "Miami Orange Bowl",
+        "revision": 1379928522
+      },
       {
         "from": 2004,
         "to": 2007,
@@ -422,6 +766,50 @@
     ],
     "cfb-minnesota": [
       {
+        "from": 1985,
+        "to": 1987,
+        "stadium": "Hubert H. Humphrey Metrodome",
+        "home": [
+          -93.2581,
+          44.9739
+        ],
+        "article": "Hubert H. Humphrey Metrodome",
+        "revision": 1388303644
+      },
+      {
+        "from": 1989,
+        "to": 1989,
+        "stadium": "Hubert H. Humphrey Metrodome",
+        "home": [
+          -93.2581,
+          44.9739
+        ],
+        "article": "Hubert H. Humphrey Metrodome",
+        "revision": 1388303644
+      },
+      {
+        "from": 1992,
+        "to": 1994,
+        "stadium": "Hubert H. Humphrey Metrodome",
+        "home": [
+          -93.2581,
+          44.9739
+        ],
+        "article": "Hubert H. Humphrey Metrodome",
+        "revision": 1388303644
+      },
+      {
+        "from": 2000,
+        "to": 2000,
+        "stadium": "Hubert H. Humphrey Metrodome",
+        "home": [
+          -93.2581,
+          44.9739
+        ],
+        "article": "Hubert H. Humphrey Metrodome",
+        "revision": 1388303644
+      },
+      {
         "from": 2004,
         "to": 2008,
         "stadium": "Hubert H. Humphrey Metrodome",
@@ -439,6 +827,20 @@
           "2007 Minnesota Golden Gophers football team": 1385653355,
           "2008 Minnesota Golden Gophers football team": 1369210769
         }
+      }
+    ],
+    "cfb-mississippi-state": [
+      {
+        "from": 1980,
+        "to": 1980,
+        "stadium": "Mississippi Veterans Memorial Stadium",
+        "city": "Jackson",
+        "home": [
+          -90.1798,
+          32.3296
+        ],
+        "article": "Mississippi Veterans Memorial Stadium",
+        "revision": 1379418007
       }
     ],
     "cfb-north-texas": [
@@ -480,6 +882,113 @@
           "2024 Northwestern Wildcats football team": 1385562561,
           "2025 Northwestern Wildcats football team": 1385562306
         }
+      }
+    ],
+    "cfb-ole-miss": [
+      {
+        "from": 1973,
+        "to": 1973,
+        "stadium": "Mississippi Veterans Memorial Stadium",
+        "city": "Jackson",
+        "home": [
+          -90.1798,
+          32.3296
+        ],
+        "article": "Mississippi Veterans Memorial Stadium",
+        "revision": 1379418007
+      },
+      {
+        "from": 1977,
+        "to": 1977,
+        "stadium": "Mississippi Veterans Memorial Stadium",
+        "city": "Jackson",
+        "home": [
+          -90.1798,
+          32.3296
+        ],
+        "article": "Mississippi Veterans Memorial Stadium",
+        "revision": 1379418007
+      },
+      {
+        "from": 1979,
+        "to": 1979,
+        "stadium": "Mississippi Veterans Memorial Stadium",
+        "city": "Jackson",
+        "home": [
+          -90.1798,
+          32.3296
+        ],
+        "article": "Mississippi Veterans Memorial Stadium",
+        "revision": 1379418007
+      },
+      {
+        "from": 1985,
+        "to": 1986,
+        "stadium": "Mississippi Veterans Memorial Stadium",
+        "city": "Jackson",
+        "home": [
+          -90.1798,
+          32.3296
+        ],
+        "article": "Mississippi Veterans Memorial Stadium",
+        "revision": 1379418007
+      }
+    ],
+    "cfb-pittsburgh": [
+      {
+        "from": 1966,
+        "to": 1966,
+        "stadium": "Pitt Stadium",
+        "home": [
+          -79.962,
+          40.444
+        ],
+        "article": "Pitt Stadium",
+        "revision": 1372214701
+      },
+      {
+        "from": 1977,
+        "to": 1980,
+        "stadium": "Pitt Stadium",
+        "home": [
+          -79.962,
+          40.444
+        ],
+        "article": "Pitt Stadium",
+        "revision": 1372214701
+      },
+      {
+        "from": 1982,
+        "to": 1982,
+        "stadium": "Pitt Stadium",
+        "home": [
+          -79.962,
+          40.444
+        ],
+        "article": "Pitt Stadium",
+        "revision": 1372214701
+      },
+      {
+        "from": 1984,
+        "to": 1985,
+        "stadium": "Pitt Stadium",
+        "home": [
+          -79.962,
+          40.444
+        ],
+        "article": "Pitt Stadium",
+        "revision": 1372214701
+      },
+      {
+        "from": 1987,
+        "to": 1989,
+        "stadium": "Pitt Stadium",
+        "home": [
+          -79.962,
+          40.444
+        ],
+        "article": "Pitt Stadium",
+        "revision": 1372214701
       }
     ],
     "cfb-sam-houston": [
@@ -543,6 +1052,41 @@
         }
       }
     ],
+    "cfb-smu": [
+      {
+        "from": 1968,
+        "to": 1968,
+        "stadium": "Cotton Bowl",
+        "home": [
+          -96.7597,
+          32.7794
+        ],
+        "article": "Cotton Bowl (stadium)",
+        "revision": 1385793194
+      },
+      {
+        "from": 1979,
+        "to": 1979,
+        "stadium": "Texas Stadium",
+        "home": [
+          -96.9108,
+          32.8397
+        ],
+        "article": "Texas Stadium",
+        "revision": 1375762087
+      },
+      {
+        "from": 1982,
+        "to": 1983,
+        "stadium": "Texas Stadium",
+        "home": [
+          -96.9108,
+          32.8397
+        ],
+        "article": "Texas Stadium",
+        "revision": 1375762087
+      }
+    ],
     "cfb-south-alabama": [
       {
         "from": 2012,
@@ -556,7 +1100,45 @@
         "revision": 1372212322
       }
     ],
+    "cfb-syracuse": [
+      {
+        "from": 1979,
+        "to": 1979,
+        "stadium": "Giants Stadium",
+        "city": "East Rutherford",
+        "home": [
+          -74.0769,
+          40.8122
+        ],
+        "article": "Giants Stadium",
+        "revision": 1386857386
+      }
+    ],
+    "cfb-temple": [
+      {
+        "from": 2000,
+        "to": 2000,
+        "stadium": "Franklin Field",
+        "home": [
+          -75.19,
+          39.95
+        ],
+        "article": "Franklin Field",
+        "revision": 1383109920
+      }
+    ],
     "cfb-tulane": [
+      {
+        "from": 1992,
+        "to": 1992,
+        "stadium": "Louisiana Superdome",
+        "home": [
+          -90.0811,
+          29.9508
+        ],
+        "article": "Caesars Superdome",
+        "revision": 1390524794
+      },
       {
         "from": 2004,
         "to": 2011,
@@ -631,6 +1213,30 @@
         }
       }
     ],
+    "cfb-ucla": [
+      {
+        "from": 1972,
+        "to": 1974,
+        "stadium": "Los Angeles Memorial Coliseum",
+        "home": [
+          -118.2878,
+          34.0142
+        ],
+        "article": "Los Angeles Memorial Coliseum",
+        "revision": 1390511391
+      },
+      {
+        "from": 1978,
+        "to": 1981,
+        "stadium": "Los Angeles Memorial Coliseum",
+        "home": [
+          -118.2878,
+          34.0142
+        ],
+        "article": "Los Angeles Memorial Coliseum",
+        "revision": 1390511391
+      }
+    ],
     "cfb-umass": [
       {
         "from": 2012,
@@ -679,9 +1285,1388 @@
           "2012 Washington Huskies football team": 1384255992
         }
       }
+    ],
+    "cfb-washington-state": [
+      {
+        "from": 1966,
+        "to": 1966,
+        "stadium": "Joe Albi Stadium",
+        "city": "Spokane",
+        "home": [
+          -117.483,
+          47.705
+        ],
+        "article": "Joe Albi Stadium",
+        "revision": 1384254945
+      },
+      {
+        "from": 1968,
+        "to": 1968,
+        "stadium": "Joe Albi Stadium",
+        "city": "Spokane",
+        "home": [
+          -117.483,
+          47.705
+        ],
+        "article": "Joe Albi Stadium",
+        "revision": 1384254945
+      },
+      {
+        "from": 1970,
+        "to": 1971,
+        "stadium": "Joe Albi Stadium",
+        "city": "Spokane",
+        "home": [
+          -117.483,
+          47.705
+        ],
+        "article": "Joe Albi Stadium",
+        "revision": 1384254945
+      },
+      {
+        "from": 1974,
+        "to": 1974,
+        "stadium": "Joe Albi Stadium",
+        "city": "Spokane",
+        "home": [
+          -117.483,
+          47.705
+        ],
+        "article": "Joe Albi Stadium",
+        "revision": 1384254945
+      },
+      {
+        "from": 1978,
+        "to": 1978,
+        "stadium": "Joe Albi Stadium",
+        "city": "Spokane",
+        "home": [
+          -117.483,
+          47.705
+        ],
+        "article": "Joe Albi Stadium",
+        "revision": 1384254945
+      }
+    ],
+    "cfb-west-virginia": [
+      {
+        "from": 1972,
+        "to": 1972,
+        "stadium": "Mountaineer Field",
+        "home": [
+          -79.9552,
+          39.6371
+        ],
+        "article": "Mountaineer Field (1924)",
+        "revision": 1374252192
+      }
     ]
   },
   "maps": [
+    {
+      "id": "cfb1966",
+      "seasons": [
+        1966
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-idaho",
+        "cfb-michigan",
+        "cfb-michigan-state",
+        "cfb-navy",
+        "cfb-notre-dame",
+        "cfb-oregon-state",
+        "cfb-pittsburgh",
+        "cfb-purdue",
+        "cfb-washington",
+        "cfb-washington-state"
+      ]
+    },
+    {
+      "id": "cfb1968",
+      "seasons": [
+        1968
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-arkansas",
+        "cfb-auburn",
+        "cfb-boston-college",
+        "cfb-cal",
+        "cfb-duke",
+        "cfb-florida",
+        "cfb-georgia",
+        "cfb-indiana",
+        "cfb-kansas",
+        "cfb-kentucky",
+        "cfb-michigan",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oregon-state",
+        "cfb-penn-state",
+        "cfb-purdue",
+        "cfb-smu",
+        "cfb-south-carolina",
+        "cfb-syracuse",
+        "cfb-texas",
+        "cfb-usc",
+        "cfb-washington",
+        "cfb-washington-state"
+      ]
+    },
+    {
+      "id": "cfb1969",
+      "seasons": [
+        1969
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-idaho",
+        "cfb-kansas-state",
+        "cfb-michigan",
+        "cfb-nebraska",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oregon-state",
+        "cfb-penn-state",
+        "cfb-purdue",
+        "cfb-texas",
+        "cfb-texas-tech",
+        "cfb-usc",
+        "cfb-washington",
+        "cfb-washington-state"
+      ]
+    },
+    {
+      "id": "cfb1970",
+      "seasons": [
+        1970
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-arizona-state",
+        "cfb-army",
+        "cfb-cal",
+        "cfb-duke",
+        "cfb-florida",
+        "cfb-georgia",
+        "cfb-idaho",
+        "cfb-indiana",
+        "cfb-kentucky",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-michigan-state",
+        "cfb-minnesota",
+        "cfb-navy",
+        "cfb-nc-state",
+        "cfb-nebraska",
+        "cfb-northwestern",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-ole-miss",
+        "cfb-oregon",
+        "cfb-penn-state",
+        "cfb-purdue",
+        "cfb-stanford",
+        "cfb-tcu",
+        "cfb-texas",
+        "cfb-texas-am",
+        "cfb-usc",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1971",
+      "seasons": [
+        1971
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-colorado",
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-georgia-tech",
+        "cfb-idaho",
+        "cfb-iowa",
+        "cfb-michigan-state",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-northwestern",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-oregon",
+        "cfb-penn-state",
+        "cfb-purdue",
+        "cfb-south-carolina",
+        "cfb-stanford",
+        "cfb-syracuse",
+        "cfb-tennessee",
+        "cfb-usc",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1972",
+      "seasons": [
+        1972
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-byu",
+        "cfb-cal",
+        "cfb-colorado",
+        "cfb-idaho",
+        "cfb-kansas-state",
+        "cfb-lsu",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-nebraska",
+        "cfb-northwestern",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-ole-miss",
+        "cfb-oregon",
+        "cfb-purdue",
+        "cfb-stanford",
+        "cfb-ucla",
+        "cfb-usc",
+        "cfb-wake-forest",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-west-virginia",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1973",
+      "seasons": [
+        1973
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-arkansas",
+        "cfb-army",
+        "cfb-baylor",
+        "cfb-boston-college",
+        "cfb-colorado",
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-idaho",
+        "cfb-indiana",
+        "cfb-iowa-state",
+        "cfb-kansas",
+        "cfb-lsu",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-minnesota",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-northwestern",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-ole-miss",
+        "cfb-oregon",
+        "cfb-penn-state",
+        "cfb-purdue",
+        "cfb-south-carolina",
+        "cfb-tcu",
+        "cfb-tennessee",
+        "cfb-texas",
+        "cfb-texas-tech",
+        "cfb-ucla",
+        "cfb-usc",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1974",
+      "seasons": [
+        1974
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-arizona",
+        "cfb-arizona-state",
+        "cfb-army",
+        "cfb-colorado",
+        "cfb-florida",
+        "cfb-idaho",
+        "cfb-iowa-state",
+        "cfb-kansas",
+        "cfb-kentucky",
+        "cfb-michigan",
+        "cfb-minnesota",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-new-mexico",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-purdue",
+        "cfb-tennessee",
+        "cfb-ucla",
+        "cfb-usc",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1975",
+      "seasons": [
+        1975
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-auburn",
+        "cfb-byu",
+        "cfb-colorado",
+        "cfb-florida",
+        "cfb-iowa-state",
+        "cfb-kansas",
+        "cfb-michigan",
+        "cfb-nebraska",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-penn-state",
+        "cfb-purdue",
+        "cfb-tcu",
+        "cfb-tennessee",
+        "cfb-usc",
+        "cfb-virginia-tech",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1976",
+      "seasons": [
+        1976
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-arkansas",
+        "cfb-army",
+        "cfb-baylor",
+        "cfb-colorado",
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-georgia",
+        "cfb-michigan",
+        "cfb-missouri",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-penn-state",
+        "cfb-purdue",
+        "cfb-texas",
+        "cfb-texas-am",
+        "cfb-texas-tech",
+        "cfb-usc",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1977",
+      "seasons": [
+        1977
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-army",
+        "cfb-byu",
+        "cfb-florida-state",
+        "cfb-iowa",
+        "cfb-iowa-state",
+        "cfb-kentucky",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-minnesota",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-northwestern",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-ole-miss",
+        "cfb-penn-state",
+        "cfb-pittsburgh",
+        "cfb-syracuse",
+        "cfb-texas-am",
+        "cfb-texas-tech",
+        "cfb-usc",
+        "cfb-wake-forest",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1978",
+      "seasons": [
+        1978
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-byu",
+        "cfb-clemson",
+        "cfb-duke",
+        "cfb-florida-state",
+        "cfb-georgia",
+        "cfb-indiana",
+        "cfb-michigan",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-oregon",
+        "cfb-penn-state",
+        "cfb-pittsburgh",
+        "cfb-purdue",
+        "cfb-stanford",
+        "cfb-syracuse",
+        "cfb-texas",
+        "cfb-ucla",
+        "cfb-usc",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1979",
+      "seasons": [
+        1979
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-arkansas",
+        "cfb-army",
+        "cfb-baylor",
+        "cfb-boston-college",
+        "cfb-cal",
+        "cfb-cincinnati",
+        "cfb-clemson",
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-illinois",
+        "cfb-kentucky",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-michigan-state",
+        "cfb-minnesota",
+        "cfb-missouri",
+        "cfb-navy",
+        "cfb-nc-state",
+        "cfb-nebraska",
+        "cfb-northwestern",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-ole-miss",
+        "cfb-penn-state",
+        "cfb-pittsburgh",
+        "cfb-purdue",
+        "cfb-smu",
+        "cfb-stanford",
+        "cfb-syracuse",
+        "cfb-tcu",
+        "cfb-tennessee",
+        "cfb-texas",
+        "cfb-ucla",
+        "cfb-usc",
+        "cfb-utah",
+        "cfb-virginia",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1980",
+      "seasons": [
+        1980
+      ],
+      "schools": [
+        "cfb-arizona",
+        "cfb-army",
+        "cfb-baylor",
+        "cfb-boston-college",
+        "cfb-cal",
+        "cfb-clemson",
+        "cfb-colorado",
+        "cfb-duke",
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-georgia",
+        "cfb-georgia-tech",
+        "cfb-indiana",
+        "cfb-kansas",
+        "cfb-kentucky",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-michigan-state",
+        "cfb-minnesota",
+        "cfb-mississippi-state",
+        "cfb-missouri",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-northwestern",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-ole-miss",
+        "cfb-oregon",
+        "cfb-penn-state",
+        "cfb-pittsburgh",
+        "cfb-purdue",
+        "cfb-stanford",
+        "cfb-syracuse",
+        "cfb-tcu",
+        "cfb-tennessee",
+        "cfb-texas",
+        "cfb-ucla",
+        "cfb-usc",
+        "cfb-virginia-tech",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1981",
+      "seasons": [
+        1981
+      ],
+      "schools": [
+        "cfb-arkansas",
+        "cfb-army",
+        "cfb-byu",
+        "cfb-clemson",
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-georgia",
+        "cfb-georgia-tech",
+        "cfb-illinois",
+        "cfb-iowa",
+        "cfb-kansas",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-penn-state",
+        "cfb-purdue",
+        "cfb-syracuse",
+        "cfb-tennessee",
+        "cfb-texas",
+        "cfb-ucla",
+        "cfb-usc",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1982",
+      "seasons": [
+        1982
+      ],
+      "schools": [
+        "cfb-arizona",
+        "cfb-byu",
+        "cfb-clemson",
+        "cfb-florida",
+        "cfb-georgia-tech",
+        "cfb-illinois",
+        "cfb-iowa",
+        "cfb-lsu",
+        "cfb-maryland",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-nebraska",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-penn-state",
+        "cfb-pittsburgh",
+        "cfb-smu",
+        "cfb-tennessee",
+        "cfb-texas",
+        "cfb-ucla",
+        "cfb-usc",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1983",
+      "seasons": [
+        1983
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-arizona",
+        "cfb-army",
+        "cfb-auburn",
+        "cfb-florida",
+        "cfb-illinois",
+        "cfb-indiana",
+        "cfb-iowa",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-oklahoma-state",
+        "cfb-oregon",
+        "cfb-oregon-state",
+        "cfb-purdue",
+        "cfb-smu",
+        "cfb-tennessee",
+        "cfb-texas",
+        "cfb-texas-am",
+        "cfb-usc",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1984",
+      "seasons": [
+        1984
+      ],
+      "schools": [
+        "cfb-arizona-state",
+        "cfb-army",
+        "cfb-auburn",
+        "cfb-boston-college",
+        "cfb-byu",
+        "cfb-cal",
+        "cfb-colorado",
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-georgia-tech",
+        "cfb-iowa",
+        "cfb-lsu",
+        "cfb-miami",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-north-carolina",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-oklahoma-state",
+        "cfb-ole-miss",
+        "cfb-penn-state",
+        "cfb-pittsburgh",
+        "cfb-purdue",
+        "cfb-tennessee",
+        "cfb-usc",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1985",
+      "seasons": [
+        1985
+      ],
+      "schools": [
+        "cfb-arizona-state",
+        "cfb-army",
+        "cfb-auburn",
+        "cfb-clemson",
+        "cfb-georgia-tech",
+        "cfb-illinois",
+        "cfb-indiana",
+        "cfb-iowa",
+        "cfb-kansas-state",
+        "cfb-lsu",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-minnesota",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-oklahoma-state",
+        "cfb-ole-miss",
+        "cfb-pittsburgh",
+        "cfb-purdue",
+        "cfb-south-carolina",
+        "cfb-stanford",
+        "cfb-syracuse",
+        "cfb-ucla",
+        "cfb-usc",
+        "cfb-virginia-tech",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-west-virginia",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1986",
+      "seasons": [
+        1986
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-arizona",
+        "cfb-arizona-state",
+        "cfb-arkansas",
+        "cfb-auburn",
+        "cfb-cal",
+        "cfb-florida",
+        "cfb-georgia",
+        "cfb-indiana",
+        "cfb-iowa",
+        "cfb-kentucky",
+        "cfb-lsu",
+        "cfb-miami",
+        "cfb-michigan-state",
+        "cfb-minnesota",
+        "cfb-nebraska",
+        "cfb-north-carolina",
+        "cfb-northwestern",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-ole-miss",
+        "cfb-penn-state",
+        "cfb-purdue",
+        "cfb-stanford",
+        "cfb-syracuse",
+        "cfb-texas",
+        "cfb-texas-am",
+        "cfb-usc",
+        "cfb-virginia",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-west-virginia",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1987",
+      "seasons": [
+        1987
+      ],
+      "schools": [
+        "cfb-arkansas",
+        "cfb-army",
+        "cfb-auburn",
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-georgia",
+        "cfb-illinois",
+        "cfb-iowa",
+        "cfb-kansas-state",
+        "cfb-lsu",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-michigan-state",
+        "cfb-minnesota",
+        "cfb-nebraska",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-ole-miss",
+        "cfb-oregon",
+        "cfb-pittsburgh",
+        "cfb-purdue",
+        "cfb-stanford",
+        "cfb-texas",
+        "cfb-texas-am",
+        "cfb-usc",
+        "cfb-virginia-tech",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1988",
+      "seasons": [
+        1988
+      ],
+      "schools": [
+        "cfb-air-force",
+        "cfb-arizona",
+        "cfb-arkansas",
+        "cfb-army",
+        "cfb-auburn",
+        "cfb-cal",
+        "cfb-clemson",
+        "cfb-georgia",
+        "cfb-indiana",
+        "cfb-iowa",
+        "cfb-iowa-state",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-michigan-state",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-north-carolina",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-oklahoma-state",
+        "cfb-oregon",
+        "cfb-penn-state",
+        "cfb-pittsburgh",
+        "cfb-purdue",
+        "cfb-tennessee",
+        "cfb-usc",
+        "cfb-virginia-tech",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-west-virginia",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1989",
+      "seasons": [
+        1989
+      ],
+      "schools": [
+        "cfb-air-force",
+        "cfb-arizona",
+        "cfb-arizona-state",
+        "cfb-army",
+        "cfb-auburn",
+        "cfb-boston-college",
+        "cfb-byu",
+        "cfb-cal",
+        "cfb-clemson",
+        "cfb-colorado",
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-illinois",
+        "cfb-indiana",
+        "cfb-iowa",
+        "cfb-kansas-state",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-michigan-state",
+        "cfb-minnesota",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-northwestern",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-oklahoma-state",
+        "cfb-ole-miss",
+        "cfb-oregon",
+        "cfb-oregon-state",
+        "cfb-penn-state",
+        "cfb-pittsburgh",
+        "cfb-purdue",
+        "cfb-smu",
+        "cfb-stanford",
+        "cfb-tennessee",
+        "cfb-texas",
+        "cfb-ucla",
+        "cfb-usc",
+        "cfb-virginia",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1990",
+      "seasons": [
+        1990
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-army",
+        "cfb-byu",
+        "cfb-colorado",
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-georgia-tech",
+        "cfb-iowa",
+        "cfb-lsu",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-nebraska",
+        "cfb-notre-dame",
+        "cfb-oklahoma",
+        "cfb-oklahoma-state",
+        "cfb-penn-state",
+        "cfb-purdue",
+        "cfb-texas",
+        "cfb-texas-am",
+        "cfb-ucla",
+        "cfb-usc",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1991",
+      "seasons": [
+        1991
+      ],
+      "schools": [
+        "cfb-army",
+        "cfb-auburn",
+        "cfb-colorado",
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-iowa",
+        "cfb-miami",
+        "cfb-michigan-state",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-penn-state",
+        "cfb-purdue",
+        "cfb-syracuse",
+        "cfb-tennessee",
+        "cfb-texas",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1992",
+      "seasons": [
+        1992
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-auburn",
+        "cfb-boston-college",
+        "cfb-cincinnati",
+        "cfb-colorado",
+        "cfb-florida-state",
+        "cfb-iowa-state",
+        "cfb-kentucky",
+        "cfb-lsu",
+        "cfb-michigan",
+        "cfb-minnesota",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-nevada",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oregon",
+        "cfb-oregon-state",
+        "cfb-penn-state",
+        "cfb-purdue",
+        "cfb-rice",
+        "cfb-south-carolina",
+        "cfb-southern-miss",
+        "cfb-stanford",
+        "cfb-syracuse",
+        "cfb-temple",
+        "cfb-tulane",
+        "cfb-ucla",
+        "cfb-usc",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1993",
+      "seasons": [
+        1993
+      ],
+      "schools": [
+        "cfb-arizona-state",
+        "cfb-army",
+        "cfb-colorado",
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-georgia",
+        "cfb-indiana",
+        "cfb-iowa",
+        "cfb-iowa-state",
+        "cfb-kentucky",
+        "cfb-minnesota",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-north-carolina",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-oregon",
+        "cfb-penn-state",
+        "cfb-purdue",
+        "cfb-southern-miss",
+        "cfb-tennessee",
+        "cfb-texas-tech",
+        "cfb-usc",
+        "cfb-virginia",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1994",
+      "seasons": [
+        1994
+      ],
+      "schools": [
+        "cfb-colorado",
+        "cfb-florida-state",
+        "cfb-iowa",
+        "cfb-lsu",
+        "cfb-minnesota",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-northwestern",
+        "cfb-notre-dame",
+        "cfb-penn-state",
+        "cfb-purdue",
+        "cfb-tennessee",
+        "cfb-texas",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-west-virginia",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1995",
+      "seasons": [
+        1995
+      ],
+      "schools": [
+        "cfb-air-force",
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-georgia",
+        "cfb-indiana",
+        "cfb-iowa",
+        "cfb-kansas",
+        "cfb-michigan",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-north-carolina",
+        "cfb-northwestern",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-purdue",
+        "cfb-tennessee",
+        "cfb-texas",
+        "cfb-texas-am",
+        "cfb-texas-tech",
+        "cfb-usc",
+        "cfb-virginia",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1996",
+      "seasons": [
+        1996
+      ],
+      "schools": [
+        "cfb-arizona",
+        "cfb-arizona-state",
+        "cfb-auburn",
+        "cfb-cincinnati",
+        "cfb-clemson",
+        "cfb-duke",
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-georgia",
+        "cfb-georgia-tech",
+        "cfb-idaho",
+        "cfb-kansas-state",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-michigan-state",
+        "cfb-nebraska",
+        "cfb-north-carolina",
+        "cfb-northern-illinois",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-penn-state",
+        "cfb-purdue",
+        "cfb-tennessee",
+        "cfb-texas-am",
+        "cfb-toledo",
+        "cfb-usc",
+        "cfb-virginia",
+        "cfb-virginia-tech",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1997",
+      "seasons": [
+        1997
+      ],
+      "schools": [
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-georgia",
+        "cfb-iowa",
+        "cfb-kansas-state",
+        "cfb-marshall",
+        "cfb-michigan",
+        "cfb-michigan-state",
+        "cfb-nebraska",
+        "cfb-north-carolina",
+        "cfb-notre-dame",
+        "cfb-purdue",
+        "cfb-south-carolina",
+        "cfb-tennessee",
+        "cfb-virginia-tech",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-west-virginia",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1998",
+      "seasons": [
+        1998
+      ],
+      "schools": [
+        "cfb-arkansas",
+        "cfb-cal",
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-georgia",
+        "cfb-kansas-state",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-michigan-state",
+        "cfb-nebraska",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-purdue",
+        "cfb-tennessee",
+        "cfb-texas",
+        "cfb-texas-am",
+        "cfb-virginia-tech",
+        "cfb-washington",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb1999",
+      "seasons": [
+        1999
+      ],
+      "schools": [
+        "cfb-army",
+        "cfb-boston-college",
+        "cfb-clemson",
+        "cfb-colorado",
+        "cfb-florida-state",
+        "cfb-georgia",
+        "cfb-iowa",
+        "cfb-kansas-state",
+        "cfb-lsu",
+        "cfb-marshall",
+        "cfb-miami",
+        "cfb-miami-ohio",
+        "cfb-michigan",
+        "cfb-missouri",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-purdue",
+        "cfb-tennessee",
+        "cfb-texas-am",
+        "cfb-texas-tech",
+        "cfb-vanderbilt",
+        "cfb-virginia-tech",
+        "cfb-washington",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb2000",
+      "seasons": [
+        2000
+      ],
+      "schools": [
+        "cfb-army",
+        "cfb-duke",
+        "cfb-eastern-michigan",
+        "cfb-florida-state",
+        "cfb-georgia",
+        "cfb-iowa",
+        "cfb-iowa-state",
+        "cfb-kansas-state",
+        "cfb-lsu",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-minnesota",
+        "cfb-nebraska",
+        "cfb-northwestern",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oregon-state",
+        "cfb-purdue",
+        "cfb-temple",
+        "cfb-tennessee",
+        "cfb-virginia-tech",
+        "cfb-washington",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb2001",
+      "seasons": [
+        2001
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-arizona",
+        "cfb-colorado",
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-georgia",
+        "cfb-georgia-tech",
+        "cfb-lsu",
+        "cfb-maryland",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-navy",
+        "cfb-nebraska",
+        "cfb-new-mexico-state",
+        "cfb-north-texas",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-oregon",
+        "cfb-penn-state",
+        "cfb-purdue",
+        "cfb-syracuse",
+        "cfb-tennessee",
+        "cfb-virginia-tech",
+        "cfb-washington",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb2002",
+      "seasons": [
+        2002
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-arizona",
+        "cfb-cincinnati",
+        "cfb-colorado",
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-georgia",
+        "cfb-idaho",
+        "cfb-iowa",
+        "cfb-iowa-state",
+        "cfb-kansas-state",
+        "cfb-louisville",
+        "cfb-lsu",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-navy",
+        "cfb-nc-state",
+        "cfb-nebraska",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-penn-state",
+        "cfb-purdue",
+        "cfb-south-carolina",
+        "cfb-stanford",
+        "cfb-tennessee",
+        "cfb-texas-tech",
+        "cfb-usc",
+        "cfb-virginia-tech",
+        "cfb-washington",
+        "cfb-washington-state",
+        "cfb-wisconsin"
+      ]
+    },
+    {
+      "id": "cfb2003",
+      "seasons": [
+        2003
+      ],
+      "schools": [
+        "cfb-alabama",
+        "cfb-army",
+        "cfb-auburn",
+        "cfb-boston-college",
+        "cfb-colorado",
+        "cfb-florida",
+        "cfb-florida-state",
+        "cfb-iowa",
+        "cfb-kentucky",
+        "cfb-louisville",
+        "cfb-miami",
+        "cfb-michigan",
+        "cfb-nebraska",
+        "cfb-new-mexico-state",
+        "cfb-notre-dame",
+        "cfb-ohio-state",
+        "cfb-oklahoma",
+        "cfb-penn-state",
+        "cfb-pittsburgh",
+        "cfb-purdue",
+        "cfb-smu",
+        "cfb-syracuse",
+        "cfb-tennessee",
+        "cfb-texas",
+        "cfb-usc",
+        "cfb-virginia-tech",
+        "cfb-washington",
+        "cfb-wisconsin"
+      ]
+    },
     {
       "id": "cfb2004",
       "seasons": [

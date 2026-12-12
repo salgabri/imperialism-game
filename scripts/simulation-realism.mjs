@@ -60,7 +60,7 @@ import { NFL_LEAGUE_AVERAGES } from '../src/data/nflLeagueAverages.js';
 import { CLUBS as CFB_CLUBS } from '../src/data/clubs.college-football.js';
 import { collegeFootball } from '../src/sports/collegeFootball.js';
 import { BUILT_IN_COLLEGE_FOOTBALL_SEASONS } from '../src/data/collegeFootballSeasons.js';
-import { COLLEGE_LEAGUE_AVERAGES } from '../src/data/collegeLeagueAverages.js';
+import { COLLEGE_LEAGUE_AVERAGES, FIRST_COUNTED_COLLEGE_SEASON } from '../src/data/collegeLeagueAverages.js';
 import { srsOf } from './lib/computed-ratings.mjs';
 
 const DRAMA = 6; // Balanced
@@ -527,10 +527,11 @@ const SIGMA_REPLAYS = 10;
  * own day's rules, each replay beside the real season as a fan would read one: the standings' spread (win% SD), the luck
  * (the margins' spread about the replay's own SRS, as the real season's about its own), points a team, margins and
  * overtime (REAL.collegeOvertime). The defender is each game's home side: at a neutral venue by default, at home with
- * Home advantage, where a game at a neutral site stays neutral.
+ * Home advantage, where a game at a neutral site stays neutral. The seasons before 2004 (scripts/sync-cfb-early.mjs) field
+ * only some of their major schools, whose games among themselves are no season's standings, and are not replayed.
  */
 export function collegeOwnSchedules(seasons, seed, venue) {
-  return BUILT_IN_COLLEGE_FOOTBALL_SEASONS.slice().sort((a, b) => a.year - b.year).map(meta => {
+  return BUILT_IN_COLLEGE_FOOTBALL_SEASONS.filter(meta => meta.year >= FIRST_COUNTED_COLLEGE_SEASON).sort((a, b) => a.year - b.year).map(meta => {
     const sport = matchSport({ sport: 'college-football', layer: 'clubs', clubScope: 'domestic:cfb', dataSet: meta.id, dataYear: meta.year,
       dataSeason: meta.season });
     const clubs = JSON.parse(readFileSync(new URL(`../public/college-football/${meta.id}.json`, import.meta.url), 'utf8')).clubs

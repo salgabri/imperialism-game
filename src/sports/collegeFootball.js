@@ -5,8 +5,8 @@
 // cfb-<year>) plays its own day's scoring and overtime (collegeSeasonRules).
 import { defineSportData } from './sportData.js';
 import { americanFootballRules, DRIVE_MODEL, playMatch, prepareMatch, sampleResult, scoreName, spreadAllowance } from './americanFootball.js';
-import { COLLEGE_LEAGUE_AVERAGES, COLLEGE_REFERENCE_SEASONS, COLLEGE_SEASON_MATCHUPS, FIRST_COLLEGE_SEASON, LATEST_COLLEGE_SEASON }
-  from '../data/collegeLeagueAverages.js';
+import { COLLEGE_LEAGUE_AVERAGES, COLLEGE_REFERENCE_SEASONS, COLLEGE_SEASON_MATCHUPS, FIRST_COLLEGE_SEASON, FIRST_COUNTED_COLLEGE_SEASON,
+  LATEST_COLLEGE_SEASON } from '../data/collegeLeagueAverages.js';
 import { rulesMemo, rulesYear } from './eras.js';
 
 const MINUTES = 60;
@@ -67,8 +67,11 @@ const { TD_SCALE, FG_SCALE, XP_PER_POINT } = DRIVE_MODEL;
  * go for two (`otTwoFrom`) and the first period of two-point plays, one a side from the 3 (`otPlaysFrom`, null for none).
  * Every period a possession each from the 25 and two from the third period to 2018 (the 1997 rules); from the fifth
  * period two-point plays in 2019 and 2020; from 2021 two from the second period and two-point plays from the third, today's.
+ * Before 1996 a level game stood as a tie; a conquest needs a winner, so such a season plays the first overtime, 1996's:
+ * every period a possession each from the 25, no touchdown made to go for two (`otTwoFrom` past the last period).
  */
 export function collegeOvertimeRule(year) {
+  if (year <= 1996) return { otTwoFrom: COLLEGE_RULES.maxOvertimes + 1, otPlaysFrom: null };
   if (year <= 2018) return { otTwoFrom: 3, otPlaysFrom: null };
   if (year <= 2020) return { otTwoFrom: 3, otPlaysFrom: 5 };
   return { otTwoFrom: 2, otPlaysFrom: 3 };
@@ -128,12 +131,18 @@ export function collegeSeasonRules(year, dataSet) {
   const reference = totalsOf(COLLEGE_REFERENCE_SEASONS);
   const referenceXp = reference.xpm / reference.xpa;
   const today = COLLEGE_SEASON_MATCHUPS['built-in'], matchup = COLLEGE_SEASON_MATCHUPS[dataSet] ?? today;
-  const shift = rate => logit(rate(figures)) - logit(rate(reference));
-  const tdShift = shift(touchdownsPerPossession), fgShift = shift(triesPerPossession);
-  const makeShift = shift(s => s.fgm / s.fga), xpShift = logit(extraPointsOf(season)) - logit(referenceXp);
+  const shiftOf = (rate, s) => logit(rate(s)) - logit(rate(reference));
+  // A season before ESPN's tables (its rates read from the NCAA's trends: scripts/build-college-scoring.mjs earlyFigures)
+  // sits further from today's rates than the spread allowance's second-order reading holds: its shift at the average
+  // matchup is widened by κ = √(1 + π s²V/8) (s the edge's slope, V today's spread of pairings), as far as a league's mean
+  // rate moves in log odds 1/κ as far as the rate at the average matchup across a normal spread of pairings.
+  const widen = slope => Math.sqrt(1 + Math.PI * slope ** 2 * COLLEGE_SEASON_MATCHUPS['built-in'].spread / 8);
+  const shift = (rate, slope) => shiftOf(rate, figures) * (season >= FIRST_COUNTED_COLLEGE_SEASON ? 1 : widen(slope));
+  const makeShift = shiftOf(s => s.fgm / s.fga, figures), xpShift = logit(extraPointsOf(season)) - logit(referenceXp);
   // The edge's slopes in log odds, steepened by the college scale (driveOdds), and today's odds moved from the rulebook's
   // own matchup to the built-in schools' as measured, from which every season's move is taken.
   const tdSlope = TD_SCALE * COLLEGE_RULES.scale, fgSlope = FG_SCALE * COLLEGE_RULES.scale;
+  const tdShift = shift(touchdownsPerPossession, tdSlope), fgShift = shift(triesPerPossession, fgSlope);
   const td = logit(COLLEGE_RULES.td) + tdSlope * (today.edge - COLLEGE_RULES.edge) + tdShift;
   const fgTry = logit(COLLEGE_RULES.fgTry) + fgSlope * (today.edge - COLLEGE_RULES.edge) + fgShift;
   const extraSpread = matchup.spread - today.spread;

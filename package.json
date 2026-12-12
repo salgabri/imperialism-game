@@ -75,6 +75,7 @@
     "sync:college-football": "node scripts/sync-college-football.mjs",
     "build-college-football": "node scripts/build-college-football.mjs",
     "sync:cfb-seasons": "node scripts/sync-cfb-seasons.mjs",
+    "sync:cfb-early": "node scripts/sync-cfb-early.mjs",
     "build:cfb-seasons": "node scripts/build-cfb-seasons.mjs",
     "build:college-scoring": "node scripts/build-college-scoring.mjs",
     "sync:madden-seasons": "node scripts/sync-madden-seasons.mjs",

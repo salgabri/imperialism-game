@@ -5,8 +5,52 @@
 // regulation's possessions (drives of a play or more), field goals tried (fga, overtime's otFga) and made (fgm), extra
 // points tried and made (xpa, xpm; null where the box scores name no miss: 2011's) and safeties. A season's possessions
 // and rates a possession move College Football 27's rules (fitted on 2024 and 2025) by as far as they sit from 2024 and
-// 2025's (src/sports/collegeFootball.js, collegeSeasonRules).
+// 2025's (src/sports/collegeFootball.js, collegeSeasonRules). A season before 2004 is 2004's row with each rate moved as far
+// as the NCAA records book's national trends moved from 2004 (scripts/data/cfb-early/ncaa-trends.json; earlyFigures in
+// scripts/build-college-scoring.mjs).
 export const COLLEGE_LEAGUE_AVERAGES = Object.freeze({
+  1962: Object.freeze({ games: 856, points: 13396, td: 1868, otTd: 0, possessions: 11387, fga: 393, otFga: 0, fgm: 177, xpa: 1759, xpm: 1378, safeties: 35 }),
+  1963: Object.freeze({ games: 856, points: 12906, td: 1779, otTd: 0, possessions: 11387, fga: 504, otFga: 0, fgm: 227, xpa: 1675, xpm: 1357, safeties: 35 }),
+  1964: Object.freeze({ games: 856, points: 12334, td: 1681, otTd: 0, possessions: 11387, fga: 542, otFga: 0, fgm: 244, xpa: 1583, xpm: 1320, safeties: 35 }),
+  1965: Object.freeze({ games: 856, points: 13641, td: 1836, otTd: 0, possessions: 11387, fga: 766, otFga: 0, fgm: 354, xpa: 1729, xpm: 1471, safeties: 35 }),
+  1966: Object.freeze({ games: 856, points: 14295, td: 1909, otTd: 0, possessions: 11387, fga: 772, otFga: 0, fgm: 354, xpa: 1798, xpm: 1547, safeties: 35 }),
+  1967: Object.freeze({ games: 856, points: 15030, td: 2014, otTd: 0, possessions: 11387, fga: 896, otFga: 0, fgm: 388, xpa: 1897, xpm: 1633, safeties: 35 }),
+  1968: Object.freeze({ games: 856, points: 17317, td: 2347, otTd: 0, possessions: 11387, fga: 893, otFga: 0, fgm: 388, xpa: 2210, xpm: 1889, safeties: 35 }),
+  1969: Object.freeze({ games: 856, points: 17644, td: 2355, otTd: 0, possessions: 11387, fga: 965, otFga: 0, fgm: 455, xpa: 2218, xpm: 1956, safeties: 35 }),
+  1970: Object.freeze({ games: 856, points: 17399, td: 2299, otTd: 0, possessions: 11387, fga: 997, otFga: 0, fgm: 480, xpa: 2165, xpm: 1921, safeties: 35 }),
+  1971: Object.freeze({ games: 856, points: 16500, td: 2185, otTd: 0, possessions: 11387, fga: 959, otFga: 0, fgm: 455, xpa: 2058, xpm: 1838, safeties: 35 }),
+  1972: Object.freeze({ games: 856, points: 16827, td: 2201, otTd: 0, possessions: 11387, fga: 1085, otFga: 0, fgm: 514, xpa: 2073, xpm: 1854, safeties: 35 }),
+  1973: Object.freeze({ games: 856, points: 17154, td: 2234, otTd: 0, possessions: 11387, fga: 1111, otFga: 0, fgm: 548, xpa: 2104, xpm: 1894, safeties: 35 }),
+  1974: Object.freeze({ games: 856, points: 16500, td: 2144, otTd: 0, possessions: 11387, fga: 1081, otFga: 0, fgm: 531, xpa: 2019, xpm: 1828, safeties: 35 }),
+  1975: Object.freeze({ games: 856, points: 16419, td: 2087, otTd: 0, possessions: 11387, fga: 1212, otFga: 0, fgm: 623, xpa: 1965, xpm: 1792, safeties: 35 }),
+  1976: Object.freeze({ games: 856, points: 16337, td: 2087, otTd: 0, possessions: 11387, fga: 1255, otFga: 0, fgm: 632, xpa: 1965, xpm: 1788, safeties: 35 }),
+  1977: Object.freeze({ games: 856, points: 16990, td: 2169, otTd: 0, possessions: 11387, fga: 1264, otFga: 0, fgm: 615, xpa: 2043, xpm: 1863, safeties: 35 }),
+  1978: Object.freeze({ games: 856, points: 16827, td: 2144, otTd: 0, possessions: 11387, fga: 1114, otFga: 0, fgm: 640, xpa: 2019, xpm: 1859, safeties: 35 }),
+  1979: Object.freeze({ games: 856, points: 16337, td: 2071, otTd: 0, possessions: 11387, fga: 1127, otFga: 0, fgm: 649, xpa: 1950, xpm: 1809, safeties: 35 }),
+  1980: Object.freeze({ games: 856, points: 16745, td: 2120, otTd: 0, possessions: 11387, fga: 1180, otFga: 0, fgm: 682, xpa: 1996, xpm: 1844, safeties: 35 }),
+  1981: Object.freeze({ games: 856, points: 16745, td: 2087, otTd: 0, possessions: 11387, fga: 1222, otFga: 0, fgm: 733, xpa: 1965, xpm: 1829, safeties: 35 }),
+  1982: Object.freeze({ games: 856, points: 17889, td: 2201, otTd: 0, possessions: 11387, fga: 1360, otFga: 0, fgm: 859, xpa: 2073, xpm: 1969, safeties: 35 }),
+  1983: Object.freeze({ games: 856, points: 18052, td: 2217, otTd: 0, possessions: 11387, fga: 1377, otFga: 0, fgm: 893, xpa: 2088, xpm: 1966, safeties: 35 }),
+  1984: Object.freeze({ games: 856, points: 18052, td: 2160, otTd: 0, possessions: 11387, fga: 1436, otFga: 0, fgm: 969, xpa: 2034, xpm: 1939, safeties: 35 }),
+  1985: Object.freeze({ games: 856, points: 18297, td: 2225, otTd: 0, possessions: 11387, fga: 1439, otFga: 0, fgm: 918, xpa: 2095, xpm: 2015, safeties: 35 }),
+  1986: Object.freeze({ games: 856, points: 18542, td: 2274, otTd: 0, possessions: 11387, fga: 1399, otFga: 0, fgm: 901, xpa: 2142, xpm: 2041, safeties: 35 }),
+  1987: Object.freeze({ games: 856, points: 18869, td: 2299, otTd: 0, possessions: 11387, fga: 1436, otFga: 0, fgm: 952, xpa: 2165, xpm: 2080, safeties: 35 }),
+  1988: Object.freeze({ games: 856, points: 19441, td: 2364, otTd: 0, possessions: 11387, fga: 1468, otFga: 0, fgm: 977, xpa: 2226, xpm: 2137, safeties: 35 }),
+  1989: Object.freeze({ games: 856, points: 19686, td: 2412, otTd: 0, possessions: 11387, fga: 1391, otFga: 0, fgm: 952, xpa: 2271, xpm: 2190, safeties: 35 }),
+  1990: Object.freeze({ games: 856, points: 19931, td: 2469, otTd: 0, possessions: 11387, fga: 1374, otFga: 0, fgm: 910, xpa: 2325, xpm: 2149, safeties: 35 }),
+  1991: Object.freeze({ games: 856, points: 18869, td: 2396, otTd: 0, possessions: 11387, fga: 1273, otFga: 0, fgm: 750, xpa: 2256, xpm: 2131, safeties: 35 }),
+  1992: Object.freeze({ games: 856, points: 18706, td: 2307, otTd: 0, possessions: 11387, fga: 1367, otFga: 0, fgm: 876, xpa: 2173, xpm: 2054, safeties: 35 }),
+  1993: Object.freeze({ games: 856, points: 19931, td: 2510, otTd: 0, possessions: 11387, fga: 1281, otFga: 0, fgm: 817, xpa: 2364, xpm: 2219, safeties: 35 }),
+  1994: Object.freeze({ games: 856, points: 20094, td: 2526, otTd: 0, possessions: 11387, fga: 1298, otFga: 0, fgm: 834, xpa: 2379, xpm: 2231, safeties: 35 }),
+  1995: Object.freeze({ games: 856, points: 20503, td: 2607, otTd: 0, possessions: 11387, fga: 1212, otFga: 0, fgm: 783, xpa: 2455, xpm: 2318, safeties: 35 }),
+  1996: Object.freeze({ games: 856, points: 20829, td: 2648, otTd: 13, possessions: 11387, fga: 1261, otFga: 1, fgm: 792, xpa: 2494, xpm: 2338, safeties: 35 }),
+  1997: Object.freeze({ games: 856, points: 20829, td: 2640, otTd: 13, possessions: 11387, fga: 1248, otFga: 1, fgm: 817, xpa: 2486, xpm: 2344, safeties: 35 }),
+  1998: Object.freeze({ games: 856, points: 20829, td: 2599, otTd: 13, possessions: 11387, fga: 1351, otFga: 1, fgm: 885, xpa: 2448, xpm: 2315, safeties: 35 }),
+  1999: Object.freeze({ games: 856, points: 20911, td: 2623, otTd: 13, possessions: 11387, fga: 1339, otFga: 1, fgm: 885, xpa: 2470, xpm: 2322, safeties: 35 }),
+  2000: Object.freeze({ games: 856, points: 21401, td: 2705, otTd: 13, possessions: 11387, fga: 1277, otFga: 1, fgm: 851, xpa: 2547, xpm: 2417, safeties: 35 }),
+  2001: Object.freeze({ games: 856, points: 22218, td: 2818, otTd: 13, possessions: 11387, fga: 1284, otFga: 1, fgm: 851, xpa: 2654, xpm: 2502, safeties: 35 }),
+  2002: Object.freeze({ games: 856, points: 22300, td: 2810, otTd: 13, possessions: 11387, fga: 1359, otFga: 1, fgm: 901, xpa: 2646, xpm: 2532, safeties: 35 }),
+  2003: Object.freeze({ games: 856, points: 21973, td: 2761, otTd: 13, possessions: 11387, fga: 1309, otFga: 1, fgm: 893, xpa: 2600, xpm: 2488, safeties: 35 }),
   2004: Object.freeze({ games: 856, points: 21728, td: 2729, otTd: 13, possessions: 11387, fga: 1342, otFga: 1, fgm: 893, xpa: 2570, xpm: 2463, safeties: 35 }),
   2005: Object.freeze({ games: 1068, points: 27811, td: 3481, otTd: 26, possessions: 14095, fga: 1679, otFga: 14, fgm: 1166, xpa: 3248, xpm: 3117, safeties: 53 }),
   2006: Object.freeze({ games: 1228, points: 29021, td: 3627, otTd: 16, possessions: 14723, fga: 1764, otFga: 6, fgm: 1246, xpa: 3386, xpm: 3239, safeties: 51 }),
@@ -31,9 +75,10 @@ export const COLLEGE_LEAGUE_AVERAGES = Object.freeze({
   2025: Object.freeze({ games: 1612, points: 42167, td: 5188, otTd: 60, possessions: 18773, fga: 2563, otFga: 21, fgm: 1961, xpa: 4754, xpm: 4698, safeties: 48 }),
 });
 
-/** The first and latest seasons in the table. */
-export const FIRST_COLLEGE_SEASON = 2004;
+/** The first and latest seasons in the table, and the first ESPN's tables count (each before it read from the NCAA's trends). */
+export const FIRST_COLLEGE_SEASON = 1962;
 export const LATEST_COLLEGE_SEASON = 2025;
+export const FIRST_COUNTED_COLLEGE_SEASON = 2004;
 
 /** The seasons College Football 27's rules were fitted on, whose figures every other season's are measured from. */
 export const COLLEGE_REFERENCE_SEASONS = Object.freeze([2024, 2025]);
@@ -45,6 +90,43 @@ export const COLLEGE_REFERENCE_SEASONS = Object.freeze([2024, 2025]);
 // average matchup, and allow for its spread beyond the built-in season's.
 export const COLLEGE_SEASON_MATCHUPS = Object.freeze({
   'built-in': Object.freeze({ edge: 0.511, kicking: 76, spread: 27.56 }),
+  'cfb-1966': Object.freeze({ edge: 0.758, kicking: 69.818, spread: 53.968 }),
+  'cfb-1968': Object.freeze({ edge: 1.174, kicking: 70.346, spread: 17.393 }),
+  'cfb-1969': Object.freeze({ edge: 1.786, kicking: 71.667, spread: 34.787 }),
+  'cfb-1970': Object.freeze({ edge: 0.771, kicking: 72.03, spread: 30.532 }),
+  'cfb-1971': Object.freeze({ edge: 0.847, kicking: 73.96, spread: 28.723 }),
+  'cfb-1972': Object.freeze({ edge: 0.496, kicking: 74.6, spread: 44.168 }),
+  'cfb-1973': Object.freeze({ edge: 0.854, kicking: 76.306, spread: 40.613 }),
+  'cfb-1974': Object.freeze({ edge: 0.802, kicking: 72.28, spread: 38.584 }),
+  'cfb-1975': Object.freeze({ edge: 1.555, kicking: 77.619, spread: 29.38 }),
+  'cfb-1976': Object.freeze({ edge: 1.457, kicking: 79.458, spread: 22.642 }),
+  'cfb-1977': Object.freeze({ edge: 0.877, kicking: 77.556, spread: 23.064 }),
+  'cfb-1978': Object.freeze({ edge: 1.176, kicking: 78.76, spread: 21.361 }),
+  'cfb-1979': Object.freeze({ edge: 0.721, kicking: 75.073, spread: 24.86 }),
+  'cfb-1980': Object.freeze({ edge: 1.076, kicking: 77.628, spread: 25.47 }),
+  'cfb-1981': Object.freeze({ edge: 1.566, kicking: 78.852, spread: 21.109 }),
+  'cfb-1982': Object.freeze({ edge: 1.126, kicking: 78.24, spread: 12.35 }),
+  'cfb-1983': Object.freeze({ edge: 1.598, kicking: 77.231, spread: 26.728 }),
+  'cfb-1984': Object.freeze({ edge: 0.94, kicking: 76.655, spread: 12.526 }),
+  'cfb-1985': Object.freeze({ edge: 1.536, kicking: 77.875, spread: 17.27 }),
+  'cfb-1986': Object.freeze({ edge: 0.567, kicking: 78.559, spread: 19.894 }),
+  'cfb-1987': Object.freeze({ edge: 1.179, kicking: 75.7, spread: 29.207 }),
+  'cfb-1988': Object.freeze({ edge: 0.991, kicking: 77.219, spread: 25.112 }),
+  'cfb-1989': Object.freeze({ edge: 0.214, kicking: 77.674, spread: 25.767 }),
+  'cfb-1990': Object.freeze({ edge: 0.925, kicking: 77.125, spread: 23.774 }),
+  'cfb-1991': Object.freeze({ edge: 0.979, kicking: 75.714, spread: 31.278 }),
+  'cfb-1992': Object.freeze({ edge: 1.31, kicking: 73.219, spread: 25.254 }),
+  'cfb-1993': Object.freeze({ edge: 1.476, kicking: 77.786, spread: 24.725 }),
+  'cfb-1994': Object.freeze({ edge: 1.051, kicking: 77.647, spread: 20.585 }),
+  'cfb-1995': Object.freeze({ edge: 0.751, kicking: 76.6, spread: 18.185 }),
+  'cfb-1996': Object.freeze({ edge: 0.674, kicking: 76.156, spread: 28.12 }),
+  'cfb-1997': Object.freeze({ edge: 1.047, kicking: 78.789, spread: 12.555 }),
+  'cfb-1998': Object.freeze({ edge: 0.676, kicking: 78.105, spread: 10.609 }),
+  'cfb-1999': Object.freeze({ edge: 0.73, kicking: 72.815, spread: 17.031 }),
+  'cfb-2000': Object.freeze({ edge: 0.762, kicking: 75.435, spread: 27.459 }),
+  'cfb-2001': Object.freeze({ edge: 1.043, kicking: 76.462, spread: 19.314 }),
+  'cfb-2002': Object.freeze({ edge: 0.356, kicking: 74.781, spread: 14.094 }),
+  'cfb-2003': Object.freeze({ edge: 0.812, kicking: 72.286, spread: 21.109 }),
   'cfb-2004': Object.freeze({ edge: 1.124, kicking: 77.089, spread: 22.636 }),
   'cfb-2005': Object.freeze({ edge: 0.758, kicking: 76.776, spread: 22.6 }),
   'cfb-2006': Object.freeze({ edge: 0.949, kicking: 76.881, spread: 23.354 }),

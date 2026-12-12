@@ -1,0 +1,36 @@
+{
+  "note": "The source files of the college football seasons before 2004 (scripts/sync-cfb-early.mjs), kept in the gitignored data-src/cfb-early/<group>/: each group's file count and the SHA-256 of its list of files, each \"<file>\\t<SHA-256>\\n\" in order. Each group's fetch-log.tsv records when and from where each file came.",
+  "retrieved": "2026-12-11",
+  "groups": {
+    "howell": {
+      "url": "https://jhowell.net/cf/scores/",
+      "files": 308,
+      "sha256": "9f86b843e3220e3db3bce12d72ef4d5388d1bfbb3a8dd0c0deb55be752cdf40f"
+    },
+    "pfa": {
+      "url": "https://www.profootballarchives.com/",
+      "files": 1548,
+      "sha256": "57c00f7993cdb09055772c5c7683e364172051f63d71e63193fe0dd9d4f1c6a8"
+    },
+    "honours": {
+      "url": "https://en.wikipedia.org/wiki/Category:All-America_college_football_teams",
+      "files": 361,
+      "sha256": "0729e533638cc13b9432cf162d2cc380786699682b2bbadc454991f502d49c00"
+    },
+    "articles": {
+      "url": "https://en.wikipedia.org/wiki/",
+      "files": 4895,
+      "sha256": "f0f9906877d3f1a3069f6affac8400d5c785a4a0352e395fe15b20057b1fea0b"
+    },
+    "stadiums": {
+      "url": "https://en.wikipedia.org/wiki/",
+      "files": 261,
+      "sha256": "afd3428a3d4339eb340e64feb6584dff597576e926b264c31526d2a8a547b8b8"
+    },
+    "ncaa": {
+      "url": "https://s3.amazonaws.com/fs.ncaa.org/Docs/stats/football_records/FBS.pdf",
+      "files": 1,
+      "sha256": "f19080a67bc7f3b8340c27d47faafb48d3418816ade3df128dda48fb29a39605"
+    }
+  }
+}

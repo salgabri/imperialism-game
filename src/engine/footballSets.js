@@ -1584,7 +1584,9 @@ const CFB_CLUB_ID = /^cfb-[a-z0-9-]{1,62}$/;
 // 2012) and the WAC (to 2012). A school's league is its conference of its season. They are listed here because college
 // football's built-in schools, whose leagues name today's, load only when the sport is played.
 const FBS_CONFERENCES = Object.freeze(['ACC', 'Big 12', 'Big Ten', 'Conference USA', 'Independent', 'MAC', 'Mountain West', 'Pac-12', 'SEC',
-  'Sun Belt', 'The American', 'Pac-10', 'Big East', 'WAC']);
+  'Sun Belt', 'The American', 'Pac-10', 'Big East', 'WAC',
+  // The major conferences of the seasons before 2004 (scripts/sync-cfb-early.mjs, Howell's names as the game shows them).
+  'AAWU', 'Pac-8', 'Southwest', 'Big Eight', 'Southern', 'Missouri Valley', 'Skyline', 'Border', 'PCAA', 'Big West', 'Southland']);
 
 /**
  * A season of clubs only on its era's map (`map`), each player `[name, position, rating]` as the sport's built-in clubs

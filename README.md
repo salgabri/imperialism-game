@@ -163,8 +163,9 @@ npm run build-nfl        # rebuild the NFL clubs from that snapshot (--check com
 npm run sync:college-football # snapshot College Football 27 ratings from EA's site into scripts/data/college-football-27.json (network, cached)
 npm run build-college-football # rebuild the 138 FBS schools from that snapshot (--check compares byte for byte)
 npm run sync:cfb-seasons # snapshot the FBS seasons 2004–2025 from sportsdataverse's pinned files in data-src/cfb-history/ (--fetch downloads them politely, --tune refits the weights, --validate measures 2004–2008's rebuilt rosters; --check compares byte for byte)
+npm run sync:cfb-early # snapshot the college football seasons before 2004 from the pinned sources in data-src/cfb-early/ (James Howell's scores, Wikipedia's team-season articles and honours, Pro Football Archives' drafts; --fetch downloads them politely, --pin, --tune, --coverage, --manifest; --check compares byte for byte)
 npm run build:cfb-seasons # rebuild the earlier college football seasons from those snapshots (--check compares byte for byte)
-npm run build:college-scoring # the FBS's scoring season by season, 2004–2025, from the same pinned tables, and each season's matchup (--check compares byte for byte; rerun after the seasons change)
+npm run build:college-scoring # the FBS's scoring season by season, 2004–2025, from the same pinned tables (before 2004 from the NCAA records book's yearly trends), and each season's matchup (--check compares byte for byte; rerun after the seasons change)
 npm run build:nfl-scoring # the NFL's and AFL's scoring season by season, 1960–2024, from Pro Football Archives' pages (--fetch saves missing pages politely; --check compares byte for byte)
 npm run sync:mlb-the-show # snapshot MLB The Show's Live cards from its public API into scripts/data/mlb-the-show-26.json (network, cached)
 npm run build-mlb        # rebuild the MLB clubs and the baseball nations from that snapshot (--check compares byte for byte)
@@ -470,7 +471,8 @@ manager of the theatre's favourite, with decisions from the first match.
    (computed from Pro Football Archives' facts), NFL or AFL clubs on the map of
    their day, college football's its built-in 2026 (College Football 27), then its
    [earlier seasons](#college-football-seasons) 2025 back to 2004 (computed from the
-   players' box scores, plays and recruiting), the FBS's schools on the map of their
+   players' box scores, plays and recruiting) and 2003 back to 1968 and 1966 (the major
+   schools whose players their sources name), the schools on the map of their
    day, and baseball's its
    built-in 2026 (MLB The Show 26), then its [earlier seasons](#baseball-seasons)
    2025 back to 2018 (MLB The Show of each), then 2017 back to 1960 (computed from
@@ -1158,7 +1160,11 @@ overalls unchanged, a school's league its conference. EA lists Air Force with no
 kicker, so its punter kicks. Codes, territory names, stadiums and crests are in
 `scripts/data/cfb-teams.json` (stadiums from English Wikipedia's list of FBS
 stadiums, CC BY-SA 4.0). The match model's college rates come from cfbstats.com's
-2024 and 2025 tables of games between FBS schools. See the
+2024 and 2025 tables of games between FBS schools. The seasons before 2004 name their
+players from English Wikipedia's team-season articles and All-America and all-conference
+teams (CC BY-SA 4.0) and Pro Football Archives' draft lists and rosters, take their games
+from James Howell's college football scores (https://jhowell.net/cf/scores/) and their
+scoring from the NCAA's FBS records book. See the
 [design notes](docs/design/college-football.md).
 
 **Baseball** — `src/data/clubs.baseball.js` and `src/data/rosters.baseball.js`, from
@@ -2412,14 +2418,16 @@ file in `public/american-football/` (about 30 KB) that loads only when chosen.
 
 ## College football seasons
 
-College football can be played on 22 earlier seasons as well as the built-in 2026:
-every FBS season from 2004 to 2025. No game rated them for this game (EA's ratings
-site keeps only College Football 27), so each is computed from what its players did
-(below), labelled "FBS (computed)" and shown in the Season list by its year alone ("2013").
-Pick one under **Season** in setup; it plays that season's FBS schools, each in its
-conference of the day (the Pac-10, the Big East, the WAC …), on the map of their day.
-Each season is a file in `public/college-football/` (107–138 KB) that loads only when
-chosen.
+College football can be played on 59 earlier seasons as well as the built-in 2026:
+every FBS season from 2004 to 2025, and 37 seasons before it, 1966 and 1968 to 2003,
+which field only the major schools whose real players their sources name (**Before
+2004**, below). No game rated them for this game (EA's ratings site keeps only College
+Football 27), so each is computed from what its players did (below), labelled "FBS
+(computed)" and shown in the Season list by its year alone ("2013"). Pick one under
+**Season** in setup; it plays that season's schools, each in its conference of the day
+(the Pac-10, the Big East, the WAC, the Southwest, the Big Eight …), on the map of their
+day. College football has no national teams. Each season is a file in
+`public/college-football/` (107–138 KB from 2004, 12–41 KB before) that loads only when chosen.
 
 - **What a season holds:** every FBS school that played another that season and can
   field a squad (112 in 2004 to 136 in 2025), each with the lineup the game picks from
@@ -2464,8 +2472,26 @@ chosen.
   (no source counts them). `npm run build:college-scoring` writes the figures
   (`src/data/collegeLeagueAverages.js`; rerun it whenever the season files change). The
   built-in 2026 keeps today's rules. [The design notes](docs/design/college-football.md#rules-by-era) have the table.
-- **What is missing:** anything before 2004: no source names a school's players season
-  by season before ESPN's box scores begin. College Football 25 and 26 are not used:
+- **Before 2004:** 37 seasons, 1966 and 1968 to 2003 (1962–1965 and 1967 are not
+  offered: three to six schools each field), each fielding only the major schools whose
+  **real players** the sources name in full: 11 in 1966, then 15 to 43 a season (1,008
+  school-seasons). A school's players come from its Wikipedia team-season article
+  (roster, depth chart, list of letter winners), Wikipedia's All-America and
+  all-conference teams, and Pro Football Archives' NFL and AFL draft lists and rosters
+  (a pick played for his college in the three seasons before his draft, four from 1972);
+  it fields when they fill the lineup of the day short of at most two places, 23 players
+  or more. None is invented, and schools the game has no place for (the Ivy League,
+  Richmond …) are left out. A player's value is his class, his draft pick or pro career
+  and his honours, fitted on the players of 2004 to 2008; each school then moves toward
+  its results over every game between two major schools (James Howell's scores,
+  https://jhowell.net/cf/scores/). Each plays at its stadium of the day (Alabama at
+  Legion Field in Birmingham, Arkansas in Little Rock …), under the scoring of its day
+  (the NCAA records book's yearly trends) and, before 1996, when a level game stood as a tie,
+  1996's first overtime. Rebuilding: `npm run sync:cfb-early -- --fetch`, then `npm run
+  sync:cfb-early` and `-- --manifest`.
+- **What is missing:** before 2004, the major schools whose players the sources do not
+  name in full (most of each season's 104–144), and 1962–1965 and 1967, which field three
+  to six schools each; no player is generated to fill them. College Football 25 and 26 are not used:
   EA's site no longer serves them, and the one full copy found (a fan site's) forbids
   automated copying. The offensive line has no statistic of its own, so linemen are
   ranked by recruiting, years and weight; 2004–2013 name no tacklers, so their defenders

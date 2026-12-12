@@ -1,4 +1,4 @@
-// College football by era (docs/design/college-football.md, "Rules by era"): each FBS season from 2004 (data set
+// College football by era (docs/design/college-football.md, "Rules by era"): each season from 1962 (data set
 // cfb-<year>) plays its day's scoring and the NCAA overtime of its day (src/sports/collegeFootball.js,
 // collegeSeasonRules), read through matchSport, and scores as its league did (src/data/collegeLeagueAverages.js); the
 // built-in season keeps today's rules, draw for draw, and so does the NFL.
@@ -19,11 +19,15 @@ import { getSport, matchSport, overtimeShort, overtimeText } from '../src/sports
 import { estimateWinProbability } from '../src/engine/odds.js';
 import { chartDomain, isLiveModel, liveModelFor, winProbabilityAt } from '../src/engine/winProbability.js';
 import { campaignPreview } from '../src/screens/setup/setupModel.js';
-import { isFieldGoalTry, isTouchdown, seasonFigures, touchdownsOf } from './build-college-scoring.mjs';
+import { earlyFigures, isFieldGoalTry, isTouchdown, seasonFigures, touchdownsOf } from './build-college-scoring.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = file => readFileSync(new URL(file, root), 'utf8');
 const YEARS = Array.from({ length: LATEST_COLLEGE_SEASON - FIRST_COLLEGE_SEASON + 1 }, (_, i) => FIRST_COLLEGE_SEASON + i);
+/** The seasons ESPN's tables count (from 2004), and those before, read from the NCAA's national trends. */
+const ESPN_FIRST = 2004;
+const ESPN_YEARS = YEARS.filter(year => year >= ESPN_FIRST);
+const EARLY_YEARS = YEARS.filter(year => year < ESPN_FIRST);
 const settingsOf = year => ({ sport: 'college-football', layer: 'clubs', clubScope: 'domestic:cfb', dataSet: `cfb-${year}`, dataYear: year,
   dataSeason: String(year) });
 const sportOf = year => matchSport(settingsOf(year));
@@ -56,17 +60,21 @@ test('the built-in season plays today\'s rules: matchSport hands back the sport 
   assert.ok(!('otTwoFrom' in COLLEGE_RULES) && !('otPlaysFrom' in COLLEGE_RULES), 'today\'s rulebook names no era');
   assert.deepEqual(collegeOvertimeOf(COLLEGE_RULES), { twoFrom: 2, playsFrom: 3 });
   // A season before the table plays today's rules.
-  assert.equal(collegeSeasonRules(2003, 'cfb-2003'), null);
-  assert.equal(matchSport(settingsOf(2003)), collegeFootball);
+  assert.equal(FIRST_COLLEGE_SEASON, 1962);
+  assert.equal(collegeSeasonRules(1961, 'cfb-1961'), null);
+  assert.equal(matchSport(settingsOf(1961)), collegeFootball);
 });
 
-test('the NCAA\'s overtime by year: the 1997 rules to 2018, two-point plays from the fifth period in 2019 and 2020, today\'s from 2021', () => {
+test('the NCAA\'s overtime by year: 1996\'s first overtime before 1997, the 1997 rules to 2018, two-point plays from the fifth period in 2019 and 2020, today\'s from 2021', () => {
+  // Before 1996 a level game stood; a conquest needs a winner, so those seasons play 1996's overtime: no touchdown forced to go for two.
+  assert.deepEqual([1962, 1985, 1995, 1996].map(collegeOvertimeRule), Array(4).fill({ otTwoFrom: COLLEGE_RULES.maxOvertimes + 1, otPlaysFrom: null }));
+  assert.deepEqual(collegeOvertimeRule(1997), { otTwoFrom: 3, otPlaysFrom: null });
   assert.deepEqual([2004, 2009, 2013, 2018].map(collegeOvertimeRule), Array(4).fill({ otTwoFrom: 3, otPlaysFrom: null }));
   assert.deepEqual([2019, 2020].map(collegeOvertimeRule), Array(2).fill({ otTwoFrom: 3, otPlaysFrom: 5 }));
   assert.deepEqual([2021, 2025, 2026].map(collegeOvertimeRule), Array(3).fill({ otTwoFrom: 2, otPlaysFrom: 3 }));
 });
 
-test('every season from 2004 plays its own day\'s rules, one sport object per season', () => {
+test('every season from 1962 plays its own day\'s rules, one sport object per season', () => {
   const ruled = new Set(['simulationVersion', 'clock', 'prepareMatch', 'simulate']);
   const reference = totals(COLLEGE_REFERENCE_SEASONS);
   for (const year of YEARS) {
@@ -98,9 +106,11 @@ test('every season from 2004 plays its own day\'s rules, one sport object per se
     for (const key of Object.keys(collegeFootball)) if (!ruled.has(key)) assert.equal(sport[key], collegeFootball[key], `${year} ${key}`);
   }
   // Before the 40-second play clock of 2008 a game had more possessions, 2007 the most of any season, except 2006, whose
-  // clock started on the kick-off and on a change of possession; since 2008 2014 had the most, 2025 the fewest.
+  // clock started on the kick-off and on a change of possession; since 2008 2014 had the most, 2025 the fewest. A season
+  // before 2004 has 2004's possessions: no source counts its drives.
   const drives = YEARS.map(year => sportOf(year).prepareMatch(builtIn[0], builtIn[1]).drives);
   const at = year => drives[YEARS.indexOf(year)];
+  for (const year of EARLY_YEARS) assert.equal(at(year), at(ESPN_FIRST), `${year}`);
   assert.equal(YEARS[drives.indexOf(Math.max(...drives))], 2007);
   assert.equal(YEARS[drives.indexOf(Math.min(...drives))], 2025);
   assert.ok(at(2006) < Math.min(at(2005), at(2007)), 'the 2006 clock rules');
@@ -156,7 +166,8 @@ test('the scoring table rebuilds, every point adds up, and 2024 and 2025 agree w
   const files = existsSync(folder) ? readdirSync(folder).filter(name => /^cfb-\d{4}\.json$/.test(name)).sort().map(name => name.slice(0, -5)) : [];
   assert.deepEqual(Object.keys(table.matchups), ['built-in', ...files]);
   assert.deepEqual(Object.keys(COLLEGE_SEASON_MATCHUPS), ['built-in', ...files]);
-  assert.deepEqual(Object.keys(table.seasons).map(Number), YEARS);
+  assert.deepEqual(Object.keys(table.seasons).map(Number), ESPN_YEARS);
+  assert.deepEqual(Object.keys(COLLEGE_LEAGUE_AVERAGES).map(Number), YEARS);
   for (const [year, s] of Object.entries(table.seasons)) {
     // Every point: six a touchdown, its extra point or two-point try, three a field goal, two a safety.
     assert.equal(s.points, 6 * s.td + s.xpm + 2 * s.twoMade + 3 * s.fgm + 2 * s.safeties, year);
@@ -182,20 +193,47 @@ test('the scoring table rebuilds, every point adds up, and 2024 and 2025 agree w
   assert.ok(Math.abs(raw.two / sum.td - 0.083) < 0.006 && raw.made / raw.two < 0.461);
 });
 
+test('a season before 2004 is 2004\'s row moved as far as the NCAA\'s national trends moved', () => {
+  const trends = JSON.parse(read('scripts/data/cfb-early/ncaa-trends.json')).seasons;
+  assert.deepEqual(Object.keys(trends).map(Number), [...EARLY_YEARS, ESPN_FIRST], 'the trends run from the first season to the seam');
+  const anchor = COLLEGE_LEAGUE_AVERAGES[ESPN_FIRST];
+  for (const year of EARLY_YEARS) {
+    const row = COLLEGE_LEAGUE_AVERAGES[year], t = trends[year], base = trends[ESPN_FIRST];
+    assert.deepEqual(row, earlyFigures(year, trends, anchor), `${year}: the build's row`);
+    assert.deepEqual([row.games, row.possessions, row.safeties], [anchor.games, anchor.possessions, anchor.safeties], `${year}: 2004's games, drives and safeties`);
+    // Its touchdowns, points and field goals a team-game sit from 2004's as the NCAA's do (to the rounding of a count).
+    for (const [key, trend] of [['td', 'td'], ['points', 'points'], ['fgm', 'fg']]) {
+      assert.ok(Math.abs(row[key] / anchor[key] - t[trend] / base[trend]) < 1 / anchor[key] + 1e-9, `${year} ${key}`);
+    }
+    assert.ok(row.fgm < row.fga && row.xpm < row.xpa && row.xpa <= row.td, `${year}: made within tried, a kick for at most each touchdown`);
+    assert.equal(row.otTd === 0 && row.otFga === 0, year < 1996, `${year}: overtime from 1996`);
+  }
+  // Scoring climbed from the 1960s: 1964, the last season of limited substitution, scored least; 2003 scores as 2004 did,
+  // near enough; field goals went in more often decade by decade.
+  const perTeamGame = year => COLLEGE_LEAGUE_AVERAGES[year].points / COLLEGE_LEAGUE_AVERAGES[year].games;
+  assert.equal(EARLY_YEARS.reduce((low, year) => (perTeamGame(year) < perTeamGame(low) ? year : low)), 1964);
+  assert.ok(Math.abs(perTeamGame(2003) / perTeamGame(ESPN_FIRST) - 1) < 0.03);
+  const make = year => collegeSeasonRules(year, `cfb-${year}`).make;
+  assert.ok(make(1962) < make(1975) && make(1975) < make(1990) && make(1990) < make(2003));
+});
+
 // ---------- the scores ----------
 
 /**
  * Mean points a side and touchdowns, overtime included as the league's figures are, over pairings of `teams` across their
- * whole range (each school against every fourth other, the schools strongest first), four draws each: about 19,000 games.
+ * whole range (each school against every fourth other, the schools strongest first), as many draws each as make about
+ * 19,000 games (four for the built-in season's 138 schools; more for a season before 2004 that fields fewer).
  */
 function scoring(sport, teams, seed = 7) {
   const rng = makeRng(seed);
-  let points = 0, touchdowns = 0, sides = 0;
+  let points = 0, touchdowns = 0, sides = 0, pairings = 0;
+  teams.forEach((_, i) => { for (let j = (i + 1) % 4; j < teams.length; j += 4) if (j !== i) pairings++; });
+  const draws = Math.max(4, Math.ceil(18900 / pairings));
   teams.forEach((attacker, i) => {
     for (let j = (i + 1) % 4; j < teams.length; j += 4) {
       if (j === i) continue;
       const prepared = sport.prepareMatch(attacker, teams[j]);
-      for (let k = 0; k < 4; k++) {
+      for (let k = 0; k < draws; k++) {
         const result = sport.sampleResult(rng, prepared, 6);
         points += result.ga + result.gd;
         touchdowns += result.plays.filter(play => play.pts >= 6).length;
@@ -206,11 +244,16 @@ function scoring(sport, teams, seed = 7) {
   return { points: points / sides, touchdowns: touchdowns / sides };
 }
 
-test('every season scores like its league, against today\'s: 26.1 points a team-game in 2009, 29.0 in 2016', () => {
+test('every season scores like its league, against today\'s: 26.1 points a team-game in 2009, 29.0 in 2016, 16.4 in 1962', () => {
   const today = scoring(collegeFootball, builtIn);
   const reference = totals(COLLEGE_REFERENCE_SEASONS);
   const misses = [];
-  for (const year of YEARS) {
+  // Every season from 2004; before it, one season a decade, and the first with a file of its own and every fifth year's
+  // (each with its own schools and their spread).
+  const hasFile = year => existsSync(new URL(`public/college-football/cfb-${year}.json`, root));
+  const firstFile = EARLY_YEARS.find(hasFile);
+  const early = EARLY_YEARS.filter(year => year % 10 === 2 || year === 2003 || (hasFile(year) && (year % 5 === 0 || year === firstFile)));
+  for (const year of [...early, ...ESPN_YEARS]) {
     const figures = COLLEGE_LEAGUE_AVERAGES[year];
     const want = today.points * perGame(figures, 'points') / perGame(reference, 'points');
     const got = scoring(sportOf(year), schoolsOf(year));
@@ -219,7 +262,11 @@ test('every season scores like its league, against today\'s: 26.1 points a team-
     // to +0.6 for 2004–2008, whose rates sit furthest from today's (docs/design/college-football.md, "Rules by era").
     if (Math.abs(got.points - want) >= 0.7) misses.push(`${year}: ${got.points.toFixed(2)} points against ${want.toFixed(2)}`);
     const wantTd = today.touchdowns * perGame(figures, 'td') / perGame(reference, 'td');
-    if (Math.abs(got.touchdowns / wantTd - 1) >= 0.03) misses.push(`${year}: ${got.touchdowns.toFixed(3)} touchdowns against ${wantTd.toFixed(3)}`);
+    // A field of fewer than 12 schools is its own few schools' balance of attack and defence: 1966's 11, whose defences
+    // outweigh their offences more than any other season's (a mean edge of 0.8 points against 1.0 to 1.8), score 3.3%
+    // fewer touchdowns than their league.
+    const allowance = schoolsOf(year).length < 12 ? 0.04 : 0.03;
+    if (Math.abs(got.touchdowns / wantTd - 1) >= allowance) misses.push(`${year}: ${got.touchdowns.toFixed(3)} touchdowns against ${wantTd.toFixed(3)}`);
   }
   assert.deepEqual(misses, []);
 });
@@ -234,8 +281,8 @@ function overtimes(sport, games, seed) {
   return out;
 }
 
-test('college overtime by era: possessions and two-point tries from the third period to 2020, two-point plays from the fifth in 2019 and 2020', () => {
-  for (const [year, twoFrom, playsFrom] of [[2013, 3, null], [2019, 3, 5], [2024, 2, 3]]) {
+test('college overtime by era: possessions, no try forced before 1997, two-point tries from the third period to 2020, two-point plays from the fifth in 2019 and 2020', () => {
+  for (const [year, twoFrom, playsFrom] of [[1985, COLLEGE_RULES.maxOvertimes + 1, null], [2013, 3, null], [2019, 3, 5], [2024, 2, 3]]) {
     const sport = sportOf(year), maxOt = COLLEGE_RULES.maxOvertimes;
     const seen = { forced: 0, kicked: 0, plays: 0, longest: 0 };
     for (const periods of overtimes(sport, 120000, year)) {
@@ -260,7 +307,7 @@ test('college overtime by era: possessions and two-point tries from the third pe
         if (decisive) assert.equal(plays[2].kind, 'two', 'the decisive play after the last period');
       });
     }
-    assert.ok(seen.forced > 50 && seen.kicked > 100, `${year}: ${seen.kicked} kicked, ${seen.forced} gone for two`);
+    assert.ok((twoFrom > maxOt ? seen.forced === 0 : seen.forced > 50) && seen.kicked > 100, `${year}: ${seen.kicked} kicked, ${seen.forced} gone for two`);
     if (playsFrom === null) assert.equal(seen.plays, 0, `${year}: no two-point plays before 2019`);
     else assert.ok(seen.plays > 20, `${year}: ${seen.plays} rounds of two-point plays`);
     assert.ok(seen.longest >= 5, `${year}: some overtimes reach the fifth period`);
@@ -280,7 +327,7 @@ test('the clock, the ticker and the setup read the season\'s rules', () => {
 // ---------- the live chart ----------
 
 test('the live chart follows each season\'s overtime: exact chains, two-point tries and plays by era', () => {
-  for (const [year, twoFrom, playsFrom] of [[2013, 3, null], [2019, 3, 5], [2023, 2, 3]]) {
+  for (const [year, twoFrom, playsFrom] of [[1985, COLLEGE_RULES.maxOvertimes + 1, null], [2013, 3, null], [2019, 3, 5], [2023, 2, 3]]) {
     const sport = sportOf(year);
     const [x, y] = [builtIn[40], builtIn[47]];
     const model = liveModelFor(sport, x, y, undefined, undefined, 0);
@@ -311,6 +358,10 @@ test('the live chart follows each season\'s overtime: exact chains, two-point tr
     const next = model.otChain[8 - 2 - 1];
     if (playsFrom === 3) {
       assert.ok(Math.abs(winProbabilityAt(model, 70, 2) - (1 - model.twoD * (1 - next))) < 1e-12, 'a two-point play levels 2');
+    } else if (twoFrom > 3) {
+      // Before 1997 no touchdown is forced to go for two: a kicked one levels 6.
+      assert.ok(Math.abs(winProbabilityAt(model, 70, 2) - (1 - model.tdD - model.fgD)) < 1e-12, 'a possession answers 2');
+      assert.ok(Math.abs(winProbabilityAt(model, 70, 6) - (1 - model.tdLateD * (model.xpD + (1 - model.xpD) * (1 - next)))) < 1e-12, 'a kick levels 6');
     } else {
       assert.ok(Math.abs(winProbabilityAt(model, 70, 2) - (1 - model.tdD - model.fgD)) < 1e-12, 'a possession answers 2');
       assert.ok(Math.abs(winProbabilityAt(model, 70, 8) - (1 - model.tdLateD * model.twoD * (1 - next))) < 1e-12, 'a touchdown and two level 8');

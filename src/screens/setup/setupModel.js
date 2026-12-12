@@ -450,7 +450,9 @@ export const SEASON_NOTES = Object.freeze({
     + 'scores (from 2014 the tackles, sacks and passes defended the plays name), his 247Sports recruiting grade and his years in '
     + 'college, ranked at his position onto College Football 27\'s ratings, each school then moved by its results that '
     + 'season; before 2009, when no roster lists every player, each squad is rebuilt from the box scores and recruiting '
-    + 'classes. Schools only: that season\'s FBS, each in its conference of the day, on the map of their day.',
+    + 'classes. Before 2004 (1966 and 1968–2003) a season fields only the major schools whose players Wikipedia\'s team '
+    + 'rosters and honours and Pro Football Archives\' drafts name in full, each valued by his class, draft pick and honours, '
+    + 'none invented. Schools only: that season\'s FBS, each in its conference of the day, on the map of their day.',
   'american-football': 'Madden NFL ratings of each season at its launch (2026: Madden NFL 27, as of the week 7 update), '
     + 'from EA SPORTS and the fan archives that kept them; 1995–1992 and 1990 from Tecmo Super Bowl\'s attributes, the '
     + 'overall ours. 2000 back to 1996, 1991 and 1989 back to 1960 are computed from Pro Football Archives\' records of '

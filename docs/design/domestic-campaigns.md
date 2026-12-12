@@ -1461,11 +1461,13 @@ Thin, pinched, hooked and wrapped land and the colours are on the page and in
 | Today's country maps | 128 | 4,184 | 1.27 | 1,245 | 151 | 82 | 26 | 0 | 17.0 | 751 | 8.5 | 279 | 40 | 648 | | 0 |
 | Earlier seasons' | 1,718 | 41,076 | 1.02 | 9,454 | 1,403 | 801 | 221 | 0 | 18.3 | 8,071 | 8.5 | 2,353 | 272 | 4,936 | | 0 |
 | Europe maps in play | 99 | 5,976 | 0.66 | 335 | 50 | 67 | 182 | 0 | 19.0 | 1,329 | 3.4 | 124 | 17 | 458 | | 0 |
-| League maps | 222 | 7,086 | 1.40 | 1,256 | 385 | 145 | 71 | 234 | 12.2 | 995 | 3.4 | 252 | 37 | 581 | | 0 |
+| League maps | 362 | 9,841 | 1.43 | 2,167 | 569 | 229 | 153 | 239 | 14.6 | 1,594 | 4.7 | 328 | 73 | 912 | | 0 |
 | Today's maps cut | 228 | 3,676 | 0.93 | 760 | 146 | 85 | 25 | 0 | 21.4 | 1,357 | 10.7 | 557 | 77 | 684 | 82 | 0 |
 | (cut, before the top-20 maps) | 228 | 3,676 | 0.96 | 800 | 150 | 97 | 25 | 0 | 22.2 | 1,415 | 11.2 | 599 | 72 | 747 | 102 | 0 |
 
-The cuts' first row is since the maps of the top 20 and the choice of map for each
+The league maps' row is of 2026-12-12 (222 maps and 7,086 clubs on 2026-12-05, spread 1.40), with the esports' and
+rugby league's club maps of 2026-12-11 and 12 and college football's 37 maps before 2004, whose few schools each hold a
+state, the rest empty land. The cuts' first row is since the maps of the top 20 and the choice of map for each
 smaller count, the same day ("Maps of the top 20"); the findings below are those of
 the cuts before them.
 
@@ -1762,6 +1764,17 @@ Stadium, Houston, in 2025. UMass's three-and-three seasons of 2014–2016 go to 
 Gillette Stadium. Three schools share Los Angeles County in 2020–2021 and Harris County in 2025, cut as two are.
 `scripts/club-maps.test.mjs` holds every era map to the state rule, each school to a territory around its stadium of
 the day, and the maps to the season snapshots.
+
+**Era maps before 2004** (2026-12-11): the seasons before 2004 ([college-football.md](college-football.md), "Seasons
+before 2004") play on 37 maps of their own, `cfb1966` and `cfb1968` to `cfb2003`, one a season (the schools that field
+change every year), built by the same `npm run build:cfb-map` from the same manifest. A season fields only the major
+schools whose players its sources name, 11 to 43, so each holds its stadium's state, or its part of a state it shares,
+and every other state is empty land to claim: 1966's eleven leave Texas, California, Ohio and Florida empty. The stadium
+of the day is the one its season's Wikipedia article has most of its home games at, placed from that stadium's own
+article at a pinned revision, and a stadium further than 25 km from today's names its own town: Alabama at Legion Field
+in Birmingham, Arkansas in Little Rock, Ole Miss and Mississippi State in Jackson, Washington State in Spokane, Syracuse
+at Giants Stadium in East Rutherford in 1979. Idaho, which fields in 1966, 1969–1974, 1996 and 2002, holds Moscow then.
+Their attributions credit the season articles' schedules and the stadium articles (CC BY-SA 4.0).
 
 ## The MLB map
 

@@ -9,7 +9,7 @@
 // The earlier basketball seasons (scripts/data/nba-seasons.json) play on maps of their
 // own era, built the same way from that era's teams and arenas: Seattle, Vancouver and
 // New Jersey where they played. Today's map is unchanged by them. So do the other leagues'
-// earlier seasons, the FBS's of 2009–2025 (scripts/data/cfb-seasons.json) among them.
+// earlier seasons, the major college seasons of scripts/data/cfb-seasons.json among them.
 //
 // Usage:
 //   node scripts/build-club-maps.mjs [--league=nba|nfl|afl|mlb|nhl|nrl|nwsl|cfb] [--check | --dry-run]
@@ -165,13 +165,15 @@ const LEAGUES = {
   // College football's FBS schools (src/data/clubs.college-football.js), each holding the county or state its stadium stands
   // in: 43 states hold a school, Texas thirteen, and six counties two (Fulton, Harris, Miami-Dade, Los Angeles, Santa
   // Clara and Washtenaw), which half a kilometre cuts between them. Hawaii stays: the Rainbow Warriors play there. The
-  // seasons 2009–2025 play on maps of their own (scripts/data/cfb-seasons.json), each school at the stadium it played
+  // earlier seasons play on maps of their own (scripts/data/cfb-seasons.json), each school at the stadium it played
   // most of its home games in that season: Kansas at Arrowhead Stadium, in Missouri, in 2024; three schools share Los
   // Angeles County in 2020–2021 (San Diego State at Carson) and Harris County in 2025 (Sam Houston at Shell Energy Stadium).
   cfb: { id: 'cfb', sport: 'college-football', league: 'FBS', name: 'USA', countries: [USA], joins: {},
     entry: { venue: 'stadium', lines: 'state' }, maxGapKm: 0.5,
     venues: 'Stadium locations: scripts/data/cfb-teams.json (English Wikipedia\'s "List of NCAA Division I FBS football stadiums" and each stadium\'s article, CC BY-SA 4.0).',
-    eraVenues: 'Stadium locations: scripts/data/cfb-teams.json (English Wikipedia\'s "List of NCAA Division I FBS football stadiums" and each stadium\'s article, CC BY-SA 4.0), and scripts/data/cfb-seasons.json for the schools of a season that played most of their home games at another stadium (counted from the season\'s schedule in sportsdataverse\'s cfbfastR-cfb-data, from ESPN, and checked against English Wikipedia\'s season articles), each such stadium named as it was then and placed from its English Wikipedia article (CC BY-SA 4.0) at the revision the manifest pins.' },
+    eraVenues: 'Stadium locations: scripts/data/cfb-teams.json (English Wikipedia\'s "List of NCAA Division I FBS football stadiums" and each stadium\'s article, CC BY-SA 4.0), and scripts/data/cfb-seasons.json for the schools of a season that played most of their home games at another stadium (counted from the season\'s schedule in sportsdataverse\'s cfbfastR-cfb-data, from ESPN, and checked against English Wikipedia\'s season articles), each such stadium named as it was then and placed from its English Wikipedia article (CC BY-SA 4.0) at the revision the manifest pins.',
+    // The seasons before 2004 (scripts/sync-cfb-early.mjs): the stadiums of the day from each school's season article.
+    earlyVenues: 'Stadium locations: scripts/data/cfb-teams.json (English Wikipedia\'s "List of NCAA Division I FBS football stadiums" and each stadium\'s article, CC BY-SA 4.0), and scripts/data/cfb-seasons.json for the schools of a season that played most of their home games at another stadium (counted from the schedule of the school\'s English Wikipedia season article, CC BY-SA 4.0), each such stadium named as the article names it and placed from its own English Wikipedia article (CC BY-SA 4.0) at the revision the manifest pins.' },
 };
 // Territories are states and provinces (REGION_LEVEL), built from their counties and
 // economic regions (UNIT_LEVEL) so that both share every border vertex for vertex.
@@ -703,7 +705,7 @@ async function cfbSpecs() {
     const teams = cfbTeamsOf(stadiums, manifest, first, order);
     const differs = rest.find(year => places(cfbTeamsOf(stadiums, manifest, year, order)) !== places(teams));
     if (differs) throw new Error(`${map.id}: the schools or stadiums of ${differs} are not those of ${first}`);
-    specs.push({ id: map.id, seasons: map.seasons.map(cfbSeasonIdOf),
+    specs.push({ id: map.id, seasons: map.seasons.map(cfbSeasonIdOf), ...(first < 2004 ? { venues: LEAGUES.cfb.earlyVenues } : {}),
       clubs: teams.map(t => ({ id: t.id, name: t.name, city: t.city, arena: t.stadium, home: t.home })) });
   }
   return specs;

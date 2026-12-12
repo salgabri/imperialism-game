@@ -1,10 +1,12 @@
 // The earlier college football seasons (docs/design/college-football.md, "Earlier seasons"): the FBS seasons 2004 to
-// 2025, computed from sportsdataverse's facts, those before 2009 on rosters rebuilt from their box scores and recruiting
-// classes. The library's readers, rebuild and value on invented rows (scripts/lib/cfb-history.mjs); every committed
-// snapshot's invariants (its schools, squads, ratings, SRS and moves recomputed from the snapshot alone), the frozen weights
-// and the rebuild's validation; the snapshots rebuilt byte for byte where data-src/ holds the pinned sources (CI has none);
-// every season built from its snapshot onto its era's map, its listing and audit; the loader's refusals; and the running
-// App choosing a season, launching its schools on their era's map, saving and resuming.
+// 2025, computed from sportsdataverse's facts, those before 2009 on rosters rebuilt from their box scores and
+// recruiting classes (the seasons before 2004, from the players their sources name, have their own tests in
+// scripts/cfb-early.test.mjs; their built files are checked here with the rest). The library's readers, rebuild and
+// value on invented rows (scripts/lib/cfb-history.mjs); every committed snapshot's invariants (its schools, squads,
+// ratings, SRS and moves recomputed from the snapshot alone), the frozen weights and the rebuild's validation; the
+// snapshots rebuilt byte for byte where data-src/ holds the pinned sources (CI has none); every season built from its
+// snapshot onto its era's map, its listing and audit; the loader's refusals; and the running App choosing a season,
+// launching its schools on their era's map, saving and resuming.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -241,10 +243,14 @@ test('a rebuilt season reads each position as the best of its schools\' full dep
 
 // ---------- the committed snapshots ----------
 
-const SEASONS = manifest.seasons;
+/** Every season the manifest lists, and those computed from sportsdataverse's facts (from 2004). */
+const ALL_SEASONS = manifest.seasons;
+const SEASONS = ALL_SEASONS.filter(year => year >= FIRST_SEASON);
 
-test('the seasons are 2004 to 2025, their regimes as the plays name their tacklers from 2014', () => {
+test('the seasons are 2004 to 2025, their regimes as the plays name their tacklers from 2014; the earlier ones named', () => {
   assert.deepEqual(SEASONS, Array.from({ length: 22 }, (_, i) => 2004 + i));
+  for (const year of ALL_SEASONS.filter(y => y < FIRST_SEASON)) assert.equal(snapshotOf(year).source.regime, 'named', `${year}`);
+  assert.deepEqual(ALL_SEASONS, [...ALL_SEASONS].sort((a, b) => a - b));
   assert.equal(FIRST_SEASON, 2004);
   for (const year of SEASONS) assert.equal(snapshotOf(year).source.regime, year >= PARTICIPANTS_FROM ? 'full' : 'early');
   assert.equal(regimeOf(2013), 'early');
@@ -460,11 +466,11 @@ const ERA_MAPS = CLUB_MAPS.filter(entry => entry.sport === SPORT && entry.season
 test('every season, its listing and audit rebuild byte for byte from the committed snapshots', async () => {
   const { execFileSync } = await import('node:child_process');
   assert.match(execFileSync(process.execPath, ['scripts/build-cfb-seasons.mjs', '--check'], { cwd: fileURLToPath(root), encoding: 'utf8' }),
-    new RegExp(`Verified the ${SEASONS.length} college football seasons`));
+    new RegExp(`Verified the ${ALL_SEASONS.length} college football seasons`));
 });
 
-test('the built-in seasons are 2025 back to 2004, newest first, each labelled computed and on its era\'s map', () => {
-  assert.deepEqual(BUILT_IN_COLLEGE_FOOTBALL_SEASONS.map(set => set.id), SEASONS.slice().reverse().map(seasonIdOf));
+test('the built-in seasons are 2025 back to the first, newest first, each labelled computed and on its era\'s map', () => {
+  assert.deepEqual(BUILT_IN_COLLEGE_FOOTBALL_SEASONS.map(set => set.id), ALL_SEASONS.slice().reverse().map(seasonIdOf));
   assert.deepEqual(builtInSeasonOf(SPORT), { year: 2026, season: '2026' }, 'the built-in season stays the current one');
   for (const listed of BUILT_IN_COLLEGE_FOOTBALL_SEASONS) {
     const set = BUILT_IN_SETS.find(entry => entry.id === listed.id);

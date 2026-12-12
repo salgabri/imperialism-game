@@ -114,7 +114,7 @@ export const CREST_ERAS = Object.freeze({
   "cfb-georgia-state": [[2013,2016,"cfb-georgia-state.2013"]],
   "cfb-georgia-tech": [[2004,2025,"cfb-georgia-tech.2004"]],
   "cfb-houston": [[2004,2011,"cfb-houston.2004"],[2012,2017,"cfb-houston.2012"]],
-  "cfb-idaho": [[2004,2008,"cfb-idaho.2004"]],
+  "cfb-idaho": [[1966,2008,"cfb-idaho.2004"]],
   "cfb-illinois": [[2004,2013,"cfb-illinois.2004"]],
   "cfb-iowa-state": [[2004,2007,"cfb-iowa-state.2004"]],
   "cfb-kent-state": [[2004,2014,"cfb-kent-state.2004"]],

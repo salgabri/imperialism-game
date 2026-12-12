@@ -52,6 +52,9 @@ const OFF_THE_MAP = { 'US-HI': [[-157.86, 21.31]] };
 // Overseas land a league's club holds, which its map keeps (an island state is dropped unless a club plays there):
 // college football's Hawaii, the Rainbow Warriors' (scripts/data/cfb-teams.json).
 const HELD_OVERSEAS = { FBS: { 'US-HI': [[-157.86, 21.31]] } };
+// The club that holds such a region: a map without it (the FBS seasons before 2004, which field no Hawaii) drops the
+// region overseas, as the NFL's maps drop Hawaii.
+const HELD_BY = { 'US-HI': 'cfb-hawaii' };
 const ALASKA = [[-149.9, 61.22]];
 // A league may join a state to another's clubs (LEAGUES in scripts/build-club-maps.mjs): those clubs hold both.
 const JOINED = { NFL: { 'nfl-new-york-giants': ['US-NJ', 'US-NY'], 'nfl-new-york-jets': ['US-NJ', 'US-NY'],
@@ -70,7 +73,8 @@ for (const entry of CLUB_MAPS) {
     const empties = new Map(doc.topology.objects.empty.geometries.map(g => [g.id, polysOf(feature(doc.topology, g).geometry)]));
     const sectionAt = point => map.geo.countries.find(section => pointInPolys(point, section.polys))?.id ?? null;
     const canada = doc.hosts.includes('124'), america = doc.hosts.includes('840');
-    const overseas = HELD_OVERSEAS[entry.league] || {};
+    const overseas = Object.fromEntries(Object.entries(HELD_OVERSEAS[entry.league] || {})
+      .filter(([region]) => map.clubs.some(club => club.id === HELD_BY[region])));
     const towns = [...Object.entries(TOWNS), ...Object.entries(overseas)].filter(([region]) => doc.hosts.includes(HOST_OF[region.slice(0, 2)]));
     const untowned = doc.hosts.flatMap(host => UNTOWNED[host] || []);
 
@@ -115,19 +119,21 @@ for (const entry of CLUB_MAPS) {
   });
 }
 
-// ---------- college football: the FBS seasons 2004–2025 (scripts/data/cfb-seasons.json) ----------
+// ---------- college football: the seasons before today's (scripts/data/cfb-seasons.json) ----------
 
 const CFB_TEAMS = JSON.parse(read('scripts/data/cfb-teams.json')).teams;
 const CFB = JSON.parse(read('scripts/data/cfb-seasons.json'));
-const FBS_YEARS = Array.from({ length: 22 }, (_, i) => 2004 + i);
+// Every season the manifest lists: the FBS's 2004–2025, and those before 2004 whose schools field (scripts/sync-cfb-early.mjs).
+const FBS_YEARS = CFB.seasons;
 // Today's schools as today's map ranks them (strongest first), then the schools the built-in season lacks.
 const CFB_ORDER = [...JSON.parse(read('public/domestic/cfb.json')).clubs.map(club => club.id), ...Object.keys(CFB.schools)];
 // The contiguous states, and Hawaii.
 const inUSA = ([lon, lat]) => (lon > -125 && lon < -66.9 && lat > 24.5 && lat < 49.4) || (lon > -160.3 && lon < -154.8 && lat > 18.9 && lat < 22.3);
 
-test('the FBS seasons 2004–2025: each on one era map of its schools, each venue era a stadium of seasons its school played', () => {
+test('the earlier seasons: each on one era map of its schools, each venue era a stadium of seasons its school played', () => {
   const { maps, venues, schools, espn } = CFB;
-  assert.deepEqual(maps.flatMap(map => map.seasons), FBS_YEARS, 'the maps serve 2004 to 2025, each season once, in order');
+  assert.deepEqual(FBS_YEARS.filter(year => year >= 2004), Array.from({ length: 22 }, (_, i) => 2004 + i), 'every FBS season from 2004 to 2025');
+  assert.deepEqual(maps.flatMap(map => map.seasons), FBS_YEARS, 'the maps serve every season once, in order');
   const placesOf = (map, year = map.seasons[0]) => JSON.stringify(cfbTeamsOf(CFB_TEAMS, CFB, year, CFB_ORDER));
   maps.forEach((map, i) => {
     assert.equal(map.id, `cfb${map.seasons[0]}`);
@@ -220,9 +226,11 @@ test('an FBS season\'s map holds a school where it played: Kansas City in 2024, 
   assert.equal(ownerAt('cfb2005', [-81.403, 28.539]), 'cfb-ucf', 'UCF at the Florida Citrus Bowl to 2006');
   assert.equal(ownerAt('cfb2006', [-81.456, 41.039]), 'cfb-akron', 'Akron at the Rubber Bowl to 2008');
   // Idaho, FBS to 2017, fields 2004–2008 on rosters rebuilt from its signings and no season after (its rosters list no
-  // linemen): Moscow is its own on those seasons' maps, Boise State's on the rest.
-  for (const entry of CLUB_MAPS.filter(item => item.sport === 'college-football')) {
-    const idaho = (entry.seasons ?? []).some(id => Number(id.slice(4)) < 2009);
+  // linemen): Moscow is its own on those seasons' maps, Boise State's on the rest (the seasons before 2004 field only some
+  // of their schools).
+  const yearsOf = entry => (entry.seasons ?? []).map(id => Number(id.slice(4)));
+  for (const entry of CLUB_MAPS.filter(item => item.sport === 'college-football' && !yearsOf(item).some(year => year < 2004))) {
+    const idaho = yearsOf(entry).some(year => year < 2009);
     assert.equal(ownerAt(entry.id, moscow), idaho ? 'cfb-idaho' : 'cfb-boise-state', `${entry.id}: Moscow, Idaho`);
   }
 });

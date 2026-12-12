@@ -2922,7 +2922,7 @@
   },
   "cfb-idaho.2004": {
    "club": "cfb-idaho",
-   "years": "2004–2008",
+   "years": "1966–2008",
    "kind": "commons",
    "title": "File:Idaho_Vandals_logo.svg",
    "page": "https://commons.wikimedia.org/wiki/File:Idaho_Vandals_logo.svg",
@@ -2930,7 +2930,7 @@
    "licence": "Public domain",
    "sha256": "5aaac004cf4070fd2223eb626fd920639e3c1fdcc5de0e1ed120556a72c99468",
    "cache": "data-src/crest-eras/files/missing/cfb-idaho/2004-Idaho_Vandals_logo.png",
-   "evidence": "the athletics logo, as the FBS schools wear theirs; no source pictures the crest of its seasons here, so the nearest picture stands for them",
+   "evidence": "the athletics logo, as the FBS schools wear theirs; no source pictures the crest of its seasons here, so the nearest picture stands for them (its seasons before 2004 too, from 2026-12-11, as the other schools' show today's logos)",
    "verified": "contact sheet (missing logos, November 2026)",
    "league": "missing"
   },
@@ -54321,7 +54321,7 @@
   ],
   "cfb-idaho": [
    [
-    2004,
+    1966,
     2008,
     "cfb-idaho.2004"
    ]
