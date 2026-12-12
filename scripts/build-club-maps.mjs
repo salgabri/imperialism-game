@@ -12,7 +12,7 @@
 // earlier seasons, the major college seasons of scripts/data/cfb-seasons.json among them.
 //
 // Usage:
-//   node scripts/build-club-maps.mjs [--league=nba|nfl|afl|mlb|nhl|nrl|nwsl|cfb] [--check | --dry-run]
+//   node scripts/build-club-maps.mjs [--league=nba|aba|nfl|afl|mlb|nhl|wha|nrl|nwsl|cfb] [--check | --dry-run]
 //     --league   build one league's maps; the index keeps the other leagues' entries as they are
 //     --check    rebuild offline from the caches and compare every output byte for byte
 //     --dry-run  build and verify (downloading boundaries as needed) but write nothing
@@ -86,6 +86,7 @@ const mlbSeasonsFile = path.join(root, 'scripts/data/mlb-seasons.json');
 const mlbWarSeasonsFile = path.join(root, 'scripts/data/mlb-war-seasons.json');
 const nflSeasonsFile = path.join(root, 'scripts/data/nfl-seasons.json');
 const nhlSeasonsFile = path.join(root, 'scripts/data/nhl-seasons.json');
+const whaSeasonsFile = path.join(root, 'scripts/data/wha-seasons.json');
 const nrlSeasonsFile = path.join(root, 'scripts/data/rugby-league-seasons.json');
 const cacheDir = path.join(root, 'data-src/boundaries');
 const worldFile = path.join(root, 'public/countries-50m.json');
@@ -138,6 +139,11 @@ const LEAGUES = {
   nhl: { id: 'nhl', sport: 'hockey', league: 'NHL', name: 'USA and Canada', countries: [USA, CAN], joins: {}, entry: {},
     venues: 'Arena locations: scripts/data/nhl-teams.json.',
     eraVenues: 'Arena locations: scripts/data/nhl-seasons.json, every club of each season in the arena it played in.' },
+  // The WHA's seasons, 1972/73 to 1978/79 (scripts/data/wha-seasons.json): its clubs alone on maps of their own, each
+  // season's clubs in the arena that hosted most of their home games.
+  wha: { id: 'wha', sport: 'hockey', league: 'WHA', name: 'USA and Canada', countries: [USA, CAN], joins: {}, entry: {},
+    venues: 'Arena locations: scripts/data/wha-seasons.json.',
+    eraVenues: 'Arena locations: scripts/data/wha-seasons.json, every club of each season in the arena that hosted most of its home games (English Wikipedia\'s franchise and arena articles, each pinned there to its revision).' },
   // Australia's states and territories and New Zealand's regions. The Tasman Sea is between them: no border to fit. In
   // 2008 the Bulldogs at Sydney Olympic Park and the Eels share the City of Parramatta, and the Rabbitohs at Redfern and
   // the Roosters the City of Sydney: half a kilometre cuts each council between its two (today's map is the same with or
@@ -952,7 +958,29 @@ function attributionText(doc, league, venues = null) {
   return `${lines.join('\n')}\n`;
 }
 
-const SPECS = { nba: nbaSpecs, aba: abaSpecs, nfl: nflSpecs, afl: aflSpecs, mlb: mlbSpecs, nhl: nhlSpecs, nrl: nrlSpecs, nwsl: nwslSpecs, cfb: cfbSpecs };
+/**
+ * The WHA's maps, `{ id, seasons, clubs: [{ id, name, city, arena, home }] }`, one per run of seasons of scripts/data/
+ * wha-seasons.json `maps` with the same clubs, names and arenas. Its clubs rank in the manifest's franchise order, so
+ * section ids follow the same order on every map.
+ */
+async function whaSpecs() {
+  const manifest = JSON.parse(await readFile(whaSeasonsFile, 'utf8'));
+  // Every WHA franchise is keyed by its manifest entry (none is `defunct` there: teamsOf gives each its key as `franchise`).
+  const rank = new Map(Object.keys(manifest.eras.franchises).map((franchise, i) => [franchise, i]));
+  const order = t => rank.get(t.franchise);
+  const teamsAt = year => nhlTeamsOf(manifest, year).sort((a, b) => order(a) - order(b));
+  const places = teams => JSON.stringify(teams.map(t => [t.id, t.name, t.city, t.arena, t.home]));
+  return manifest.maps.map(map => {
+    const [first, ...rest] = map.seasons;
+    const teams = teamsAt(first);
+    if (teams.some(t => order(t) === undefined)) throw new Error(`${map.id}: a club of ${first} has no franchise in the manifest`);
+    const differs = rest.find(year => places(teamsAt(year)) !== places(teams));
+    if (differs) throw new Error(`${map.id}: the clubs or arenas of ${differs} are not those of ${first}`);
+    return { id: map.id, seasons: map.seasons.map(year => `nhl-wha-${year}`), clubs: teams.map(t => ({ id: t.id, name: t.name, city: t.city, arena: t.arena, home: t.home })) };
+  });
+}
+
+const SPECS = { nba: nbaSpecs, aba: abaSpecs, nfl: nflSpecs, afl: aflSpecs, mlb: mlbSpecs, nhl: nhlSpecs, wha: whaSpecs, nrl: nrlSpecs, nwsl: nwslSpecs, cfb: cfbSpecs };
 
 async function main() {
   const argv = process.argv.slice(2), args = new Set(argv);
@@ -988,10 +1016,10 @@ async function main() {
       for (const f of differs) console.error(`differs: ${f}`);
       process.exit(1);
     }
-    log(`Verified the ${only ? LEAGUES[only].league : 'NBA, NFL, AFL, MLB, NHL, NRL, NWSL and FBS'} maps, their index and attributions byte for byte.`);
+    log(`Verified the ${only ? LEAGUES[only].league : 'NBA, NFL, AFL, MLB, NHL, WHA, NRL, NWSL and FBS'} maps, their index and attributions byte for byte.`);
   } else if (!dryRun) {
     for (const [file, text] of outputs) await writeFile(file, text);
-    log(`Wrote the ${only ? LEAGUES[only].league : 'NBA, NFL, AFL, MLB, NHL, NRL, NWSL and FBS'} maps, their index and attributions in ${((Date.now() - started) / 1000).toFixed(1)} s.`);
+    log(`Wrote the ${only ? LEAGUES[only].league : 'NBA, NFL, AFL, MLB, NHL, WHA, NRL, NWSL and FBS'} maps, their index and attributions in ${((Date.now() - started) / 1000).toFixed(1)} s.`);
   }
 }
 

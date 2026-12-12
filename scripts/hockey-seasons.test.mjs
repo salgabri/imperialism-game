@@ -30,6 +30,10 @@ import { bundleComponents, findElement, syncAppFixture, withDom } from './lib/ap
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 const MANIFEST = JSON.parse(read('scripts/data/nhl-seasons.json'));
+// The WHA's seasons (scripts/data/wha-seasons.json), listed before the NHL's of the same year.
+const WHA = JSON.parse(read('scripts/data/wha-seasons.json'));
+const isWha = id => id.startsWith('nhl-wha-');
+const manifestOf = id => (isWha(id) ? WHA : MANIFEST);
 const SOURCES = JSON.parse(read('scripts/data/nhl-seasons-sources.json')).sources;
 const AUDIT = JSON.parse(read('docs/design/hockey-seasons-audit.json'));
 const snapshotOf = id => JSON.parse(read(`scripts/data/nhl-seasons/${id}.json`));
@@ -39,7 +43,7 @@ const ERA_MAPS = CLUB_MAPS.filter(entry => entry.sport === 'hockey' && entry.sea
 // The five EA editions; the computed and converted seasons have their own tests (scripts/hockey-computed.test.mjs).
 const IDS = ['nhl-2022', 'nhl-2007', 'nhl-1995', 'nhl-1994', 'nhl-1993'];
 const EDITIONS = MANIFEST.seasons.filter(season => !season.method);
-const ALL_IDS = MANIFEST.seasons.map(season => season.id).sort((a, b) => b.localeCompare(a));
+const ALL_IDS = [...MANIFEST.seasons, ...WHA.seasons].sort((a, b) => b.year - a.year || isWha(b.id) - isWha(a.id)).map(season => season.id);
 const sectionAt = (map, point) => map.geo.countries.find(section => pointInPolys(point, section.polys))?.id ?? null;
 const home = (map, id) => map.clubs.find(club => club.id === id).homeSection;
 const playerOf = (id, name) => {
@@ -57,7 +61,7 @@ const rescaledOf = id => AUDIT.seasons.find(season => season.id === id).rescaled
 // ---------- building ----------
 
 test('every season rebuilds byte for byte from its committed snapshot, and the built-in season is unchanged', () => {
-  assert.match(execFileSync(process.execPath, ['scripts/build-nhl-seasons.mjs', '--check'], { cwd: root, encoding: 'utf8' }), /Verified the 65 hockey seasons/);
+  assert.match(execFileSync(process.execPath, ['scripts/build-nhl-seasons.mjs', '--check'], { cwd: root, encoding: 'utf8' }), /Verified the 90 hockey seasons/);
   assert.match(execFileSync(process.execPath, ['scripts/build-hockey.mjs', '--check'], { cwd: root, encoding: 'utf8' }), /Verified the NHL clubs and the hockey nations/);
   assert.deepEqual(EDITIONS.map(season => season.id).sort(), IDS.slice().sort());
   for (const season of EDITIONS) {
@@ -87,10 +91,10 @@ test('the built-in seasons are the manifest\'s, newest first, each on its era\'s
     assert.deepEqual(BUILT_IN_SETS.find(entry => entry.id === listed.id), listed, `${listed.id} is listed as built`);
     assert.equal(setSportOf(listed.id), 'hockey');
     assert.ok(setHasClubs(listed.id), 'a hockey season fields clubs');
-    assert.equal(setHasNations(listed.id), listed.year >= 1978, 'and nations from 1977/78');
+    assert.equal(setHasNations(listed.id), listed.year >= 1947 && !isWha(listed.id), 'and nations from 1946/47, never in a WHA season');
     assert.equal(seasonMapOf(listed.id), listed.map);
     assert.equal(seasonFile(listed.id).version, listed.version);
-    assert.equal(listed.id, seasonIdOf(listed.year));
+    assert.equal(listed.id, isWha(listed.id) ? `nhl-wha-${listed.year}` : seasonIdOf(listed.year));
   }
   const shipped = ['nhl1993', 'nhl1994', 'nhl1995', 'nhl2007', 'nhl2022'];
   assert.deepEqual(ERA_MAPS.filter(entry => shipped.includes(entry.id)).map(entry => [entry.id, entry.seasons, entry.clubs]), [
@@ -103,26 +107,30 @@ test('the built-in seasons are the manifest\'s, newest first, each on its era\'s
 test('every season loads and fits its era\'s map: its clubs named, coded and housed as that season had them', () => {
   for (const listed of BUILT_IN_HOCKEY_SEASONS) {
     const doc = seasonFile(listed.id);
-    const entry = MANIFEST.seasons.find(season => season.id === listed.id);
+    const manifest = manifestOf(listed.id);
+    const entry = manifest.seasons.find(season => season.id === listed.id);
     const set = decodeFootballSet(doc, listed.id);
     assert.deepEqual([set.meta.year, set.meta.season, set.meta.map], [listed.year, listed.season, listed.map]);
     if (entry.method !== 'computed') assert.equal(set.meta.source.provider, 'EA Sports');
     const map = decodeDomestic(mapFile(listed.map), listed.map);
     assert.deepEqual(map.clubs.map(club => club.id).sort(), doc.clubs.map(club => club.id).sort(), `${listed.id}'s clubs are its map's`);
-    const teams = teamsOf(MANIFEST, listed.year);
+    const teams = teamsOf(manifest, listed.year);
     // An era map keeps the arenas of the first season it serves (a later season's may have moved, within its county).
-    const mapEntry = MANIFEST.maps.find(m => m.seasons.includes(listed.year));
-    const firstTeams = teamsOf(MANIFEST, mapEntry.seasons[0]);
+    const mapEntry = manifest.maps.find(m => m.seasons.includes(listed.year));
+    const firstTeams = teamsOf(manifest, mapEntry.seasons[0]);
     const arenas = new Map(mapFile(listed.map).clubs.map(club => [club.id, club.arena]));
     for (const club of doc.clubs) {
       const team = teams.find(t => t.id === club.id);
       assert.ok(team, `${club.name} is a club of ${listed.season}`);
-      assert.deepEqual([club.name, club.code, club.league, club.country], [team.name, team.code, 'NHL', team.country]);
+      assert.deepEqual([club.name, club.code, club.league, club.country], [team.name, team.code, manifest.league ?? 'NHL', team.country]);
       if (listed.map !== 'nhl') assert.equal(arenas.get(club.id), firstTeams.find(t => t.id === club.id).arena, `${listed.season} ${club.name}'s map arena`);
       assert.ok(club.squad.length >= 12 && club.squad.length <= 23, `${listed.season} ${club.name} keeps ${club.squad.length}`);
       const lineup = selectLineup({ sport: 'hockey', squad: club.squad.map(([name, pos, rating]) => ({ name, pos, rating })) });
       assert.equal(lineup.rating, club.str, `${listed.season} ${club.name}'s strength is its lineup's`);
-      assert.ok(lineup.slots.every(slot => !slot.player || slot.player.pos !== 'G' || slot.position === 'G'), 'no goalie skates');
+      // No goalie skates while the club has a skater for every place (the 1944/45 Red Wings had 17 skaters: Connie
+      // Dion, the second goalie, takes the sixth defender's place rather than leave it empty).
+      const skaters = club.squad.filter(([, pos]) => pos !== 'G').length;
+      if (skaters >= 18) assert.ok(lineup.slots.every(slot => !slot.player || slot.player.pos !== 'G' || slot.position === 'G'), 'no goalie skates');
     }
     // The snapshot's players are all there: in their club's squad or beyond its 23.
     const snapshot = snapshotOf(listed.id);
@@ -229,10 +237,19 @@ test('the 1990s seasons are rescaled onto NHL 27\'s ratings rank for rank; NHL 0
     for (const club of doc.clubs) {
       for (const [name, , rating] of club.squad) assert.equal(rating, mapping[game.get(`${name}|${club.code}`)], `${id} ${name}`);
     }
+    // A nation's player from beyond the NHL (docs/design/hockey.md, "National teams") is no game's: rated on the season's
+    // scale already, as the audit counts them.
     const anyGame = new Map(snapshot.players.map(([name, , , overall]) => [name, overall]));
+    let beyond = 0;
     for (const [, , squad] of Object.values(doc.nations)) {
-      for (const [name, , rating] of squad) assert.equal(rating, mapping[anyGame.get(name)], `${id} ${name}`);
+      for (const [name, , rating] of squad) {
+        if (anyGame.has(name)) assert.equal(rating, mapping[anyGame.get(name)], `${id} ${name}`);
+        else beyond++;
+      }
     }
+    const counted = AUDIT.seasons.find(season => season.id === id).nations.reduce((sum, line) => sum + Number(line.match(/(\d+) beyond the NHL/)?.[1] ?? 0), 0);
+    assert.equal(beyond, counted, `${id}: the players beyond the NHL`);
+    assert.ok(beyond > 0, `${id}: the World Championship's`);
     assert.match(doc.source.conversion, /rescaled onto NHL 27's ratings rank for rank/);
     assert.match(doc.source.conversion, new RegExp(`among the season's ${snapshot.players.length} rated players`));
   }
@@ -253,7 +270,8 @@ test('the 1990s seasons are rescaled onto NHL 27\'s ratings rank for rank; NHL 0
     const game = new Map(snapshotOf(id).players.map(([name, team, , overall]) => [`${name}|${team}`, overall]));
     assert.ok(doc.clubs.every(club => club.squad.every(([name, , rating]) => game.get(`${name}|${club.code}`) === rating)), id);
   }
-  assert.deepEqual(BUILT_IN_HOCKEY_SEASONS.filter(set => ['nhl-2022', 'nhl-2007'].includes(set.id)).map(set => set.version), ['nhl-2022-c91e9cb4', 'nhl-2007-7fbf9804']);
+  // Their versions: EA's clubs as they were, their nations with the World Championship's players beyond the NHL (2026-12-11).
+  assert.deepEqual(BUILT_IN_HOCKEY_SEASONS.filter(set => ['nhl-2022', 'nhl-2007'].includes(set.id)).map(set => set.version), ['nhl-2022-a292c8fe', 'nhl-2007-0f13f362']);
 });
 
 test('a rank-preserving rescale keeps ties and lets nobody pass', () => {
@@ -347,21 +365,21 @@ test('the loader refuses a hockey season that is not the builder\'s', () => {
   assert.throws(broken(d => { d.nations.XXX = [50, 1, [['A', 'C', 50]]]; }), /is not a nation id/);
 });
 
-test('a season before 1977/78 has clubs only: the loader refuses one that lists a nation', () => {
+test('a season before 1946/47 has clubs only: the loader refuses one that lists a nation', () => {
   // A well-formed nation, so only the season decides.
   const withCanada = id => () => {
     const doc = seasonFile(id);
     doc.nations['124'] = [50, 1, [['A Skater', 'C', 50]]];
     return decodeFootballSet(doc, id);
   };
-  for (const id of ['nhl-1967', 'nhl-1977']) {
+  for (const id of ['nhl-1943', 'nhl-1946']) {
     assert.equal(setHasNations(id), false, `${id} has clubs only`);
     assert.deepEqual(seasonFile(id).nations, {}, `${id} lists no nation`);
     assert.doesNotThrow(() => decodeFootballSet(seasonFile(id), id));
-    assert.throws(withCanada(id), new RegExp(`^Error: Football data set ${id}: an NHL season before 1977/78 has clubs only$`));
+    assert.throws(withCanada(id), new RegExp(`^Error: Football data set ${id}: an NHL season before 1946/47 has clubs only$`));
   }
-  assert.equal(setHasNations('nhl-1978'), true);
-  assert.doesNotThrow(withCanada('nhl-1978'), '1977/78 lists its nations');
+  assert.equal(setHasNations('nhl-1947'), true);
+  assert.doesNotThrow(withCanada('nhl-1947'), '1946/47 lists its nations');
 });
 
 test('a season binds hockey to its nations and clubs; a nation it does not list is a minnow', () => {
@@ -424,19 +442,23 @@ test('hockey\'s Season choice lists the seasons of the teams chosen; a season ke
     app.pickSetup('sport', 'hockey');
     // Every season by its years alone, a computed or converted one too.
     const nameOf = set => set.season;
-    // Nations list the seasons from 1977/78, the first with three nations of their own; Clubs every season.
+    // Nations list the seasons from 1946/47, the first with three nations of their own; Clubs every season.
     const withNations = BUILT_IN_HOCKEY_SEASONS.filter(set => setHasNations(set.id));
     const model = modelOf(app);
     assert.deepEqual(model.season.options.map(option => option.name), ['2026/27', ...withNations.map(nameOf)]);
-    assert.equal(model.season.options.at(-1).name, '1977/78');
-    assert.equal(model.season.options.length, 49, 'the built-in season and every season from 1977/78 but 2004/05');
+    assert.equal(model.season.options.at(-1).name, '1946/47');
+    assert.ok(!model.season.options.some(option => isWha(option.id ?? '')), 'the WHA\'s seasons have no nations');
+    assert.equal(model.season.options.length, 80, 'the built-in season and every NHL season from 1946/47 but 2004/05');
     app.pickSetup('layer', 'clubs');
     const clubs = modelOf(app);
-    assert.deepEqual(clubs.season.options.map(option => option.name), ['2026/27', ...BUILT_IN_HOCKEY_SEASONS.map(nameOf)]);
+    // A season the NHL and the WHA share: the NHL's by its years, the WHA's beside it as the WHA's.
+    assert.deepEqual(clubs.season.options.map(option => option.name), ['2026/27', ...BUILT_IN_HOCKEY_SEASONS.map(set => (isWha(set.id) ? `${set.season} · WHA` : nameOf(set)))]);
+    assert.deepEqual(clubs.season.options.filter(option => option.season === '1974/75').map(option => [option.id, option.name]),
+      [['nhl-wha-1975', '1974/75 · WHA'], ['nhl-1975', '1974/75']]);
     assert.deepEqual(['nhl-2009', 'nhl-1994', 'nhl-1968'].map(id => clubs.season.options.find(option => option.id === id).name),
       ['2008/09', '1993/94', '1967/68']);
     assert.deepEqual(clubs.season.options.slice(1).map(option => option.label), BUILT_IN_HOCKEY_SEASONS.map(set => `${set.season} · ${set.label}`));
-    assert.equal(clubs.season.options.length, 66, 'the built-in season and every season from 1960/61 but 2004/05');
+    assert.equal(clubs.season.options.length, 91, 'the built-in season, every NHL season from 1942/43 but 2004/05 and the WHA\'s seven');
     app.pickSetup('layer', 'nations');
     app.pickSetup('dataSet', 'nhl-1994');
     assert.deepEqual([app.state.setup.layer, app.state.setup.dataSet], ['nations', 'nhl-1994'], 'a hockey season keeps its nations');

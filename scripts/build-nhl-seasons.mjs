@@ -15,6 +15,11 @@
 // node scripts/build-club-maps.mjs --league=nhl builds from the same manifest; the computed rule's calibration against
 // the full editions (scripts/data/nhl-seasons/calibration.json) goes into the audit. Each season's listing entry carries
 // the credit its sources ask for (creditOf), which setup shows under the Season choice; the season files do not.
+//
+// The WHA's seasons, 1972/73 to 1978/79 (scripts/data/wha-seasons.json: `nhl-wha-<year>`), are computed by the same rule
+// from the databank's WHA rows, clubs only, each on its own map (--league=wha of build-club-maps). The WHA plays apart:
+// its clubs never meet the NHL's in the game, so each season reads off the same NHL 27 histograms on its own, as the
+// AFL's seasons do beside the NFL's (docs/design/computed-ratings.md, "One scale across regions").
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -32,8 +37,9 @@ import {
   stepRating, windowOf,
 } from './lib/nhl-computed.mjs';
 import { reconcileClubs } from './lib/nhl-reconcile.mjs';
+import { CANADA, MODEL as NATION_MODEL, nationModel } from './lib/hockey-nations.mjs';
 import { spearman, variance } from './lib/computed-ratings.mjs';
-import { NHL_LEAGUE_AVERAGES } from '../src/data/nhlLeagueAverages.js';
+import { NHL_LEAGUE_AVERAGES, WHA_LEAGUE_AVERAGES } from '../src/data/nhlLeagueAverages.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const outDir = path.join(root, 'public/hockey');
@@ -42,12 +48,24 @@ const auditFile = path.join(root, 'docs/design/hockey-seasons-audit.json');
 
 const seasonLabel = year => `${year - 1}/${String(year % 100).padStart(2, '0')}`;
 const tupleOf = p => [p.name, p.pos, p.rating];
+/**
+ * A season's source of nations: its NHL players' nation, and where the season fields players from beyond the NHL
+ * (scripts/lib/hockey-nations.mjs), those.
+ */
+const nationText = (base, extras) => (extras.length ? `${base}; and, for every nation but Canada within reach of the best, its other players at the season's World Championship, Olympics and best-on-best events, rated from their results (docs/design/hockey.md, "National teams")` : base);
+/** A nation's audit line: its strength, squad, the places the game fills, and how many of its squad are from beyond the NHL. */
+const nationLine = n => { const beyond = n.squad.filter(p => p.beyond).length;
+  return `${n.name} ${n.str} (${n.squad.length}${beyond ? `, ${beyond} beyond the NHL` : ''}${n.open.length ? `; the game fills ${n.open.join(' ')}` : ''})`; };
 const POSITIONS = ['C', 'LW', 'RW', 'D', 'G'];
 // A squad as the files list it: by position, then rating; within a rating, the game's own order, then the name.
 const byPlace = (a, b) => POSITIONS.indexOf(a.pos) - POSITIONS.indexOf(b.pos) || b.rating - a.rating || b.game - a.game || a.name.localeCompare(b.name);
 
-/** Season `entry` of the manifest: its data set document and its audit row. */
-function buildSeason(entry, snapshot, manifest) {
+/**
+ * Season `entry` of the manifest: its data set document and its audit row. `extras`: the season's players from beyond the
+ * NHL who play for their nations (scripts/lib/hockey-nations.mjs), `{ key, name, pos, rating, nation }` on the season's
+ * final scale; `pool` returns every NHL player of the season as the nations' model reads them.
+ */
+function buildSeason(entry, snapshot, manifest, extras = []) {
   const { id, year } = entry;
   if (snapshot.source.id !== id) throw new Error(`scripts/data/nhl-seasons/${id}.json is ${snapshot.source.id}'s snapshot`);
   const players = snapshot.players.map(([name, team, pos, rating, born, nhlId]) => {
@@ -72,15 +90,19 @@ function buildSeason(entry, snapshot, manifest) {
     return { id: team.id, name: team.name, code: team.code, country: team.country, col: colours.get(team.id) ?? colourFor(team.id),
       str: scale ? selectLineup({ sport: 'hockey', squad: listed }).rating : lineup.rating, squad: listed, short, players: pool.length };
   }).sort((a, b) => b.str - a.str || a.name.localeCompare(b.name));
+  // A player from beyond the NHL joins his nation's pool at the game overall his rating is rescaled from (the lowest that
+  // reaches it), so a rescaled season's nations are picked as its clubs are.
+  const unscaled = rating => (scale ? [...scale].filter(([, to]) => to >= rating).sort((a, b) => a[0] - b[0])[0]?.[0] ?? Math.max(...scale.keys()) : rating);
+  const beyond = extras.map(p => ({ ...p, team: null, beyond: true, game: unscaled(p.rating), rating: unscaled(p.rating) }));
   const nations = scale
-    ? nationsOf(players, year).map(n => { const squad = rated(n.squad).sort(byPlace); return { ...n, ...nationStrength(squad), squad }; })
+    ? nationsOf([...players, ...beyond], year).map(n => { const squad = rated(n.squad).sort(byPlace); return { ...n, ...nationStrength(squad), squad }; })
       .sort((a, b) => b.str - a.str || a.name.localeCompare(b.name))
-    : nationsOf(players, year);
+    : nationsOf([...players, ...beyond], year);
   const doc = {
     format: 1, kind: 'nhl', id, version: '', year, season: seasonLabel(year), label: entry.label, local: false,
     source: { provider: entry.provider, edition: entry.edition, compiler: entry.compiler, url: entry.url, retrieved: entry.retrieved,
       rawScale: entry.rawScale, overall: entry.overall, ...(scale ? { conversion: conversionOf(entry, manifest, players.length) } : {}),
-      nation: entry.nation ?? "the NHL's birth country" },
+      nation: nationText(entry.nation ?? "the NHL's birth country", extras) },
     map: mapOf(manifest, year),
     nations: Object.fromEntries(nations.map(n => [n.id, [n.str, n.squad.length, n.squad.map(tupleOf)]])),
     clubs: clubs.map(c => ({ id: c.id, name: c.name, code: c.code, league: 'NHL', country: c.country, col: c.col, str: c.str,
@@ -98,12 +120,13 @@ function buildSeason(entry, snapshot, manifest) {
     ...(scale ? { rescaled: { ratings: range(ratings.map(v => scale.get(v))), reference: manifest.rescale.reference,
       mapping: Object.fromEntries([...scale].sort((a, b) => a[0] - b[0])) } } : {}),
     clubs: clubs.map(c => `${c.name} ${c.str} (${c.players} players${c.short.length ? `; short of ${c.short.join(', ')}` : ''})`),
-    nations: nations.map(n => `${n.name} ${n.str} (${n.squad.length}${n.open.length ? `; the game fills ${n.open.join(' ')}` : ''})`),
+    nations: nations.map(nationLine),
     noNation: players.filter(p => p.nation === null).map(p => `${p.name} (${p.team})`),
     left: snapshot.left.map(row => row.join(' | ')),
     notes: snapshot.notes,
   };
-  return { doc, text: serializeFootballSet(doc), audit };
+  const pool = rated(players).map(p => ({ key: p.nhlId != null ? `nhl:${p.nhlId}` : null, name: p.name, pos: p.pos, rating: p.rating, nation: p.nation, team: p.team }));
+  return { doc, text: serializeFootballSet(doc), audit, pool };
 }
 
 // ---------- the computed and converted seasons ----------
@@ -117,7 +140,9 @@ const sd = list => Math.sqrt(variance(list));
 /** A computed season's rule, its constants and its form, as its source states it (source.conversion). */
 function computedConversion(entry, snapshot, manifest, counts, values, reconciled) {
   const { form } = snapshot;
-  const window = windowOf(entry.year);
+  // The window's seasons its league played (the WHA's 1972/73 has one, its 1973/74 two).
+  const window = windowOf(entry.year).filter(year => snapshot.leagues[year]);
+  const wha = manifest.league === 'WHA';
   const group = (g, noun) => {
     const v = values.groups[g];
     return `${noun} ${fixed(1 - v.production, 2)}:${fixed(v.production, 2)} (prior ${fixed(v.prior, g === 'G' && form.goalies === 'saves' ? 0 : 1)}, `
@@ -129,14 +154,15 @@ function computedConversion(entry, snapshot, manifest, counts, values, reconcile
     : snapshot.results.games
       ? `each club's goal differential a game over its ${strength.games} games from MoneyPuck.com's game files, which met only within their divisions (a shoot-out's goal left out; × (n − 1) ÷ n, n − 1 the clubs a club met)`
       : 'each club\'s goal differential a game from the Hockey Databank\'s Teams.csv (a shoot-out\'s goal taken off both sides; × (n − 1) ÷ n, a club meeting the other n − 1), its reliability from Poisson goals';
-  return `computed from each player's regular seasons ${window.map(label).join(', ')} (weighted ${BLEND.weights.join(':')}; docs/design/computed-ratings.md, steps 3 to 5): `
+  return `computed from each player's regular ${wha ? 'WHA ' : ''}season${window.length > 1 ? 's' : ''} ${window.map(label).join(', ')} (weighted ${BLEND.weights.join(':')}; docs/design/computed-ratings.md, steps 3 to 5): `
     + `a player's value is selection and production as z-scores over the season's regulars (a quarter of the window's games), weighted selection:production `
     + `${group('F', 'forwards')}, ${group('D', 'defencemen')}, ${group('G', 'goalies')}, tuned once on EA's NHLPA 93, NHL 94, NHL 95, NHL 07 and NHL 22. `
     + `Selection is his share of the club's ${form.skaters === 'minutes' ? 'ice time a game' : 'games'} (a goalie's: of its minutes) over the seasons of the window he played. `
     + 'Production is points a game for skaters and, for goalies, '
     + `${form.goalies === 'saves' ? 'saves above the league\'s save percentage a shot' : 'goals against under the league\'s an hour (no shots against were kept for the whole window)'}, `
     + 'pooled over the window and shrunk toward replacement (the pooled rate of the quarter of the group with the least exposure) by the prior, the noise per unit of exposure over the regulars\' talent variance, '
-    + 'on each record\'s effective exposure (Σw·e)²/Σw²·e. A player plays for the club he played most games for (a tie: the later one). '
+    + 'on each record\'s effective exposure (Σw·e)²/Σw²·e. A player plays for the club he played most games for (a tie: the later one)'
+    + `${wha ? ' of those that finished the season; one whose every club folded in mid-season is left out. The WHA plays apart, its clubs never meeting the NHL\'s, so its seasons read off the same squads on their own' : ''}. `
     + `Each club's squad is picked by provisional ratings (each value's mid-rank in its group over the season's ${counts.players} players); then every squad player's rating is his value's mid-rank in his group `
     + `over the season's ${counts.squad} squad players, read off NHL 27's squads in that group (scripts/data/nhl-seasons.json computed.histograms: forwards ${counts.reference.F}, defenders ${counts.reference.D}, goalies ${counts.reference.G}); `
     + 'ties stay ties and nobody passes anybody in a group. A player outside the squads takes the rating of the highest squad value in his group not above his. '
@@ -147,9 +173,16 @@ function computedConversion(entry, snapshot, manifest, counts, values, reconcile
     + `Every player's lines and the season's results are in scripts/data/nhl-seasons/${entry.id}.json.`;
 }
 
-/** The computed season `entry` of the manifest: its data set document and its audit row. */
-function buildComputed(entry, snapshot, manifest) {
+/**
+ * The computed season `entry` of the manifest: its data set document and its audit row; `extras` and `pool` as
+ * buildSeason's. A player's key is the Hockey Databank's id ('hdb:…') or the NHL's ('nhl:…', MoneyPuck's seasons).
+ */
+function buildComputed(entry, snapshot, manifest, extras = []) {
   const { id, year } = entry;
+  // The league: the NHL's, or the WHA's (scripts/data/wha-seasons.json `league`), whose seasons have clubs only.
+  const league = manifest.league ?? 'NHL';
+  const averages = league === 'WHA' ? WHA_LEAGUE_AVERAGES : NHL_LEAGUE_AVERAGES;
+  if (!Object.hasOwn(averages, label(year))) throw new Error(`${id}: no league goals for ${label(year)} (node scripts/build-nhl-league.mjs)`);
   if (snapshot.source.id !== id || snapshot.source.method !== 'computed') throw new Error(`scripts/data/nhl-seasons/${id}.json is not ${id}'s computed snapshot`);
   const src = manifest.computed.sources[entry.source.kind];
   const histograms = manifest.computed.histograms;
@@ -177,7 +210,7 @@ function buildComputed(entry, snapshot, manifest) {
   const reconciled = reconcileClubs({
     clubs: picked.map(({ team, pool, squad }) => ({ id: team.id, code: team.code, squad: squad.map(entryOf).sort(byPlace),
       others: pool.filter(p => !squad.includes(p)).map(entryOf) })),
-    results: snapshot.results, year, goals: NHL_LEAGUE_AVERAGES[label(year)].goals, seed: `nhl-move|${id}`,
+    results: snapshot.results, year, goals: averages[label(year)].goals, seed: `nhl-move|${id}`,
   });
   const movedOf = new Map(reconciled.clubs.flatMap(club => [...club.squad, ...club.others].map(p => [p.player, p.rating])));
   const all = players.map(p => ({ ...p, provisional: p.rating, unmoved: unmoved.get(p), rating: movedOf.get(p) }));
@@ -191,19 +224,19 @@ function buildComputed(entry, snapshot, manifest) {
       str: lineup.rating, before, move: moveOf.get(team.code), squad: listed, players: pool.length,
       open: lineup.slots.filter(slot => !slot.player || slot.penalty > 4).map(slot => slot.position) };
   }).sort((a, b) => b.str - a.str || a.name.localeCompare(b.name));
-  const nations = nationsOf(all, year);
-  const realSides = realSidesOf(nations);
+  const nations = league === 'NHL' ? nationsOf([...all, ...extras.map(p => ({ ...p, team: null, beyond: true }))], year) : [];
+  const realSides = league === 'NHL' ? realSidesOf(nations) : null;
   const hasNations = setHasNations(id);
   const counts = { players: players.length, squad: squadPlayers.length,
     reference: Object.fromEntries(['F', 'D', 'G'].map(g => [g, ratingsOfHistogram(histograms[g]).length])) };
   const doc = {
     format: 1, kind: 'nhl', id, version: '', year, season: seasonLabel(year), label: entry.label, local: false,
     source: { provider: src.provider, edition: src.edition, compiler: src.compiler, url: src.url, retrieved: entry.retrieved, method: 'computed',
-      rawScale: 'value', conversion: computedConversion(entry, snapshot, manifest, counts, values, reconciled), licence: src.licence, attribution: src.attribution, nation: src.nation },
+      rawScale: 'value', conversion: computedConversion(entry, snapshot, manifest, counts, values, reconciled), licence: src.licence, attribution: src.attribution, nation: nationText(src.nation, extras) },
     map: mapOf(manifest, year),
     // Before 1977/78 fewer than three nations field a real side: clubs only (src/engine/footballSets.js clubsOnly).
     nations: hasNations ? Object.fromEntries(nations.map(n => [n.id, [n.str, n.squad.length, n.squad.map(tupleOf)]])) : {},
-    clubs: clubs.map(c => ({ id: c.id, name: c.name, code: c.code, league: 'NHL', country: c.country, col: c.col, str: c.str,
+    clubs: clubs.map(c => ({ id: c.id, name: c.name, code: c.code, league, country: c.country, col: c.col, str: c.str,
       squad: c.squad.slice().sort(byPlace).map(tupleOf) })),
     territory: territoryOf(year, hasNations ? nations : []),
     coverage: { players: players.length, clubs: clubs.length, nations: hasNations ? nations.length : 0, left: snapshot.left.length },
@@ -239,13 +272,15 @@ function buildComputed(entry, snapshot, manifest) {
         + `(target ${c.move.target.toFixed(2)}), ${moveText(c.move)}`),
     },
     clubs: clubs.map(c => `${c.name} ${c.str} (${c.before} before the move; ${c.players} players${c.open.length ? `; the game fills ${c.open.join(' ')}` : ''})`),
-    nations: hasNations ? nations.map(n => `${n.name} ${n.str} (${n.squad.length}${n.open.length ? `; the game fills ${n.open.join(' ')}` : ''})`) : 'clubs only',
+    nations: hasNations ? nations.map(nationLine) : 'clubs only',
     realSides,
     noNation: players.filter(p => p.nation === null).map(p => `${p.name} (${p.team})`),
     left: snapshot.left.map(row => row.join(' | ')),
     notes: snapshot.notes,
   };
-  return { doc, text: serializeFootballSet(doc), audit, realSides, hasNations };
+  const keyOf = p => `${entry.source.kind === 'moneypuck' ? 'nhl' : 'hdb'}:${p.key}`;
+  const pool = all.map(p => ({ key: keyOf(p), name: p.name, pos: p.pos, rating: p.rating, nation: p.nation, team: p.team }));
+  return { doc, text: serializeFootballSet(doc), audit, realSides, hasNations, pool };
 }
 
 /** The nations that would field a real side (src/data/teams.js fieldsRealSide), strongest first. */
@@ -269,8 +304,8 @@ function territoryOf(year, nations) {
   return { merged: { ...Object.fromEntries(HOME_NATIONS.map(home => [home, '826'])), ...federationLands(year, fielded) }, inactive: [] };
 }
 
-/** The converted season `entry` (NHL 08, NHL 09): its data set document and its audit row. */
-function buildConverted(entry, snapshot, manifest) {
+/** The converted season `entry` (NHL 08, NHL 09): its data set document and its audit row; `extras` and `pool` as buildSeason's. */
+function buildConverted(entry, snapshot, manifest, extras = []) {
   const { id, year } = entry;
   if (snapshot.source.id !== id || snapshot.source.method !== 'converted') throw new Error(`scripts/data/nhl-seasons/${id}.json is not ${id}'s converted snapshot`);
   const histograms = manifest.converted.histograms;
@@ -289,7 +324,7 @@ function buildConverted(entry, snapshot, manifest) {
     return { id: team.id, name: team.name, code: team.code, country: team.country, col: colours.get(team.id) ?? colourFor(team.id),
       str: lineup.rating, squad, players: pool.length, open: lineup.slots.filter(slot => !slot.player || slot.penalty > 4).map(slot => slot.position) };
   }).sort((a, b) => b.str - a.str || a.name.localeCompare(b.name));
-  const nations = nationsOf(players, year);
+  const nations = nationsOf([...players, ...extras.map(p => ({ ...p, team: null, beyond: true }))], year);
   const counts = Object.fromEntries(['F', 'D', 'G'].map(g => [g, players.filter(p => groupOf(p.pos) === g).length]));
   const reference = Object.fromEntries(['F', 'D', 'G'].map(g => [g, ratingsOfHistogram(histograms[g]).length]));
   const attributes = snapshot.attributes;
@@ -301,7 +336,7 @@ function buildConverted(entry, snapshot, manifest) {
   const doc = {
     format: 1, kind: 'nhl', id, version: '', year, season: seasonLabel(year), label: entry.label, local: false,
     source: { provider: entry.provider, edition: entry.edition, compiler: entry.compiler, url: entry.url, retrieved: entry.retrieved, method: 'converted',
-      rawScale: entry.rawScale, overall: entry.overall, conversion, nation: entry.nation },
+      rawScale: entry.rawScale, overall: entry.overall, conversion, nation: nationText(entry.nation, extras) },
     map: mapOf(manifest, year),
     nations: Object.fromEntries(nations.map(n => [n.id, [n.str, n.squad.length, n.squad.map(tupleOf)]])),
     clubs: clubs.map(c => ({ id: c.id, name: c.name, code: c.code, league: 'NHL', country: c.country, col: c.col, str: c.str,
@@ -317,13 +352,14 @@ function buildConverted(entry, snapshot, manifest) {
     best: Object.fromEntries([['forwards', 'F'], ['defenders', 'D'], ['goalies', 'G']].map(([word, g]) => [word, players.filter(p => groupOf(p.pos) === g)
       .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name)).slice(0, 3).map(p => `${p.name} (${p.team}) ${p.rating}`)])),
     clubs: clubs.map(c => `${c.name} ${c.str} (${c.players} players${c.open.length ? `; the game fills ${c.open.join(' ')}` : ''})`),
-    nations: nations.map(n => `${n.name} ${n.str} (${n.squad.length}${n.open.length ? `; the game fills ${n.open.join(' ')}` : ''})`),
+    nations: nations.map(nationLine),
     realSides: realSidesOf(nations),
     noNation: players.filter(p => p.nation === null).map(p => `${p.name} (${p.team})`),
     left: snapshot.left.map(row => row.join(' | ')),
     notes: snapshot.notes,
   };
-  return { doc, text: serializeFootballSet(doc), audit };
+  const pool = players.map(p => ({ key: null, name: p.name, pos: p.pos, rating: p.rating, nation: p.nation, team: p.team }));
+  return { doc, text: serializeFootballSet(doc), audit, pool };
 }
 
 /**
@@ -410,6 +446,8 @@ function creditOf(entry, snapshot, manifest) {
   return parts.length ? { name: `CREDIT_${parts.map(([key]) => key).join('_')}`, text: parts.map(([, text]) => text).join('. ') } : null;
 }
 
+/** The credit of a season that fields players from beyond the NHL: where their rosters and results come from. */
+
 const quoted = text => `'${text.replace(/[\\']/g, '\\$&')}'`;
 
 /** src/data/hockeySeasons.js: every season's listing entry, each credit written once as a constant its seasons name. */
@@ -422,8 +460,9 @@ function listingModule(docs, credits) {
   const rows = docs.map(doc => `  Object.freeze({ id: '${doc.id}', version: '${doc.version}', year: ${doc.year}, season: '${doc.season}', label: '${doc.label}', map: '${doc.map}'`
     + `${credits.get(doc.id) ? `, credit: ${credits.get(doc.id).name}` : ''} }),`);
   return `// GENERATED by npm run build:nhl-seasons; do not edit.
-// The built-in earlier ice hockey seasons, newest first: an EA NHL edition's ratings, an edition's attributes converted,
-// or ratings computed from the season's statistics (docs/design/hockey.md). Each is public/hockey/<id>.json, loaded when a
+// The built-in earlier ice hockey seasons, newest first (of one year, the WHA's before the NHL's): an EA NHL edition's
+// ratings, an edition's attributes converted, or ratings computed from the season's statistics, the WHA's seasons of
+// 1972/73 to 1978/79 (nhl-wha-<year>) clubs only (docs/design/hockey.md). Each is public/hockey/<id>.json, loaded when a
 // setup chooses it (src/engine/footballSets.js), and its clubs play on their era's map (\`map\`, public/domestic/<map>.json).
 // A season's \`credit\` is the plain text its sources ask to be shown with it, which setup shows under the Season choice:
 // the Hockey Databank's statement in full on every season that takes anything from it, and "Data: MoneyPuck.com" on those
@@ -439,7 +478,7 @@ ${rows.join('\n')}
  * public/hockey/ATTRIBUTION.txt: where each season's ratings come from, the statements the sources ask for, and which
  * seasons show them in the game (`credits`, creditOf's by season id).
  */
-function attributionText(manifest, docs, credits) {
+function attributionText(manifest, wha, docs, credits, beyond) {
   const { hdb, moneypuck } = manifest.computed.sources;
   const seasons = method => docs.filter(doc => (doc.source.method ?? 'game') === method);
   const list = docs => docs.map(doc => doc.season).sort().join(', ');
@@ -448,8 +487,8 @@ function attributionText(manifest, docs, credits) {
   const databank = s => !!credits.get(s.id)?.text.includes(hdb.attribution);
   const credited = [...credits.values()].filter(Boolean);
   return [
-    'Ice hockey seasons (public/hockey/nhl-<year>.json): sources, terms and attribution',
-    '=========================================================================',
+    'Ice hockey seasons (public/hockey/nhl-<year>.json, nhl-wha-<year>.json): sources, terms and attribution',
+    '=========================================================================================================',
     '',
     `EA's own ratings of a season (${list(seasons('game'))}): each file's source names the edition and who compiled it (docs/design/hockey.md, "Earlier seasons").`,
     '',
@@ -461,7 +500,7 @@ function attributionText(manifest, docs, credits) {
     '',
     `Computed from the players' season statistics by this project's rule (docs/design/hockey.md, "Computed seasons"). These are not any game's ratings.`,
     '',
-    `- ${computed('hdb').join(', ')}: ${hdb.compiler}.`,
+    `- ${computed('hdb').join(', ')}, and the WHA's ${wha.seasons.map(s => seasonLabel(s.year)).join(', ')} (public/hockey/nhl-wha-<year>.json): ${hdb.compiler}.`,
     `  Terms: ${hdb.licence}. The statement it asks for:`,
     '',
     `  "${hdb.attribution}"`,
@@ -472,6 +511,13 @@ function attributionText(manifest, docs, credits) {
     '  Where MoneyPuck\'s player lookup gives no nationality, a season takes the Hockey Databank\'s birth country, under its',
     `  terms and statement above (${computed('moneypuck', databank).join(', ')}).`,
     '',
+    `National teams' players beyond the NHL (${beyond.length} seasons, ${seasonLabel(Math.min(...beyond))} to ${seasonLabel(Math.max(...beyond))}): who played for each nation at the World`,
+    'Championships, the Olympics and the best-on-best events, their results and honours, read from Wikipedia (its English and',
+    'Czech articles; CC BY-SA 4.0) and hockeyarchives.info\'s match sheets, players told apart and joined to the NHL\'s by name',
+    '(and Wikidata\'s ids, CC0, where its answers are pinned); every page pinned in scripts/data/hockey-internationals-sources.json. The results, line-ups and honours are',
+    'facts, and the ratings this project\'s (docs/design/hockey.md, "National teams"); none of these sources asks for a credit',
+    'in the game, so setup shows none for them.',
+    '',
     'In the game, setup shows the chosen season\'s credit under the Season choice (docs/design/hockey.md, "Credits"): the Hockey',
     `Databank's statement above, in full, on the ${credited.filter(c => c.text.includes(hdb.attribution)).length} seasons that take anything from the databank, `
       + `and "Data: ${moneypuck.provider}" on the ${credited.filter(c => c.text.startsWith(`Data: ${moneypuck.provider}`)).length} computed from its data.`,
@@ -479,28 +525,76 @@ function attributionText(manifest, docs, credits) {
   ].join('\n');
 }
 
+/**
+ * The nations' model as the audit records it: its constants, how well its levels fit the games, and each season's
+ * nations, each by its code of the day: the level of its players beyond the NHL, the strength its best team of the season
+ * played at, and whether it fields them (within the floor of the season's strongest; Canada never does).
+ */
+function internationalsAudit({ fit, teams, games, fielded }) {
+  const codes = new Map(teams.map(team => [`${team.nation}|${team.season}`, team.code]));
+  const bySeason = new Map();
+  for (const [id, f] of [...fielded].sort((a, b) => b[1].strength - a[1].strength || a[0].localeCompare(b[0]))) {
+    const season = Number(id.split('|')[1]);
+    if (!bySeason.has(season)) bySeason.set(season, []);
+    const level = fit.levels.get(id);
+    bySeason.get(season).push(`${codes.get(id)} ${level == null ? 'NHL players only' : `level ${level.toFixed(1)}`}, played ${f.strength.toFixed(1)}`
+      + `${id.startsWith(`${CANADA.nation}|`) ? '' : f.fields ? '' : ', below the floor'}`);
+  }
+  return {
+    model: NATION_MODEL, games: games.length, teams: teams.length,
+    homeEdge: fixed(fit.homeEdge, 3), residual: fixed(fit.residual, 3),
+    seasons: Object.fromEntries([...bySeason].sort((a, b) => b[0] - a[0]).map(([season, lines]) => [seasonLabel(season), lines])),
+  };
+}
+
 async function main() {
   const check = process.argv.includes('--check');
   const unknown = process.argv.slice(2).filter(arg => arg !== '--check');
   if (unknown.length) throw new Error(`Unknown option ${unknown[0]}`);
   const manifest = JSON.parse(await readFile(path.join(root, 'scripts/data/nhl-seasons.json'), 'utf8'));
-  const results = [];
-  const credits = new Map();
-  for (const entry of manifest.seasons) {
+  // The WHA's seasons read their clubs and maps from their own manifest, the computed rule's figures from the NHL's.
+  const wha = { ...JSON.parse(await readFile(path.join(root, 'scripts/data/wha-seasons.json'), 'utf8')), computed: manifest.computed };
+  const facts = JSON.parse(await readFile(path.join(root, 'scripts/data/hockey-internationals.json'), 'utf8'));
+  const runs = [];
+  for (const [league, entry] of [...manifest.seasons.map(s => [manifest, s]), ...wha.seasons.map(s => [wha, s])]) {
     const file = path.join(root, `scripts/data/nhl-seasons/${entry.id}.json`);
     if (!existsSync(file)) throw new Error(`No snapshot for ${entry.id}: run node scripts/sync-nhl-seasons.mjs --season=${entry.id}`);
     const snapshot = JSON.parse(await readFile(file, 'utf8'));
     const build = entry.method === 'computed' ? buildComputed : entry.method === 'converted' ? buildConverted : buildSeason;
-    results.push(build(entry, snapshot, manifest));
-    credits.set(entry.id, creditOf(entry, snapshot, manifest));
+    runs.push({ league, entry, snapshot, build, nhl: (league.league ?? 'NHL') === 'NHL' });
   }
+  // First every season from its NHL players alone; then the nations' players from beyond the NHL, rated on those seasons'
+  // scales from the international tournaments (scripts/lib/hockey-nations.mjs); then each NHL season that fields any,
+  // built again with them.
+  const alone = runs.map(run => run.build(run.entry, run.snapshot, run.league));
+  const pools = new Map(runs.flatMap((run, i) => (run.nhl ? [[run.entry.year, alone[i].pool]] : [])));
+  const measured = runs.flatMap((run, i) => (run.nhl && alone[i].audit.results ? [[run.entry.year, alone[i].audit.results.perPoint]] : []));
+  // m for every season a tournament falls in: the season's own where it is computed, else the nearest computed season's (of
+  // two as near, the earlier).
+  const perPoint = new Map();
+  for (const t of facts.tournaments) {
+    const year = Number(t.start.slice(0, 4)) + (Number(t.start.slice(5, 7)) >= 8 ? 1 : 0);
+    const [, m] = measured.slice().sort((a, b) => Math.abs(a[0] - year) - Math.abs(b[0] - year) || a[0] - b[0])[0];
+    perPoint.set(year, m);
+  }
+  const internationals = nationModel({ facts, pools, perPoint });
+  const results = [];
+  const credits = new Map();
+  const beyond = []; // the seasons whose nations field players beyond the NHL
+  runs.forEach((run, i) => {
+    const extras = run.nhl ? internationals.extras.get(run.entry.year) ?? [] : [];
+    results.push(extras.length ? run.build(run.entry, run.snapshot, run.league, extras) : alone[i]);
+    credits.set(run.entry.id, creditOf(run.entry, run.snapshot, run.league));
+    if (extras.length) beyond.push(run.entry.year);
+  });
   // Nations only from the first computed season with three real sides (src/engine/footballSets.js clubsOnly): the loader's
   // id test must agree with the seasons.
   const computed = results.filter(r => r.realSides).sort((a, b) => a.doc.year - b.doc.year);
   const first = computed.find(r => r.realSides.length >= 3)?.doc.year;
   const disagree = computed.filter(r => r.hasNations !== (r.doc.year >= first)).map(r => `${r.doc.id} (${r.realSides.join(', ')})`);
   if (disagree.length) throw new Error(`The loader's clubsOnly test disagrees with the first season with three real sides (${first}): ${disagree.join('; ')}`);
-  results.sort((a, b) => b.doc.year - a.doc.year);
+  // Newest first and, of one year, the WHA's before the NHL's, as the game lists data sets (src/engine/footballSets.js).
+  results.sort((a, b) => b.doc.year - a.doc.year || (a.doc.id < b.doc.id ? 1 : -1));
   for (const { doc, text, audit } of results) {
     const nations = Array.isArray(audit.nations) ? `${audit.nations.length} nations` : audit.nations;
     console.log(`${doc.id} ${doc.season} ${doc.label} on ${doc.map}: ${doc.clubs.length} clubs, ${nations}, ${audit.players} players `
@@ -523,10 +617,10 @@ async function main() {
     + `${medianOf('spread', 'after')}, as played ${medianOf('spread', 'playedBefore')} → ${medianOf('spread', 'playedAfter')}`);
   const outputs = [
     ...results.map(({ doc, text }) => [path.join(outDir, `${doc.id}.json`), text]),
-    [path.join(outDir, 'ATTRIBUTION.txt'), attributionText(manifest, results.map(r => r.doc), credits)],
+    [path.join(outDir, 'ATTRIBUTION.txt'), attributionText(manifest, wha, results.map(r => r.doc), credits, beyond)],
     [listingFile, listingModule(results.map(result => result.doc), credits)],
     [auditFile, `${JSON.stringify({ generatedBy: 'scripts/build-nhl-seasons.mjs', firstSeasonWithNations: seasonLabel(first), calibration,
-      seasons: results.map(r => r.audit) }, null, 2)}\n`],
+      internationals: internationalsAudit(internationals), seasons: results.map(r => r.audit) }, null, 2)}\n`],
   ];
   if (check) {
     const differs = [];

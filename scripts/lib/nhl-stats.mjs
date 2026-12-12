@@ -75,7 +75,7 @@ export const HDB_BIRTH_CITIES = Object.freeze({
   Czechoslovakia: { Budejovice: 'CZE', 'Frydek-Mistek': 'CZE', Hodonin: 'CZE', Jihlava: 'CZE', Kosice: 'SVK', Martin: 'SVK',
     Ostrava: 'CZE', Pardubice: 'CZE', Pilsen: 'CZE', Pisek: 'CZE', Plzen: 'CZE', Praha: 'CZE', Prague: 'CZE', Prerov: 'CZE',
     Topolcany: 'SVK', Zilina: 'SVK', Zlin: 'CZE' },
-  Yugoslavia: { Maribor: 'SVN', Zranjanin: 'SRB' },
+  Yugoslavia: { Belgrade: 'SRB', Maribor: 'SVN', Zranjanin: 'SRB' },
 });
 /**
  * The birth cities the Hockey Databank files under a country they are not in today, by that country: Slovak cities under
@@ -106,19 +106,22 @@ export function hdbBirthCountry(master) {
   return code;
 }
 
-/** The tables the seasons read: `{ master: Map id → row, scoring: rows, goalies: rows }`, the NHL's rows only. */
-export function hockeyDatabank({ master, scoring, goalies }) {
+/**
+ * The tables the seasons read: `{ master: Map id → row, scoring: rows, goalies: rows }`, one league's rows only (`league`,
+ * the Hockey Databank's lgID: the NHL's, or the WHA's of 1972/73 to 1978/79).
+ */
+export function hockeyDatabank({ master, scoring, goalies }, league = 'NHL') {
   return {
     master: new Map(csvRecords(master).map(row => [row.playerID, row])),
-    scoring: csvRecords(scoring).filter(row => row.lgID === 'NHL'),
-    goalies: csvRecords(goalies).filter(row => row.lgID === 'NHL'),
+    scoring: csvRecords(scoring).filter(row => row.lgID === league),
+    goalies: csvRecords(goalies).filter(row => row.lgID === league),
   };
 }
 
 /**
  * One Hockey Databank season, by the year it ends: `{ skaters, goalies, league }`. A skater `{ id, games, points, stints,
  * pos }` (stints `[code, games]` in his order of appearance; pos the position of his longest stint), a goalie `{ id, games,
- * seconds, goals, shots, stints }` (shots null where any of his stints has none); the league `{ savePct, gaa, maxGames }`:
+ * seconds, goals, shots, stints }` (shots null where any of his stints of the season's games has none); the league `{ savePct, gaa, maxGames }`:
  * save percentage over the stints with shots against (null before 1982/83, when none were kept), goals against per 60
  * minutes, and the most games any skater played.
  */
@@ -144,7 +147,9 @@ export function hdbSeason(db, year) {
     e.games += gp;
     e.seconds += int(row.Min || '0', where) * 60;
     e.goals += int(row.GA || '0', where);
-    if (row.SA === '') e.noShots = true;
+    // A playoffs-only line (no games of the season; the WHA's Frank Blum of 1973/74, Gary Coolidge's of 1975/76) keeps no
+    // shots against, and none are missing from the season.
+    if (row.SA === '') { if (gp > 0) e.noShots = true; }
     else { e.shots += int(row.SA, where); shots += int(row.SA, where); saved += int(row.SA, where) - int(row.GA || '0', where); }
     e.stints.push([hdbCode(row.tmID), gp]);
     goalies.set(row.playerID, e);
@@ -255,13 +260,14 @@ export function moneypuckGameScores(rows, year) {
 }
 
 /**
- * The NHL clubs' records of the season ending in `year` from the Hockey Databank's Teams.csv: `[code, games, won, lost,
+ * The clubs' records of the season ending in `year` from the Hockey Databank's Teams.csv, the NHL's or another league's
+ * (`league`, its lgID; `codes`, the clubs to keep, where the league's rows hold others: the WHA's, the touring national teams): `[code, games, won, lost,
  * tied, overtime losses, shoot-out wins, shoot-out losses, goals for, goals against]` each, a blank count 0. Its goals
  * count a shoot-out's winner one goal that nobody scored, as the NHL does (scripts/lib/nhl-league.mjs databankLeagueGoals).
  */
-export function hdbTeamRecords(text, year) {
+export function hdbTeamRecords(text, year, league = 'NHL', codes = null) {
   const hdbYear = String(year - 1);
-  return csvRecords(text).filter(row => row.lgID === 'NHL' && row.year === hdbYear).map(row => {
+  return csvRecords(text).filter(row => row.lgID === league && row.year === hdbYear && (!codes || codes.has(hdbCode(row.tmID)))).map(row => {
     const where = `Teams ${row.tmID} ${row.year}`;
     const count = value => (value === '' ? 0 : int(value, where));
     return [hdbCode(row.tmID), int(row.G, where), count(row.W), count(row.L), count(row.T), count(row.OTL), count(row.SoW), count(row.SoL),
@@ -287,7 +293,8 @@ export function moneypuckLookup(text) {
  * played. Also returns the window's league figures and the players left out, with why.
  */
 export function seasonPlayers(year, seasons, { nameOf, bornOf, clubOf, posOf = p => p.pos, timeOnIce }) {
-  const window = windowOf(year);
+  // The window's seasons the league played: a league's first seasons have fewer (the WHA's of 1972/73 has one).
+  const window = windowOf(year).filter(season => seasons.has(season));
   const current = seasons.get(year);
   const players = [], left = [];
   const lineOf = (season, key, goalie) => {

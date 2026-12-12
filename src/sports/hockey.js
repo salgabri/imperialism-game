@@ -2,7 +2,7 @@ import { C } from '../theme.js';
 import { defineSportData } from './sportData.js';
 import { rulesMemo, rulesYear } from './eras.js';
 import { GREAT_BRITAIN, HOME_NATIONS, selectLineup } from '../data/teams.js';
-import { NHL_LEAGUE_AVERAGES } from '../data/nhlLeagueAverages.js';
+import { NHL_LEAGUE_AVERAGES, WHA_LEAGUE_AVERAGES } from '../data/nhlLeagueAverages.js';
 import { clamp, createScorerSampler, gauss, poisson } from '../engine/random.js';
 
 // Three twenty-minute periods, told in three-minute slices: the score decides how each slice is played. Level after
@@ -405,23 +405,29 @@ export function hockeyWith(rules) {
 const seasonLabel = year => `${year - 1}/${String(year).slice(-2)}`;
 
 /**
- * The rules of the season ending in `year`: its league's scoring level (NHL_LEAGUE_AVERAGES' `scoring`, solved so its
- * clubs score as the league did; a season it does not list plays today's level) and its day's overtime.
+ * The rules of the season ending in `year` of a league (`key` 'NHL@<year>' or 'WHA@<year>'): its league's scoring level
+ * (NHL_LEAGUE_AVERAGES' or WHA_LEAGUE_AVERAGES' `scoring`, solved so its clubs score as the league did; a season it does
+ * not list plays today's level) and its day's overtime. The WHA, like the NHL of its day, decides a level game as its
+ * playoffs did, in twenty-minute periods.
  */
-const seasonHockey = rulesMemo(year => {
-  const season = seasonLabel(year);
-  const league = Object.hasOwn(NHL_LEAGUE_AVERAGES, season) ? NHL_LEAGUE_AVERAGES[season] : null;
+const seasonHockey = rulesMemo(key => {
+  const [name, at] = key.split('@');
+  const year = Number(at), season = seasonLabel(year);
+  const averages = name === 'WHA' ? WHA_LEAGUE_AVERAGES : NHL_LEAGUE_AVERAGES;
+  const league = Object.hasOwn(averages, season) ? averages[season] : null;
   return hockeyWith(Object.freeze({ season, scoring: league?.scoring ?? 1, late: lateOf(year), overtime: overtimeOf(year, league?.goals) }));
 });
 
 /**
  * Ice hockey as a setup's or campaign's season played it (`settings`: `dataSet`, `dataYear`; matchSport): 1981/82 at
  * its four goals a team and with the playoffs' overtime, 2010/11 at four on four before the shoot-out. The built-in
- * season, which has no data set, plays today's rules exactly (`hockey` itself).
+ * season, which has no data set, plays today's rules exactly (`hockey` itself). A WHA season (`nhl-wha-<year>`) plays at
+ * the WHA's scoring level of that season.
  */
 export function hockeyIn(settings) {
   const year = rulesYear(settings);
-  return year == null ? hockey : seasonHockey(year);
+  if (year == null) return hockey;
+  return seasonHockey(`${String(settings.dataSet).startsWith('nhl-wha-') ? 'WHA' : 'NHL'}@${year}`);
 }
 
 /**

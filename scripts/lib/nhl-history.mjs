@@ -15,11 +15,14 @@ const once = (key, make) => {
   return memo.get(key);
 };
 
-/** The Hockey Databank's tables (scripts/data/nhl-seasons-sources.json `hockey-databank/*`). */
-const databank = io => once('hdb', async () => hockeyDatabank({
+/**
+ * The Hockey Databank's tables (scripts/data/nhl-seasons-sources.json `hockey-databank/*`), one league's rows (`league`:
+ * the NHL's, or the WHA's).
+ */
+const databank = (io, league = 'NHL') => once(league === 'NHL' ? 'hdb' : `hdb-${league}`, async () => hockeyDatabank({
   master: await io.text('hockey-databank/Master.csv'), scoring: await io.text('hockey-databank/Scoring.csv'),
   goalies: await io.text('hockey-databank/Goalies.csv'),
-}));
+}, league));
 /** MoneyPuck's season ending in `year` (its files name the year it starts). */
 const moneypuck = (io, year) => once(`mp-${year}`, async () => moneypuckSeason(await io.text(`moneypuck/${year - 1}-skaters.csv`),
   await io.text(`moneypuck/${year - 1}-goalies.csv`), year));
@@ -123,20 +126,32 @@ export async function assembleComputed(season, io, manifest) {
         throw new Error("The Hockey Databank's readme no longer asks for the attribution statement scripts/data/nhl-seasons.json gives");
       }
     });
-    const db = await databank(io);
-    for (const y of windowOf(year)) seasons.set(y, hdbSeason(db, y));
+    // The league (scripts/data/wha-seasons.json `league`: the WHA's seasons read its rows, NHL players' seasons aside).
+    const league = manifest.league ?? 'NHL';
+    const db = await databank(io, league);
+    // The window's seasons its league played: the WHA's first two have fewer than three.
+    for (const y of windowOf(year)) {
+      const played = hdbSeason(db, y);
+      if (played.skaters.size) seasons.set(y, played);
+    }
     const master = key => {
       const row = db.master.get(key);
       if (!row) throw new Error(`The Hockey Databank's Master table has no ${key}`);
       return row;
     };
+    // A WHA player counts for the club he played most games for of those that finished the season: one whose every club
+    // folded in mid-season (or who played only for a touring national side) is left out, with no club.
+    const finished = league === 'NHL' ? null : new Set(teamsOf(manifest, year).map(team => team.code));
+    const clubOf = (key, e) => (finished ? clubOfStints(e.stints.filter(([code]) => finished.has(code))) : clubOfStints(e.stints));
     parts = seasonPlayers(year, seasons, {
-      nameOf: key => hdbName(master(key)), bornOf: key => hdbBirthCountry(master(key)), clubOf: (key, e) => clubOfStints(e.stints),
+      nameOf: key => hdbName(master(key)), bornOf: key => hdbBirthCountry(master(key)), clubOf,
       posOf: e => e.pos ?? hdbPosition(master(e.id).pos), timeOnIce: false,
     });
     parts.notes = { renamed: namesApart(parts.players, key => isoDate(master(key).birthYear, master(key).birthMon, master(key).birthDay)) };
-    parts.form = { skaters: 'points', goalies: windowOf(year).every(y => seasons.get(y).league.savePct != null) ? 'saves' : 'goals' };
-    parts.results = { source: "the Hockey Databank's Teams.csv", clubs: hdbTeamRecords(await databankTeams(io), year) };
+    parts.form = { skaters: 'points', goalies: [...seasons.values()].every(s => s.league.savePct != null) ? 'saves' : 'goals' };
+    // A league's records of its own clubs (the WHA's rows also hold the touring Soviet and Czechoslovak sides of 1976/77
+    // to 1978/79, and clubs that folded in mid-season, whose games the clubs kept played).
+    parts.results = { source: "the Hockey Databank's Teams.csv", clubs: hdbTeamRecords(await databankTeams(io), year, league, finished) };
   } else if (season.source.kind === 'moneypuck') {
     for (const y of windowOf(year)) seasons.set(y, await moneypuck(io, y));
     const played = await moneypuckGames(io, year);

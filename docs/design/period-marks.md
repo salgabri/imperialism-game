@@ -1135,6 +1135,36 @@ and the rest of the Middle East and North Africa; Australia, China and the rest 
 Belarus, Estonia, Georgia and the rest of eastern Europe; Nigeria, South Africa, Ghana and the
 rest of Africa. The other 428 (1,041) show their monogram, as no crest of today pictures them.
 
+### The WHA's clubs
+
+The WHA's seven seasons, 1972/73 to 1978/79, came in on 11 December 2026 (hockey.md, "The WHA"),
+with 23 club ids. The Nordiques' igloo was in the registry already. One researcher read the other
+22 clubs' articles and logo files in English, German, French and Finnish Wikipedia
+(`data-src/crest-eras/research/wha.json`). 21 period crests came of it, one for each club (the
+Oilers' two ids share theirs):
+
+- The Jets wore the World Hockey Association badge in 1972/73 (Finnish Wikipedia, "1972–1973"),
+  then the roundel from 1973/74 to 1989/90. Sources differ on the roundel's first season.
+  Finnish Wikipedia's copy cites the 1973/74 primary logo; English Wikipedia's "Starting in 1974"
+  and German and French "1974–1990" could be either season. No source puts the badge on 1973/74,
+  so the roundel's era, 1974/75 before, starts there.
+- The Oilers' roundel of the WHA years is the design of today's in royal blue, where today's is
+  navy. The 64 px rule would take them for one crest; the user chose the period one (12 December
+  2026), so the Alberta Oilers of 1972/73 and the Edmonton Oilers of 1973/74 to 1978/79 wear it
+  (`nhl-alberta-oilers.1973`, Finnish Wikipedia's "1972–1973" and "1973–1979"). Finnish
+  Wikipedia's roundel of 1979-1986 is navy, as today's, so the NHL's Oilers keep today's crest to
+  1995/96.
+- The New England Whalers keep their green roundel for all seven seasons, as German and French
+  Wikipedia date it (1972–1979). English Wikipedia says jerseys carried the harpoon W from 1974/75;
+  French Wikipedia calls it an alternate logo.
+- The Fighting Saints' "S" of October to December 1972 is pictured nowhere; their little saint was
+  the logo from 1 January 1973, and stands for 1972/73.
+- The Jersey Knights' 20 games as the Golden Blades, under a skate logo, are not apart in the
+  seasons: the Knights' logo stands for 1973/74.
+
+Five pictures were saved on white paper and are cut (`background`): the Ottawa Nationals', the
+Philadelphia Blazers', the Phoenix Roadrunners', the Fighting Saints' and the Chicago Cougars'.
+
 ### Baseball before 1960
 
 The MLB seasons of 1901-59 (2026-12-11, [baseball.md](baseball.md#seasons-before-1960)) brought

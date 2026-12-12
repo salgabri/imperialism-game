@@ -154,9 +154,12 @@ const SET_KINDS = Object.freeze({
   lol: { prefix: 'lol-', id: /^lol-\d{4}$/, sport: 'league-of-legends', mapped: true, clubsListed: true, calendar: true },
   // `nhl-<season end year>`: an NHL season's ratings from an EA NHL edition (NHL 94 rates 1993/94 → `nhl-1994`), its
   // nations by nationality and the NHL's clubs. A season no edition rated is computed from the NHL's statistics, or
-  // converted from an edition's attributes (source.method, source.conversion). Before 1977/78 fewer than three nations
-  // field a real side (Canada; the USA from 1971/72, Sweden from 1977/78), so those seasons have clubs only (`clubsOnly`).
-  nhl: { prefix: 'nhl-', id: /^nhl-\d{4}$/, sport: 'hockey', mapped: true, clubsOnly: /^nhl-19(?:6\d|7[0-7])$/ },
+  // converted from an edition's attributes (source.method, source.conversion). From 1946/47 its nations field their
+  // players from beyond the NHL too: their rosters at the season's World Championship, Olympics and best-on-best events
+  // (docs/design/hockey.md, "National teams"). Before, fewer than three nations field a real side (Canada, and the USA in two
+  // wartime seasons), so 1942/43 to 1945/46 have clubs only (`clubsOnly`). `nhl-wha-<season end year>`: a WHA season,
+  // 1972/73 to 1978/79, computed from its statistics, its clubs only (league 'WHA'), on its own map.
+  nhl: { prefix: 'nhl-', id: /^nhl-(?:wha-)?\d{4}$/, sport: 'hockey', mapped: true, clubsOnly: /^nhl-(?:wha-|194[3-6]$)/ },
   // `nrl-<season>`: an NRL season from a rugby league game's database (Rugby League 2: World Cup Edition rates 2008), the
   // NRL's clubs only. The game rates attributes, not players: each overall is converted (source.conversion). A season
   // no game rated is computed from the players' match statistics (source.method 'computed', source.metric), or before
@@ -835,7 +838,8 @@ function validateFootballSet(data, id) {
   if (setKindOf(id) === 'wwc' || setKindOf(id) === 'wol') return validateWomensTournamentSeason(data, id, fail);
   if (setKindOf(id) === 'wsq') return validateWomensSquadSeason(data, id, fail);
   if (setKindOf(id) === 'nhl') return validateNationsAndClubsOnMap(data, id, fail, { sport: hockey, clubId: NHL_CLUB_ID,
-    positions: new Set(Object.keys(hockey.formation)), clubLeast: 12, noun: 'an NHL season', clubsOnlyNoun: 'an NHL season before 1977/78' });
+    positions: new Set(Object.keys(hockey.formation)), clubLeast: 12, noun: 'an NHL season',
+    clubsOnlyNoun: id.startsWith('nhl-wha-') ? 'a WHA season' : 'an NHL season before 1946/47', leagues: id.startsWith('nhl-wha-') ? ['WHA'] : [] });
   if (setKindOf(id) === 'ru') return validateUnionSeason(data, id, fail);
   // A rugby league club names a side of thirteen: five clubs of the founding seasons took the field with 15 or 16 players
   // all season (Western Suburbs in 1918), and the bench shirts they leave count as any unfilled shirt does (selectLineup).
@@ -1702,10 +1706,10 @@ const NHL_CLUB_ID = /^nhl-[a-z0-9-]{1,62}$/;
  * season. Its nations are those with players (a nation it does not list fields its generated minnows, as the built-in
  * season's would); its clubs one per section of the map, at least `clubLeast` players each (a place a club cannot fill
  * is the sport's baseline, as in the built-in season). Ids, codes and leagues follow the built-in clubs' rules. A season
- * its id makes clubs only (`setHasNations`: the NHL's before 1977/78, `clubsOnlyNoun`) lists no nation, as a clubs-only
+ * its id makes clubs only (`setHasNations`: the NHL's before 1946/47 and the WHA's, `clubsOnlyNoun`) lists no nation, as a clubs-only
  * kind's file has none (validateClubsOnMap).
  */
-function validateNationsAndClubsOnMap(data, id, fail, { sport, clubId, positions, clubLeast, noun, clubsOnlyNoun = noun }) {
+function validateNationsAndClubsOnMap(data, id, fail, { sport, clubId, positions, clubLeast, noun, clubsOnlyNoun = noun, leagues: dayLeagues = [] }) {
   const isObject = v => v != null && typeof v === 'object' && !Array.isArray(v);
   const text = v => typeof v === 'string' && v.trim().length > 0;
   const squad = (at, list, least) => {
@@ -1738,7 +1742,8 @@ function validateNationsAndClubsOnMap(data, id, fail, { sport, clubId, positions
   }
   if (!Array.isArray(data.clubs)) fail('clubs must be a list');
   if (data.clubs.length !== map.clubs) fail(`clubs must be the ${map.clubs} of map ${map.id}, found ${data.clubs.length}`);
-  const leagues = new Set(sport.clubs.map(club => club.league));
+  // A league of its day besides the built-in clubs' (the WHA's, on its own map) names its clubs' league.
+  const leagues = new Set(dayLeagues.length ? dayLeagues : sport.clubs.map(club => club.league));
   const ids = new Set(), codes = new Set();
   data.clubs.forEach((club, i) => {
     const at = `clubs[${i}] (${JSON.stringify(club?.name ?? club?.id)})`;

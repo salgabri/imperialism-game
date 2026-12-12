@@ -7,7 +7,9 @@ players of each country. Everything outside the match
 (territory, the draw, targeting, conquest, signings, saves) is the game's own, unchanged.
 Since 2026-11-09 every NHL season from 1966/67 to 2025/26 but the cancelled 2004/05 is built in
 ("Earlier seasons", "NHL 08 and NHL 09", "Computed seasons", "Eras"), and since 2026-11-13 the six Original Six
-seasons before it, from 1960/61, as the other North American sports start in 1960; since 2026-11-10 setup shows the
+seasons before it, from 1960/61, as the other North American sports start in 1960, and since 2026-12-11 the Original
+Six's first eighteen, from 1942/43 ("Computed seasons"), with the WHA's seven seasons, 1972/73 to 1978/79, beside the
+NHL's ("The WHA"); since 2026-11-10 setup shows the
 credit its sources ask for under the Season choice ("Credits").
 
 **This is the one sport whose ratings are partly estimates.** EA publishes NHL 27 ratings
@@ -190,9 +192,9 @@ chart is within half a point of the fixture's simulated odds.
 
 - **Setup.** A sport card, "Nations · 32 NHL clubs". Clubs have one theatre, **NHL · USA
   and Canada**. The note under Season (the choice's title and description) says which ratings are
-  estimates, which seasons are converted or computed and from what, and that nations play from 1977/78.
-  A season to 1976/77 has clubs only, so only Clubs list it, and choosing Nations with one takes 1977/78,
-  the nearest season with nations. A season the Hockey Databank or
+  estimates, which seasons are converted or computed and from what, and that nations play from 1946/47 with their
+  players beyond the NHL ("National teams"). A wartime season, 1942/43 to 1945/46, has clubs only, so only Clubs list
+  it, and choosing Nations with one takes 1946/47, the nearest season with nations. A season the Hockey Databank or
   MoneyPuck.com feeds shows its credit as text under the choice ("Credits").
 - **Squad.** A rink: the goalie in his crease, three pairs below the blue line, four lines
   above it. Groups read Centres, Wings, Defence and Goalie; the profile Attack, Defence and
@@ -206,15 +208,16 @@ chart is within half a point of the fixture's simulated odds.
 
 ## Earlier seasons
 
-Sixty-five earlier seasons, every NHL season from 1960/61 to 2025/26 but the cancelled 2004/05,
-each with its clubs on the map of its day ("Eras"):
+Eighty-three earlier NHL seasons, every NHL season from 1942/43 to 2025/26 but the cancelled 2004/05,
+each with its clubs on the map of its day ("Eras"), and the WHA's seven, 1972/73 to 1978/79 ("The WHA"):
 
 | Seasons | Ratings | Source |
 | --- | --- | --- |
 | 1992/93, 1993/94, 1994/95, 2006/07, 2021/22 | an EA edition's (below) | NHLPA 93, NHL 94, NHL 95, NHL 07, NHL 22 |
 | 2007/08, 2008/09 | EA's attributes, the overall converted ("NHL 08 and NHL 09") | IGN's NHL 08 and NHL 09 pages |
-| 1960/61–1991/92, 1995/96–2003/04, 2005/06, 2009/10 (43) | computed from the players' statistics ("Computed seasons") | the Hockey Databank |
+| 1942/43–1991/92, 1995/96–2003/04, 2005/06, 2009/10 (61) | computed from the players' statistics ("Computed seasons") | the Hockey Databank |
 | 2010/11–2020/21, 2022/23–2025/26 (15) | computed the same way, with minutes a game | MoneyPuck.com |
+| the WHA's 1972/73–1978/79 (7) | computed the same way, clubs only ("The WHA") | the Hockey Databank |
 
 The Season list labels the converted seasons "NHL 08, converted" and "NHL 09, converted" and the computed ones
 "Computed from statistics"; each file's source says how (`method`, `conversion`).
@@ -391,8 +394,10 @@ the 2008 champions, the strongest of NHL 09 (78.6).
 
 ## Computed seasons
 
-The other 58 seasons have no game's ratings anyone published in full (decided 2026-11-09; the six from 1960/61 to
-1965/66 added 2026-11-13 by the same rule). NHL 96 to NHL 2006 and NHL 10 to NHL 21 published none; NHLRatings.net's
+The other 76 seasons have no game's ratings anyone published in full (decided 2026-11-09; the six from 1960/61 to
+1965/66 added 2026-11-13 and the eighteen from 1942/43 to 1959/60 on 2026-12-11, by the same rule). The NHL's seasons
+before 1942/43 stay out: seven to ten clubs, several of them short-lived (the Pirates, Quakers, Eagles, Americans and
+Maroons), and before 1925/26 rosters of a dozen players, too few for a lineup of 19. NHL 96 to NHL 2006 and NHL 10 to NHL 21 published none; NHLRatings.net's
 NHL 23 to 26 pages are stale or partial; EA's own lists stop at its top 20 to 320 players. Their ratings are **computed
 from the players' regular-season statistics** by the rule below, each club then moved toward its real results that
 season (since 2026-11-18, by [computed-ratings.md](computed-ratings.md)), labelled as computed wherever they are shown.
@@ -404,7 +409,7 @@ limits its use to non-commercial personal use: nothing of it is used for these s
 
 | Source | Seasons | What it gives | Terms |
 | --- | --- | --- | --- |
-| The Hockey Databank, version 13.0 (10 July 2018), as published at github.com/rippinrobr/hockey-databank (commit de59443) | 1958/59–2009/10 here (it runs to 2017/18) | each player's games and points per club (Scoring), goalies' games, minutes, goals against and, from 1982/83, shots against (Goalies), name, position and birth place (Master) | free use, a commercial product included, with its attribution statement displayed in its entirety |
+| The Hockey Databank, version 13.0 (10 July 2018), as published at github.com/rippinrobr/hockey-databank (commit de59443) | 1940/41–2009/10 here (it runs to 2017/18), and the WHA's 1972/73–1978/79 | each player's games and points per club (Scoring), goalies' games, minutes, goals against and, from 1982/83, shots against (Goalies), name, position and birth place (Master) | free use, a commercial product included, with its attribution statement displayed in its entirety |
 | MoneyPuck.com's season summaries (moneypuck.com/data.htm) | 2008/09–2025/26 | each player's games, points, time on ice; goalies' shots on goal and goals against; position | free for non-commercial use, crediting MoneyPuck.com |
 | MoneyPuck.com's game-by-game player files (its download host, peter-tanner.com) | the 15 seasons computed from MoneyPuck | each player's team in every game, for his club | the same |
 | MoneyPuck.com's player lookup | 2010/11–2025/26 | each player's nationality (the NHL's) and birth date | the same |
@@ -486,9 +491,11 @@ hand-weighted mean of points a game, minutes a game and save percentage over the
   the Soviet Union to 1990/91, and in 1991/92 one born in one of the ten other republics of the CIS for the CIS (not the
   Baltic states or Georgia: Arturs Irbe plays for Latvia). Each plays on its largest member's shape under the name and
   flag of its day (`src/data/namesOfTheDay.js`), and where it fields a real side its members' land starts in its empire.
-  Czechoslovakia then fields a real side every season from 1982/83 to 1991/92 (Peter Stastny among them), the Soviet
-  Union in 1989/90 and 1990/91 (Larionov, Krutov, Makarov, Fetisov, and Helmut Balderis, born in Riga), the CIS in
-  1991/92; before, Czechia did in 1982/83 and from 1988/89, Russia from 1990/91. The NHL's birth country still decides
+  By its NHL players alone Czechoslovakia then fields a real side every season from 1982/83 to 1991/92 (Peter Stastny
+  among them), the Soviet Union in 1989/90 and 1990/91 (Larionov, Krutov, Makarov, Fetisov, and Helmut Balderis, born in
+  Riga), the CIS in 1991/92; before, Czechia did in 1982/83 and from 1988/89, Russia from 1990/91. With their players
+  beyond the NHL both field one from their first World Championships ("National teams"), Irbe, born in Riga, in the
+  Soviets' goal in 1989/90. The NHL's birth country still decides
   whose a player is: Peter Bondra, born in Lutsk, plays for the Soviet Union and then the CIS.
 - *Namesakes.* Two players of one season who share a name carry their birth year ("Sebastian Aho (1997)"), or their
   birth date where that is shared too ("Steve Smith (1963-04-04)").
@@ -533,6 +540,14 @@ showed: each edition is compared with the window of the season before its own (`
 
 **Results**, from the audit (`best`, `clubs`, `results`):
 
+- 1942/43 to 1959/60, the Original Six's first eighteen: as the match model plays them, the strongest club is the
+  regular season's first-placed but in 1947/48 (Detroit, 0.1 above Toronto, who finished five points ahead), 1954/55
+  and 1956/57 (Montreal, a tenth of a point and half a point above Detroit, who finished two and six points ahead); the 1943/44 Canadiens (38–5–7) the strongest of all, 88.8, and the Rangers (6–39–5) the weakest, 78.1.
+  Gordie Howe the best forward from 1950/51 to 1953/54 (the scoring champion all four) and in 1957/58, Ted Lindsay in
+  1949/50, Jean Beliveau from 1955/56 to 1959/60 but 1957/58; Red Kelly the best defender from 1949/50 to 1953/54;
+  Bill Durnan the best goalie in his six Vezina seasons, Jacques Plante from 1956/57 to 1959/60. The wartime seasons
+  scored 3.6 to 4.1 goals a club, the 1950s 2.40 to 2.95. By NHL players alone Canada fields the one real side but in
+  1943/44 and 1944/45, when the USA does too; from 1946/47 the World Championship's nations join them ("National teams").
 - 1960/61 to 1965/66, the Original Six: the best forward each season its scoring champion, Bernie Geoffrion (1960/61,
   with Jean Beliveau 96), Andy Bathgate, Gordie Howe, Stan Mikita (1963/64 and 1964/65) and Bobby Hull (1965/66), at 98
   or 99; Gordie Howe 93 to 99 every season. Pierre Pilote the best defender but in 1962/63 (Doug Harvey, 39 points to his
@@ -541,7 +556,8 @@ showed: each edition is compared with the window of the season before its own (`
   with the best but in 1964/65 (Chicago, a goal behind Detroit); as shown, the strongest is the regular season's
   first-placed club in every one of the six. Six clubs share 149 to 182 players, so a club is now and then a defender or a centre short
   (Chicago and Toronto in 1960/61, Chicago in 1962/63 and 1964/65) and the lineup picker moves another player there.
-  Canada alone fields a real side.
+  Canada fields its NHL players, the Soviet Union, Czechoslovakia, Sweden and the United States their World
+  Championship players ("National teams").
 - 1966/67: Stan Mikita 99, the scoring champion, and Bobby Hull 97; Doug Mohns and Pierre Pilote the best defenders,
   Bobby Orr 92 as a rookie; Chicago, first that season, the strongest club (85.7).
 - 1970/71 to 1974/75: Phil Esposito the best forward, Bobby Orr the best defender every season. 1974/75: the expansion
@@ -601,13 +617,13 @@ real standings, where the model always finds a winner. `npm run simulation:reali
 own schedules: 1970/71 0.165 (the league's 0.143, just past the harness's ±0.02), 1981/82 0.119 (0.117), 2003/04 0.105
 (0.097), 2010/11 0.080 (0.083), and the built-in season 0.089 (the NHL's 0.082 to 0.127; "Estimates").
 
-**Nations before 1977/78.** A season fields nations only where at least three play a real side (`fieldedNations`: their
-own players hold at least half the lineup). By the databank's birth countries, Canada alone does from 1960/61 to
-1970/71, the USA joins in 1971/72 and Sweden in 1977/78 (Bob Nystrom, Borje Salming, Inge Hammarstrom, Stefan Persson
-and seven more).
-So the seasons to 1976/77 have clubs only: the loader's id test (`clubsOnly` in `src/engine/footballSets.js`) reads
-`/^nhl-19(?:6\d|7[0-7])$/`, moved from 1979/80 to 1977/78 by this count (the research's sample of the NHL's bios had
-missed 1977/78 and 1978/79), and the build fails if the test and the count disagree.
+**Nations by season.** A season fields nations only where at least three play a real side (`fieldedNations`: their
+own players hold at least half the lineup). By the databank's birth countries alone, Canada does from 1942/43 to
+1970/71 (with the USA in 1943/44 and 1944/45), the USA joins in 1971/72 and Sweden in 1977/78 (Bob Nystrom, Borje
+Salming, Inge Hammarstrom, Stefan Persson and seven more), so to 2026-12-11 the seasons to 1976/77 had clubs only. With
+the nations' players beyond the NHL ("National teams") three real sides play from 1946/47: the loader's id test
+(`clubsOnly` in `src/engine/footballSets.js`) now keeps the wartime seasons, 1942/43 to 1945/46, and the WHA's to clubs
+(`/^nhl-(?:wha-|194[3-6]$)/`), and the build fails if the test and the count disagree.
 
 **Pipeline.** `node scripts/sync-nhl-seasons.mjs` (`--fetch`, `--pin`, `--check` as for the editions) reads the pinned
 downloads under `data-src/nhl-seasons/` (`hockey-databank/`, `moneypuck/`, `moneypuck-games/`) and writes each
@@ -628,11 +644,93 @@ databank and MoneyPuck cover every one, so the `sync-nhl-stats.mjs` the plan off
 NHL's API would add time on ice for 1997/98 to 2009/10 and goalies' shots against before 1982/83, if the player ever
 wants to run that download himself.
 
+## National teams
+
+Since 2026-12-11 every NHL season from 1946/47 fields national teams (decided 2026-12-11, under the user's request to
+"complete the history of ice hockey clubs and national teams as much as possible, while not adding pointless small
+teams"). Before, a nation fielded only the NHL's players born in it, so the Soviet Union first played in 1989/90 and the
+seasons before 1977/78 had clubs only. Now a nation also fields its players from beyond the NHL at that season's World
+Championship, Olympics and best-on-best events, rated from the tournaments' results against the NHL players there
+(`scripts/lib/hockey-nations.mjs`, run by `scripts/build-nhl-seasons.mjs`; tests `scripts/hockey-nations.test.mjs`).
+The built-in season, 2026/27, is unchanged: NHL players only.
+
+- *Data.* `scripts/data/hockey-internationals.json`, written by `scripts/sync-hockey-internationals.mjs` from the pages
+  pinned in `scripts/data/hockey-internationals-sources.json` (tested by `scripts/hockey-internationals.test.mjs`): 104
+  tournaments from 1947 to 2026, the World Championship's top division (70; in the Olympic years to 1968 and in 1976,
+  1980, 1984 and 1988 the Olympics are the year's tournament), the 21 Olympic tournaments and the best-on-best events
+  (the Summit Series of 1972 and 1974, the five Canada Cups, the Challenge Cup of 1979, Rendez-vous '87, the World Cups
+  of 1996, 2004 and 2016 and the 4 Nations Face-Off of 2025). Each gives its 3,932 games' scores (a shoot-out's level),
+  every team's roster with positions (10,315 players) and its honours: the directorate's best goalie, defenceman and
+  forward, the all-star teams and the most valuable player. Read from the English and Czech Wikipedia's articles and
+  hockeyarchives.info's match sheets. Wikidata, through QLever, is to tell the players apart and give the Hockey
+  Databank's and the NHL's ids, but on 2026-12-11 QLever turned the queries away past its hourly budget (shared with
+  other sessions; 871 Czech and 1,500 of 5,425 English articles answered, none pinned), so this build has none of its
+  answers: a player is keyed by his article or his name, and found in the NHL by name. `node
+  scripts/sync-hockey-internationals.mjs --fetch` picks up where it stopped; `--pin` and a rebuild of the seasons then
+  bring the ids in.
+- *Season.* A tournament falls in the season of its start, from 1 August the next (`seasonOfDate`): the Summit Series
+  of September 1972 in 1972/73 with the World Championship of April 1973.
+- *Who is the NHL's* (`linkOf`). A roster's player is an NHL player of the season by the databank's or the NHL's id
+  where Wikidata gives one; else the one NHL player of his folded name (accents, brackets and case aside; of two
+  namesakes, the one of the team's nation and group); else, for a nation's team, its one NHL player of his group whose
+  surname sounds within a letter of his (`soundOf`: Jakušev and Yakushev, Cygankov and Tsygankov) and whose first name
+  starts alike. An NHL player plays at his season's rating and for the nation his season gives him (Alexei Zhitnik, a
+  King born in Kyiv, for Ukraine in 1993/94, never also for Russia). One person under two of a nation's keys (an English
+  article, a Czech one, a name as written on a match sheet) is one player where the names sound alike and no roster
+  lists both, or the names differ by their letters' marks alone (`samePlayers`); his group is the one most of his
+  listings give him.
+- *Levels* (`fitLevels`). A team plays at its lineup's played strength ("The lineup"): its NHL players at their ratings,
+  each other player at his nation-season's level plus the offset an NHL club's player of his rank in his group has from
+  his club's played strength (`depthProfile`, from the season's own clubs). The levels are fitted to every game's margin,
+  capped at six goals (a rout tells no more than a clear win), as margin = (strength − strength) × m + the home edge,
+  m the season's goals per rating point ("Computed seasons", step 5; a season without its own, its nearest's). Each
+  game's noise is 2.5 goals; a nation's level moves from one season to the next as a random walk of 1 point (√k over a gap
+  of k); a weak prior (30 points) ties every level to the mean. The NHL players hold the scale, so a level is on the
+  season's own: on NHL 27's for a computed season, on the edition's for an EA one. Of the walks from 0.25 to 5 tried, 1
+  best foretold the margins of tournaments the fit was not shown (five folds of the 104; 0.5 to 2 within 0.01 goals).
+  The fit: a home edge of 0.6 goals, a residual of 2.28 goals a game (`internationals` in the audit, with every
+  nation-season's level and the strength it played at).
+- *Players.* A nation-season's players from beyond the NHL are those on any of its rosters that season the NHL does not
+  have. Each group (forwards, defencemen, goalies) is ranked by honours (the best of a group and the most valuable player
+  2 points, an all-star 1), then by his share of the nation's rosters, both over five seasons weighted 1, 2, 3, 2, 1, so a
+  regular outranks a one-off; each is rated his level plus his rank's offset (1 to 99). A forward takes a centre's or a
+  wing's place where Wikidata names one, else the place the nation-season has fewest of. Namesakes of one nation-season
+  take their year of birth ("Mads Christensen (1987)"), else their position.
+- *Who fields them* (`nationModel`). Not Canada: its players beyond the NHL (its senior amateurs, its national teams of
+  the 1960s and its Olympic teams of 1980 to 1994) were the level below the NHL's, never better than the NHL's own
+  Canadians, so Canada fields its NHL players alone. Another nation where it played within 15 rating points of the
+  strongest team of one of its tournaments that season, or won at least half its points against the teams within those 15
+  (the Americans of 1980). The rest field none, as the request asked: in 1946/47 Poland, Romania and Belgium; in 1955/56
+  East Germany, Switzerland, Italy, Poland and Austria; in 1979/80 West Germany and the Olympics' others; Kazakhstan and
+  Japan in 1997/98. A nation's squad is then its 23 best of its NHL players and these (`nationsOf`), and only a real side
+  plays ("Nations of the day", `fieldedNations`). 9,673 places of 78 seasons' squads are players from beyond the NHL (none
+  in 2019/20, which had no World Championship).
+- *Seasons with nations.* Every NHL season from 1946/47, the first with three real sides: Canada, and from the World
+  Championship in Prague Czechoslovakia, Sweden, Switzerland, Austria and the United States. The wartime seasons, 1942/43
+  to 1945/46, keep clubs only (`clubsOnly` in `src/engine/footballSets.js`, `/^nhl-(?:wha-|194[3-6]$)/`); the build
+  fails if the loader and the count disagree. Real sides: 3 to 6 a season to 1975/76 (3 in 1961/62, when the Soviets
+  and Czechoslovaks stayed away from Colorado Springs), 6 to 8 to 1990/91, 10 to 17 after (8 in 2019/20, with no World
+  Championship).
+- *Results.* The Soviet Union fields a real side every season from 1953/54, its first World Championship, to 1990/91 but
+  1961/62, and the CIS in 1991/92: Bobrov, Babich and Puchkov in 1955/56; Mikhailov, Petrov and Kharlamov (99, 93 and
+  95) in 1972/73, the Soviet Union 91 to the NHL's Canada 94; Tretiak in goal through the 1970s; Irbe, born in Riga, in
+  1989/90. Sweden fields one every season, Czechoslovakia 42 of the 46 to 1991/92 (not when it missed the World
+  Championship), Finland from 1968/69, West Germany from 1975/76 to 1989/90 but 1979/80. The Americans of 1979/80 field
+  five Olympic champions, Verchota, Harrington, Schneider, Strobel and Bill Baker, beside their NHL players (85, to the
+  Soviets' 91).
+- *Limits.* The ratings come from results alone, not from any player's statistics: within a nation-season the order
+  is by honours and selection, and the spread an NHL club's. Before Wikidata's ids join them, a player is the NHL's by
+  his name, so a namesake can be taken for him (or a spelling missed); before 1972 the names are all there is. The
+  rosters of the 1950s list 17 players, so the game fills a nation's empty places (at its stored strength − 3; "Data"),
+  and its shown strength counts them at the baseline: the 1955/56 Soviets show 84 and play at 90.
+- *Credit.* None of these sources asks for a credit in the game, so setup shows none for them ("Credits");
+  `public/hockey/ATTRIBUTION.txt` names them and their terms.
+
 ## Eras
 
 Every season's clubs come from `scripts/data/nhl-seasons.json` `eras` (decided 2026-11-09): each franchise's identities
-and arenas by season, from 1960/61 (from 1966/67 until 2026-11-13, when the Original Six's eras were carried back: the six
-clubs kept their names and arenas from 1960/61 to 1966/67, the Detroit Olympia's and the third Madison Square Garden's
+and arenas by season, from 1942/43 (from 1966/67 until 2026-11-13, when the Original Six's eras were carried back to
+1960/61, and again on 2026-12-11 to 1942/43: the six clubs kept their names and arenas from 1942/43 to 1966/67, the Detroit Olympia's and the third Madison Square Garden's
 pinned articles giving the Red Wings 1927–1979 and the Rangers 1926–1968), and the five editions' `teams` lists, which
 the eras reproduce exactly (tested).
 From 1980/81 the arenas, cities and points are the research's (Wikipedia's arena and franchise articles, read
@@ -658,7 +756,7 @@ on 2026-11-09 (`eras.wikipedia`).
 **Maps** (`scripts/build-club-maps.mjs` `nhlSpecs`, decided 2026-11-09). A map serves a run of seasons while the clubs
 and their names stay the same and each arena stays in its county (or, in a state or province no other club shares, its
 state) and within 15 km of the first season's; the map keeps the first season's arenas and places. 26 new maps:
-`nhl1967` (1960/61–1966/67 since 2026-11-13, the Original Six in the same six arenas: its sections are unchanged, its
+`nhl1967` (1960/61–1966/67 since 2026-11-13, 1942/43–1966/67 since 2026-12-11, the Original Six in the same six arenas: its sections are unchanged, its
 version changed with its seasons, and a 1966/67 campaign saved on it before resumes through the remap path, tested);
 `nhl1968` (to 1969/70: the Rangers' move to the fourth Garden, 1.4 km, keeps it); `nhl1971` (1970/71–1971/72);
 `nhl1973`; `nhl1975`; `nhl1977`; `nhl1979`; `nhl1980`; `nhl1981` (1980/81–1981/82); `nhl1983` (1982/83–1985/86: the
@@ -669,6 +767,58 @@ Saddledome 0.2 km from the Corral); `nhl1987` (1986/87–1990/91, the Blackhawks
 Newark, 12 km within New Jersey, and the Penguins' 0.2 km keep it): its version changed, and a 2006/07 campaign saved
 on it resumes through the existing remap path (tested). 2025/26 plays on today's `nhl` map, and the builder checks its
 clubs and arenas are today's. The five maps of the editions are unchanged.
+
+## The WHA
+
+Since 2026-12-11 the World Hockey Association's seven seasons, 1972/73 to 1978/79, are built in, clubs only, as
+`nhl-wha-<season end year>` (decided 2026-12-11, following the AFL's seasons beside the NFL's,
+[american-football-nfl.md](american-football-nfl.md)): the rival major league of its day, the league of Bobby Hull,
+Gordie Howe's comeback with his sons, the Swedes Hedberg and Nilsson, and Gretzky's first season. Its four survivors
+joined the NHL in 1979/80, where the Oilers, Nordiques, Jets and Whalers already are.
+
+- *Data.* `scripts/data/wha-seasons.json` lists the seasons, eras and maps; each season is computed by the NHL's rule
+  ("Computed seasons") from the Hockey Databank's WHA rows (`lgID` WHA in the same `Scoring.csv`, `Goalies.csv` and
+  `Teams.csv`), its window the WHA seasons only (the first two have one and two seasons). The databank kept shots
+  against for every WHA season, so its goalies go by save percentage throughout. A playoffs-only goalie line (Frank
+  Blum's of 1973/74, Gary Coolidge's of 1975/76) has no regular-season games and is not a line of the season.
+- *Clubs.* A season's clubs are those that finished it: 12, 12, 14, 12, 11, 8 and 6. Left out: the Denver Spurs/Ottawa
+  Civics and the first Minnesota Fighting Saints, who folded in 1975/76 (the Saints after 59 games), the second Fighting
+  Saints of 1976/77 (42 games) and the Indianapolis Racers of 1978/79 (25 games); their players count where they
+  finished the season (Gretzky the Oilers', 72 games against the Racers' 8). The touring Soviet, Czechoslovak and
+  Finnish sides that played WHA clubs from 1976/77 are not clubs of the league either.
+- *Ids.* A franchise that joined the NHL keeps its NHL id: `nhl-edmonton-oilers` (`nhl-alberta-oilers` in 1972/73),
+  `nhl-quebec-nordiques`, `nhl-winnipeg-jets-1979`; the Whalers are `nhl-new-england-whalers` (the NHL's Hartford
+  Whalers from 1979/80). The others take ids of their own (`nhl-houston-aeros`, `nhl-cincinnati-stingers`,
+  `nhl-birmingham-bulls` after the Ottawa Nationals and Toronto Toros, `nhl-calgary-cowboys` after the Philadelphia and
+  Vancouver Blazers, `nhl-san-diego-mariners` after the New York Raiders and Jersey Knights, `nhl-michigan-stags` after the
+  Los Angeles Sharks, …). Codes are the databank's team ids. Every WHA club wears its crest of the day
+  ([period-marks.md](period-marks.md), "The WHA's clubs"): the Nordiques' igloo (designed for the team in 1972) and the
+  Jets' roundel (from 1973/74) reach back to their WHA seasons, the Oilers (the Alberta Oilers in 1972/73) wear
+  their roundel in the royal blue of 1972-1979, and the Jets' World Hockey Association badge of 1972/73 and the other
+  19 clubs' logos come from English, German and Finnish Wikipedia.
+- *Arenas* (research of 2026-12-11, every Wikipedia article pinned in `eras.wikipedia`): each season's arena that hosted
+  most of its home games, counted from the season articles' schedules: the 1972/73 Whalers at the Boston Garden (21 of
+  39), the 1974/75 Whalers at the Hartford Civic Center (26 of 39) and the 1977/78 Whalers there (23 of 41, before its roof
+  fell), the 1978/79 Whalers at the Springfield Civic Center, the 1973/74 Golden Blades as the Jersey Knights at Cherry
+  Hill Arena (29 of 39), the 1974/75 Stags at Cobo Arena (22 of 39, then Baltimore), the 1972/73 Fighting Saints at the St.
+  Paul Auditorium (20 of 39), the 1973/74 Toros at Varsity Arena (30 of 39). The St. Paul Civic Center's article has no
+  coordinates: its point is Saint Paul's.
+- *Maps* (`scripts/build-club-maps.mjs --league=wha`): one a season, `wha1973` to `wha1979`, every club holding its own
+  state or province, as on the NHL's early maps.
+- *Scale.* The WHA plays apart, on its own season's scale (rank-mapped onto NHL 27's histograms like every computed
+  season): a WHA club of 85 is strong for the WHA, not for the NHL, as an AFL club is rated within the AFL
+  ([computed-ratings.md](computed-ratings.md), "One scale across regions").
+- *Rules.* Each season scores at its own league's level (`WHA_LEAGUE_AVERAGES` in `src/data/nhlLeagueAverages.js`: 3.57
+  to 3.94 goals a club a game, more than the NHL of the same years) and settles level games with the playoffs' overtime
+  of its day, as the NHL's seasons of the 1970s do.
+- *The Season list.* A season the NHL and the WHA share is listed twice: "1974/75 · WHA" before the NHL's "1974/75"
+  (the label "WHA, computed from statistics" without its words on how it was made).
+- *Results.* The strongest club as played is the club first in the regular season every year: the Whalers (1972/73),
+  Houston (1973/74, 1974/75, 1976/77), Winnipeg (1975/76, level on points with Houston; 1977/78) and Edmonton (1978/79);
+  the last, the 1973/74 Sharks and the 1974/75 Stags, were last. Its best forwards are Bobby Hull, André Lacroix, Marc
+  Tardif, Réal Cloutier and Ulf Nilsson, its best defender J.C. Tremblay. In 1978/79 its 11 regular goalies' save
+  percentages vary no more than chance would: the method of moments measures no talent, so they are valued by their
+  share of the games alone (`seasonValues`; no NHL season comes near it).
 
 ## Rules by era
 
@@ -681,7 +831,8 @@ built-in season's goals a club scored a game, a shoot-out's deciding goal left o
 Databank's Teams.csv (goals for less shoot-out wins, over games), from 2018/19 from MoneyPuck.com's game files (2021/22,
 which it keeps no game file of, from its season summary over the 32 clubs' 82 games). Every download is pinned by
 SHA-256 in `scripts/data/nhl-seasons-sources.json`. The league scored 2.57 goals a club in 2003/04 and 4.01 in 1981/82;
-the Original Six seasons added on 2026-11-13, 1960/61 to 1965/66, 2.78 (1963/64) to 3.04 (1965/66).
+the Original Six seasons added on 2026-11-13, 1960/61 to 1965/66, 2.78 (1963/64) to 3.04 (1965/66), and those added on
+2026-12-11, 1942/43 to 1959/60, 2.40 (1952/53 and 1953/54) to 4.08 (1943/44).
 A season's `scoring` is the factor on both sides' rates that brings its clubs to its league's goals under its own
 overtime, solved over every pairing of its clubs (`solveScoring` in `scripts/lib/nhl-league.mjs`): 0.80 for 2003/04, 1.31
 for 1981/82.
@@ -785,7 +936,7 @@ the Computed from statistics season…"), so the credit shows in setup alone.
 
 ## Tests
 
-`scripts/hockey-seasons.test.mjs`: the 65 seasons rebuild byte for byte (and from the pinned
+`scripts/hockey-seasons.test.mjs`: the 90 seasons (the WHA's seven among them) rebuild byte for byte (and from the pinned
 downloads, when they are on the computer); the listing, the era maps and the loader's refusals;
 the classic facts (Gretzky 87, Lemieux's cap, Chambers's 1, the Rangers from Segathon, the short
 clubs); the rescale (the frozen NHL 27 reference, every rating the rescaled game overall of its
@@ -806,19 +957,32 @@ shown strengths ≥ 0.80 in the median one); the stars and clubs of known season
 editions in the window EA saw (F ≥ 0.82, D ≥ 0.80, G ≥ 0.69 each; the blend above the superseded rule in every group;
 ice time better for NHL 22; goals against within 0.03 of save percentage) and the frozen weights the ones the editions
 choose, each edition left out choosing within 0.05 of them (0.1 for goalies by goals against); nations from
-1977/78; the birth-city rule; the federations of the day (tennis's table, no member listing a nation in its
-federation's years, the land held only by a real side, Stastny, Balderis, Khristich and Irbe, the names on the teams);
+1946/47 (the real sides of 1946/47, 1960/61 and 1976/77, the Soviet Union from 1953/54 but 1961/62); the birth-city rule;
+the federations of the day (tennis's table, no member listing a nation in its federation's years, the land held only by
+a real side, Stastny, Irbe, Khristich, the names on the teams);
 the names MoneyPuck dropped letters from put back; NHL 08 and NHL 09
 (the attribute lists, the 255 rows, the three rows broken pages hide, NHL 07's self-check from the
-pinned pages); the eras (club counts, the Original Six unchanged from 1960/61 to 1966/67, the Seals
+pinned pages); the eras (club counts, the Original Six unchanged from 1942/43 to 1966/67, the Seals
 and Barons, the 1979/80 Whalers at Springfield, the editions' lists reproduced); every map serving its
-seasons; the loader's refusals; every season's credit (the statement word for word where the season
+seasons; the WHA's seasons (their clubs, the folded and touring sides left out, their maps, no nations, the first-placed
+clubs strongest as played, its stars); the loader's refusals; every season's credit (the statement word for word where the season
 draws on the databank, MoneyPuck's on its seasons, none on the editions, the season files untouched)
 and the databank's readme asking for it, when it is on the computer; and the running App playing a
-1960/61 and a 1967/68 clubs campaign, a 1985/86 nations campaign, a 2025/26 clubs campaign on today's
+1960/61 and a 1967/68 clubs campaign (a wartime season offering Nations 1946/47), a 1955/56 nations campaign (the
+Soviet Union's Olympic champions, only the real sides playing), a 1985/86 nations campaign, a 2025/26 clubs campaign on today's
 map and a 2007/08 nations campaign (each saved and the 1960/61, 2025/26 and 2007/08 ones resumed),
 and resuming a 2006/07 campaign saved on `nhl2007` and a 1966/67 one saved on `nhl1967` before each
 map served more seasons.
+
+`scripts/hockey-nations.test.mjs`: the national teams' model ("National teams") on small made-up tournaments: a tournament's
+season, names folded and sounded alike, a roster's player linked to the NHL's by id, name or sound (Stastny across
+nations, the Steve Smiths, the Czech Fetisov, not as a forward), one player under two keys (Tsygankov listed once as a
+forward, Ake and Åke Lassas on one roster, the Holík brothers kept apart), the depth profile, the fitted levels (level
+games level sides, two goals a game 2 ÷ m points), ranks by honours then selection and the forwards' places, namesakes
+told apart, an extra the season's NHL has under another nation left out, Canada fielding none and a routed nation below
+the floor. `scripts/hockey-internationals.test.mjs`: the international facts' parsers on small pages, the committed facts
+held to their own rules (unique tournaments, games and rosters of the tournament's teams, the Soviet Union at every
+tournament from 1954), and the facts rebuilt byte for byte from the pinned cache when it is on the computer.
 
 `scripts/hockey-eras.test.mjs` holds the rules by era: one rules object a season, the built-in season's untouched; the
 league's goals sourced and covering every season, and every season's clubs scoring within 0.06 of them; level games
@@ -847,8 +1011,10 @@ duel campaign with the live ticker and a hockey nations campaign.
   good as ice time and scoring. A shutdown defender rates low.
 - The built-in season, 2026/27: EA's site shows only the current edition, and each rollover
   needs a new pull. The earlier seasons are fixed files ("Earlier seasons").
-- NHL players only, by nationality or birth country (in an earlier season, the federation of its day).
-- 58 seasons are computed, not rated by any game ("Computed seasons"): goalies and defencemen agree least with EA
+- The built-in season's nations: NHL players only, by nationality or birth country. An earlier season's from 1946/47 add
+  their players beyond the NHL, rated from the international tournaments' results alone ("National teams"); Canada
+  fields its NHL players only.
+- 76 seasons are computed, not rated by any game ("Computed seasons"): goalies and defencemen agree least with EA
   (0.83 and 0.86 against the editions, forwards 0.90), and before 2010/11 skaters' selection is by games alone, so a
   shutdown defender rates low until his club's results move it. The move follows a season's goal differential, not its
   points: a club that won its close games ranks below its standing. As shown (the lineup's mean), a club with a great

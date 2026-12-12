@@ -9,7 +9,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { CLUBS } from '../src/data/clubs.hockey.js';
 import { BUILT_IN_HOCKEY_SEASONS } from '../src/data/hockeySeasons.js';
-import { LATEST_NHL_SEASON, NHL_LEAGUE_AVERAGES } from '../src/data/nhlLeagueAverages.js';
+import { LATEST_NHL_SEASON, NHL_LEAGUE_AVERAGES, WHA_LEAGUE_AVERAGES } from '../src/data/nhlLeagueAverages.js';
 import { buildClub, makeRng, teamEff } from '../src/data/teams.js';
 import { estimateWinProbability } from '../src/engine/odds.js';
 import { chartDomain, isLiveModel, liveModelFor, winProbabilityAt, winSeries } from '../src/engine/winProbability.js';
@@ -23,7 +23,10 @@ import { bundleComponents, syncAppFixture } from './lib/app-harness.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
-const SEASONS = BUILT_IN_HOCKEY_SEASONS.slice().sort((a, b) => a.year - b.year);
+// The NHL's seasons, oldest first; the WHA's (nhl-wha-<year>) play at their own league's level.
+const isWha = id => id.startsWith('nhl-wha-');
+const SEASONS = BUILT_IN_HOCKEY_SEASONS.filter(entry => !isWha(entry.id)).sort((a, b) => a.year - b.year);
+const WHA_SEASONS = BUILT_IN_HOCKEY_SEASONS.filter(entry => isWha(entry.id)).sort((a, b) => a.year - b.year);
 const settingsOf = id => {
   const { year, season } = BUILT_IN_HOCKEY_SEASONS.find(entry => entry.id === id);
   return { sport: 'hockey', layer: 'clubs', dataSet: id, dataYear: year, dataSeason: season };
@@ -67,25 +70,42 @@ test('the league\'s goals a club a game cover every built-in season, sourced to 
   assert.deepEqual(Object.keys(NHL_LEAGUE_AVERAGES), SEASONS.map(entry => entry.season));
   assert.equal(LATEST_NHL_SEASON, '2025/26');
   for (const [season, { goals, scoring }] of Object.entries(NHL_LEAGUE_AVERAGES)) {
-    assert.ok(goals >= 2.5 && goals <= 4.1, `${season}: ${goals}`);
+    // From the Original Six's 2.40 (1952/53 and 1953/54) to the wartime 4.08 (1943/44).
+    assert.ok(goals >= 2.35 && goals <= 4.1, `${season}: ${goals}`);
     assert.ok(scoring > 0.7 && scoring < 1.4, `${season}: ${scoring}`);
   }
   // The landmarks: the 1980s' four goals, the dead puck, the shoot-out's first season, today.
   assert.deepEqual(['1981/82', '1985/86', '2003/04', '2005/06', '2025/26'].map(season => NHL_LEAGUE_AVERAGES[season].goals),
     [4.01, 3.97, 2.57, 3.03, 3.08]);
+  // The WHA's seven, from its own clubs: livelier than the NHL of its day, 3.94 goals a club in 1977/78.
+  assert.deepEqual(Object.keys(WHA_LEAGUE_AVERAGES), WHA_SEASONS.map(entry => entry.season));
+  assert.deepEqual(Object.values(WHA_LEAGUE_AVERAGES).map(({ goals }) => goals), [3.57, 3.64, 3.69, 3.74, 3.69, 3.94, 3.70]);
+  for (const entry of WHA_SEASONS) assert.ok(WHA_LEAGUE_AVERAGES[entry.season].goals > NHL_LEAGUE_AVERAGES[entry.season].goals, entry.season);
+});
+
+test('a WHA season plays at the WHA\'s level of that season, the NHL\'s of the same year at the NHL\'s', () => {
+  const nhl = matchSport(settingsOf('nhl-1978')), wha = matchSport(settingsOf('nhl-wha-1978'));
+  assert.notEqual(wha, nhl);
+  assert.equal(wha, matchSport(settingsOf('nhl-wha-1978')), 'one rules object a season');
+  const [a, b] = CLUBS.slice(0, 2).map(club => buildClub(club, hockey));
+  assert.equal(wha.prepareMatch(a, b).rules.scoring, WHA_LEAGUE_AVERAGES['1977/78'].scoring);
+  assert.equal(nhl.prepareMatch(a, b).rules.scoring, NHL_LEAGUE_AVERAGES['1977/78'].scoring);
+  const overtime = sport => { const { minutes, periods, shootout } = sport.prepareMatch(a, b).rules.overtime; return [sport.tieBreak, minutes, periods, shootout]; };
+  assert.deepEqual(overtime(wha), overtime(nhl), 'the playoffs\' overtime of the day');
+  assert.deepEqual(overtime(wha), ['overtime', 20, 5, false]);
 });
 
 // Every built-in season's clubs over every pairing, under its own rules (a few thousand games a season).
-const measured = SEASONS.map(entry => ({ ...entry,
+const measured = [...SEASONS, ...WHA_SEASONS].map(entry => ({ ...entry,
   ...leagueScoring(matchSport(settingsOf(entry.id)), seasonClubs(root, entry.id), { games: 3000, seed: 'hockey-eras' }) }));
 const pooled = (from, to, key) => {
-  const chosen = measured.filter(entry => entry.year >= from && entry.year <= to);
+  const chosen = measured.filter(entry => !isWha(entry.id) && entry.year >= from && entry.year <= to);
   return chosen.reduce((sum, entry) => sum + entry[key], 0) / chosen.length;
 };
 
 test('every built-in season scores like its league: four goals a club in 1981/82, two and a half in 2003/04', () => {
   for (const entry of measured) {
-    const league = NHL_LEAGUE_AVERAGES[entry.season].goals;
+    const league = (isWha(entry.id) ? WHA_LEAGUE_AVERAGES : NHL_LEAGUE_AVERAGES)[entry.season].goals;
     assert.ok(Math.abs(entry.goals - league) < 0.06, `${entry.season}: ${entry.goals.toFixed(3)} against the league's ${league}`);
   }
   // The built-in season plays today's level, the latest full season's within a few hundredths.
@@ -142,6 +162,8 @@ test('the league\'s goals recompute from the pinned downloads', { skip: !cachedG
   assert.equal(recomputed['1981/82'].source, 'hockey-databank');
   assert.equal(recomputed['2021/22'].source, 'moneypuck-summary');
   assert.equal(recomputed['2025/26'].source, 'moneypuck-games');
+  const wha = leagueGoals(pinnedReader(root), WHA_SEASONS.map(({ year, season }) => ({ year, season })), 'WHA');
+  for (const [season, { goals }] of Object.entries(WHA_LEAGUE_AVERAGES)) assert.equal(wha[season].goals, goals, `WHA ${season}`);
 });
 
 const cachedPages = existsSync(new URL('../data-src/nhl-overtimes/1990-99.html', import.meta.url));

@@ -21,7 +21,10 @@
 // [source key, name, club, position, birth country or nationality, lines] (scripts/lib/nhl-history.mjs), a converted
 // season's [name, club, position, country, skill attributes].
 //
-// The computed seasons read the Hockey Databank (1958/59–2009/10 here) and MoneyPuck.com (2008/09 on), never the NHL's
+// The WHA's seasons, 1972/73 to 1978/79 (scripts/data/wha-seasons.json, `nhl-wha-<season end year>`), are computed from
+// the Hockey Databank's WHA rows the same way.
+//
+// The computed seasons read the Hockey Databank (1940/41–2009/10 here) and MoneyPuck.com (2008/09 on), never the NHL's
 // own API, whose robots.txt turns away this project's agents (docs/design/hockey.md, "Computed seasons").
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -42,12 +45,13 @@ import {
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const cacheDir = path.join(root, 'data-src/nhl-seasons');
 const manifestFile = path.join(root, 'scripts/data/nhl-seasons.json');
+const whaFile = path.join(root, 'scripts/data/wha-seasons.json');
 const sourcesFile = path.join(root, 'scripts/data/nhl-seasons-sources.json');
 const snapshotDir = path.join(root, 'scripts/data/nhl-seasons');
 const PAUSE_MS = 1100;
 
 const args = process.argv.slice(2);
-const unknown = args.filter(arg => !/^--(fetch|pin|check|season=(?:nhl-\d{4}|calibration))$/.test(arg));
+const unknown = args.filter(arg => !/^--(fetch|pin|check|season=(?:nhl-(?:wha-)?\d{4}|calibration))$/.test(arg));
 if (unknown.length) throw new Error(`Unknown option ${unknown[0]}`);
 const fetchMissing = args.includes('--fetch'), pin = args.includes('--pin'), check = args.includes('--check');
 const only = args.find(arg => arg.startsWith('--season='))?.slice('--season='.length);
@@ -55,6 +59,8 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const sha256 = data => createHash('sha256').update(data).digest('hex');
 
 const manifest = JSON.parse(await readFile(manifestFile, 'utf8'));
+// The WHA's seasons follow the NHL's computed rule and its sources (scripts/data/nhl-seasons.json `computed`).
+const wha = { ...JSON.parse(await readFile(whaFile, 'utf8')), computed: manifest.computed };
 const sourceList = JSON.parse(await readFile(sourcesFile, 'utf8'));
 const pinned = new Map();
 
@@ -299,14 +305,15 @@ async function output(out, snapshot) {
   await writeFile(out, snapshot);
 }
 
-for (const season of manifest.seasons) {
+// The NHL's seasons, then the WHA's (computed, each from its own league's manifest).
+for (const [league, season] of [...manifest.seasons.map(s => [manifest, s]), ...wha.seasons.map(s => [wha, s])]) {
   if (only && season.id !== only) continue;
   const out = path.join(snapshotDir, `${season.id}.json`);
   if (season.method === 'computed') {
-    const parts = await assembleComputed(season, io, manifest);
+    const parts = await assembleComputed(season, io, league);
     console.log(`${season.id} computed (${season.source.kind}, ${parts.form.skaters}, ${parts.form.goalies}): ${parts.players.length} players of `
       + `${new Set(parts.players.map(p => p[2])).size} clubs, ${parts.left.length} left out`);
-    await output(out, computedSnapshotText(season, manifest, parts));
+    await output(out, computedSnapshotText(season, league, parts));
     continue;
   }
   if (season.method === 'converted') {

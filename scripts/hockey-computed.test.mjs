@@ -2,8 +2,9 @@
 // the rule by hand (each player's value, docs/design/computed-ratings.md step 3, and each club's move toward its real
 // results, step 5), its calibration against the five full EA editions (the committed fixture), the ratings read off the
 // frozen histograms with every club's order kept, NHL 08 and NHL 09 converted onto NHL 07's overalls, the eras and their
-// maps, clubs only before 1977/78, the loader's refusals, and the App playing a 1960/61 and a 1967/68 clubs campaign, a
-// 1985/86 nations campaign and resuming a 2006/07 and a 1966/67 campaign saved on the map before it served more seasons.
+// maps, clubs only before 1946/47, the national teams from 1946/47 (docs/design/hockey.md, "National teams"), the loader's
+// refusals, and the App playing a 1960/61 and a 1967/68 clubs campaign, a 1955/56 and a 1985/86 nations campaign and
+// resuming a 2006/07 and a 1966/67 campaign saved on the map before it served more seasons.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -29,6 +30,8 @@ import { bundleComponents, syncAppFixture } from './lib/app-harness.mjs';
 
 const read = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 const MANIFEST = JSON.parse(read('scripts/data/nhl-seasons.json'));
+// The WHA's seasons (scripts/data/wha-seasons.json): clubs only, computed by the NHL's rule from the databank's WHA rows.
+const WHA = JSON.parse(read('scripts/data/wha-seasons.json'));
 const AUDIT = JSON.parse(read('docs/design/hockey-seasons-audit.json'));
 const FIXTURE = JSON.parse(read('scripts/data/nhl-seasons/calibration.json'));
 const snapshotOf = id => JSON.parse(read(`scripts/data/nhl-seasons/${id}.json`));
@@ -257,9 +260,9 @@ function valuesOf(entry) {
 }
 
 test('the computed seasons: every squad rating NHL 27\'s moved by its club, nobody passing anybody in his club, the source saying how', () => {
-  assert.equal(COMPUTED.length, 58);
+  assert.equal(COMPUTED.length, 76);
   assert.deepEqual(MANIFEST.seasons.map(s => s.year).sort((a, b) => a - b),
-    Array.from({ length: 66 }, (_, i) => 1961 + i).filter(year => year !== 2005), 'every season from 1960/61 to 2025/26 but 2004/05');
+    Array.from({ length: 84 }, (_, i) => 1943 + i).filter(year => year !== 2005), 'every season from 1942/43 to 2025/26 but 2004/05');
   const reference = Object.fromEntries(['F', 'D', 'G'].map(g => [g, new Set(ratingsOfHistogram(MANIFEST.computed.histograms[g]))]));
   for (const entry of COMPUTED) {
     const doc = seasonFile(entry.id), snapshot = snapshotOf(entry.id), audit = auditOf(entry.id);
@@ -299,7 +302,8 @@ test('every computed season\'s clubs moved toward their real results: as the mat
   for (const [i, r] of rows.entries()) {
     const id = COMPUTED[i].id;
     assert.ok(r.reliability > 0.4 && r.reliability < 1, `${id}: reliability ${r.reliability}`);
-    assert.ok(r.perPoint > 0.25 && r.perPoint < 0.45, `${id}: m ${r.perPoint}`);
+    // m follows a season's scoring: 0.248 in 1953/54, at 2.40 goals a club the lowest-scoring season.
+    assert.ok(r.perPoint > 0.24 && r.perPoint < 0.45, `${id}: m ${r.perPoint}`);
     assert.equal(r.kind, COMPUTED[i].source.kind === 'hdb' || ['nhl-2013', 'nhl-2021'].includes(id) ? 'goals' : 'srs', `${id}: S by ${r.kind}`);
     assert.ok(r.agreement.playedAfter >= 0.94, `${id}: the clubs as played against S, ${r.agreement.playedAfter}`);
     // Every club within a point of its target: a whole number for all and one more for the best few reach it.
@@ -316,6 +320,24 @@ test('every computed season\'s clubs moved toward their real results: as the mat
 });
 
 test('known history: the stars of their day on top, the strongest and weakest clubs of a few seasons', () => {
+  // The clubs as the match model plays them, strongest first.
+  const playedOrder = id => auditOf(id).results.moves.map(line => [line.replace(/:.*/, ''), Number(line.match(/→ ([\d.]+)/)[1])])
+    .sort((a, b) => b[1] - a[1]).map(([name]) => name);
+  // The Original Six from 1942/43: the Canadiens of 1943/44 (38–5–7) strongest and the Rangers (6–39–5) weakest; Detroit
+  // first in the regular season from 1948/49 to 1953/54, Montreal in 1955/56 and from 1957/58 to 1959/60.
+  assert.deepEqual([playedOrder('nhl-1944')[0], playedOrder('nhl-1944').at(-1)], ['Montreal Canadiens', 'New York Rangers'], '1943/44');
+  for (let year = 1949; year <= 1954; year++) assert.equal(playedOrder(`nhl-${year}`)[0], 'Detroit Red Wings', `${year}: Detroit first`);
+  for (const year of [1956, 1958, 1959, 1960]) assert.equal(playedOrder(`nhl-${year}`)[0], 'Montreal Canadiens', `${year}: Montreal first`);
+  // Howe the scoring champion from 1950/51 to 1953/54, Kelly the best defender of those seasons; Durnan the Vezina winner
+  // from 1943/44 to 1946/47 and in 1948/49 and 1949/50, Plante from 1956/57 to 1959/60; Beliveau the scoring champion of 1955/56.
+  for (let year = 1951; year <= 1954; year++) {
+    assert.match(auditOf(`nhl-${year}`).best.forwards[0], /^Gordie Howe \(DET\) 99$/, `${year}: Howe first`);
+    assert.match(auditOf(`nhl-${year}`).best.defenders[0], /^Red Kelly \(DET\)/, `${year}: Kelly the best defender`);
+  }
+  for (const year of [1944, 1945, 1946, 1947, 1949, 1950]) assert.match(auditOf(`nhl-${year}`).best.goalies[0], /^Bill Durnan \(MTL\)/, `${year}: Durnan`);
+  for (let year = 1957; year <= 1960; year++) assert.match(auditOf(`nhl-${year}`).best.goalies[0], /^Jacques Plante \(MTL\)/, `${year}: Plante`);
+  assert.match(auditOf('nhl-1956').best.forwards[0], /^Jean Beliveau \(MTL\)/, 'Beliveau first, 1955/56');
+  assert.deepEqual(auditOf('nhl-1943').realSides, ['Canada'], '1942/43: Canada alone fields a real side');
   // The Original Six, 1960/61 to 1965/66: Geoffrion the scoring champion of 1960/61, the Canadiens first; Howe the
   // scoring champion of 1962/63; Mikita of 1963/64 and 1964/65, Hull of 1965/66 (54 goals); Pilote the Norris winner of
   // 1963/64 and 1964/65.
@@ -328,7 +350,9 @@ test('known history: the stars of their day on top, the strongest and weakest cl
   // The goalie who played most and best over three seasons: Hall in 1963/64, Hodge, after his first full season, in 1964/65.
   assert.match(auditOf('nhl-1964').best.goalies[0], /^Glenn Hall \(CHI\)/);
   assert.match(auditOf('nhl-1965').best.goalies[0], /^Charlie Hodge \(MTL\)/);
-  assert.deepEqual(auditOf('nhl-1961').realSides, ['Canada'], 'the Original Six: Canada alone fields a real side');
+  // The Original Six: Canada fields its NHL players, the Soviet Union, Czechoslovakia, Sweden and the United States their
+  // players at the World Championship of 1961.
+  assert.deepEqual([...auditOf('nhl-1961').realSides].sort(), ['Canada', 'Czechoslovakia', 'Soviet Union', 'Sweden', 'United States']);
   // 1966/67: Mikita the scoring champion, Hull beside him, Chicago first.
   assert.deepEqual(auditOf('nhl-1967').best.forwards.slice(0, 2), ['Stan Mikita (CHI) 99', 'Bobby Hull (CHI) 97'], 'Mikita and Hull, 1966/67');
   assert.match(auditOf('nhl-1967').clubs[0], /^Chicago Black Hawks/, 'Chicago, first in 1966/67');
@@ -422,19 +446,25 @@ test('the blend\'s frozen weights are the ones the editions choose, and every ed
   check(byIce, 'D', BLEND.production.D.ice, 'defencemen by ice time');
 });
 
-test('nations only from 1977/78, the first season with three real sides; clubs only before', () => {
-  assert.equal(AUDIT.firstSeasonWithNations, '1977/78');
+test('nations from 1946/47, the first season with three real sides; clubs only in the war years before', () => {
+  assert.equal(AUDIT.firstSeasonWithNations, '1946/47');
   for (const entry of COMPUTED) {
     const doc = seasonFile(entry.id);
-    const clubsOnly = entry.year <= 1977;
+    const clubsOnly = entry.year <= 1946;
     assert.equal(setHasNations(entry.id), !clubsOnly, entry.id);
     assert.ok(setHasClubs(entry.id));
     if (clubsOnly) assert.deepEqual(doc.nations, {}, `${entry.id} has clubs only`);
     else assert.ok(doc.nations['124'] && doc.nations['840'], `${entry.id}: Canada and the USA`);
     assert.ok(auditOf(entry.id).realSides.length >= 3 || clubsOnly, `${entry.id}: ${auditOf(entry.id).realSides.join(', ')}`);
   }
-  assert.deepEqual(auditOf('nhl-1977').realSides, ['Canada', 'United States']);
-  assert.deepEqual(auditOf('nhl-1978').realSides, ['Canada', 'United States', 'Sweden']);
+  // 1946/47: the World Championship in Prague's Czechoslovakia (the champions), Sweden, Austria, Switzerland and the United
+  // States, and Canada from the NHL; no Soviet side before its first World Championship, 1954.
+  assert.deepEqual([...auditOf('nhl-1947').realSides].sort(), ['Austria', 'Canada', 'Czechoslovakia', 'Sweden', 'Switzerland', 'United States']);
+  for (let year = 1947; year <= 1953; year++) assert.ok(!auditOf(`nhl-${year}`).realSides.includes('Soviet Union'), `${year}: no Soviet side`);
+  // The Soviet Union from 1953/54 to 1990/91 but 1961/62, when it stayed away from the World Championship in Colorado Springs.
+  for (let year = 1954; year <= 1991; year++) assert.equal(auditOf(`nhl-${year}`).realSides.includes('Soviet Union'), year !== 1962, `${year}: the Soviet Union`);
+  // Before 1977/78 the United States, Sweden and Finland field few NHL players: their sides are their internationals.
+  assert.deepEqual([...auditOf('nhl-1977').realSides].sort(), ['Canada', 'Czechoslovakia', 'Finland', 'Soviet Union', 'Sweden', 'United States', 'West Germany']);
 });
 
 test('birth countries: the Hockey Databank\'s, a birth city in another country today deciding', () => {
@@ -482,9 +512,10 @@ test('the federations of the day: Czechoslovakia to 1991/92, the Soviet Union to
       assert.ok(auditOf(entry.id).realSides.includes(namesOfTheDay('hockey', entry.year)[holder]?.name), `${entry.id}: ${holder} fields a real side`);
     }
   }
-  // 1989/90: Czechoslovakia and the Soviet Union field real sides, Helmut Balderis (born in Riga) among the Soviets.
-  assert.deepEqual(auditOf('nhl-1990').realSides.filter(name => ['Czechoslovakia', 'Soviet Union'].includes(name)), ['Czechoslovakia', 'Soviet Union']);
-  assert.deepEqual(nationIn('nhl-1990', 'Helmut Balderis'), ['643']);
+  // 1989/90: Czechoslovakia and the Soviet Union field real sides, Artūrs Irbe (born in Riga), the Soviets' goalie at the
+  // World Championship of 1990, among the Soviets.
+  assert.deepEqual(auditOf('nhl-1990').realSides.filter(name => ['Czechoslovakia', 'Soviet Union'].includes(name)).sort(), ['Czechoslovakia', 'Soviet Union']);
+  assert.deepEqual(nationIn('nhl-1990', 'Artūrs Irbe'), ['643']);
   assert.equal(seasonFile('nhl-1990').territory.merged['428'], '643', 'Latvia in the Soviet Union\'s empire');
   // 1991/92: the CIS holds Ukraine (Dmitri Khristich, born in Kyiv, plays for it), not the Baltic states: Arturs Irbe
   // plays for Latvia.
@@ -569,13 +600,13 @@ test('the conversion\'s premise: within NHL 07 the mean of the skill attributes 
 // ---------- eras and maps ----------
 
 test('the eras: the clubs of every season, the defunct Seals and Barons, the 1979/80 Whalers at Springfield', () => {
-  const counts = Object.fromEntries([1961, 1967, 1968, 1971, 1973, 1975, 1977, 1979, 1980, 1992, 1993, 1994, 1999, 2000, 2001, 2018, 2022]
+  const counts = Object.fromEntries([1943, 1961, 1967, 1968, 1971, 1973, 1975, 1977, 1979, 1980, 1992, 1993, 1994, 1999, 2000, 2001, 2018, 2022]
     .map(year => [year, teamsOf(MANIFEST, year).length]));
-  assert.deepEqual(counts, { 1961: 6, 1967: 6, 1968: 12, 1971: 14, 1973: 16, 1975: 18, 1977: 18, 1979: 17, 1980: 21, 1992: 22, 1993: 24, 1994: 26, 1999: 27,
+  assert.deepEqual(counts, { 1943: 6, 1961: 6, 1967: 6, 1968: 12, 1971: 14, 1973: 16, 1975: 18, 1977: 18, 1979: 17, 1980: 21, 1992: 22, 1993: 24, 1994: 26, 1999: 27,
     2000: 28, 2001: 30, 2018: 31, 2022: 32 });
-  // The Original Six kept their names and arenas from 1960/61 to 1966/67.
-  for (let year = 1961; year <= 1966; year++) assert.deepEqual(teamsOf(MANIFEST, year), teamsOf(MANIFEST, 1967), `${year}: the clubs of 1966/67`);
-  assert.throws(() => teamsOf(MANIFEST, 1960), /No NHL clubs/, 'nothing before 1960/61');
+  // The Original Six kept their names and arenas from 1942/43 to 1966/67.
+  for (let year = 1943; year <= 1966; year++) assert.deepEqual(teamsOf(MANIFEST, year), teamsOf(MANIFEST, 1967), `${year}: the clubs of 1966/67`);
+  assert.throws(() => teamsOf(MANIFEST, 1942), /No NHL clubs/, 'nothing before 1942/43');
   const seals = teamsOf(MANIFEST, 1968).find(t => t.code === 'OAK');
   assert.deepEqual([seals.id, seals.franchise, seals.name], ['nhl-oakland-seals', null, 'Oakland Seals']);
   assert.equal(teamsOf(MANIFEST, 1972).find(t => t.code === 'CGS').name, 'California Golden Seals');
@@ -594,7 +625,7 @@ test('the eras: the clubs of every season, the defunct Seals and Barons, the 197
 });
 
 test('every season names its map; an era map serves only seasons of the same clubs; 2025/26 plays on today\'s', () => {
-  const era = CLUB_MAPS.filter(entry => entry.sport === 'hockey' && entry.seasons);
+  const era = CLUB_MAPS.filter(entry => entry.sport === 'hockey' && entry.league === 'NHL' && entry.seasons);
   assert.equal(era.length, 31);
   for (const entry of MANIFEST.seasons) {
     const map = mapOf(MANIFEST, entry.year);
@@ -607,8 +638,8 @@ test('every season names its map; an era map serves only seasons of the same clu
   assert.equal(seasonFile('nhl-2026').map, 'nhl');
   assert.deepEqual(era.find(e => e.id === 'nhl2007').seasons, ['nhl-2007', 'nhl-2008', 'nhl-2009', 'nhl-2010', 'nhl-2011']);
   assert.deepEqual(era.find(e => e.id === 'nhl1968').seasons, ['nhl-1968', 'nhl-1969', 'nhl-1970']);
-  assert.deepEqual(era.find(e => e.id === 'nhl1967').seasons, ['nhl-1961', 'nhl-1962', 'nhl-1963', 'nhl-1964', 'nhl-1965', 'nhl-1966', 'nhl-1967'],
-    'the Original Six map serves 1960/61 to 1966/67');
+  assert.deepEqual(era.find(e => e.id === 'nhl1967').seasons, Array.from({ length: 25 }, (_, i) => `nhl-${1943 + i}`),
+    'the Original Six map serves 1942/43 to 1966/67');
   // Defunct franchises rank after today's: the Seals' section comes last.
   const seals = decodeDomestic(mapFile('nhl1968'), 'nhl1968');
   assert.equal(seals.clubs.at(-1).id, 'nhl-oakland-seals');
@@ -619,6 +650,65 @@ test('every season names its map; an era map serves only seasons of the same clu
   assert.equal(at([-72.6769, 41.7683]), null, 'Hartford, Connecticut: nobody\'s in 1979/80');
 });
 
+// ---------- the WHA ----------
+
+test('the WHA, 1972/73 to 1978/79: the clubs that finished each season, on maps of their own, with no nations', () => {
+  const ids = WHA.seasons.map(season => season.id);
+  assert.deepEqual(ids, Array.from({ length: 7 }, (_, i) => `nhl-wha-${1973 + i}`));
+  assert.ok(WHA.seasons.every(season => season.method === 'computed' && season.source.kind === 'hdb'));
+  assert.deepEqual(ids.map(id => seasonFile(id).clubs.length), [12, 12, 14, 12, 11, 8, 6]);
+  for (const listed of BUILT_IN_HOCKEY_SEASONS.filter(set => ids.includes(set.id))) {
+    const doc = seasonFile(listed.id);
+    assert.equal(doc.label, 'WHA, computed from statistics');
+    assert.ok(doc.clubs.every(club => club.league === 'WHA'), `${listed.id}: WHA clubs`);
+    assert.deepEqual(doc.nations, {}, `${listed.id}: no nations`);
+    assert.equal(setHasNations(listed.id), false);
+    assert.ok(setHasClubs(listed.id));
+    // Its own map, of its own clubs, in the arena that hosted most of their home games.
+    assert.equal(listed.map, `wha${listed.year}`);
+    const map = decodeDomestic(mapFile(listed.map), listed.map);
+    assert.deepEqual(map.clubs.map(club => club.id).sort(), doc.clubs.map(club => club.id).sort());
+    assert.deepEqual(teamsOf(WHA, listed.year).map(t => t.id).sort(), doc.clubs.map(club => club.id).sort());
+  }
+  const wha = CLUB_MAPS.filter(entry => entry.sport === 'hockey' && entry.league === 'WHA');
+  assert.deepEqual(wha.map(entry => [entry.id, entry.seasons]), ids.map(id => [id.replace('nhl-wha-', 'wha'), [id]]));
+  // Folded in mid-season, left out: the Spurs/Civics and the first Fighting Saints of 1975/76, the second Fighting
+  // Saints of 1976/77, the Racers of 1978/79; and the touring Soviet, Czechoslovak and Finnish sides.
+  const codes = id => seasonFile(id).clubs.map(club => club.code).sort();
+  assert.ok(!codes('nhl-wha-1976').includes('DOT') && !codes('nhl-wha-1976').includes('MFS'));
+  assert.ok(!codes('nhl-wha-1977').includes('MF2'));
+  assert.deepEqual(codes('nhl-wha-1979'), ['BIR', 'CIN', 'EDO', 'NEW', 'QUN', 'WIJ']);
+  for (const id of ids) assert.ok(!codes(id).some(code => ['SOV', 'CZE', 'FIN'].includes(code)), id);
+  // Franchises that joined the NHL keep their NHL ids: the Nordiques, the Jets of 1972-1996, the Oilers (the Alberta
+  // Oilers in 1972/73).
+  assert.ok(seasonFile('nhl-wha-1973').clubs.some(club => club.id === 'nhl-alberta-oilers'));
+  assert.ok(['nhl-edmonton-oilers', 'nhl-quebec-nordiques', 'nhl-winnipeg-jets-1979', 'nhl-new-england-whalers']
+    .every(id => seasonFile('nhl-wha-1979').clubs.some(club => club.id === id)));
+});
+
+test('the WHA\'s seasons as played: the champions and the first-placed clubs strongest, Hull, Lacroix and Tremblay its stars', () => {
+  const playedOrder = id => auditOf(id).results.moves.map(line => [line.replace(/:.*/, ''), Number(line.match(/→ ([\d.]+)/)[1])])
+    .sort((a, b) => b[1] - a[1]).map(([name]) => name);
+  // First in the regular season: the Whalers of 1972/73, Houston in 1973/74, 1974/75 and 1976/77, Winnipeg (level on
+  // points with Houston, then champions) in 1975/76 and 1977/78, Edmonton in 1978/79.
+  assert.deepEqual(['1973', '1974', '1975', '1976', '1977', '1978', '1979'].map(year => playedOrder(`nhl-wha-${year}`)[0]), [
+    'New England Whalers', 'Houston Aeros', 'Houston Aeros', 'Winnipeg Jets', 'Houston Aeros', 'Winnipeg Jets', 'Edmonton Oilers']);
+  // Last: the Sharks (25-53-0) of 1973/74 and the Stags (21-53-4) of 1974/75.
+  assert.equal(playedOrder('nhl-wha-1974').at(-1), 'Los Angeles Sharks');
+  assert.equal(playedOrder('nhl-wha-1975').at(-1), 'Michigan Stags');
+  // The as-shown strongest: Houston in 1973/74 and 1974/75.
+  assert.equal(seasonFile('nhl-wha-1974').clubs[0].name, 'Houston Aeros');
+  assert.equal(seasonFile('nhl-wha-1975').clubs[0].name, 'Houston Aeros');
+  const best = (id, group) => auditOf(id).best[group][0].replace(/ \(.*/, '');
+  assert.equal(best('nhl-wha-1976', 'forwards'), 'Bobby Hull');
+  assert.equal(best('nhl-wha-1975', 'forwards'), 'Andre Lacroix');
+  for (const year of [1973, 1974, 1976]) assert.equal(best(`nhl-wha-${year}`, 'defenders'), 'J.C. Tremblay', year);
+  // Gretzky's first season: the Oilers' (72 games), not the Racers' (8 games before they folded).
+  assert.equal(playerOf('nhl-wha-1979', 'Wayne Gretzky')[0], 'EDO');
+  // Too few regular goalies in 1978/79 to tell their save percentages from chance: valued by their share of the games.
+  assert.equal(auditOf('nhl-wha-1979').values.G.production, 0);
+});
+
 // ---------- the loader ----------
 
 test('the loader refuses a computed season without its rule, and a clubs-only season\'s nations', () => {
@@ -627,10 +717,11 @@ test('the loader refuses a computed season without its rule, and a clubs-only se
   assert.doesNotThrow(broken(() => {}));
   assert.throws(broken(d => { delete d.source.conversion; }), /source conversion must say how the ratings were derived/);
   assert.throws(broken(d => { d.source.method = 'guessed'; }), /source method must be "computed" or "converted"/);
-  const early = decodeFootballSet(seasonFile('nhl-1968'), 'nhl-1968');
+  const early = decodeFootballSet(seasonFile('nhl-1946'), 'nhl-1946');
   assert.deepEqual(early.rosters, {});
-  assert.equal(setHasNations('nhl-1968'), false);
-  assert.equal(setHasNations('nhl-1978'), true);
+  assert.equal(setHasNations('nhl-1946'), false);
+  assert.equal(setHasNations('nhl-1947'), true);
+  assert.equal(setHasNations('nhl-1968'), true);
 });
 
 // ---------- the credits ----------
@@ -642,8 +733,10 @@ const DATABANK_STATEMENT = 'The information used herein was obtained free of cha
 test('credits: the Hockey Databank\'s statement, whole, on every season that takes anything from it; MoneyPuck.com\'s on its seasons', () => {
   assert.equal(MANIFEST.computed.sources.hdb.attribution, DATABANK_STATEMENT, 'the statement the sync checks against the readme');
   const kinds = { databank: [], both: [], moneypuck: [], none: [] };
+  const withInternationals = [];
+  const internationalsCredit = /National teams|Wikipedia|hockeyarchives/;
   for (const listed of BUILT_IN_HOCKEY_SEASONS) {
-    const entry = MANIFEST.seasons.find(season => season.id === listed.id);
+    const entry = [...MANIFEST.seasons, ...WHA.seasons].find(season => season.id === listed.id);
     const notes = snapshotOf(listed.id).notes;
     const moneypuck = entry.method === 'computed' && entry.source.kind === 'moneypuck';
     // A season computed from the databank takes every line from it; a MoneyPuck season the birth countries its lookup
@@ -651,17 +744,25 @@ test('credits: the Hockey Databank\'s statement, whole, on every season that tak
     const databank = entry.method === 'converted' || (entry.method === 'computed' && (entry.source.kind === 'hdb' || notes.birthFromDatabank.length > 0));
     const kind = moneypuck ? (databank ? 'both' : 'moneypuck') : databank ? 'databank' : 'none';
     kinds[kind].push(listed.id);
+    // A season whose nations field players beyond the NHL names the national teams' sources after.
+    const lines = auditOf(listed.id).nations;
+    const internationals = Array.isArray(lines) && lines.some(line => /beyond the NHL/.test(line));
+    if (internationals) withInternationals.push(listed.id);
+    // Its national teams' sources (docs/design/hockey.md, "National teams") ask for no credit in the game: none is shown.
     assert.equal(listed.credit, { databank: DATABANK_STATEMENT, both: `Data: MoneyPuck.com. ${DATABANK_STATEMENT}`, moneypuck: 'Data: MoneyPuck.com',
       none: undefined }[kind], `${listed.id}'s credit`);
+    assert.doesNotMatch(listed.credit ?? '', internationalsCredit);
     if (listed.credit) assert.doesNotMatch(listed.credit, /[<>\n]/, 'plain text on one line');
     // The listing carries it to setup; the season file does not, so its version and every save on it stand.
     assert.equal(BUILT_IN_SETS.find(set => set.id === listed.id).credit, listed.credit);
     assert.ok(!('credit' in seasonFile(listed.id)));
     assert.equal(seasonFile(listed.id).version, listed.version);
   }
-  assert.deepEqual(Object.fromEntries(Object.entries(kinds).map(([kind, ids]) => [kind, ids.length])), { databank: 45, both: 14, moneypuck: 1, none: 5 });
+  assert.deepEqual(Object.fromEntries(Object.entries(kinds).map(([kind, ids]) => [kind, ids.length])), { databank: 70, both: 14, moneypuck: 1, none: 5 });
   assert.deepEqual(kinds.none, ['nhl-2022', 'nhl-2007', 'nhl-1995', 'nhl-1994', 'nhl-1993'], 'the EA editions: the NHL\'s rosters, no databank');
   assert.deepEqual(kinds.moneypuck, ['nhl-2026'], '2025/26: MoneyPuck\'s lookup gives every nationality the season needs');
+  // Every NHL season with nations but 2019/20, the season without a World Championship.
+  assert.deepEqual(withInternationals, BUILT_IN_HOCKEY_SEASONS.filter(set => setHasNations(set.id) && set.id !== 'nhl-2020').map(set => set.id));
   assert.ok(snapshotOf('nhl-2011').notes.birthFromDatabank.includes('Pavel Datsyuk: RUS'), 'Datsyuk\'s Russia, the databank\'s');
   // NHL 08 takes Cristobal Huet's France from the databank, NHL 09 its skaters' positions.
   assert.ok(snapshotOf('nhl-2008').notes.country.includes('Cristobal Huet: the Hockey Databank\'s birth country FRA'));
@@ -670,7 +771,10 @@ test('credits: the Hockey Databank\'s statement, whole, on every season that tak
   const attribution = read('public/hockey/ATTRIBUTION.txt');
   assert.ok(attribution.includes(`"${DATABANK_STATEMENT}"`));
   assert.match(attribution, /setup shows the chosen season's credit under the Season choice/);
-  assert.match(attribution, /in full, on the 59 seasons that take anything from the databank, and "Data: MoneyPuck\.com" on the 15 computed from its data/);
+  assert.match(attribution, /in full, on the 84 seasons that take anything from the databank, and "Data: MoneyPuck\.com" on the 15 computed from its data/);
+  // The national teams' sources, named there, as no credit shows them in the game.
+  assert.equal(Number(attribution.match(/National teams' players beyond the NHL \((\d+) seasons, 1946\/47 to 2025\/26\)/)[1]), withInternationals.length);
+  assert.match(attribution, /Wikipedia \(its English and\s+Czech articles; CC BY-SA 4\.0\) and hockeyarchives\.info's match sheets/);
 });
 
 const readme = new URL('../data-src/nhl-seasons/hockey-databank/readme.txt', import.meta.url);
@@ -710,11 +814,17 @@ async function withApp(fn) {
   }
 }
 
-test('a 1967/68 clubs campaign plays the twelve clubs on the map of 1967/68 and resumes; it offers no nations', async () => {
+test('a 1967/68 clubs campaign plays the twelve clubs on the map of 1967/68 and resumes; a wartime season offers no nations', async () => {
   await withApp(async ({ app, time, items }) => {
     app.pickSetup('sport', 'hockey');
+    // 1943/44 has clubs only: Nations take the nearest season with nations, 1946/47.
+    app.pickSetup('layer', 'clubs');
+    app.pickSetup('dataSet', 'nhl-1944');
+    assert.deepEqual([app.state.setup.layer, app.state.setup.dataSet], ['clubs', 'nhl-1944']);
+    app.pickSetup('layer', 'nations');
+    assert.deepEqual([app.state.setup.layer, app.state.setup.dataSet], ['nations', 'nhl-1947'], 'a clubs-only season is no choice for nations');
     app.pickSetup('dataSet', 'nhl-1968');
-    assert.deepEqual([app.state.setup.layer, app.state.setup.dataSet], ['nations', null], 'a clubs-only season is no choice for nations');
+    assert.deepEqual([app.state.setup.layer, app.state.setup.dataSet], ['nations', 'nhl-1968'], '1967/68 has nations');
     app.pickSetup('layer', 'clubs');
     app.pickSetup('dataSet', 'nhl-1968');
     assert.deepEqual([app.state.setup.layer, app.state.setup.dataSet], ['clubs', 'nhl-1968']);
@@ -733,6 +843,47 @@ test('a 1967/68 clubs campaign plays the twelve clubs on the map of 1967/68 and 
   });
 });
 
+test('a 1974/75 WHA campaign plays its fourteen clubs on the WHA\'s map to a champion, at the WHA\'s level, and resumes', async () => {
+  await withApp(async ({ app, time, items }) => {
+    app.pickSetup('sport', 'hockey');
+    app.pickSetup('dataSet', 'nhl-wha-1975');
+    assert.deepEqual([app.state.setup.layer, app.state.setup.dataSet], ['nations', null], 'a WHA season is no choice for nations');
+    app.pickSetup('layer', 'clubs');
+    app.pickSetup('dataSet', 'nhl-wha-1975');
+    assert.deepEqual([app.state.setup.layer, app.state.setup.dataSet, app.state.setup.clubScope], ['clubs', 'nhl-wha-1975', 'domestic:wha1975']);
+    time.advance(200);
+    await Promise.all([app.loadCountry('wha1975'), app.loadSet('nhl-wha-1975')]);
+    await settle();
+    app.startCampaign();
+    const st = app.state;
+    assert.equal(st.phase, 'playing');
+    assert.deepEqual([st.settings.dataSet, st.settings.dataSeason, st.settings.clubScope], ['nhl-wha-1975', '1974/75', 'domestic:wha1975']);
+    const doc = seasonFile('nhl-wha-1975');
+    assert.deepEqual(Object.keys(st.teams).sort(), doc.clubs.map(club => club.id).sort());
+    assert.equal(st.teams['nhl-houston-aeros'].name, 'Houston Aeros');
+    assert.ok(st.teams['nhl-houston-aeros'].squad.some(p => p.name === 'Gordie Howe'), 'Gordie Howe of the Aeros');
+    assert.equal(app.territoryName(st.teams['nhl-quebec-nordiques'].home), 'Quebec City');
+    const rules = app.sport();
+    assert.equal(rules.prepareMatch(st.teams['nhl-houston-aeros'], st.teams['nhl-winnipeg-jets-1979']).rules.scoring, 1.238, 'the WHA\'s 1974/75 level');
+    const saved = parseCampaign(items.get(SAVE_KEY));
+    assert.equal(JSON.stringify(saved.teams), JSON.stringify(st.teams));
+    // Played to the end in the App.
+    for (let steps = 0; app.state.aliveIds.length > 1 && steps < 5000; steps++) {
+      const now = app.state;
+      if (now.match && !now.match.applied) app.finishMatch();
+      else if (now.spin) { app.lockDuel(now.spin.key); app.startMatch(now.spin.attackerId, now.spin.targetId, now.spin); }
+      else app.nextAction();
+    }
+    app.clearTimers();
+    assert.equal(app.state.aliveIds.length, 1, 'a champion');
+    assert.ok(Object.values(app.state.own).every(id => id === app.state.aliveIds[0]), 'who holds all the land');
+    let resumed = null;
+    assert.notEqual(app.withCampaignMap(saved, (loaded, fitted) => { resumed = { loaded, fitted }; return true; }), false);
+    app.restoreCampaign(resumed.fitted, resumed.loaded);
+    assert.deepEqual([app.state.phase, app.state.settings.dataSet], ['playing', 'nhl-wha-1975']);
+  });
+});
+
 test('a 1985/86 nations campaign launches with the season\'s computed Swedes', async () => {
   await withApp(async ({ app, time }) => {
     app.pickSetup('sport', 'hockey');
@@ -747,6 +898,29 @@ test('a 1985/86 nations campaign launches with the season\'s computed Swedes', a
     assert.equal(st.phase, 'playing');
     const doc = seasonFile('nhl-1986');
     assert.deepEqual(st.teams['752'].squad.filter(p => !p.gen).map(p => [p.name, p.rating]), doc.nations['752'][2].map(([name, , rating]) => [name, rating]));
+  });
+});
+
+test('a 1955/56 nations campaign plays the Soviet Union\'s Olympic champions, Czechoslovakia\'s, Sweden\'s and the United States\' beside Canada\'s NHL players', async () => {
+  await withApp(async ({ app, time }) => {
+    app.pickSetup('sport', 'hockey');
+    app.pickSetup('scope', 'world');
+    app.pickSetup('dataSet', 'nhl-1956');
+    assert.deepEqual([app.state.setup.layer, app.state.setup.dataSet], ['nations', 'nhl-1956']);
+    time.advance(200);
+    await app.loadSet('nhl-1956');
+    await settle();
+    app.startCampaign();
+    const st = app.state;
+    assert.equal(st.phase, 'playing');
+    const doc = seasonFile('nhl-1956');
+    // Only real sides play: Great Britain's one NHL player is no side.
+    assert.deepEqual(Object.keys(st.teams).sort(), ['124', '203', '643', '752', '840']);
+    for (const id of ['643', '203', '752', '840']) {
+      assert.deepEqual(st.teams[id].squad.filter(p => !p.gen).map(p => [p.name, p.rating]), doc.nations[id][2].map(([name, , rating]) => [name, rating]), id);
+    }
+    assert.ok(st.teams['643'].squad.some(p => p.name === 'Vsevolod Bobrov' && !p.gen), 'Bobrov among the Soviets');
+    assert.ok(st.teams['124'].squad.some(p => p.name === 'Jean Beliveau'), 'Beliveau among the Canadians');
   });
 });
 
@@ -804,16 +978,16 @@ test('a 2007/08 nations campaign plays NHL 08\'s converted players, saves and re
   });
 });
 
-test('a 1960/61 clubs campaign plays the Original Six on the map of 1966/67, saves and resumes; it offers no nations', async () => {
+test('a 1960/61 clubs campaign plays the Original Six on the map of 1966/67, saves and resumes; Nations keep the season', async () => {
   await withApp(async ({ app, time, items }) => {
     app.pickSetup('sport', 'hockey');
     app.pickSetup('layer', 'clubs');
     app.pickSetup('dataSet', 'nhl-1961');
     assert.deepEqual([app.state.setup.layer, app.state.setup.dataSet], ['clubs', 'nhl-1961']);
     assert.equal(app.state.setup.clubScope, 'domestic:nhl1967', 'the six clubs in the arenas they played in to 1966/67');
-    // Nations take the nearest season with nations, 1977/78; Clubs straight back take 1960/61 again.
+    // 1960/61 has nations too: Nations keep it, and Clubs straight back take its map again.
     app.pickSetup('layer', 'nations');
-    assert.deepEqual([app.state.setup.layer, app.state.setup.dataSet], ['nations', 'nhl-1978']);
+    assert.deepEqual([app.state.setup.layer, app.state.setup.dataSet], ['nations', 'nhl-1961']);
     app.pickSetup('layer', 'clubs');
     assert.deepEqual([app.state.setup.layer, app.state.setup.dataSet, app.state.setup.clubScope], ['clubs', 'nhl-1961', 'domestic:nhl1967']);
     time.advance(200);

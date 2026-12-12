@@ -1,0 +1,89 @@
+{
+  "note": "The WHA's seasons, 1972/73 to 1978/79 (docs/design/hockey.md, \"The WHA\"): data sets nhl-wha-<season end year>, computed from the Hockey Databank's WHA rows by the NHL's computed rule (node scripts/sync-nhl-seasons.mjs, node scripts/build-nhl-seasons.mjs), clubs only, each season on its own map (node scripts/build-club-maps.mjs --league=wha). A season's clubs are those that finished it: the Denver Spurs/Ottawa Civics and the first Minnesota Fighting Saints of 1975/76, the second Fighting Saints of 1976/77 and the Indianapolis Racers of 1978/79 folded in mid-season and are left out, and so are the touring Soviet, Czechoslovak and Finnish sides of 1976/77 to 1978/79. Codes are the Hockey Databank's team ids.",
+  "league": "WHA",
+  "seasons": [
+    {"id":"nhl-wha-1973","year":1973,"method":"computed","label":"WHA, computed from statistics","retrieved":"2026-12-11","source":{"kind":"hdb"}},
+    {"id":"nhl-wha-1974","year":1974,"method":"computed","label":"WHA, computed from statistics","retrieved":"2026-12-11","source":{"kind":"hdb"}},
+    {"id":"nhl-wha-1975","year":1975,"method":"computed","label":"WHA, computed from statistics","retrieved":"2026-12-11","source":{"kind":"hdb"}},
+    {"id":"nhl-wha-1976","year":1976,"method":"computed","label":"WHA, computed from statistics","retrieved":"2026-12-11","source":{"kind":"hdb"}},
+    {"id":"nhl-wha-1977","year":1977,"method":"computed","label":"WHA, computed from statistics","retrieved":"2026-12-11","source":{"kind":"hdb"}},
+    {"id":"nhl-wha-1978","year":1978,"method":"computed","label":"WHA, computed from statistics","retrieved":"2026-12-11","source":{"kind":"hdb"}},
+    {"id":"nhl-wha-1979","year":1979,"method":"computed","label":"WHA, computed from statistics","retrieved":"2026-12-11","source":{"kind":"hdb"}}
+  ],
+  "teams": {},
+  "eras": {
+    "note": "Every WHA franchise's identity and arena by season (a season named by the year it ends), keyed by its last identity (`id` an earlier one's own). A club whose season was split between arenas or cities plays in the one that hosted most of its home games (English Wikipedia's franchise, season and arena articles, read 2026-12-11, every one pinned to its revision in `wikipedia`): the 1972/73 Whalers at the Boston Garden (21 of 39), the 1974/75 Whalers at the Hartford Civic Center (26 of 39), the 1977/78 Whalers at the Hartford Civic Center (23 of 41, before its roof fell), the 1973/74 Golden Blades as the Jersey Knights at Cherry Hill Arena (29 of 39), the 1974/75 Michigan Stags at Cobo Arena (22 of 39, the Baltimore Blades after), the 1972/73 Fighting Saints at the St. Paul Auditorium (20 of 39), the 1972/73 Sharks at the Los Angeles Memorial Sports Arena (35 of 39), the 1973/74 Toros at Varsity Arena (30 of 39). The St. Paul Civic Center's article gives no coordinates: its point is Saint Paul's. Cobo Arena's is its complex's (Huntington Place).",
+    "wikipedia": {"List_of_World_Hockey_Association_arenas":1381315144,"Edmonton_Oilers":1390740152,"Chicago_Cougars":1367412940,"Cleveland_Crusaders":1344713428,"Houston_Aeros_(WHA)":1377833096,"Los_Angeles_Sharks":1360354164,"Michigan_Stags":1390305251,"Minnesota_Fighting_Saints":1390281044,"Hartford_Whalers":1390192175,"New_York_Golden_Blades":1360337650,"Ottawa_Nationals":1390741407,"Philadelphia_Blazers":1390277065,"Quebec_Nordiques":1390742085,"Winnipeg_Jets_(1972–1996)":1390740627,"Toronto_Toros":1390768268,"Vancouver_Blazers":1390740465,"Indianapolis_Racers":1386408441,"Phoenix_Roadrunners_(WHA)":1338634167,"San_Diego_Mariners":1379230675,"Calgary_Cowboys":1350641044,"Cincinnati_Stingers":1375119852,"Birmingham_Bulls_(WHA)":1381393913,"1972–73_New_England_Whalers_season":1326978697,"1972–73_Los_Angeles_Sharks_season":1351582661,"1972–73_Minnesota_Fighting_Saints_season":1342946087,"1973–74_New_England_Whalers_season":1343626343,"1973–74_Los_Angeles_Sharks_season":1325235679,"1973–74_New_York_Golden_Blades/New_Jersey_Knights_season":1360489494,"1973–74_Toronto_Toros_season":1326963399,"1974–75_New_England_Whalers_season":1326979476,"1974–75_Edmonton_Oilers_season":1363785938,"1974–75_Cleveland_Crusaders_season":1343626000,"1974–75_Indianapolis_Racers_season":1326946536,"1974–75_Michigan_Stags/Baltimore_Blades_season":1326979647,"1975–76_Houston_Aeros_season":1351094308,"1977–78_New_England_Whalers_season":1376697458,"1978–79_New_England_Whalers_season":1327135748,"Edmonton_Gardens":1372084736,"Northlands_Coliseum":1381191352,"International_Amphitheatre":1384614121,"Cleveland_Arena":1372076382,"Richfield_Coliseum":1383899911,"Sam_Houston_Coliseum":1381121852,"Lakewood_Church_Central_Campus":1386516597,"Los_Angeles_Memorial_Sports_Arena":1390571016,"Roy_Wilkins_Auditorium":1379001388,"St._Paul_Civic_Center":1372232532,"Saint_Paul,_Minnesota":1390659799,"Boston_Garden":1386828543,"Big_E_Coliseum":1372675694,"PeoplesBank_Arena":1389426381,"MassMutual_Center":1383900847,"Madison_Square_Garden":1390534503,"Cherry_Hill_Arena":1368024317,"TD_Place_Arena":1387038142,"Philadelphia_Convention_Hall_and_Civic_Center":1372214142,"Colisée_de_Québec":1387522557,"Winnipeg_Arena":1378999660,"Varsity_Arena":1373120056,"Maple_Leaf_Gardens":1390698142,"Pacific_Coliseum":1387250459,"Market_Square_Arena":1383917820,"Huntington_Place":1385572227,"Arizona_Veterans_Memorial_Coliseum":1389834751,"Pechanga_Arena":1389930466,"Stampede_Corral":1372236029,"Heritage_Bank_Center":1390279037,"Legacy_Arena":1372213418},
+    "franchises": {
+      "nhl-edmonton-oilers": [
+        {"from":1973,"to":1973,"id":"nhl-alberta-oilers","name":"Alberta Oilers","code":"ALB","city":"Edmonton","arena":"Edmonton Gardens","home":[-113.4572,53.5694],"country":"124"},
+        {"from":1974,"to":1974,"name":"Edmonton Oilers","code":"EDO","city":"Edmonton","arena":"Edmonton Gardens","home":[-113.4572,53.5694],"country":"124"},
+        {"from":1975,"to":1979,"name":"Edmonton Oilers","code":"EDO","city":"Edmonton","arena":"Northlands Coliseum","home":[-113.4561,53.5714],"country":"124"}
+      ],
+      "nhl-quebec-nordiques": [
+        {"from":1973,"to":1979,"name":"Quebec Nordiques","code":"QUN","city":"Quebec City","arena":"Colisée de Québec","home":[-71.2464,46.8308],"country":"124"}
+      ],
+      "nhl-winnipeg-jets-1979": [
+        {"from":1973,"to":1979,"name":"Winnipeg Jets","code":"WIJ","city":"Winnipeg","arena":"Winnipeg Arena","home":[-97.1978,49.8869],"country":"124"}
+      ],
+      "nhl-new-england-whalers": [
+        {"from":1973,"to":1974,"name":"New England Whalers","code":"NEW","city":"Boston","arena":"Boston Garden","home":[-71.0617,42.3658],"country":"840"},
+        {"from":1975,"to":1978,"name":"New England Whalers","code":"NEW","city":"Hartford","arena":"Hartford Civic Center","home":[-72.6769,41.7683],"country":"840"},
+        {"from":1979,"to":1979,"name":"New England Whalers","code":"NEW","city":"Springfield","arena":"Springfield Civic Center","home":[-72.5869,42.1022],"country":"840"}
+      ],
+      "nhl-houston-aeros": [
+        {"from":1973,"to":1975,"name":"Houston Aeros","code":"HOU","city":"Houston","arena":"Sam Houston Coliseum","home":[-95.3695,29.7615],"country":"840"},
+        {"from":1976,"to":1978,"name":"Houston Aeros","code":"HOU","city":"Houston","arena":"The Summit","home":[-95.435,29.7303],"country":"840"}
+      ],
+      "nhl-cincinnati-stingers": [
+        {"from":1976,"to":1979,"name":"Cincinnati Stingers","code":"CIN","city":"Cincinnati","arena":"Riverfront Coliseum","home":[-84.5044,39.0978],"country":"840"}
+      ],
+      "nhl-birmingham-bulls": [
+        {"from":1973,"to":1973,"id":"nhl-ottawa-nationals","name":"Ottawa Nationals","code":"OTN","city":"Ottawa","arena":"Ottawa Civic Centre","home":[-75.6841,45.3989],"country":"124"},
+        {"from":1974,"to":1974,"id":"nhl-toronto-toros","name":"Toronto Toros","code":"TOT","city":"Toronto","arena":"Varsity Arena","home":[-79.3961,43.6671],"country":"124"},
+        {"from":1975,"to":1976,"id":"nhl-toronto-toros","name":"Toronto Toros","code":"TOT","city":"Toronto","arena":"Maple Leaf Gardens","home":[-79.3803,43.6622],"country":"124"},
+        {"from":1977,"to":1979,"name":"Birmingham Bulls","code":"BIR","city":"Birmingham","arena":"BJCC Coliseum","home":[-86.8129,33.5238],"country":"840"}
+      ],
+      "nhl-indianapolis-racers": [
+        {"from":1975,"to":1978,"name":"Indianapolis Racers","code":"IND","city":"Indianapolis","arena":"Market Square Arena","home":[-86.1519,39.7683],"country":"840"}
+      ],
+      "nhl-calgary-cowboys": [
+        {"from":1973,"to":1973,"id":"nhl-philadelphia-blazers","name":"Philadelphia Blazers","code":"PHB","city":"Philadelphia","arena":"Philadelphia Civic Center","home":[-75.195,39.9474],"country":"840"},
+        {"from":1974,"to":1975,"id":"nhl-vancouver-blazers","name":"Vancouver Blazers","code":"VAB","city":"Vancouver","arena":"Pacific Coliseum","home":[-123.0428,49.2858],"country":"124"},
+        {"from":1976,"to":1977,"name":"Calgary Cowboys","code":"CAC","city":"Calgary","arena":"Stampede Corral","home":[-114.055,51.0375],"country":"124"}
+      ],
+      "nhl-san-diego-mariners": [
+        {"from":1973,"to":1973,"id":"nhl-new-york-raiders","name":"New York Raiders","code":"NRA","city":"New York City","arena":"Madison Square Garden","home":[-73.9936,40.7506],"country":"840"},
+        {"from":1974,"to":1974,"id":"nhl-jersey-knights","name":"Jersey Knights","code":"NYJ","city":"Cherry Hill","arena":"Cherry Hill Arena","home":[-75.0167,39.8904],"country":"840"},
+        {"from":1975,"to":1977,"name":"San Diego Mariners","code":"SDM","city":"San Diego","arena":"San Diego Sports Arena","home":[-117.2122,32.7553],"country":"840"}
+      ],
+      "nhl-phoenix-roadrunners": [
+        {"from":1975,"to":1977,"name":"Phoenix Roadrunners","code":"PHR","city":"Phoenix","arena":"Arizona Veterans Memorial Coliseum","home":[-112.0967,33.4694],"country":"840"}
+      ],
+      "nhl-cleveland-crusaders": [
+        {"from":1973,"to":1974,"name":"Cleveland Crusaders","code":"CLC","city":"Cleveland","arena":"Cleveland Arena","home":[-81.6611,41.5039],"country":"840"},
+        {"from":1975,"to":1976,"name":"Cleveland Crusaders","code":"CLC","city":"Richfield","arena":"Richfield Coliseum","home":[-81.5939,41.2453],"country":"840"}
+      ],
+      "nhl-minnesota-fighting-saints": [
+        {"from":1973,"to":1973,"name":"Minnesota Fighting Saints","code":"MFS","city":"Saint Paul","arena":"St. Paul Auditorium","home":[-93.0994,44.9449],"country":"840"},
+        {"from":1974,"to":1975,"name":"Minnesota Fighting Saints","code":"MFS","city":"Saint Paul","arena":"St. Paul Civic Center","home":[-93.1039,44.9478],"country":"840"}
+      ],
+      "nhl-michigan-stags": [
+        {"from":1973,"to":1974,"id":"nhl-los-angeles-sharks","name":"Los Angeles Sharks","code":"LAS","city":"Los Angeles","arena":"Los Angeles Memorial Sports Arena","home":[-118.285,34.013],"country":"840"},
+        {"from":1975,"to":1975,"name":"Michigan Stags","code":"MIB","city":"Detroit","arena":"Cobo Arena","home":[-83.0469,42.3261],"country":"840"}
+      ],
+      "nhl-chicago-cougars": [
+        {"from":1973,"to":1975,"name":"Chicago Cougars","code":"CHC","city":"Chicago","arena":"International Amphitheatre","home":[-87.6461,41.8161],"country":"840"}
+      ]
+    }
+  },
+  "maps": [
+    { "id": "wha1973", "seasons": [1973] },
+    { "id": "wha1974", "seasons": [1974] },
+    { "id": "wha1975", "seasons": [1975] },
+    { "id": "wha1976", "seasons": [1976] },
+    { "id": "wha1977", "seasons": [1977] },
+    { "id": "wha1978", "seasons": [1978] },
+    { "id": "wha1979", "seasons": [1979] }
+  ]
+}

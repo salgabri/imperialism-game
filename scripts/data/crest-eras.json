@@ -61676,6 +61676,20 @@
    "league": "nfl",
    "background": "#5d0023"
   },
+  "nhl-alberta-oilers.1973": {
+   "club": "Alberta Oilers / Edmonton Oilers",
+   "years": "1973–1979",
+   "kind": "wikipedia",
+   "title": "Tiedosto:Alberta Oilers Logo.png",
+   "page": "https://fi.wikipedia.org/wiki/Tiedosto:Alberta_Oilers_Logo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/fi/6/6c/Alberta_Oilers_Logo.png",
+   "licence": "non-free logo, as the file page states (fi.wikipedia's non-free content)",
+   "sha256": "af4614dbd5b3736bd211e79d1c98ede767be30f02e12d50ab07fdaf6e052072d",
+   "cache": "data-src/crest-eras/files/wha/nhl-alberta-oilers/1973-Alberta_Oilers_Logo.png",
+   "evidence": "fi.wikipedia file description \"WHL-joukkue Alberta Oilersin logo 1972-1973\" (source sportslogos.net .../Alberta_Oilers/1973/Primary_Logo); fi \"Edmonton Oilers\" logo gallery: this file \"1972–1973\"; fr.wikipedia \"Oilers de l'Alberta\" caption \"Premier logo des Oilers de l'Alberta\" (fr file Logo_des_Oilers_de_l'Alberta.gif: \"Logo des Oilers de l'Alberta de 1972 à 1973\", the same design); en \"Edmonton Oilers\": \"The original 1972 logo was designed by James Harvey\"; fi \"Edmonton Oilers\" logo gallery shows this file again for \"1973–1979\", then Edmonton_Oilers_logo_1979.png (navy, as today's) for \"1979–1986\". The royal blue of 1972-1979 against today's navy: the user chose the period crest for the WHA seasons (12 December 2026)",
+   "verified": "royal-blue ring roundel, royal-blue OILERS on white, orange oil drop at top, small (R); transparent, 631x630 (sheet view/s-wpg-edm.png, s-final.png). Same design as today's Oilers crest but royal blue, not navy",
+   "league": "wha"
+  },
   "nhl-anaheim-ducks.2007": {
    "club": "Anaheim Ducks",
    "years": "2007–2014",
@@ -61760,9 +61774,23 @@
    "verified": "navy/orange thrasher bird with hockey stick, shield outline",
    "league": "nhl"
   },
+  "nhl-birmingham-bulls.1977": {
+   "club": "Birmingham Bulls",
+   "years": "1977–1979",
+   "kind": "wikipedia",
+   "title": "File:Birmingham bulls.png",
+   "page": "https://en.wikipedia.org/wiki/File:Birmingham_bulls.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/1/1e/Birmingham_bulls.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "1d17472dfaac14d64970cfc53272d4bd2442afdafae1504a61ef6f0f0858c934",
+   "cache": "data-src/crest-eras/files/wha/nhl-birmingham-bulls/1977-Birmingham_bulls.png",
+   "evidence": "en.wikipedia \"Birmingham Bulls (WHA)\" (WHA 1976–1979) infobox logo, file \"Birmingham_bulls.png\": \"Logo of the Birmingham Bulls\" (source sportslogos.net); fr \"Bulls de Birmingham (AMH)\" shows the same design as \"Bulls_de_Birmingham_1977.gif\"",
+   "verified": "navy bull with red boxing gloves in front of a white disc with a red rim (no lettering); 274x300 (sheet view/s-en1.png, s-var.png). Different from the Toros logo (no TORONTO TOROS arc, disc behind)",
+   "league": "wha"
+  },
   "nhl-boston-bruins.1961": {
    "club": "Boston Bruins",
-   "years": "1961–1995",
+   "years": "1950–1995",
    "kind": "commons",
    "title": "File:Boston_Bruins_1949-1995.svg",
    "page": "https://commons.wikimedia.org/wiki/File:Boston_Bruins_1949-1995.svg",
@@ -61770,7 +61798,7 @@
    "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
    "sha256": "36cde0db76b60f94658ee44e16a9e42eb0f7cf4576eeea02f2676effc9ef6d59",
    "cache": "data-src/crest-eras/files/nhl/nhl-boston-bruins/1961-Boston_Bruins_1949-1995.svg",
-   "evidence": "en.wikipedia \"Boston Bruins\", Logo and uniforms: \"The general design, in use since 1949, features the circle and \\\"B\\\" in black with gold spokes; black borders and a gold outer circle were added in 1995 and serifs on the \\\"B\\\" were added in 2007\"; \"Beginning in 1949, the \\\"B\\\" on the \\\"Spoked B\\\" logo was changed to block lettering\"; Commons file description \"The Boston Bruins logo used from 1949-1995\" (the file the en article shows in its logo section); fi.wikipedia gallery: Boston_Bruins_logo_1949.png \"logo vuodesta 1949\", next file \"vuodesta 1995\". Round 4: today's centennial crest (primary since 2025-26) only \"closely resembl[es]\" it: its B is the serifed 2007 B with a gold inline, the 1949-1995 B a plain black block letter, a lettering difference visible at 64 px (sheet bos-eras64.png), so these seasons get the 1949 logo instead of today's.",
+   "evidence": "en.wikipedia \"Boston Bruins\", Logo and uniforms: \"The general design, in use since 1949, features the circle and \\\"B\\\" in black with gold spokes; black borders and a gold outer circle were added in 1995 and serifs on the \\\"B\\\" were added in 2007\"; \"Beginning in 1949, the \\\"B\\\" on the \\\"Spoked B\\\" logo was changed to block lettering\"; Commons file description \"The Boston Bruins logo used from 1949-1995\" (the file the en article shows in its logo section); fi.wikipedia gallery: Boston_Bruins_logo_1949.png \"logo vuodesta 1949\", next file \"vuodesta 1995\". Round 4: today's centennial crest (primary since 2025-26) only \"closely resembl[es]\" it: its B is the serifed 2007 B with a gold inline, the 1949-1995 B a plain black block letter, a lettering difference visible at 64 px (sheet bos-eras64.png), so these seasons get the 1949 logo instead of today's. From 2026-12-11 the seasons from 1949-50 too (the logo of 1932-1948 has no file).",
    "verified": "black outer ring, white field, yellow-gold spokes, plain black block B with no gold trim and no serifs, no outer gold ring (sheets bos-eras.png, bos-eras64.png)",
    "league": "nhl"
   },
@@ -61846,6 +61874,20 @@
    "verified": "the classic bison over crossed sabres in a NAVY roundel with gold ring (today's is royal blue): clearly darker at 64 px; transparent",
    "league": "nhl"
   },
+  "nhl-calgary-cowboys.1976": {
+   "club": "Calgary Cowboys",
+   "years": "1976–1977",
+   "kind": "wikipedia",
+   "title": "File:Calgary Cowboys Logo.svg",
+   "page": "https://en.wikipedia.org/wiki/File:Calgary_Cowboys_Logo.svg",
+   "download": "https://upload.wikimedia.org/wikipedia/en/8/86/Calgary_Cowboys_Logo.svg",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "af83fa18764239b6b3ec69b0db87c5ffb231b006521f8c26c7c495c24c7138f0",
+   "cache": "data-src/crest-eras/files/wha/nhl-calgary-cowboys/1976-Calgary_Cowboys_Logo.svg",
+   "evidence": "en.wikipedia \"Calgary Cowboys\" infobox logo, file \"Calgary_Cowboys_Logo.svg\": \"This is the logo for Calgary Cowboys\"; de and fr (Calgary_Cowboys_Logo.png) and fi (Cowboys-logo.gif) show one logo",
+   "verified": "red rectangle with a white cowboy hat above white COWBOYS and two small skates; SVG (sheet view/s-en1.png)",
+   "league": "wha"
+  },
   "nhl-calgary-flames.1995": {
    "club": "Calgary Flames",
    "years": "1995–2020",
@@ -61874,6 +61916,35 @@
    "verified": "the word Seals in teal italic script with a thin gold outline, transparent background, no seal drawing (sheet cgs-eras.png)",
    "league": "nhl"
   },
+  "nhl-chicago-cougars.1973": {
+   "club": "Chicago Cougars",
+   "years": "1973–1975",
+   "kind": "wikipedia",
+   "title": "File:CHICougarsWHA.png",
+   "page": "https://en.wikipedia.org/wiki/File:CHICougarsWHA.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/c/cc/CHICougarsWHA.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "39bb8f977543ef36fed758582bfe623b26b5f13747bf56e3c2dbb2eb6bbdcd74",
+   "cache": "data-src/crest-eras/files/wha/nhl-chicago-cougars/1973-CHICougarsWHA.png",
+   "evidence": "en.wikipedia \"Chicago Cougars\" infobox logo, file \"CHICougarsWHA.png\": \"A cougar walking on a hockey stick over the bottom half of the letter C\", source sportslogos.net .../5482/Chicago_Cougars/1973/Primary_Logo; fr (Logo_des_Cougars_de_Chicago.gif) and fi show the same design; no other Cougars logo on any Wikipedia",
+   "verified": "green rounded C with a gold cougar walking along it; 385x259 (sheet view/s-en2.png, s-var.png)",
+   "league": "wha",
+   "background": "#ffffff"
+  },
+  "nhl-cincinnati-stingers.1976": {
+   "club": "Cincinnati Stingers",
+   "years": "1976–1979",
+   "kind": "wikipedia",
+   "title": "File:Cincinnati Stingers Logo.svg",
+   "page": "https://en.wikipedia.org/wiki/File:Cincinnati_Stingers_Logo.svg",
+   "download": "https://upload.wikimedia.org/wikipedia/en/2/25/Cincinnati_Stingers_Logo.svg",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "524fcea2958e15fecf3d0d185634d42f14841041ff53809703a7e6a4ee2bdc42",
+   "cache": "data-src/crest-eras/files/wha/nhl-cincinnati-stingers/1976-Cincinnati_Stingers_Logo.svg",
+   "evidence": "en.wikipedia \"Cincinnati Stingers\" infobox logo, file \"Cincinnati_Stingers_Logo.svg\": \"This is the logo for Cincinnati Stingers\"; de (Cincinstingerslogo.svg) and fr (Stingers_de_Cincinnati.gif) show the same design; no other Stingers WHA logo on any Wikipedia",
+   "verified": "black and yellow striped C forming a bee's body with black wings; SVG (sheet view/s-en2.png, s-var.png)",
+   "league": "wha"
+  },
   "nhl-cleveland-barons.1977": {
    "club": "Cleveland Barons",
    "years": "1977–1978",
@@ -61887,6 +61958,20 @@
    "evidence": "en.wikipedia.org article Cleveland Barons (NHL): File:Cleveland_Barons_(NHL)_logo.svg",
    "verified": "red and white roundel CLEVELAND BARONS with B in an Ohio-shaped shield",
    "league": "nhl"
+  },
+  "nhl-cleveland-crusaders.1973": {
+   "club": "Cleveland Crusaders",
+   "years": "1973–1976",
+   "kind": "wikipedia",
+   "title": "File:Cleveland Crusaders.png",
+   "page": "https://en.wikipedia.org/wiki/File:Cleveland_Crusaders.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/d/d7/Cleveland_Crusaders.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "6f735323f6dfd1ae70b206b52b709782e106e52ed882ad80d4db9a90bbd1127f",
+   "cache": "data-src/crest-eras/files/wha/nhl-cleveland-crusaders/1973-Cleveland_Crusaders.png",
+   "evidence": "en.wikipedia \"Cleveland Crusaders\" infobox logo, file \"Cleveland_Crusaders.png\": \"Team logo of the Cleveland Crusaders, a defunct WHA hockey team\"; de \"Cleveland Crusaders\" shows the same design (Cleveland_Crusaders_Logo.gif); no other Crusaders logo on any Wikipedia",
+   "verified": "white disc with a purple ring, CRUSADERS / CLEVELAND in black letters round it, a purple knight silhouette with a black-and-white cross shield; 300x300 (sheet view/s-en2.png, s-var.png)",
+   "league": "wha"
   },
   "nhl-colorado-rockies.1977": {
    "club": "Colorado Rockies",
@@ -61986,6 +62071,48 @@
    "verified": "same whale tail W with a silver-grey outline",
    "league": "nhl"
   },
+  "nhl-houston-aeros.1973": {
+   "club": "Houston Aeros",
+   "years": "1973–1978",
+   "kind": "wikipedia",
+   "title": "File:HoustonAerosWHA.png",
+   "page": "https://en.wikipedia.org/wiki/File:HoustonAerosWHA.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/9/9f/HoustonAerosWHA.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "e213b91b1204ab925f02a49c22bf2eb9674ddb09d26a58fdc01a96072151d738",
+   "cache": "data-src/crest-eras/files/wha/nhl-houston-aeros/1973-HoustonAerosWHA.png",
+   "evidence": "en.wikipedia \"Houston Aeros (WHA)\" (operated 1972–1978) infobox logo; file description: \"A hockey player, skating over the wordmark\", source sportslogos.net .../5488/Houston_Aeros/1973/Primary_Logo; fr.wikipedia \"Aeros de Houston (AMH)\" shows the same design (Houston_aeros.gif); no Wikipedia shows another WHA Aeros logo",
+   "verified": "rounded white triangle with navy border, skating player in navy and light blue over HOUSTON / AEROS in light blue; not the later IHL/AHL Aeros (sheet view/s-en1.png, s-var.png)",
+   "league": "wha"
+  },
+  "nhl-indianapolis-racers.1975": {
+   "club": "Indianapolis Racers",
+   "years": "1975–1978",
+   "kind": "wikipedia",
+   "title": "File:Indianapolis racers.png",
+   "page": "https://en.wikipedia.org/wiki/File:Indianapolis_racers.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/e/ea/Indianapolis_racers.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "11e975fcf36838558e507773e8d6027baf75be009025d53107b5bdcef4532dff",
+   "cache": "data-src/crest-eras/files/wha/nhl-indianapolis-racers/1975-Indianapolis_racers.png",
+   "evidence": "en.wikipedia \"Indianapolis Racers\" (operated 1974–1978, colours blue, white, red) infobox logo, file \"Indianapolis_racers.png\": \"Logo of the Indianapolis Racers\"; de \"Indianapolis Racers\" shows the same (Indrac77.gif). fr's Racers_d'Indianapolis.gif is the same design in green/orange/blue, undated and not in the team's colours: not used",
+   "verified": "white slanted shield with navy border: INDIANAPOLIS, a skate, navy 'Racers' script, red and blue racing stripes; 366x271 (sheet view/s-en2.png, s-var.png)",
+   "league": "wha"
+  },
+  "nhl-jersey-knights.1974": {
+   "club": "Jersey Knights",
+   "years": "1974–1974",
+   "kind": "wikipedia",
+   "title": "File:New jersey knights.png",
+   "page": "https://en.wikipedia.org/wiki/File:New_jersey_knights.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/4/47/New_jersey_knights.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "ef57e1fbbac2e231ab1a6f650c17d5038eb6e2dcd9793f45f24e86c72ab5328d",
+   "cache": "data-src/crest-eras/files/wha/nhl-jersey-knights/1974-New_jersey_knights.png",
+   "evidence": "en.wikipedia \"New York Golden Blades\" (section New York Golden Blades/Jersey Knights): after the move to Cherry Hill \"The team reverted to the previous Raiders uniforms, with the original crest replaced with the new Knights logo\"; the article shows file \"New_jersey_knights.png\" (\"Logo of the New Jersey Knights (aka New York Raiders)\"). The first 20 games of 1973-74 were played as the New York Golden Blades (purple and gold, skate logo New_york_golden_blades.png); the Knights logo covers the rest of the season and this id's name",
+   "verified": "yellow rounded square: white chess knight (horse head) with red mane above a blue K with a red ball; 202x250 (sheet view/s-en1.png)",
+   "league": "wha"
+  },
   "nhl-kansas-city-scouts.1975": {
    "club": "Kansas City Scouts",
    "years": "1975–1976",
@@ -62070,6 +62197,34 @@
    "verified": "black and silver shield banner with LA and a crown",
    "league": "nhl"
   },
+  "nhl-los-angeles-sharks.1973": {
+   "club": "Los Angeles Sharks",
+   "years": "1973–1974",
+   "kind": "wikipedia",
+   "title": "File:Los Angeles Sharks logo.svg",
+   "page": "https://en.wikipedia.org/wiki/File:Los_Angeles_Sharks_logo.svg",
+   "download": "https://upload.wikimedia.org/wikipedia/en/8/85/Los_Angeles_Sharks_logo.svg",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "69dbab21e6206003d1fbbcbc297409e7239c79291c91bad4a730938e0e2fc491",
+   "cache": "data-src/crest-eras/files/wha/nhl-los-angeles-sharks/1973-Los_Angeles_Sharks_logo.svg",
+   "evidence": "en.wikipedia \"Los Angeles Sharks\" infobox logo, file \"Los_Angeles_Sharks_logo.svg\": \"This is the logo for Los Angeles Sharks\" (redrawn from de:Datei:Logo LosAngelesSharks.svg); en: the later Long Beach Sharks \"even revived the uniforms and logo worn by their WHA predecessors\"; one logo on en and de",
+   "verified": "black shark head facing out with open white-toothed jaws, fins either side; SVG (sheet view/s-en2.png)",
+   "league": "wha"
+  },
+  "nhl-michigan-stags.1975": {
+   "club": "Michigan Stags",
+   "years": "1975–1975",
+   "kind": "wikipedia",
+   "title": "File:Michigan Stags Logo.svg",
+   "page": "https://en.wikipedia.org/wiki/File:Michigan_Stags_Logo.svg",
+   "download": "https://upload.wikimedia.org/wikipedia/en/d/d1/Michigan_Stags_Logo.svg",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "4d36437451312c1af2dd3b3850d972fdf507428161f6d60081012a63a2b66ce2",
+   "cache": "data-src/crest-eras/files/wha/nhl-michigan-stags/1975-Michigan_Stags_Logo.svg",
+   "evidence": "en.wikipedia \"Michigan Stags\" (section Michigan Stags) infobox logo, file \"Michigan_Stags_Logo.svg\": \"This is the logo for Michigan Stags\"; the club played as the Stags until January 1975, then as the Baltimore Blades (own logo, Baltimore_Blades_Logo.svg)",
+   "verified": "yellow stag with antlers forming an M, black outline, over a red disc; SVG (sheet view/s-en2.png)",
+   "league": "wha"
+  },
   "nhl-mighty-ducks-of-anaheim.1994": {
    "club": "Mighty Ducks of Anaheim",
    "years": "1994–2006",
@@ -62083,6 +62238,21 @@
    "evidence": "en.wikipedia.org Anaheim Ducks, 'Colors and logos': original goaltender-mask logo, eggplant and jade 'until the change of ownership in 2006'; 'Prior to the 2006-07 season ... the logo of a duck-shaped goaltender mask was dropped'. fr.wikipedia gallery 'Logo de 1993 a 2006' (this file); fi.wikipedia gallery '1993-2006' (Anaheim_Mighty_Ducks.png)",
    "verified": "white duck-bill goalie mask with angry eyes over crossed sticks and a puck, JADE triangle, black outline; transparent; differs from today's 2024 mask (orange sticks, gold triangle)",
    "league": "nhl"
+  },
+  "nhl-minnesota-fighting-saints.1973": {
+   "club": "Minnesota Fighting Saints",
+   "years": "1973–1975",
+   "kind": "wikipedia",
+   "title": "File:Saintplayer blue.png",
+   "page": "https://en.wikipedia.org/wiki/File:Saintplayer_blue.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/3/3a/Saintplayer_blue.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "118eb945c58e8f1e816f00bdfa30378540c34503799a66f1b7f75b146b863d7b",
+   "cache": "data-src/crest-eras/files/wha/nhl-minnesota-fighting-saints/1973-Saintplayer_blue.png",
+   "evidence": "en.wikipedia \"Minnesota Fighting Saints\" infobox logo (Saintplayer_blue.png, \"Team logo of the Minnesota Fighting Saints\"); en: \"When the Saints left the St. Paul Auditorium for the new Civic Center on January 1, 1973, the familiar 'little saint' logo replaced the 'S' on the white and blue jerseys. While a halo was part of the team's 'little saint' logo in promotions and advertising...\"; the second club (1976-77) used the same logo in red (Redsaint.png)",
+   "verified": "blond cherub 'little saint' with halo and wings in a blue SAINTS jersey, skating with a stick; 216x200 on white (sheet view/s-en2.png)",
+   "league": "wha",
+   "background": "#ffffff"
   },
   "nhl-minnesota-north-stars.1968": {
    "club": "Minnesota North Stars",
@@ -62154,6 +62324,20 @@
    "verified": "saber-toothed cat head in profile, navy/steel blue/silver with white fangs and orange-gold accents; transparent; today's is gold/navy/white only",
    "league": "nhl"
   },
+  "nhl-new-england-whalers.1973": {
+   "club": "New England Whalers",
+   "years": "1973–1979",
+   "kind": "wikipedia",
+   "title": "Datei:NewEnglandWhalers.gif",
+   "page": "https://de.wikipedia.org/wiki/Datei:NewEnglandWhalers.gif",
+   "download": "https://upload.wikimedia.org/wikipedia/de/e/e9/NewEnglandWhalers.gif",
+   "licence": "logo (de.wikipedia 'Logo' file, as its page states)",
+   "sha256": "2bb7825790fd172599532cd480c3c21cf2237f6e76c6c6f85076d6a338a936d6",
+   "cache": "data-src/crest-eras/files/wha/nhl-new-england-whalers/1973-NewEnglandWhalers.gif",
+   "evidence": "de.wikipedia \"Hartford Whalers\" caption \"Logo der New England Whalers von 1972 bis 1979\"; fr.wikipedia \"Whalers de Hartford\" / \"Whalers de la Nouvelle-Angleterre\" gallery: the same file bytes (New_England_Whalers.gif) \"Whalers de la Nouvelle-Angleterre 1972-1979\", and the plain harpoon-W as \"Logo alternatif ... 1973-1979\". en \"Hartford Whalers\" (Uniforms): the jerseys carried \"the team roundel in front\"; in 1974 the white and in 1975 the green jersey replaced the roundel with the \"harpoon W\" logo (a jersey change; de/fr keep the roundel as the logo to 1979)",
+   "verified": "green-and-white roundel: NEW ENGLAND / WHALERS lettered round a ring, green W with a harpoon across it in the centre; 300x300 GIF on white (sheet view/s-en1.png, s-final.png)",
+   "league": "wha"
+  },
   "nhl-new-jersey-devils.1983": {
    "club": "New Jersey Devils",
    "years": "1983–1992",
@@ -62210,6 +62394,20 @@
    "verified": "navy disc with an orange ring and navy rim, white NY, stick with three stripes, orange Long Island and ISLANDERS, small ® (sheets nyi-eras.png, nyi-eras64.png; the same navy as the archived 2007 infobox thumbnail, sheet c-nyi2.png)",
    "league": "nhl"
   },
+  "nhl-new-york-raiders.1973": {
+   "club": "New York Raiders",
+   "years": "1973–1973",
+   "kind": "wikipedia",
+   "title": "File:New york raiders.png",
+   "page": "https://en.wikipedia.org/wiki/File:New_york_raiders.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/3/36/New_york_raiders.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "4db8d3df28c23dfdf04f0586fbf0dd9ee03528a1a2b2fc50578e2848353fdfb4",
+   "cache": "data-src/crest-eras/files/wha/nhl-new-york-raiders/1973-New_york_raiders.png",
+   "evidence": "en.wikipedia \"New York Golden Blades\" (section New York Raiders, the 1972-73 club) shows file \"New_york_raiders.png\": \"Logo of the New York Raiders\"; the Golden Blades (1973) and Knights logos are separate files; fi \"New York Raiders\" infobox shows the same logo (Raiders.gif)",
+   "verified": "round badge: a player skating in front of a skyline, orange RAIDERS across the lower half, navy ring; 306x300 (sheet view/s-en1.png)",
+   "league": "wha"
+  },
   "nhl-oakland-seals.1968": {
    "club": "Oakland Seals",
    "years": "1968–1970",
@@ -62223,6 +62421,21 @@
    "evidence": "en.wikipedia.org article California Golden Seals: File:Oakland_Seals_Logo_1967-1970.svg",
    "verified": "seal on a skate in a dark ring with green and yellow",
    "league": "nhl"
+  },
+  "nhl-ottawa-nationals.1973": {
+   "club": "Ottawa Nationals",
+   "years": "1973–1973",
+   "kind": "wikipedia",
+   "title": "File:Ottnat73.png",
+   "page": "https://en.wikipedia.org/wiki/File:Ottnat73.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/4/41/Ottnat73.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "9af2262e6c13457d713d32344361883e618958f48bb7a8d79c14171069271701",
+   "cache": "data-src/crest-eras/files/wha/nhl-ottawa-nationals/1973-Ottnat73.png",
+   "evidence": "en.wikipedia \"Ottawa Nationals\" (one WHA season, 1972-73) infobox logo, file \"Ottnat73.png\": \"Team logo of the Ottawa Nationals, a defunct WHA hockey team\" (source Chris Creamer's Sports Logos)",
+   "verified": "red-orange rounded block with white 'ON' letters and a red maple leaf, blue outline; 325x201 (sheet view/s-en1.png)",
+   "league": "wha",
+   "background": "#ffffff"
   },
   "nhl-ottawa-senators.1993": {
    "club": "Ottawa Senators",
@@ -62265,6 +62478,36 @@
    "evidence": "en.wikipedia.org Ottawa Senators: caption 'The Senators' primary logo from 2007-08 until 2019-20'; fi.wikipedia gallery '2007-2020'; fr.wikipedia gallery 'Logo de 2007 a 2020'",
    "verified": "Roman senator head in a gold semicircle with red plume, black outline",
    "league": "nhl"
+  },
+  "nhl-philadelphia-blazers.1973": {
+   "club": "Philadelphia Blazers",
+   "years": "1973–1973",
+   "kind": "wikipedia",
+   "title": "File:Philadelphia blazers 1973.png",
+   "page": "https://en.wikipedia.org/wiki/File:Philadelphia_blazers_1973.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/0/01/Philadelphia_blazers_1973.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "db4bc2c802fd98ae9c100fd569120c375e25f0d2ba613a443f91f3c8c7b092ee",
+   "cache": "data-src/crest-eras/files/wha/nhl-philadelphia-blazers/1973-Philadelphia_blazers_1973.png",
+   "evidence": "en.wikipedia \"Philadelphia Blazers\" (one season, 1972-73) infobox logo, file \"Philadelphia_blazers_1973.png\": \"Logo of Philadelphia Blazers, a defunct WHA hockey team\"",
+   "verified": "yellow square with a white hockey stick and orange flames, PHILADELPHIA / BLAZERS / HOCKEY CLUB in orange, thin brown border; 281x353 (sheet view/s-en1.png)",
+   "league": "wha",
+   "background": "#ffffff"
+  },
+  "nhl-phoenix-roadrunners.1975": {
+   "club": "Phoenix Roadrunners",
+   "years": "1975–1977",
+   "kind": "wikipedia",
+   "title": "File:PHXRoadrunnersWHA.png",
+   "page": "https://en.wikipedia.org/wiki/File:PHXRoadrunnersWHA.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/4/4d/PHXRoadrunnersWHA.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "0ae0c49b4cde3f4c9ede3cbda3a36bee37827f0ccba306b7b47518c064b0557e",
+   "cache": "data-src/crest-eras/files/wha/nhl-phoenix-roadrunners/1975-PHXRoadrunnersWHA.png",
+   "evidence": "en.wikipedia \"Phoenix Roadrunners (WHA)\" infobox logo, file \"PHXRoadrunnersWHA.png\": \"A roadrunner with a hockey stick, displayed over the wordmark. An alternate logo, with the roadrunner ... over a state outline of Arizona was used for the jerseys\", source sportslogos.net .../Phoenix_Roadrunners/1975/Primary_Logo. fr's article also shows the earlier WHL Roadrunners' logos (1967–1973, 1973–1974), not this club's",
+   "verified": "cartoon roadrunner in a blue and yellow jersey holding a stick, PHOENIX / roadrunners wordmark below; 343x289 (sheet view/s-en2.png)",
+   "league": "wha",
+   "background": "#ffffff"
   },
   "nhl-pittsburgh-penguins.1968": {
    "club": "Pittsburgh Penguins",
@@ -62324,7 +62567,7 @@
   },
   "nhl-quebec-nordiques.1980": {
    "club": "Quebec Nordiques",
-   "years": "1980–1995",
+   "years": "1973–1995",
    "kind": "wikipedia",
    "title": "File:Quebec_Nordiques_Logo.svg",
    "page": "https://en.wikipedia.org/wiki/File:Quebec_Nordiques_Logo.svg",
@@ -62332,9 +62575,23 @@
    "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
    "sha256": "302c197f695a7faaa1d08bf73b49ca333b084000b9c21b33d61a1796e325cda3",
    "cache": "data-src/crest-eras/files/nhl/nhl-quebec-nordiques/1980-Quebec_Nordiques_Logo.svg.png",
-   "evidence": "en.wikipedia.org article Quebec Nordiques: igloo holding a hockey stick logo used for their entire existence",
+   "evidence": "en.wikipedia.org article Quebec Nordiques: igloo holding a hockey stick logo used for their entire existence. From 2026-12-11 their WHA seasons too, from 1972-73: the article has the logo designed by Roger Gingras in powder blue and red when the team was named in 1972, the \"igloo holding a hockey stick\" logo \"they had used for their entire existence\".",
    "verified": "red igloo with blue outline and a blue puck, white field",
    "league": "nhl"
+  },
+  "nhl-san-diego-mariners.1975": {
+   "club": "San Diego Mariners",
+   "years": "1975–1977",
+   "kind": "wikipedia",
+   "title": "File:Original San Diego Mariners logo.png",
+   "page": "https://en.wikipedia.org/wiki/File:Original_San_Diego_Mariners_logo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/e/e7/Original_San_Diego_Mariners_logo.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "77d77be4aac50222870ad00c91bf6eb2e609609487f91d01291622a153698bff",
+   "cache": "data-src/crest-eras/files/wha/nhl-san-diego-mariners/1975-Original_San_Diego_Mariners_logo.png",
+   "evidence": "en.wikipedia \"San Diego Mariners\" (the WHA club, 1974–1977) infobox logo, file \"Original_San_Diego_Mariners_logo.png\": \"The official logo of the defunct San Diego Mariners\"; en (Team colors): the jerseys carried \"San Diego spelled out diagonally across the front\" (a wordmark, not the crest); no other Mariners logo on any Wikipedia",
+   "verified": "red script 'san diego' above a sailor-player in front of a red ship's wheel, blue 'Mariners' script below; 200x200 (sheet view/s-en2.png)",
+   "league": "wha"
   },
   "nhl-san-jose-sharks.1992": {
    "club": "San Jose Sharks",
@@ -62410,7 +62667,7 @@
   },
   "nhl-toronto-maple-leafs.1961": {
    "club": "Toronto Maple Leafs",
-   "years": "1961–1966",
+   "years": "1947–1966",
    "kind": "commons",
    "title": "File:Toronto Maple Leafs Logo 1939 - 1967.svg",
    "page": "https://commons.wikimedia.org/wiki/File:Toronto_Maple_Leafs_Logo_1939_-_1967.svg",
@@ -62418,7 +62675,7 @@
    "licence": "public domain, as the file page states",
    "sha256": "f8da120893e99c592ceb20352f4609163512b8cb92965398768d5092fb107495",
    "cache": "data-src/crest-eras/files/nhl/nhl-toronto-maple-leafs/1961-Toronto_Maple_Leafs_Logo_1939_-_1967.svg",
-   "evidence": "en.wikipedia \"Toronto Maple Leafs\", Logo and uniform: \"In 1942, the 35-point leaf was introduced. In 1946, the logo added trimming to the leaf with a white or blue border\"; the 11-point leaf came \"in the 1966–67 season\". The en article as archived 2012-01-30 and 2015-01-06 captions this file \"Logo (1938/39–1966/67)\"; de.wikipedia's copy: \"Logo der Toronto Maple Leafs von 1938 bis 1967\". Sources disagree on the start: the Commons description says \"Logo 1963–1967\" (date 1963) and fr.wikipedia's gallery shows a plain leaf without the border \"de 1938 à 1963\" and this bordered leaf \"de 1963 à 1967\"; the club's en article (border since 1946) is followed, so 1960-61 to 1962-63 get the bordered leaf too.",
+   "evidence": "en.wikipedia \"Toronto Maple Leafs\", Logo and uniform: \"In 1942, the 35-point leaf was introduced. In 1946, the logo added trimming to the leaf with a white or blue border\"; the 11-point leaf came \"in the 1966–67 season\". The en article as archived 2012-01-30 and 2015-01-06 captions this file \"Logo (1938/39–1966/67)\"; de.wikipedia's copy: \"Logo der Toronto Maple Leafs von 1938 bis 1967\". Sources disagree on the start: the Commons description says \"Logo 1963–1967\" (date 1963) and fr.wikipedia's gallery shows a plain leaf without the border \"de 1938 à 1963\" and this bordered leaf \"de 1963 à 1967\"; the club's en article (border since 1946) is followed, so 1960-61 to 1962-63 get the bordered leaf too, and from 2026-12-11 the seasons from 1946-47 (the 35-point leaf of 1942-43 to 1945-46, before the border, has no file).",
    "verified": "blue 35-point veined maple leaf with a white border and blue outline, white TORONTO arched over MAPLE LEAFS; different leaf shape, border and lettering from today's 2016 leaf",
    "league": "nhl"
   },
@@ -62451,6 +62708,20 @@
    "verified": "blue (#003876) 11-point maple leaf with a long stem, white Kabel TORONTO / MAPLE / LEAFS in three straight lines, small ® below; flat, no border",
    "league": "nhl"
   },
+  "nhl-toronto-toros.1974": {
+   "club": "Toronto Toros",
+   "years": "1974–1976",
+   "kind": "wikipedia",
+   "title": "File:Toronto-Toros.png",
+   "page": "https://en.wikipedia.org/wiki/File:Toronto-Toros.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/2/2f/Toronto-Toros.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "bef86310ba722409474b452705794a134187648bbcf7eec03cef454ac54f78ae",
+   "cache": "data-src/crest-eras/files/wha/nhl-toronto-toros/1974-Toronto-Toros.png",
+   "evidence": "en.wikipedia \"Toronto Toros\" infobox logo, file \"Toronto-Toros.png\": \"This is the logo for Toronto Toros\" (source sportslogos.net); fr \"Toros de Toronto\" uses the same file; fi \"Toronto Toros\" shows one logo; no other Toros logo on any Wikipedia",
+   "verified": "navy charging bull with red boxing gloves over red TORONTO TOROS lettered in an arc; 282x300 (sheet view/s-en1.png)",
+   "league": "wha"
+  },
   "nhl-utah-hockey-club.2025": {
    "club": "Utah Hockey Club",
    "years": "2025–2025",
@@ -62464,6 +62735,20 @@
    "evidence": "en.wikipedia.org article Utah Mammoth: File:Utah_Hockey_Club_2024-25_Logo.svg",
    "verified": "sky blue roundel with black UTAH and HOCKEY CLUB",
    "league": "nhl"
+  },
+  "nhl-vancouver-blazers.1974": {
+   "club": "Vancouver Blazers",
+   "years": "1974–1975",
+   "kind": "wikipedia",
+   "title": "File:Vancouver Blazers.png",
+   "page": "https://en.wikipedia.org/wiki/File:Vancouver_Blazers.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/b/b2/Vancouver_Blazers.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "e5f246486be34ad7e5de21077e2e9778d348c4467f2f655303fbdc4db8615a49",
+   "cache": "data-src/crest-eras/files/wha/nhl-vancouver-blazers/1974-Vancouver_Blazers.png",
+   "evidence": "en.wikipedia \"Vancouver Blazers\" infobox logo, file \"Vancouver_Blazers.png\": \"Logo of Vancouver Blazers, a defunct WHA hockey team\"; de \"Vancouver Blazers\" shows the same design (Vancouver_Blazers.gif)",
+   "verified": "yellow square with a thick black border, white hockey stick with orange flames, VANCOUVER BLAZERS in orange; 219x300 (sheet view/s-en1.png, s-var.png). Not the Philadelphia version (different lettering, black frame)",
+   "league": "wha"
   },
   "nhl-vancouver-canucks.1971": {
    "club": "Vancouver Canucks",
@@ -62563,9 +62848,23 @@
    "verified": "Capitol dome over WASHINGTON CAPITALS with sticks and puck",
    "league": "nhl"
   },
+  "nhl-winnipeg-jets-1979.1973": {
+   "club": "Winnipeg Jets",
+   "years": "1973–1973",
+   "kind": "wikipedia",
+   "title": "Tiedosto:Winnipeg Jets (WHA) logo 1972.png",
+   "page": "https://fi.wikipedia.org/wiki/Tiedosto:Winnipeg_Jets_(WHA)_logo_1972.png",
+   "download": "https://upload.wikimedia.org/wikipedia/fi/7/76/Winnipeg_Jets_%28WHA%29_logo_1972.png",
+   "licence": "non-free logo, as the file page states (fi.wikipedia's non-free content)",
+   "sha256": "c1e3813a94ac272b28a1b4053f2b34384b618d42ab5772e78a2dd369e4577005",
+   "cache": "data-src/crest-eras/files/wha/nhl-winnipeg-jets-1979/1973-Winnipeg_Jets_(WHA)_logo_1972.png",
+   "evidence": "fi.wikipedia file \"Winnipeg Jets (WHA) logo 1972.png\", description \"Winnipeg Jets WHA 1972\", source sportslogos.net .../Winnipeg_Jets/1973/Primary_Logo (the 1972-73 primary); fi \"Winnipeg Jets (1972–1996)\" logo gallery: \"1972–1973\"; de.wikipedia calls the roundel \"Winnipegs zweites Logo\" (second logo). en \"Winnipeg Jets (1972–1996)\": in the first season the jerseys carried the \"futuristic 'Jets' wordmark\" (a jersey mark: fi shows it as WinnipegJets1972Alt.png, the third-jersey mark of 1972–1973)",
+   "verified": "round badge: white ring lettered WORLD HOCKEY / ASSOCIATION in red, inner red disc with WINNIPEG, script 'Jets' beside a skating player, HOCKEY CLUB; 900x900 transparent; not the roundel (sheet view/s-wpg-edm.png, s-final.png)",
+   "league": "wha"
+  },
   "nhl-winnipeg-jets-1979.1980": {
    "club": "Winnipeg Jets (1972-1996)",
-   "years": "1980–1990",
+   "years": "1974–1990",
    "kind": "wikipedia",
    "title": "Datei:Zweites_Winnipeg-Jets-Logo.svg",
    "page": "https://de.wikipedia.org/wiki/Datei:Zweites_Winnipeg-Jets-Logo.svg",
@@ -62573,7 +62872,7 @@
    "licence": "Logo",
    "sha256": "50d02c8bcaec5085204cd94aebb25d14d998f9607b36a70c7456a635a4e10693",
    "cache": "data-src/crest-eras/files/nhl/nhl-winnipeg-jets-1979/1980-Zweites_Winnipeg-Jets-Logo.svg",
-   "evidence": "en.wikipedia \"Winnipeg Jets (1972–1996)\": \"Starting in 1974, the Jets ... unveil[ed] their famous roundel logo\"; \"Upon moving to the NHL in 1979, the Jets unveiled new uniforms\" (the blue ones with \"a white inverse of the team's logo in front\"); \"In 1990, the Jets unveiled their final uniform design, featuring the updated crest in front\". fr.wikipedia File:Logo_des_Jets_de_Winnipeg_1979.gif (the same roundel): \"Logo des Jets de Winnipeg de 1974 à 1990 où il a changé\"; fi.wikipedia gallery: this roundel as \"Winnipeg Jets 1979\", then \"Winnipeg_Jets_logo_1990-1996.svg\". Round 4: the earlier rounds showed the 1990 crest for every season from 1979-80; 1979-80 to 1989-90 wore this roundel.",
+   "evidence": "en.wikipedia \"Winnipeg Jets (1972–1996)\": \"Starting in 1974, the Jets ... unveil[ed] their famous roundel logo\"; \"Upon moving to the NHL in 1979, the Jets unveiled new uniforms\" (the blue ones with \"a white inverse of the team's logo in front\"); \"In 1990, the Jets unveiled their final uniform design, featuring the updated crest in front\". fr.wikipedia File:Logo_des_Jets_de_Winnipeg_1979.gif (the same roundel): \"Logo des Jets de Winnipeg de 1974 à 1990 où il a changé\"; fi.wikipedia gallery: this roundel as \"Winnipeg Jets 1979\", then \"Winnipeg_Jets_logo_1990-1996.svg\". Round 4: the earlier rounds showed the 1990 crest for every season from 1979-80; 1979-80 to 1989-90 wore this roundel. From 2026-12-11 the WHA seasons from 1973-74: fi.wikipedia's copy of the roundel ('Winnipeg Jets (WHA) logo 1973.png') cites sportslogos.net's 1974 primary logo, the 1973-74 season's; the 1972 WHA badge is dated 1972–1973 there and no source puts it on 1973-74.",
    "verified": "blue disc in a red ring, red circle with a blue jet plane at upper left, white JETS whose J is a hockey stick, red WINNIPEG along the bottom, small TM (sheet wpg-eras.png)",
    "league": "nhl"
   },
@@ -119293,7 +119592,7 @@
   ],
   "nhl-boston-bruins": [
    [
-    1961,
+    1950,
     1995,
     "nhl-boston-bruins.1961"
    ],
@@ -119368,6 +119667,11 @@
    ]
   ],
   "nhl-edmonton-oilers": [
+   [
+    1974,
+    1979,
+    "nhl-alberta-oilers.1973"
+   ],
    [
     1997,
     2011,
@@ -119547,7 +119851,7 @@
   ],
   "nhl-quebec-nordiques": [
    [
-    1980,
+    1973,
     1995,
     "nhl-quebec-nordiques.1980"
    ]
@@ -119585,7 +119889,7 @@
   ],
   "nhl-toronto-maple-leafs": [
    [
-    1961,
+    1947,
     1966,
     "nhl-toronto-maple-leafs.1961"
    ],
@@ -119648,7 +119952,12 @@
   ],
   "nhl-winnipeg-jets-1979": [
    [
-    1980,
+    1973,
+    1973,
+    "nhl-winnipeg-jets-1979.1973"
+   ],
+   [
+    1974,
     1990,
     "nhl-winnipeg-jets-1979.1980"
    ],
@@ -119656,6 +119965,146 @@
     1991,
     1996,
     "nhl-winnipeg-jets-1979.1991"
+   ]
+  ],
+  "nhl-alberta-oilers": [
+   [
+    1973,
+    1973,
+    "nhl-alberta-oilers.1973"
+   ]
+  ],
+  "nhl-new-england-whalers": [
+   [
+    1973,
+    1979,
+    "nhl-new-england-whalers.1973"
+   ]
+  ],
+  "nhl-houston-aeros": [
+   [
+    1973,
+    1978,
+    "nhl-houston-aeros.1973"
+   ]
+  ],
+  "nhl-ottawa-nationals": [
+   [
+    1973,
+    1973,
+    "nhl-ottawa-nationals.1973"
+   ]
+  ],
+  "nhl-toronto-toros": [
+   [
+    1974,
+    1976,
+    "nhl-toronto-toros.1974"
+   ]
+  ],
+  "nhl-birmingham-bulls": [
+   [
+    1977,
+    1979,
+    "nhl-birmingham-bulls.1977"
+   ]
+  ],
+  "nhl-philadelphia-blazers": [
+   [
+    1973,
+    1973,
+    "nhl-philadelphia-blazers.1973"
+   ]
+  ],
+  "nhl-vancouver-blazers": [
+   [
+    1974,
+    1975,
+    "nhl-vancouver-blazers.1974"
+   ]
+  ],
+  "nhl-calgary-cowboys": [
+   [
+    1976,
+    1977,
+    "nhl-calgary-cowboys.1976"
+   ]
+  ],
+  "nhl-new-york-raiders": [
+   [
+    1973,
+    1973,
+    "nhl-new-york-raiders.1973"
+   ]
+  ],
+  "nhl-jersey-knights": [
+   [
+    1974,
+    1974,
+    "nhl-jersey-knights.1974"
+   ]
+  ],
+  "nhl-san-diego-mariners": [
+   [
+    1975,
+    1977,
+    "nhl-san-diego-mariners.1975"
+   ]
+  ],
+  "nhl-indianapolis-racers": [
+   [
+    1975,
+    1978,
+    "nhl-indianapolis-racers.1975"
+   ]
+  ],
+  "nhl-phoenix-roadrunners": [
+   [
+    1975,
+    1977,
+    "nhl-phoenix-roadrunners.1975"
+   ]
+  ],
+  "nhl-cincinnati-stingers": [
+   [
+    1976,
+    1979,
+    "nhl-cincinnati-stingers.1976"
+   ]
+  ],
+  "nhl-cleveland-crusaders": [
+   [
+    1973,
+    1976,
+    "nhl-cleveland-crusaders.1973"
+   ]
+  ],
+  "nhl-minnesota-fighting-saints": [
+   [
+    1973,
+    1975,
+    "nhl-minnesota-fighting-saints.1973"
+   ]
+  ],
+  "nhl-los-angeles-sharks": [
+   [
+    1973,
+    1974,
+    "nhl-los-angeles-sharks.1973"
+   ]
+  ],
+  "nhl-michigan-stags": [
+   [
+    1975,
+    1975,
+    "nhl-michigan-stags.1975"
+   ]
+  ],
+  "nhl-chicago-cougars": [
+   [
+    1973,
+    1975,
+    "nhl-chicago-cougars.1973"
    ]
   ],
   "nrl-adelaide-rams": [

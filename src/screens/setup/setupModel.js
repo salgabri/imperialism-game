@@ -413,10 +413,13 @@ export const SEASON_NOTES = Object.freeze({
     + 'EA\'s ratings of that season, nothing '
     + 'estimated: NHL 22 as NHLRatings.net lists them, NHL 07 from IGN\'s pages, NHL 95, NHL \'94 and NHLPA \'93 from the '
     + 'cartridges (NHLPA \'93\'s overall by NHL \'94\'s formula), the 1990s rescaled onto NHL 27\'s ratings. NHL 08 and '
-    + 'NHL 09 are EA\'s attributes, the overall converted by us. Every other season back to 1960/61 is computed from the '
+    + 'NHL 09 are EA\'s attributes, the overall converted by us. Every other season back to 1942/43 is computed from the '
     + 'players\' statistics, not a game\'s ratings: to 2009/10 from the Hockey Databank, after from MoneyPuck.com, each '
-    + 'club then moved by its results that season. Clubs play on the map of their day. Nations field the NHL players of '
-    + 'each country, only where they hold at least half the lineup, and none before 1977/78.',
+    + 'club then moved by its results that season. Clubs play on the map of their day. The WHA\'s seven seasons, 1972/73 '
+    + 'to 1978/79, are computed the same way from its own players: clubs only, on maps of their own. Nations field the NHL players of '
+    + 'each country and, from 1946/47, its other players at that season\'s World Championship, Olympics and best-on-best '
+    + 'events, rated from the tournaments\' results against the NHL players there (Canada fields its NHL players only, and '
+    + 'nations far below the best none), only where they hold at least half the lineup.',
   'rugby-union': 'No game publishes rugby union ratings, so every rating here is computed and marked as an estimate: from '
     + 'RugbyPass\'s team sheets and match stats of 2023/24 to 2025/26, each player\'s share of his club\'s minutes, his Test '
     + 'minutes and his production (scored by the points table of the Six Nations\' own game for fans), ranked within his position, each club '

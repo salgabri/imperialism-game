@@ -483,9 +483,9 @@ manager of the theatre's favourite, with decisions from the first match.
    2014/15 back to 1983/84 (computed from the squads of the tournaments around each
    season and their Elo, with clubs from 2010/11), ice
    hockey its built-in 2026/27, then its [earlier seasons](#ice-hockey-seasons)
-   2025/26 back to 1960/61 but the cancelled 2004/05 (EA's NHL ratings where an
+   2025/26 back to 1942/43 but the cancelled 2004/05 (EA's NHL ratings where an
    edition published them, else converted or computed from the players'
-   statistics), nations or clubs on the map of their day, tennis its 2026 (Elo of 2 November) then its
+   statistics) and the WHA's 1972/73 to 1978/79, nations or clubs on the map of their day, tennis its 2026 (Elo of 2 November) then its
    [earlier seasons](#tennis-seasons) 2025 back to 1960, women's tennis its 2026 (Elo of
    2 November) then its [earlier seasons](#womens-tennis-seasons) 2025 back to 1963, rugby's nations (union) its built-in
    2025/26 then [their earlier seasons](#rugby-union-seasons) 2024/25 back to 1905/06 but the wars' (computed from World
@@ -2586,17 +2586,27 @@ only when chosen.
 
 ## Ice hockey seasons
 
-Ice hockey can be played on every NHL season from 1960/61 to 2025/26 but the
+Ice hockey can be played on every NHL season from 1942/43 to 2025/26 but the
 cancelled 2004/05, as well as the built-in 2026/27. Five are one EA edition's
 ratings of an NHL season: 2021/22 (NHL 22), 2006/07 (NHL 07), 1994/95 (NHL 95),
 1993/94 (NHL '94) and 1992/93 (NHLPA '93); 2007/08 and 2008/09 are NHL 08's and
-NHL 09's attributes, the overall converted; the other 58 are computed from the
+NHL 09's attributes, the overall converted; the other 76 are computed from the
 players' statistics, the Hockey Databank's to 2009/10 and MoneyPuck.com's after
-([design notes](docs/design/hockey.md#computed-seasons)).
+([design notes](docs/design/hockey.md#computed-seasons)). The rival WHA's seven
+seasons, 1972/73 to 1978/79, are computed the same way from its own players:
+its clubs only (Bobby Hull's Jets, the Howes' Aeros, Gretzky's first Oilers),
+each under its crest of the day, on maps of their own, listed as "1974/75 · WHA" beside the NHL's
+([design notes](docs/design/hockey.md#the-wha)).
 Pick one under **Season** in setup; it plays its nations, by birth country or
-by nationality as its source gives them (the seasons before 1977/78 have clubs
-only), or its clubs on the map of their day (the Hartford Whalers, Quebec
-Nordiques, Minnesota North Stars and the first Winnipeg Jets among them). Each
+by nationality as its source gives them, or its clubs on the map of their day
+(the Hartford Whalers, Quebec Nordiques, Minnesota North Stars and the first
+Winnipeg Jets among them). From 1946/47 a nation also fields its players from
+beyond the NHL at that season's World Championship, Olympics and best-on-best
+events (the Soviet Union from 1953/54, Tretiak and Kharlamov among them),
+rated from the tournaments' results against the NHL players there; Canada
+fields its NHL players only, and nations far below the best none
+([design notes](docs/design/hockey.md#national-teams)). The wartime seasons,
+1942/43 to 1945/46, and the WHA's have clubs only. Each
 season is a file in `public/hockey/` that loads only when chosen.
 
 - **Nothing is estimated:** unlike the built-in season, a player the edition
@@ -2607,7 +2617,7 @@ season is a file in `public/hockey/` that loads only when chosen.
   most games for.
 - **Credits:** setup shows a season's credit as small text under the Season
   choice, whole: the Hockey Databank's statement, as its terms ask, on every
-  season that takes anything from it (the 43 computed from it, NHL 08 and NHL
+  season that takes anything from it (the 61 computed from it, NHL 08 and NHL
   09, and the MoneyPuck seasons whose birth countries it fills), and "Data:
   MoneyPuck.com" on the 15 computed from MoneyPuck's data, which MoneyPuck allows
   for non-commercial use only. `public/hockey/ATTRIBUTION.txt` lists the sources

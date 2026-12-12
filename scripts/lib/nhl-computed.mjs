@@ -241,7 +241,8 @@ export function lineFacts(line, group, league, form) {
  * production } } }`.
  */
 export function seasonValues(players, year, leagues, form, production = BLEND.production) {
-  const window = windowOf(year);
+  // The window's seasons its league played (`leagues` holds those): the WHA's first seasons have fewer than three.
+  const window = windowOf(year).filter(season => leagues[season]);
   const weights = BLEND.weights;
   const values = new Map(), groups = {};
   for (const group of ['F', 'D', 'G']) {
@@ -272,16 +273,25 @@ export function seasonValues(players, year, leagues, form, production = BLEND.pr
     // A record on its effective exposure: the same rate, its noise counted as the weighted seasons' is.
     const record = r => ({ n: r.effective, x: r.n > 0 ? r.x / r.n * r.effective : 0 });
     const regulars = rows.filter(r => r.regular && r.effective > 0);
-    const { k } = priorFromNoise(regulars.map(record), { least: 0, unitNoise: unit });
+    // Where the regulars' rates vary no more than their noise (the WHA's 11 regular goalies of 1978/79), the method of
+    // moments finds no talent: the prior is infinite, every rate shrinks to replacement and production tells nothing, so
+    // the group is valued by selection alone.
+    const measured = (() => {
+      try { return priorFromNoise(regulars.map(record), { least: 0, unitNoise: unit }); } catch (error) {
+        if (/no talent to measure/.test(error.message)) return null;
+        throw error;
+      }
+    })();
+    const k = measured ? measured.k : Infinity;
     const replacement = replacementRate(rows.map(r => ({ n: r.n, x: r.x })));
-    for (const r of rows) r.production = shrunkRate(record(r), k, replacement);
+    for (const r of rows) r.production = measured ? shrunkRate(record(r), k, replacement) : replacement;
     const scale = key => {
       const list = regulars.map(r => r[key]), m = mean(list), sd = Math.sqrt(variance(list));
       if (!(sd > 0)) throw new Error(`The ${group} regulars of ${year} do not differ in ${key}`);
       return value => (value - m) / sd;
     };
-    const zSelection = scale('selection'), zProduction = scale('production');
-    const p = production[group][group === 'G' ? form.goalies : form.skaters === 'minutes' ? 'ice' : 'games'];
+    const p = measured ? production[group][group === 'G' ? form.goalies : form.skaters === 'minutes' ? 'ice' : 'games'] : 0;
+    const zSelection = scale('selection'), zProduction = p ? scale('production') : () => 0;
     for (const r of rows) values.set(r.player, (1 - p) * zSelection(r.selection) + p * zProduction(r.production));
     groups[group] = { players: rows.length, regulars: regulars.length, prior: k, replacement, production: p };
   }

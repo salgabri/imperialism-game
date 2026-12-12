@@ -296,6 +296,9 @@ test('the Season choice names a season by its years alone, each once, never by h
   assert.equal(plainSourceOf('1971/72 national team, computed'), '1971/72 national team');
   assert.equal(plainSourceOf('2012 Women\'s Olympic tournament, computed'), '2012 Women\'s Olympic tournament');
   assert.equal(plainSourceOf('The 1975 NFL season, computed'), 'The 1975 NFL season');
+  // Hockey's computed seasons: the NHL's by their years alone, the WHA's beside them as the WHA.
+  assert.equal(plainSourceOf('Computed from statistics'), '');
+  assert.equal(plainSourceOf('WHA, computed from statistics'), 'WHA');
   for (const label of ['FIFA 22', 'Elo from match results, end of 1968 (rough)', 'Precomputed, unconverted, by fan-makers']) {
     assert.equal(plainSourceOf(label), label, `${JSON.stringify(label)} says nothing of how its ratings were made`);
   }
@@ -324,8 +327,8 @@ test('the Season choice names a season by its years alone, each once, never by h
 
   // Every sport's built-in seasons, as each lists those that field the teams chosen: named by their years, a season two
   // leagues share (the AFL's and the NFL's 1960s, Super League's and the ARL's 1997) by its years and league, and
-  // none by how its ratings were made. Women's football's squad seasons stand in for the World Cup and Olympic seasons of
-  // their years.
+  // none by how its ratings were made (the NHL's beside the WHA's 1970s by its years alone: "Computed from statistics"
+  // names no league). Women's football's squad seasons stand in for the World Cup and Olympic seasons of their years.
   const HIDDEN = ['wc-1994', 'wc-1990', 'wwc-2015', 'wol-2012', 'wwc-2011', 'wol-2008', 'wwc-2007', 'wol-2004', 'wwc-2003', 'wol-1996',
     'wwc-1995', 'wwc-1991'];
   for (const sport of new Set(BUILT_IN_SETS.map(set => setSportOf(set.id)))) {
@@ -333,7 +336,7 @@ test('the Season choice names a season by its years alone, each once, never by h
       const own = BUILT_IN_SETS.filter(set => setSportOf(set.id) === sport && setHasLayer(set.id, layer) && !HIDDEN.includes(set.id));
       const shared = season => own.filter(set => set.season === season).length > 1;
       const names = optionsOf({ sport, layer, scope: 'world' }).map(option => option.name);
-      assert.deepEqual(names.slice(1), own.map(set => (shared(set.season) ? `${set.season} · ${plainSourceOf(set.label)}` : set.season)),
+      assert.deepEqual(names.slice(1), own.map(set => (shared(set.season) ? [set.season, plainSourceOf(set.label)].filter(Boolean).join(' · ') : set.season)),
         `${sport}'s seasons of ${layer}`);
       assert.ok(names.every(name => !/computed|converted|fan-made|built in|estimate/i.test(name)), `${sport}'s ${layer}: ${names.join(', ')}`);
       if (['football', 'womens-football'].includes(sport)) assert.equal(new Set(names).size, names.length, `${sport}'s ${layer}: each season once`);
@@ -720,7 +723,8 @@ test('a Teams switch keeps a season that fields the teams, else takes the neares
   assert.equal(of('football', 'ea-fifa-06', 'clubs'), 'ea-fifa-07', 'FIFA 06 (2005/06): 2006/07, a year on');
   assert.equal(of('football', 'wc-1994', 'clubs'), 'cm0102-2020-11-cm93', 'the same season from another source');
   assert.equal(of('football', 'nt-1961', 'clubs'), 'cm0102-2020-11-cm93', 'the earliest season with clubs');
-  assert.equal(of('hockey', 'nhl-1966', 'nations'), 'nhl-1978', 'the first season with three nations');
+  assert.equal(of('hockey', 'nhl-1966', 'nations'), 'nhl-1966', 'a season with nations keeps them');
+  assert.equal(of('hockey', 'nhl-1944', 'nations'), 'nhl-1947', 'the first season with three nations');
   assert.equal(of('womens-football', 'eaw-fifa-19', 'clubs'), 'eaw-fifa-23', 'the first season EA rated clubs in');
   assert.equal(of('basketball', 'nba-stats-1986', 'nations'), 'fiba-1986', 'the same season\'s national teams');
   assert.equal(of('basketball', 'fiba-1986', 'clubs'), 'nba-stats-1986', 'and back to its NBA');

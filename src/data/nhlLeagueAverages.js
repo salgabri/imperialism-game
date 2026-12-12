@@ -13,6 +13,24 @@
 // built-in season, 2026/27, plays today's level, 1: its clubs average 3.05 goals a game, the latest full season's league
 // 3.08.
 export const NHL_LEAGUE_AVERAGES = Object.freeze({
+  '1942/43': Object.freeze({ goals: 3.61, scoring: 1.1016 }),
+  '1943/44': Object.freeze({ goals: 4.08, scoring: 1.2736 }),
+  '1944/45': Object.freeze({ goals: 3.68, scoring: 1.1365 }),
+  '1945/46': Object.freeze({ goals: 3.34, scoring: 1.0353 }),
+  '1946/47': Object.freeze({ goals: 3.16, scoring: 1.007 }),
+  '1947/48': Object.freeze({ goals: 2.93, scoring: 0.9341 }),
+  '1948/49': Object.freeze({ goals: 2.72, scoring: 0.8493 }),
+  '1949/50': Object.freeze({ goals: 2.73, scoring: 0.9006 }),
+  '1950/51': Object.freeze({ goals: 2.71, scoring: 0.8699 }),
+  '1951/52': Object.freeze({ goals: 2.60, scoring: 0.8192 }),
+  '1952/53': Object.freeze({ goals: 2.40, scoring: 0.7451 }),
+  '1953/54': Object.freeze({ goals: 2.40, scoring: 0.7518 }),
+  '1954/55': Object.freeze({ goals: 2.52, scoring: 0.7954 }),
+  '1955/56': Object.freeze({ goals: 2.53, scoring: 0.8067 }),
+  '1956/57': Object.freeze({ goals: 2.69, scoring: 0.8469 }),
+  '1957/58': Object.freeze({ goals: 2.80, scoring: 0.8955 }),
+  '1958/59': Object.freeze({ goals: 2.90, scoring: 0.9546 }),
+  '1959/60': Object.freeze({ goals: 2.95, scoring: 0.9799 }),
   '1960/61': Object.freeze({ goals: 3.00, scoring: 0.963 }),
   '1961/62': Object.freeze({ goals: 3.01, scoring: 0.9563 }),
   '1962/63': Object.freeze({ goals: 2.97, scoring: 1.0351 }),
@@ -82,3 +100,17 @@ export const NHL_LEAGUE_AVERAGES = Object.freeze({
 
 /** The latest full season, the one the built-in season's level stands for until its own season is complete. */
 export const LATEST_NHL_SEASON = '2025/26';
+
+/**
+ * The WHA's seasons, 1972/73 to 1978/79 (`nhl-wha-<year>`): the same figures for its own clubs, from the databank's WHA
+ * rows (the clubs that folded in mid-season counted, the touring Soviet, Czechoslovak and Finnish sides left out).
+ */
+export const WHA_LEAGUE_AVERAGES = Object.freeze({
+  '1972/73': Object.freeze({ goals: 3.57, scoring: 1.2414 }),
+  '1973/74': Object.freeze({ goals: 3.64, scoring: 1.2514 }),
+  '1974/75': Object.freeze({ goals: 3.69, scoring: 1.238 }),
+  '1975/76': Object.freeze({ goals: 3.74, scoring: 1.2933 }),
+  '1976/77': Object.freeze({ goals: 3.69, scoring: 1.2704 }),
+  '1977/78': Object.freeze({ goals: 3.94, scoring: 1.3787 }),
+  '1978/79': Object.freeze({ goals: 3.70, scoring: 1.2284 }),
+});

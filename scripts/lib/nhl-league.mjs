@@ -17,6 +17,12 @@ const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 /** The season label of the season ending in `year`: 1982 → '1981/82', 2000 → '1999/00'. */
 export const seasonLabel = year => `${year - 1}/${String(year).slice(-2)}`;
 
+/**
+ * The touring national sides whose games against the WHA's clubs its rows of 1976/77 to 1978/79 hold (the Hockey
+ * Databank's Teams.csv): the Soviet Union's, Czechoslovakia's and Finland's. They were not clubs of the league.
+ */
+export const TOURING = new Set(['SOV', 'CZE', 'FIN']);
+
 // ---------- the league's goals ----------
 
 /**
@@ -39,12 +45,13 @@ export function pinnedReader(root) {
 /**
  * The Hockey Databank's Teams.csv → Map season label → { teamGames, goals }: every NHL club's games (G) and goals (GF)
  * summed, less its shoot-out wins (SoW): the databank, like the NHL, counts a shoot-out's winner one goal that nobody
- * scored (from 2005/06, GF less the players' goals is exactly SoW).
+ * scored (from 2005/06, GF less the players' goals is exactly SoW). Another league's (`league`, its lgID: the WHA's)
+ * leaves out the touring national sides its rows hold (`TOURING`); its clubs that folded in mid-season count.
  */
-export function databankLeagueGoals(text) {
+export function databankLeagueGoals(text, league = 'NHL') {
   const seasons = new Map();
   for (const row of csvRecords(text)) {
-    if (row.lgID !== 'NHL') continue;
+    if (row.lgID !== league || TOURING.has(row.tmID)) continue;
     const label = seasonLabel(Number(row.year) + 1);
     const e = seasons.get(label) ?? { teamGames: 0, goals: 0 };
     e.teamGames += Number(row.G);
@@ -98,15 +105,15 @@ const SUMMARY_TEAM_GAMES = Object.freeze({ '2021/22': 32 * 82 });
  * computer (`read`: pinnedReader). To 2017/18 the Hockey Databank's Teams.csv; after, MoneyPuck's game-by-game skater
  * files, and its season summary for 2021/22, which it keeps no game file of.
  */
-export function leagueGoals(read, seasons) {
+export function leagueGoals(read, seasons, league = 'NHL') {
   const teams = read('hockey-databank/Teams.csv');
   if (!teams) return null;
-  const databank = databankLeagueGoals(teams.toString('utf8'));
+  const databank = databankLeagueGoals(teams.toString('utf8'), league);
   const out = {};
   for (const { season, year } of seasons) {
     let figures;
     if (year <= 2018) {
-      if (!databank.has(season)) throw new Error(`The Hockey Databank has no NHL season ${season}`);
+      if (!databank.has(season)) throw new Error(`The Hockey Databank has no ${league} season ${season}`);
       figures = { source: 'hockey-databank', ...databank.get(season) };
     } else if (Object.hasOwn(SUMMARY_TEAM_GAMES, season)) {
       const summary = read(`moneypuck/${year - 1}-skaters.csv`);
