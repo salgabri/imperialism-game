@@ -747,10 +747,27 @@ const EUROBASKET = new Set(EUROBASKET_2025);
  */
 export const SIX_NATIONS = Object.freeze(['826', '250', '372', '380', 'SCO', 'WAL']);
 const SIX_NATIONS_SET = new Set(SIX_NATIONS);
+/**
+ * The Five Nations Championship's sides, the Six Nations' before Italy joined in 2000: its theatre in the seasons of
+ * 1909/10 to 1930/31 and 1946/47 to 1998/99.
+ */
+export const FIVE_NATIONS = Object.freeze(SIX_NATIONS.filter(id => id !== '380'));
+const FIVE_NATIONS_SET = new Set(FIVE_NATIONS);
+/**
+ * The Home Nations Championship's sides, the Five Nations' without France, which joined in 1910 and was out of it from
+ * 1932 to 1939 (Six Nations Championship, Wikipedia, revision 1387930825): its theatre in the seasons to 1908/09 and of
+ * 1931/32 to 1938/39.
+ */
+export const HOME_CHAMPIONSHIP = Object.freeze(FIVE_NATIONS.filter(id => id !== '250'));
+const HOME_CHAMPIONSHIP_SET = new Set(HOME_CHAMPIONSHIP);
 
 /**
  * Nation theatres. One naming `sports` is offered in those sports only, the rest in every sport; each only where its sport
- * is played (data/scopes.js `nationTheatres`).
+ * is played (data/scopes.js `nationTheatres`). One naming `from` or `through`, or `years` (each `[from, through]`), is
+ * offered in the seasons ending in those years only (`through`: never in the built-in season), and each of its `twins`
+ * stands in for it in the others: rugby union's championship of the day, the Home Nations to 1908/09 and from 1931/32 to
+ * 1938/39, the Five Nations from 1909/10 to 1930/31 and from 1946/47 to 1998/99, the Six Nations from 1999/2000, when
+ * Italy joined.
  */
 export const SCOPES = [
   { id: 'world', name: 'World War', desc: 'Every nation on the map. Last empire standing.', filter: () => true },
@@ -758,7 +775,13 @@ export const SCOPES = [
   { id: 'eurobasket', name: 'EuroBasket', desc: 'The 24 nations of EuroBasket 2025, the European Championship.', filter: t => EUROBASKET.has(t.id),
     sports: Object.freeze(['basketball']) },
   { id: 'six-nations', name: 'Six Nations', desc: 'England, France, Ireland, Italy, Scotland and Wales: the Six Nations Championship.',
-    filter: t => SIX_NATIONS_SET.has(t.id), sports: Object.freeze(['rugby-union']) },
+    filter: t => SIX_NATIONS_SET.has(t.id), sports: Object.freeze(['rugby-union']), from: 2000, twins: Object.freeze(['five-nations', 'home-nations']) },
+  { id: 'five-nations', name: 'Five Nations', desc: 'England, France, Ireland, Scotland and Wales: the Five Nations Championship.',
+    filter: t => FIVE_NATIONS_SET.has(t.id), sports: Object.freeze(['rugby-union']), years: Object.freeze([[1910, 1931], [1947, 1999]]),
+    twins: Object.freeze(['six-nations', 'home-nations']) },
+  { id: 'home-nations', name: 'Home Nations', desc: 'England, Ireland, Scotland and Wales: the Home Nations Championship.',
+    filter: t => HOME_CHAMPIONSHIP_SET.has(t.id), sports: Object.freeze(['rugby-union']), years: Object.freeze([[null, 1909], [1932, 1939]]),
+    twins: Object.freeze(['five-nations', 'six-nations']) },
   { id: 'CONMEBOL', name: 'South America', desc: 'CONMEBOL. Ten nations, one crown.', filter: t => t.conf === 'CONMEBOL' },
   { id: 'CAF', name: 'Africa', desc: 'CAF, the deepest map in the game.', filter: t => t.conf === 'CAF' },
   { id: 'AFC', name: 'Asia & Oceania*', desc: 'AFC plus OFC — the whole east.', filter: t => t.conf === 'AFC' || t.conf === 'OFC' },
@@ -766,5 +789,6 @@ export const SCOPES = [
   { id: 'elite', name: 'Elite 32', desc: 'The 32 strongest nations on Earth.', filter: null }, // handled specially
 ];
 
-/** Whether a nation theatre is a European one, framed on the continent: the UEFA members, EuroBasket's or the Six Nations' field. */
-export const isEuropeanScope = scope => scope === 'UEFA' || scope === 'eurobasket' || scope === 'six-nations';
+/** Whether a nation theatre is a European one, framed on the continent: the UEFA members, EuroBasket's or rugby union's championship's field. */
+export const isEuropeanScope = scope => scope === 'UEFA' || scope === 'eurobasket' || scope === 'six-nations' || scope === 'five-nations'
+  || scope === 'home-nations';

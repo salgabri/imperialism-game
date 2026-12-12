@@ -160,7 +160,7 @@ test('a setup or campaign plays the map of its season\'s year: today\'s for the 
   }
 });
 
-test('the names of the day: tennis\'s federations, FR Yugoslavia, Swaziland, Macedonia, Zaire, Rhodesia, Chinese Taipei and RTF, each sourced', () => {
+test('the names of the day: tennis\'s federations, FR Yugoslavia, Western Samoa, Swaziland, Macedonia, Zaire, Rhodesia, Chinese Taipei and RTF, each sourced', () => {
   for (const entry of NAMES_OF_THE_DAY) {
     assert.ok(NATIONS[entry.shape], entry.name);
     assert.match(entry.code, /^[A-Z]{3}$/);
@@ -168,10 +168,16 @@ test('the names of the day: tennis\'s federations, FR Yugoslavia, Swaziland, Mac
     assert.match(entry.source, /^https:\/\/en\.wikipedia\.org\/w\/index\.php\?oldid=\d+$/);
   }
   const named = (sport, year) => Object.fromEntries(Object.entries(namesOfTheDay(sport, year)).map(([shape, identity]) => [shape, identity.name]));
-  assert.deepEqual(named('tennis', 1985), { 203: 'Czechoslovakia', 643: 'Soviet Union', 688: 'Yugoslavia', 276: 'West Germany', 748: 'Swaziland',
+  assert.deepEqual(named('tennis', 1985), { 203: 'Czechoslovakia', 643: 'Soviet Union', 688: 'Yugoslavia', 276: 'West Germany', 882: 'Western Samoa',
+    748: 'Swaziland', 807: 'Macedonia', 180: 'Zaire' });
+  assert.deepEqual(named('tennis', 1992), { 203: 'Czechoslovakia', 643: 'CIS', 688: 'FR Yugoslavia', 882: 'Western Samoa', 748: 'Swaziland',
     807: 'Macedonia', 180: 'Zaire' });
-  assert.deepEqual(named('tennis', 1992), { 203: 'Czechoslovakia', 643: 'CIS', 688: 'FR Yugoslavia', 748: 'Swaziland', 807: 'Macedonia',
-    180: 'Zaire' });
+  // Rugby union's seasons play the federations of the day too (scripts/lib/rugby-union-seasons.mjs), and Western Samoa to
+  // 1995/96 (Samoa from 4 July 1997, before the end of 1996/97).
+  assert.deepEqual(named('rugby-union', 1975), named('tennis', 1975));
+  assert.equal(named('rugby-union', 1996)[882], 'Western Samoa');
+  assert.equal(named('rugby-union', 1997)[882], undefined, '1997: Samoa');
+  assert.equal(named('rugby-union', 1985)[276], 'West Germany');
   // A state of another name, in every sport (src/data/flagsOfTheDay.js gives it the flag of the day).
   assert.equal(named('football', 1978)[716], 'Rhodesia');
   assert.equal(named('tennis', 1979)[716], 'Zimbabwe Rhodesia');

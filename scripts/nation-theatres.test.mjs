@@ -18,8 +18,12 @@ const ids = sport => nationTheatres(sport).map(scope => scope.id);
 // Rugby league's nations are no longer set up (Rugby's card offers union's) but still play the campaigns saved with them.
 const NATION_SPORTS = SPORT_LIST.filter(sport => !sport.clubsOnly || sport.id === 'rugby-league');
 const inScope = (scope, id) => scope.filter({ id, conf: NATIONS[id][2] });
-// A competition of one sport (basketball's EuroBasket) is a theatre of that sport alone.
-const playedIn = (scope, sport) => !scope.sports || scope.sports.includes(sport.id);
+// A competition of one sport (basketball's EuroBasket) is a theatre of that sport alone, and one of some years (rugby's
+// Home and Five Nations of their years, its Six Nations from 1999/2000) a theatre of its seasons in them; the built-in
+// season is today's.
+const playedIn = (scope, sport) => (!scope.sports || scope.sports.includes(sport.id))
+  && (scope.years ?? [[scope.from, scope.through]]).some(([from, through]) => (Number.isInteger(sport.dataYear)
+    ? (from ?? -Infinity) <= sport.dataYear && sport.dataYear <= (through ?? Infinity) : through == null));
 
 test('only a nation with a real side fields a team, so no team is made up or nearly empty', () => {
   const fielded = Object.fromEntries(NATION_SPORTS.map(sport => [sport.id, fieldedNations(sport).length]));

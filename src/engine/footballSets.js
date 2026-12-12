@@ -25,6 +25,7 @@ import { BUILT_IN_TENNIS_SEASONS } from '../data/tennisSeasons.js';
 import { BUILT_IN_WOMENS_TENNIS_SEASONS } from '../data/womensTennisSeasons.js';
 import { BUILT_IN_HOCKEY_SEASONS } from '../data/hockeySeasons.js';
 import { BUILT_IN_RUGBY_LEAGUE_SEASONS } from '../data/rugbyLeagueSeasons.js';
+import { BUILT_IN_RUGBY_UNION_SEASONS } from '../data/rugbyUnionSeasons.js';
 import { BUILT_IN_ROCKET_LEAGUE_SEASONS } from '../data/rocketLeagueSeasons.js';
 import { BUILT_IN_COUNTER_STRIKE_SEASONS } from '../data/counterStrikeSeasons.js';
 import { BUILT_IN_VALORANT_SEASONS } from '../data/valorantSeasons.js';
@@ -43,6 +44,7 @@ import { tennis } from '../sports/tennis.js';
 import { womensTennis } from '../sports/womensTennis.js';
 import { hockey } from '../sports/hockey.js';
 import { rugbyLeague } from '../sports/rugbyLeague.js';
+import { rugbyUnion } from '../sports/rugbyUnion.js';
 import { rocketLeague } from '../sports/rocketLeague.js';
 import { counterStrike } from '../sports/counterStrike.js';
 import { valorant } from '../sports/valorant.js';
@@ -157,6 +159,10 @@ const SET_KINDS = Object.freeze({
   // 1998 from who started where and how often (the NSWRFL's, the NSWRL's and the ARL's premierships); `nrl-sl-<season>`
   // Super League's of 1997, which ran beside the ARL's.
   nrl: { prefix: 'nrl-', id: /^nrl-(?:sl-)?\d{4}$/, sport: 'rugby-league', nations: false, mapped: true, calendar: true },
+  // `ru-<season end year>`: a rugby union season before the built-in one (`ru-1975` is 1974/75), no game rated: its
+  // nations computed from World Rugby's record of its Tests, who was picked where and how often and the results
+  // (source.method 'computed', source.conversion), nations only.
+  ru: { prefix: 'ru-', id: /^ru-\d{4}$/, sport: 'rugby-union', nationsOnly: /^ru-/ },
   // `cm-<season>`: a Championship Manager edition's database before CM 01/02 (CM 97/98 → `cm-9798`, CM 99/00 →
   // `cm-9900`, CM 00/01 → `cm-0001`), its players CM 01/02's tuples.
   cm: { prefix: 'cm-', id: /^cm-\d{4}$/, sport: 'football' },
@@ -340,7 +346,7 @@ export const isSeasonTheatreMap = (mapId, id) => [...EUROPE_MAPS, ...CLUB_MAPS]
 /** The built-in earlier seasons of every sport, newest first, as the index lists them. */
 export const BUILT_IN_SETS = listing([...BUILT_IN_SEASONS, ...BUILT_IN_WOMENS_SEASONS, ...BUILT_IN_BASKETBALL_SEASONS, ...BUILT_IN_FIBA_SEASONS,
   ...BUILT_IN_AMERICAN_FOOTBALL_SEASONS, ...BUILT_IN_COLLEGE_FOOTBALL_SEASONS, ...BUILT_IN_BASEBALL_SEASONS, ...BUILT_IN_HOCKEY_SEASONS, ...BUILT_IN_TENNIS_SEASONS,
-  ...BUILT_IN_WOMENS_TENNIS_SEASONS, ...BUILT_IN_RUGBY_LEAGUE_SEASONS, ...BUILT_IN_ROCKET_LEAGUE_SEASONS, ...BUILT_IN_COUNTER_STRIKE_SEASONS,
+  ...BUILT_IN_WOMENS_TENNIS_SEASONS, ...BUILT_IN_RUGBY_UNION_SEASONS, ...BUILT_IN_RUGBY_LEAGUE_SEASONS, ...BUILT_IN_ROCKET_LEAGUE_SEASONS, ...BUILT_IN_COUNTER_STRIKE_SEASONS,
   ...BUILT_IN_VALORANT_SEASONS, ...BUILT_IN_LEAGUE_OF_LEGENDS_SEASONS]);
 
 /** The era map a basketball or baseball season's clubs play on (null for any other set). */
@@ -503,6 +509,18 @@ export function decodeFootballSet(data, id = data?.id) {
     // A basketball season's EuroLeague players are rated by estimate, and say so wherever they are shown (src/data/estimates.js).
     const playerOf = club => (club.league === EUROLEAGUE && setKindOf(data.id) === 'nba2k' ? player => [...player, euroleagueEstimate()] : player => [...player]);
     return { meta, rosters: null, clubs: clubs.map(club => ({ ...club, squad: club.squad.map(playerOf(club)) })), territory: NO_TERRITORY };
+  }
+  // A rugby union season: nations only, each player the built-in shape, his rating marked as the estimate it is
+  // (src/data/estimates.js), as the built-in season's are, with the goals he kicked where he kicked any (the kicker).
+  if (setKindOf(data.id) === 'ru') {
+    const { nations, clubs, territory, ...meta } = data;
+    const player = ([name, pos, rating, goals]) => [name, pos, rating, { ...unionEstimate(), ...(goals ? { goals } : {}) }];
+    return {
+      meta,
+      rosters: Object.fromEntries(Object.entries(nations).map(([nation, [str, real, players]]) => [nation, [str, real, players.map(player)]])),
+      clubs: [],
+      territory: { merged: { ...territory.merged }, inactive: [...territory.inactive] },
+    };
   }
   // Basketball's FIBA seasons: nations only, each player `[name, positions, rating]` as the built-in national teams hold
   // them, or with a fourth element when his rating is an estimate (src/data/estimates.js).
@@ -730,6 +748,14 @@ KINDS.nrl = { size: 3,
       : src.method === 'computed' ? (!(typeof src.metric === 'string' && src.metric.trim()) ? 'source metric must name the measure the ratings rank' : '')
         : src.method !== undefined ? 'source method must be "computed" or absent'
           : !Number.isInteger(src.rawScale) ? 'source rawScale must be a number' : '') };
+// A rugby union season before the built-in one: nations only, each player `[name, positions, rating]` (or with the goals he
+// kicked in the Tests of the season's window, `[name, positions, rating, goals]`), every rating computed from World Rugby's record
+// of the nation's Tests (method 'computed', the measure ranked its `metric`, how it was turned into ratings its
+// `conversion`).
+KINDS.ru = { size: 3,
+  source: src => (!['edition', 'compiler', 'retrieved', 'conversion', 'metric'].every(key => typeof src[key] === 'string' && src[key].trim())
+    ? 'source must name the edition, who compiled the record, when it was read, the measure ranked and how the ratings were derived'
+    : src.method !== 'computed' || src.computed !== true ? 'source must say the ratings are computed (method "computed")' : '') };
 const NBA_SCALE = 99;
 const SHOW_SCALE = 99;
 const BASKETBALL_POSITIONS = ['PG', 'SG', 'SF', 'PF', 'C'];
@@ -739,6 +765,9 @@ const EUROLEAGUE_CLUB_ID = /^el-[a-z0-9-]{1,62}$/;
 const EUROLEAGUE = 'EuroLeague';
 /** A EuroLeague player's rating in a season's file is the game's estimate from his box scores, as the built-in ones are. */
 const euroleagueEstimate = () => ({ source: 'estimate', edition: 'Estimated', league: EUROLEAGUE });
+
+/** A rugby union player's rating in a season's file is the game's estimate, as every union rating is. */
+const unionEstimate = () => ({ source: 'estimate', edition: 'Estimated', league: 'Rugby union' });
 
 /** The EuroLeague's map of Europe that serves basketball season `id` (src/data/europeMaps.js), or null. */
 const euroleagueMapOf = (id, map) => EUROPE_MAPS.find(entry => entry.id === map && entry.sport === 'basketball' && !entry.theatre
@@ -751,7 +780,7 @@ function validateFootballSet(data, id) {
   const rating = v => typeof v === 'number' && Number.isFinite(v) && v >= 1 && v <= 99;
   const nation = v => typeof v === 'string' && Object.hasOwn(NATIONS, v);
 
-  if (!isFootballSetId(id)) fail('id must look like "cm0102-<yyyy>-<mm>", "cm-<yyyy>", "swos-<yyyy>", "wc-<yyyy>", "nt-<yyyy>", "ea-fifa-<nn>", "eaw-fifa-<nn>", "wwc-<yyyy>", "wol-<yyyy>", "nba-2k<nn>", "nba-stats-<yyyy>", "nba-aba-<yyyy>", "fiba-<yyyy>", "mlb-the-show-<nn>", "mlb-war-<yyyy>", "madden-<yyyy>", "pfa-<yyyy>", "cfb-<yyyy>", "nhl-<yyyy>", "nrl-<yyyy>", "nrl-sl-<yyyy>", "tennis-<yyyy>", "wta-<yyyy>", "rl-<yyyy>", "cs-<yyyy>", "val-<yyyy>" or "lol-<yyyy>"');
+  if (!isFootballSetId(id)) fail('id must look like "cm0102-<yyyy>-<mm>", "cm-<yyyy>", "swos-<yyyy>", "wc-<yyyy>", "nt-<yyyy>", "ea-fifa-<nn>", "eaw-fifa-<nn>", "wwc-<yyyy>", "wol-<yyyy>", "nba-2k<nn>", "nba-stats-<yyyy>", "nba-aba-<yyyy>", "fiba-<yyyy>", "mlb-the-show-<nn>", "mlb-war-<yyyy>", "madden-<yyyy>", "pfa-<yyyy>", "cfb-<yyyy>", "nhl-<yyyy>", "nrl-<yyyy>", "nrl-sl-<yyyy>", "ru-<yyyy>", "tennis-<yyyy>", "wta-<yyyy>", "rl-<yyyy>", "cs-<yyyy>", "val-<yyyy>" or "lol-<yyyy>"');
   if (!isObject(data)) fail('file is not a JSON object');
   if (data.format !== FOOTBALL_SET_FORMAT) fail(`unsupported format ${JSON.stringify(data.format)} (expected ${FOOTBALL_SET_FORMAT})`);
   if (data.id !== id) fail(`file id ${JSON.stringify(data.id)} does not match the requested data set`);
@@ -788,6 +817,7 @@ function validateFootballSet(data, id) {
   if (setKindOf(id) === 'wwc' || setKindOf(id) === 'wol') return validateWomensTournamentSeason(data, id, fail);
   if (setKindOf(id) === 'nhl') return validateNationsAndClubsOnMap(data, id, fail, { sport: hockey, clubId: NHL_CLUB_ID,
     positions: new Set(Object.keys(hockey.formation)), clubLeast: 12, noun: 'an NHL season', clubsOnlyNoun: 'an NHL season before 1977/78' });
+  if (setKindOf(id) === 'ru') return validateUnionSeason(data, id, fail);
   // A rugby league club names a side of thirteen: five clubs of the founding seasons took the field with 15 or 16 players
   // all season (Western Suburbs in 1918), and the bench shirts they leave count as any unfilled shirt does (selectLineup).
   if (setKindOf(id) === 'nrl') return validateClubsOnMap(data, id, fail, { sport: rugbyLeague, clubId: NRL_CLUB_ID,
@@ -1218,6 +1248,57 @@ function validateTennisSeason(data, id, fail, rules = TENNIS_SEASON, { clubs = f
   // East Germany (HISTORIC_NATIONS) never played the Davis Cup or the Fed Cup, nor Rocket League: no such season lists it.
   const inactive = Object.keys(NATIONS).filter(key => !HISTORIC_NATIONS.includes(key) && !Object.hasOwn(territory.merged, key) && !Object.hasOwn(nations, key));
   if (JSON.stringify(territory.inactive) !== JSON.stringify(inactive)) fail('territory.inactive must be every nation the season neither lists nor merges');
+}
+
+/**
+ * A rugby union season before the built-in one: nations only (`nations`, those that field a side; every other nation's
+ * land stays neutral, as in the built-in season), each `[strength, players, squad]` with its squad's players
+ * `[name, positions, rating]` or `[name, positions, rating, goals]` (positions the sport's, 'PR' or 'PR/HK'; goals the
+ * conversions and penalty goals he kicked in the Tests of the season and the two before, which pick the goal-kicker).
+ * Northern Ireland plays in Ireland, as the built-in season merges it, and a federation of the day's members in its
+ * holder (the Soviet Union's, Czechoslovakia's), which fields a team.
+ */
+// A rugby union season's nation needs a starting fifteen of its own players; the game generates the rest of its 23.
+const UNION_LEAST_PLAYERS = 15;
+function validateUnionSeason(data, id, fail) {
+  const isObject = v => v != null && typeof v === 'object' && !Array.isArray(v);
+  const text = v => typeof v === 'string' && v.trim().length > 0;
+  const positions = new Set(Object.keys(rugbyUnion.formation));
+  const nations = data.nations;
+  if (!isObject(nations) || !Object.keys(nations).length) fail('nations is missing');
+  if (!Array.isArray(data.clubs) || data.clubs.length) fail('a rugby union season before 2025/26 has nations only');
+  for (const [key, entry] of Object.entries(nations)) {
+    const at = `nations[${key}]`;
+    if (!Object.hasOwn(NATIONS, key)) fail(`${at} is not a nation id`);
+    if (!Array.isArray(entry) || entry.length !== 3) fail(`${at} must be [strength, players, squad]`);
+    const [str, real, squad] = entry;
+    if (!Number.isInteger(str) || str < 1 || str > 99) fail(`${at} strength must be a whole number 1-99`);
+    if (!Array.isArray(squad) || squad.length < UNION_LEAST_PLAYERS) fail(`${at} needs at least ${UNION_LEAST_PLAYERS} players, a starting fifteen`);
+    if (real !== squad.length) fail(`${at} counts ${real} players but names ${squad.length}`);
+    const names = new Set();
+    squad.forEach((player, j) => {
+      const where = `${at}[${j}]`;
+      if (!Array.isArray(player) || (player.length !== 3 && player.length !== 4)) fail(`${where} is not [name, positions, rating] or [name, positions, rating, goals]`);
+      const [name, listed, rating, goals] = player;
+      if (!text(name) || name !== name.trim() || names.has(name)) fail(`${where} has no name, or repeats one`);
+      names.add(name);
+      const roles = String(listed).split('/');
+      if (!roles.every(role => positions.has(role)) || new Set(roles).size !== roles.length) fail(`${where} positions ${JSON.stringify(listed)} are not the sport's`);
+      if (!Number.isInteger(rating) || rating < 1 || rating > 99) fail(`${where} rating must be a whole number 1-99`);
+      if (player.length === 4 && (!Number.isInteger(goals) || goals < 1)) fail(`${where} goals must be a whole number from 1`);
+    });
+  }
+  const territory = data.territory;
+  if (!isObject(territory) || !isObject(territory.merged) || !Array.isArray(territory.inactive)) {
+    fail('territory must be { merged: { shape: holder }, inactive: [shape] }');
+  }
+  if (territory.merged.NIR !== '372') fail('territory.merged must put Northern Ireland in Ireland, as rugby union plays it');
+  for (const [shape, holder] of Object.entries(territory.merged)) {
+    if (!Object.hasOwn(NATIONS, shape) || !Object.hasOwn(NATIONS, holder) || holder === shape) fail(`territory.merged ${shape} names no other nation as its holder`);
+    if (Object.hasOwn(nations, shape)) fail(`territory.merged ${shape} fields a team of its own`);
+    if (!Object.hasOwn(nations, holder)) fail(`territory.merged ${shape}'s holder ${holder} fields no team`);
+  }
+  if (!territory.inactive.every(shape => Object.hasOwn(NATIONS, shape) && !Object.hasOwn(nations, shape))) fail('territory.inactive lists a shape that is not a nation, or one that fields a team');
 }
 
 // An esports club's id: its sport's prefix (src/data/esportsClubMaps.js), then its org's slug (cs-natus-vincere).
@@ -1751,6 +1832,8 @@ export function seasonSport(set) {
       : setKindOf(meta.id) === 'lol' ? { ...leagueOfLegends, rosters, territory, ...esportsClubs(clubs, meta), ...identity }
       : setKindOf(meta.id) === 'nhl' ? { ...hockey, rosters, clubs, territory, clubMap: meta.map, ...identity }
       : setKindOf(meta.id) === 'nrl' ? { ...rugbyLeague, clubs, clubMap: meta.map, ...identity }
+      // A rugby union season's unlisted nations field no team: nothing reads their strength in play.
+      : setKindOf(meta.id) === 'ru' ? { ...rugbyUnion, rosters, clubs: [], territory, ...identity }
       // A women's season's unlisted nations are inactive, so nothing reads their strength in play; a computed one's
       // ('wwc', 'wol') field no team, as a computed men's season's do.
       : ['eaw', 'wwc', 'wol'].includes(setKindOf(meta.id)) ? { ...womensFootball, rosters, clubs, territory, fallbackStrength: () => EMPTY_STRENGTH, ...identity }

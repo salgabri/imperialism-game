@@ -6,14 +6,14 @@
 // in the sports it lists (every sport where it lists none). A sport lists a federation of the day only where its
 // seasons already field the federation's players as one team and give it its members' land (tennis's nations of the
 // day, docs/design/tennis.md; ice hockey's earlier seasons, scripts/lib/nhl-seasons.mjs FEDERATIONS; basketball's national
-// teams of the earlier seasons, scripts/lib/fiba-seasons.mjs; football's from 1996/97, whose seasons hold Montenegro in
-// Serbia's empire): the name is all that was missing. A plain renaming holds
-// in every sport. The holder keeps its land's own name ("Ukraine, held by Soviet Union"); the team, its map label, its
-// flag and the chronicle play under the name of the day.
+// teams of the earlier seasons, scripts/lib/fiba-seasons.mjs; rugby union's, scripts/lib/rugby-union-seasons.mjs
+// FEDERATIONS; football's from 1996/97, whose seasons hold Montenegro in Serbia's empire): the name is all that was
+// missing. A plain renaming holds in every sport. The holder keeps its land's own name ("Ukraine, held by Soviet Union");
+// the team, its map label, its flag and the chronicle play under the name of the day.
 
 const TENNIS = Object.freeze(['tennis', 'womens-tennis']);
-// The sports whose seasons play the federations of the day: tennis's, ice hockey's and basketball's.
-const FEDERATIONS = Object.freeze([...TENNIS, 'hockey', 'basketball']);
+// The sports whose seasons play the federations of the day: tennis's, ice hockey's, basketball's and rugby union's.
+const FEDERATIONS = Object.freeze([...TENNIS, 'hockey', 'basketball', 'rugby-union']);
 
 export const NAMES_OF_THE_DAY = Object.freeze([
   // The federations of the day (docs/design/tennis.md "Nations of the day", the table of tennis's seasons' builder,
@@ -50,6 +50,10 @@ export const NAMES_OF_THE_DAY = Object.freeze([
   // before the end of the 2017/18 season, and Macedonia (FIFA's "FYR Macedonia") North Macedonia on 12 February 2019
   // (North Macedonia, Wikipedia, revision 1380023340). Their flags did not change then. Macedonia's flag of 1992 to 1995
   // (the Vergina sun) is not the game's: 1993/94 and 1994/95 fly today's.
+  // Western Samoa became Samoa on 4 July 1997 (Samoa, Wikipedia, revision 1390203361), before the end of the 1996/97
+  // season; its flag did not change.
+  { shape: '882', name: 'Western Samoa', code: 'SAM', flagId: '882', through: 1996,
+    source: 'https://en.wikipedia.org/w/index.php?oldid=1390203361' },
   { shape: '748', name: 'Swaziland', code: 'SWZ', flagId: '748', through: 2017,
     source: 'https://en.wikipedia.org/w/index.php?oldid=1380745431' },
   { shape: '807', name: 'Macedonia', code: 'MKD', flagId: '807', through: 2018,

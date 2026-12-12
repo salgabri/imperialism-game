@@ -17,7 +17,7 @@ Pick your sport at kick-off:
 | Baseball | the batting order's nine (with a designated hitter), the starter and three relievers | 9 innings | extra innings (each half from 2020 with a runner on second) |
 | Ice hockey | four lines, three pairs and the goalie | 60 minutes | sudden-death overtime, then a shoot-out |
 | Tennis, and women's tennis | a Davis Cup (or Billie Jean King Cup) team: No. 1 and No. 2 in the singles, a doubles pair | five rubbers, first to three, each best of three sets; an earlier season plays its year's ([format by year](#tennis-seasons)) | none: a tie always has a winner |
-| Rugby: nations and European clubs (union) | the matchday 23: fifteen and eight replacements | 80 minutes | extra time in sudden death: the first score wins, and after twenty minutes a last drop goal |
+| Rugby: nations and European clubs (union) | the matchday 23: fifteen and eight replacements (in earlier seasons the replacements of their day: none before 1968/69, injuries only to 1995/96) | 80 minutes, a try five points (three to 1970/71, four to 1991/92) | extra time in sudden death: the first score wins, and after twenty minutes a last drop goal |
 | Rugby: NRL clubs (rugby league) | the matchday 17: thirteen and four on the bench | 80 minutes | golden point (in earlier seasons the rules of their day: before 2003 the finals' twenty minutes of extra time, played in full) |
 | Rocket League | three a side, a nation's best of its five | best of seven five-minute games | sudden-death overtime in a level game; a series always has a winner |
 | Counter-Strike | five a side, a nation's best of its seven | best of three maps, each first to 13 rounds | overtimes of six rounds from 12–12; a series always has a winner |
@@ -487,7 +487,9 @@ manager of the theatre's favourite, with decisions from the first match.
    edition published them, else converted or computed from the players'
    statistics), nations or clubs on the map of their day, tennis its 2026 (Elo of 2 November) then its
    [earlier seasons](#tennis-seasons) 2025 back to 1960, women's tennis its 2026 (Elo of
-   2 November) then its [earlier seasons](#womens-tennis-seasons) 2025 back to 1963, rugby's NRL (rugby league) its built-in 2025
+   2 November) then its [earlier seasons](#womens-tennis-seasons) 2025 back to 1963, rugby's nations (union) its built-in
+   2025/26 then [their earlier seasons](#rugby-union-seasons) 2024/25 back to 1905/06 but the wars' (computed from World
+   Rugby's record of each Test, nations only), rugby's NRL (rugby league) its built-in 2025
    (Rugby League 26) then [its earlier seasons](#rugby-league-seasons) 2024 back to 1908 (computed from
    NRL.com's match statistics, but 2008: Rugby League 2, the overall ours; before 1998 from the Rugby League
    Project's team lists), the premiership's clubs on the map of their day, Rocket League its 2026 then its
@@ -2839,6 +2841,37 @@ npm run build:womens-tournament-seasons  # the season files, the listing and the
 
 The credits CC BY-SA asks for are in `public/womens-football/ATTRIBUTION-computed.txt`,
 and [the design notes](docs/design/womens-football.md#computed-seasons) describe the method.
+
+## Rugby union seasons
+
+Rugby's nations, rugby union, can be played on a hundred and eight earlier seasons, every season from 1905/06 to
+2024/25 but those of the two world wars (1914/15 to 1918/19 and 1939/40 to 1945/46), as well as the built-in 2025/26.
+No game has rated the sport, and RugbyPass's team sheets begin in 2021/22, so every one is computed from World Rugby's
+own record of each Test: both team lists and every scorer
+([design notes](docs/design/rugby-union-history.md)). Pick one under **Season** in setup, Nations chosen; it fields
+nations only, the nations of real standing in their day (at most sixteen, the World Cup's size of 1987 to 1995: within
+reach of the eight best by their Tests of the season and the two before, active, and having met one of them or the
+Lions; before 1960/61, when Tests were few, a nation's own Tests of up to three seasons more count where its window's
+leave it unlinked). Thirty-one nations field in one season or more, five to nine a season before the Second World War;
+South Africa sits out the seasons it played no Test, its isolation among them.
+
+- **The ratings:** a player's selection for his nation's Tests (a start, a replacement's listing at about a third, a
+  Lions Test as one more) and his tries a game, blended by how well each held from season to season, ranked within his
+  position onto the built-in season's ratings; each nation then moved toward its Tests' level, the eight best at the
+  built-in season's eight best's.
+- **The rules of their day:** a try three points to 1970/71, four to 1991/92, then five; a drop goal four points to
+  1947/48; no replacements before 1968/69, injury replacements only until 1995/96. Each season scores as its Tests did
+  (its tries, conversions, penalty goals and drop goals, `src/data/unionScoring.js`), and the live chart plays the same.
+- **The map of their day:** the Soviet Union and Czechoslovakia under their names, on their members' land, Germany
+  whole before 1945, West Germany and Western Samoa, East Germany where it fields; the championship of the day is the
+  European theatre: the Home Nations to 1908/09 and in the 1930s, the Five Nations, the Six Nations from 1999/2000.
+- **Source:** World Rugby's match service, read politely (no robots.txt; world.rugby's allows every agent), its replies
+  cached in `data-src/` and one snapshot a season committed in `scripts/data/rugby-union-tests/`. To rebuild:
+
+  ```bash
+  npm run sync:rugby-union-tests -- --fetch   # every Test's listing, sides and summary into data-src/, then the snapshots
+  npm run build:rugby-union-seasons           # the season files, their listing, the scoring table and the audit (--check)
+  ```
 
 ## Rugby league seasons
 

@@ -27,6 +27,12 @@ Re-placed 2026-11-21 ([The less-covered nations](#the-less-covered-nations)): Ge
 players played less than three quarters of their Test minutes, move by their Tests too, so the four weakest nations that
 field a team play in their Tests' order: Fiji, Georgia, Tonga, Samoa.
 
+Extended 2026-12-11 ([rugby-union-history.md](rugby-union-history.md)): the user asked to "complete the history of rugby
+clubs and national teams as much as possible, while not adding pointless small teams". The nations have every season from
+1905/06 to 2024/25 but the two world wars', computed from World Rugby's record of each Test (both team lists and every
+scorer), each fielding only the nations of real standing in its day (at most sixteen), under its day's points and
+replacements, with the Home Nations or the Five Nations as its European theatre to 1998/99.
+
 Everything outside the match (territory, the draw, targeting, conquest, signings, saves) is the game's own, unchanged.
 
 **No game rates union players.** Big Ant's Rugby 25 keeps its ratings in the game and no site publishes them (the 2026-11-01
@@ -387,4 +393,6 @@ Tonga and Samoa among them. The smoke plays a Six Nations campaign and one of th
 - The model's margins: too few close games (27.9% won by seven or fewer against 32–39%) and too many teams held scoreless.
 - Sudden death's scoring and the second half's share of the points are estimates; RugbyPass's key events kept here carry no
   half-time score.
-- One season only (2025/26): earlier seasons are a possible follow-up from the same source (back to 2021/22 at least).
+- The clubs have one season only (2025/26): earlier ones are a possible follow-up from the same source (back to 2021/22 at
+  least). The nations have every season back to 1905/06 but the wars', computed from World Rugby's record of their Tests
+  ([rugby-union-history.md](rugby-union-history.md)).

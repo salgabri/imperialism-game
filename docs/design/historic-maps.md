@@ -68,6 +68,7 @@ colours (East Germany national football team, Wikipedia, revision 1377070853).
 | The other computed World Cups to 1989/90 | no team: not a finalist; its land neutral |
 | Tennis and women's tennis to 1990 | no team: it never played the Davis Cup or the Fed Cup; its land neutral, or to 1945 Germany's where Germany fields a team (tennis 1927–1939: [The cup's states of 1923–1959](#the-cups-states-of-19231959)) |
 | Ice hockey and baseball to 1990 | no team: no NHL or MLB player was born there before; its land neutral |
+| Rugby union 1905/06 to 1989/90 (computed from World Rugby's Tests, [rugby-union-history.md](rugby-union-history.md)) | its side in the seasons its Tests pass the field rule (1959/60, 1961/62 to 1963/64); else its land neutral, or to 1944/45 Germany's where Germany fields (1926/27, 1927/28, 1933/34 to 1935/36) |
 | Everything later | not on the map |
 
 The 1989/90 database files East Germans as 'Germany', so the club rule decides (`scripts/lib/east-german-clubs.mjs`):
@@ -121,6 +122,10 @@ seasons it fields; Pakistan fields no side before 1971, so Bangladesh's land sta
 barred 1939–1945 (the German occupation), and Germany plays as itself, West Germany only from 1949, under today's
 flag: the game shows no flag of the Nazi state. The Soviet Union holds the other republics only from 1940, so the
 Estonians of 1934 are Estonia's.
+
+Rugby union's seasons from 1905/06 ([rugby-union-history.md](rugby-union-history.md#before-196061)) use the first row
+alone (`UNDIVIDED` in `scripts/lib/rugby-union-seasons.mjs`): Germany, the only one of these holders to field a side
+before 1946, holds East Germany's land in the seasons it fields, under the same names and flags.
 
 ## Crimea
 

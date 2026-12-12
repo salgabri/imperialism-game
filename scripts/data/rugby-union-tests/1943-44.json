@@ -1,0 +1,7 @@
+{
+  "source": {"provider":"World Rugby","url":"https://www.world.rugby/","retrieved":"2026-12-11","read":["2026-12-11","2026-12-11"],"terms":"the match service world.rugby reads its results from has no robots.txt (404), and world.rugby's own robots.txt allows every agent everything"},
+  "season": "1943/44",
+  "sides": {},
+  "tests": [],
+  "players": {}
+}

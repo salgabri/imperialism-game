@@ -423,7 +423,9 @@ export const SEASON_NOTES = Object.freeze({
     + 'and the URC\'s European clubs, each on its own country\'s land. Nations field these clubs\' players (the URC\'s four '
     + 'South African sides among them) and Super Rugby Pacific\'s and Japan\'s League One\'s, each league rated within itself '
     + 'and set on the same scale by its nations\' Tests, by their latest Test side, only where they hold at least half a '
-    + 'matchday 23.',
+    + 'matchday 23. Earlier seasons, back to 1905/06 but the world wars\', have nations only: those of real standing in '
+    + 'their day by their Tests (at most sixteen), each player rated from World Rugby\'s record of who was picked for them, '
+    + 'where and how often, and his tries, each nation then moved by its results, under the points and replacements of its day.',
   'rugby-league': 'Rugby League 26 ratings from Big Ant Studios, as Zero Tackle listed them at the game\'s release in '
     + 'July 2025: the 2025 NRL season. No game rated 1908–2007 or 2009–2024: they are computed, each player\'s NRL.com match '
     + 'stats (fewer before 2003), or before 1998 the Rugby League Project\'s record of who started, where and how often, '

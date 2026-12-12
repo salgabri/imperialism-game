@@ -101,6 +101,8 @@
     "build-rugby-league": "node scripts/build-rugby-league.mjs",
     "sync:rugby-union": "node scripts/sync-rugby-union.mjs",
     "build-rugby-union": "node scripts/build-rugby-union.mjs",
+    "sync:rugby-union-tests": "node scripts/sync-rugby-union-tests.mjs",
+    "build:rugby-union-seasons": "node scripts/build-rugby-union-seasons.mjs",
     "sync:rugby-league-seasons": "node scripts/sync-rugby-league-seasons.mjs",
     "build:rugby-league-seasons": "node scripts/build-rugby-league-seasons.mjs",
     "build:nrl-league": "node scripts/build-nrl-league.mjs",

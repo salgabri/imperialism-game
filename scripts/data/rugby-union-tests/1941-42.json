@@ -1,0 +1,45 @@
+{
+  "source": {"provider":"World Rugby","url":"https://www.world.rugby/","retrieved":"2026-12-11","read":["2026-12-11","2026-12-11"],"terms":"the match service world.rugby reads its results from has no robots.txt (404), and world.rugby's own robots.txt allows every agent everything"},
+  "season": "1941/42",
+  "sides": {
+    "41": ["Italy","380"],
+    "52": ["Romania","642"]
+  },
+  "tests": [
+    ["2660","1942-05-03","41","52",22,3,0,[5,2,1,0,0],[1,0,0,0,0]]
+  ],
+  "players": {
+    "15724": ["Ugo Stenta",[["41",{"LK":1},0,1,0,0,0,0]]],
+    "15725": ["Renatto Bevilacqua",[["41",{"LK":1},0,0,0,0,0,0]]],
+    "15726": ["Sandro Vigliano",[["41",{"FB":1},0,0,2,1,0,0]]],
+    "15728": ["Arturo Re Garbagnati",[["41",{"CE":1},0,0,0,0,0,0]]],
+    "15729": ["Umberto Moretti",[["41",{"SH":1},0,0,0,0,0,0]]],
+    "15730": ["Aurelio Cazzini",[["41",{"CE":1},0,0,0,0,0,0]]],
+    "15734": ["Renzo Cova",[["41",{"WG":1},0,1,0,0,0,0]]],
+    "15768": ["Gheorghe Parcalabescu",[["52",{"PR":1},0,0,0,0,0,0]]],
+    "15780": ["Stefan Barsan",[["52",{"PR":1},0,0,0,0,0,0]]],
+    "15787": ["Constantin Dinescu",[["52",{"FB":1},0,0,0,0,0,0]]],
+    "15790": ["Ion Sadoveanu",[["52",{"CE":1},0,0,0,0,0,0]]],
+    "15794": ["Gheorghe Ionescu",[["52",{"N8":1},0,0,0,0,0,0]]],
+    "15795": ["Ion Popa",[["52",{"CE":1},0,0,0,0,0,0]]],
+    "15981": ["Ettore Parmiggiani",[["41",{"FH":1},0,0,0,0,0,0]]],
+    "15987": ["Vincenzo Bertolotto",[["41",{"FL":1},0,0,0,0,0,0]]],
+    "15996": ["Pierro Romano",[["41",{"PR":1},0,0,0,0,0,0]]],
+    "15997": ["Guiseppe Sessi",[["41",{},1,0,0,0,0,0]]],
+    "15998": ["Giuseppe Testoni",[["41",{"HK":1},0,0,0,0,0,0]]],
+    "15999": ["Guido Romano",[["41",{"PR":1},0,1,0,0,0,0]]],
+    "16000": ["Gianni Figari",[["41",{},1,1,0,0,0,0]]],
+    "16001": ["Enrico Zanetti",[["41",{"FL":1},0,0,0,0,0,0]]],
+    "16002": ["Eraldo Sgorbati",[["41",{"N8":1},0,0,0,0,0,0]]],
+    "16003": ["Arturo Costa",[["41",{"WG":1},0,1,0,0,0,0]]],
+    "16018": ["Teodor Krantz",[["52",{"LK":1},0,0,0,0,0,0]]],
+    "16020": ["Gheorghe Blasek",[["52",{"LK":1},0,0,0,0,0,0]]],
+    "16021": ["Francisc Covaci",[["52",{"FL":1},0,0,0,0,0,0]]],
+    "16025": ["Jupi Calistrat",[["52",{"WG":1},0,1,0,0,0,0]]],
+    "16028": ["Ion Glavan",[["52",{"HK":1},0,0,0,0,0,0]]],
+    "16029": ["Ion Diaconu",[["52",{"FL":1},0,0,0,0,0,0]]],
+    "16030": ["Ion Munteanu",[["52",{"FH":1},0,0,0,0,0,0]]],
+    "16031": ["Serban Ghica",[["52",{"WG":1},0,0,0,0,0,0]]],
+    "16032": ["Traian",[["52",{"SH":1},0,0,0,0,0,0]]]
+  }
+}

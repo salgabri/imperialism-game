@@ -1,7 +1,9 @@
 import { C } from '../theme.js';
 import { defineSportData } from './sportData.js';
+import { rulesMemo, rulesYear } from './eras.js';
 import { selectLineup } from '../data/teams.js';
 import { clamp, gauss, poisson } from '../engine/random.js';
+import { UNION_SCORING } from '../data/unionScoring.js';
 
 // Rugby union ("Rugby" in the game; docs/design/rugby-union.md). Two forty-minute halves, told in five-minute slices as
 // rugby league's are (src/sports/rugbyLeague.js), so the score can decide how each is played. A try is five points and
@@ -68,9 +70,50 @@ const GOLDEN_SHARES = Object.freeze({ fieldGoal: 0.35, penaltyGoal: 0.45, try: 0
 // The last drop goal after twenty minutes of sudden death: close to a coin flip.
 const DECIDER_SLOPE = 0.03;
 
-/** The built-in season's rules: today's points, sudden death, the scoring the model is tuned to. */
+// The replacements' share of a game: today's, and in the years when only an injured player could be replaced (from
+// 1968/69 to 1995/96) a tenth of it (an estimate: the team lists of those years name the replacements, not who came on).
+// Before 1968/69 nobody could be replaced, and the bench counts nothing.
+const BENCH_SHARE = 0.35;
+const INJURY_BENCH_SHARE = 0.035;
+
+/**
+ * The built-in season's rules: today's points, sudden death, the scoring the model is tuned to, today's replacements
+ * (`benchShare`) and conversion rate (`conversions`).
+ */
 export const RULES_TODAY = Object.freeze({ season: null, tryPoints: POINTS.TRY, fieldGoalPoints: POINTS.FIELD_GOAL, golden: true,
-  tries: 1, penalties: BASE_PENALTY_GOALS, fieldGoals: 1, openFieldGoals: OPEN_DROP_GOALS });
+  tries: 1, penalties: BASE_PENALTY_GOALS, fieldGoals: 1, openFieldGoals: OPEN_DROP_GOALS, conversions: CONVERSION_RATE,
+  benchShare: BENCH_SHARE });
+
+/** The first season whose points `rulesOf` gives: 1893/94, the three-point try's first. */
+export const FIRST_RULES_YEAR = 1894;
+
+/**
+ * The points and replacements of the season ending in `year` (null: the built-in season; docs/design/rugby-union-history.md
+ * "Rules by era"), from 1893/94, when "three points awarded for a try, two for a kick" began (History of rugby union,
+ * Wikipedia, revision 1382132010, "Method of scoring and points", which the dates below are all from): a try three points
+ * to 1970/71, four from 1971/72 and five from 1992/93; a drop goal four to 1947/48 and three from 1948/49; no
+ * replacements before 1968/69, injury replacements only until 1995/96, any replacement since. The conversion (two points)
+ * and the penalty goal (three) are worth the same throughout, and so is a goal from a mark from 1905/06 (`markPointsOf`),
+ * which the match model plays as a penalty goal. Before 1893/94 a try was worth less than a conversion (one point to
+ * 1890/91, two in 1891/92 and 1892/93): no season plays then, and `rulesOf` refuses it.
+ */
+export function rulesOf(year) {
+  if (year == null) return { tryPoints: POINTS.TRY, fieldGoalPoints: POINTS.FIELD_GOAL, benchShare: BENCH_SHARE };
+  if (year < FIRST_RULES_YEAR) {
+    throw new Error(`No rules before ${FIRST_RULES_YEAR - 1}/${String(FIRST_RULES_YEAR % 100).padStart(2, '0')}: a try was worth less than a conversion`);
+  }
+  return {
+    tryPoints: year < 1972 ? 3 : year < 1993 ? 4 : POINTS.TRY,
+    fieldGoalPoints: year < 1949 ? 4 : POINTS.FIELD_GOAL,
+    benchShare: year < 1969 ? 0 : year < 1997 ? INJURY_BENCH_SHARE : BENCH_SHARE,
+  };
+}
+
+/**
+ * A goal from a mark's points in the season ending in `year` (`rulesOf`'s source): four from 1891/92 to 1904/05, three
+ * before and after, until it was made invalid in 1977 (a season after reads three: no Test of it holds one).
+ */
+export const markPointsOf = year => (year != null && year >= 1892 && year < 1906 ? 4 : POINTS.PENALTY_GOAL);
 
 /** The strength of a nation with no players in the data, and of a lineup place a nation's own players cannot fill. */
 export const BASELINE = 45;
@@ -82,7 +125,6 @@ const FORWARDS = ['PR', 'HK', 'LK', 'FL', 'N8'];
 const HALVES = ['SH', 'FH'];
 const BACKS = ['CE', 'WG', 'FB'];
 const STARTING = Object.freeze({ PR: 2, HK: 1, LK: 2, FL: 2, N8: 1, SH: 1, FH: 1, CE: 2, WG: 2, FB: 1 });
-const BENCH_SHARE = 0.35;
 
 /** A lineup's slots → { starters, bench }: the fifteen on the field and the replacements. */
 export function onField(lineup) {
@@ -106,14 +148,14 @@ const DEFENCE = { backs: 0.25, halves: 0.1, forwards: 0.65 };
 const logistic = x => 1 / (1 + Math.exp(-x));
 const mean = values => (values.length ? values.reduce((s, v) => s + v, 0) / values.length : 40);
 
-function profile(lineup) {
+function profile(lineup, benchShare = BENCH_SHARE) {
   const { starters, bench } = onField(lineup);
-  // A unit's starters, with its replacements at their share of the game.
+  // A unit's starters, with its replacements at their share of the game (the rules' of its day).
   const unit = group => {
     const on = starters.filter(slot => group.includes(slot.position)).map(slot => slot.effectiveRating);
     const off = bench.filter(slot => group.includes(slot.position)).map(slot => slot.effectiveRating);
-    const weight = on.length + BENCH_SHARE * off.length;
-    return weight ? (on.reduce((s, v) => s + v, 0) + BENCH_SHARE * off.reduce((s, v) => s + v, 0)) / weight : 40;
+    const weight = on.length + benchShare * off.length;
+    return weight ? (on.reduce((s, v) => s + v, 0) + benchShare * off.reduce((s, v) => s + v, 0)) / weight : 40;
   };
   const backs = unit(BACKS), halves = unit(HALVES), forwards = unit(FORWARDS);
   const weigh = weights => weights.backs * backs + weights.halves * halves + weights.forwards * forwards;
@@ -124,10 +166,11 @@ const tryRate = log => BASE_TRIES * Math.exp(MAX_LOG_EDGE * Math.tanh(log / MAX_
 
 /**
  * A lineup's strength as the match model plays it, on the player-rating scale: the mean of its attack and its defence.
- * Read-only, for the club shift toward results (scripts/lib/rugby-union.mjs).
+ * Read-only, for the club shift toward results (scripts/lib/rugby-union.mjs), and for an earlier season's nations, whose
+ * replacements count at their day's share (`rules.benchShare`).
  */
-export function rugbyUnionStrength(lineup) {
-  const { attack, defence } = profile(lineup);
+export function rugbyUnionStrength(lineup, rules = RULES_TODAY) {
+  const { attack, defence } = profile(lineup, rules.benchShare ?? BENCH_SHARE);
   return (attack + defence) / 2;
 }
 
@@ -140,12 +183,13 @@ export const marginPerStrength = (tries = BASE_TRIES) => 2 * RATING_SCALE * trie
 
 /**
  * One game's margin after eighty minutes between two sides `gap` points of strength apart (`rugbyUnionStrength`, each
- * side's attack and defence alike), the first the stronger, at a neutral venue and Balanced drama: what the club shift
- * toward results measures the engine by (scripts/lib/computed-ratings.mjs `perPointOf`).
+ * side's attack and defence alike), the first the stronger, at a neutral venue and Balanced drama, under `rules` (today's
+ * unless an earlier season's): what the club shift toward results measures the engine by (scripts/lib/computed-ratings.mjs
+ * `perPointOf`), and an earlier season's nations' move toward their Tests.
  */
-export function marginOfGap(gap, rng) {
-  const prepared = { attackerId: 'A', defenderId: 'D', rules: RULES_TODAY, golden: 2 * gap,
-    triesA: tryRate(gap * RATING_SCALE), triesD: tryRate(-gap * RATING_SCALE) };
+export function marginOfGap(gap, rng, rules = RULES_TODAY) {
+  const prepared = { attackerId: 'A', defenderId: 'D', rules, golden: 2 * gap,
+    triesA: tryRate(gap * RATING_SCALE) * rules.tries, triesD: tryRate(-gap * RATING_SCALE) * rules.tries };
   const { regA, regD } = sampleResult(rng, prepared, 6);
   return regA - regD;
 }
@@ -158,7 +202,8 @@ export function prepareMatch(attacker, defender, effA, effD, { home = false } = 
   const lineupA = selectLineup(attacker), lineupD = selectLineup(defender);
   const adjustmentA = (Number.isFinite(effA) ? effA : lineupA.rating) - lineupA.rating;
   const adjustmentD = (Number.isFinite(effD) ? effD : lineupD.rating) - lineupD.rating;
-  const a = profile(lineupA), d = profile(lineupD);
+  const bench = rules.benchShare ?? BENCH_SHARE;
+  const a = profile(lineupA, bench), d = profile(lineupD, bench);
   const edgeA = a.attack + adjustmentA - (d.defence + adjustmentD), edgeD = d.attack + adjustmentD - (a.defence + adjustmentA);
   const venue = home ? HOME_EDGE / 2 : 0;
   return {
@@ -210,6 +255,7 @@ export const deciderOdds = edge => logistic(DECIDER_SLOPE * edge);
  */
 export function sampleResult(rng, prepared, drama = 6) {
   const rules = prepared.rules ?? RULES_TODAY;
+  const conversions = rules.conversions ?? CONVERSION_RATE;
   const variation = Number.isFinite(drama) ? clamp(drama, 0, 12) : 6;
   const form = Math.exp(gauss(rng) * formSpread(variation));
   const triesA = prepared.triesA * form, triesD = prepared.triesD / form;
@@ -224,7 +270,7 @@ export function sampleResult(rng, prepared, drama = 6) {
     const meansA = sliceMeans(triesA, lead, s, rules), meansD = sliceMeans(triesD, -lead, s, rules);
     for (const [side, means] of [['A', meansA], ['D', meansD]]) {
       const tries = poisson(rng, means.tries);
-      for (let k = 0; k < tries; k++) score(side, 'try', rng() < CONVERSION_RATE ? rules.tryPoints + POINTS.CONVERSION : rules.tryPoints, s);
+      for (let k = 0; k < tries; k++) score(side, 'try', rng() < conversions ? rules.tryPoints + POINTS.CONVERSION : rules.tryPoints, s);
       const penalties = poisson(rng, means.penalties);
       for (let k = 0; k < penalties; k++) score(side, 'penalty', POINTS.PENALTY_GOAL, s);
       const open = poisson(rng, means.open);
@@ -354,6 +400,12 @@ const rugbyUnionRules = {
   // England, Scotland and Wales play as themselves, as in the Six Nations; Ireland is the whole island, so Northern
   // Ireland's shape starts in Ireland's (372) empire.
   territory: { merged: { NIR: '372' }, inactive: [] },
+  /**
+   * The rules a campaign plays (matchSport): an earlier season's points, replacements and scoring (`rugbyUnionIn`), today's
+   * for the built-in season.
+   */
+  rulesFor: settings => rugbyUnionIn(settings),
+  // The rules this sport object plays: today's (RULES_TODAY), or a season's (`rugbyUnionWith`).
   rules: RULES_TODAY,
 
   squadSize: 23,
@@ -397,6 +449,51 @@ const rugbyUnionRules = {
 };
 
 export const rugbyUnion = defineSportData({ ...rugbyUnionRules });
+
+/**
+ * Rugby union under `rules` ({ season, tryPoints, fieldGoalPoints, golden, tries, penalties, fieldGoals, openFieldGoals,
+ * conversions, benchShare }): the points of the day, its replacements and its Tests' scoring level. Version 2: version 1
+ * played every season as today's leagues.
+ */
+export function rugbyUnionWith(rules) {
+  return defineSportData({
+    ...rugbyUnionRules,
+    simulationVersion: 2,
+    rules,
+    scoreValues: Object.freeze({ try: rules.tryPoints, penalty: POINTS.PENALTY_GOAL, field: rules.fieldGoalPoints }),
+    prepareMatch: (attacker, defender, effA, effD, venue) => prepareMatch(attacker, defender, effA, effD, venue, rules),
+
+    simulate(rng, attacker, defender, drama, effA, effD, venue) {
+      return playMatch(rng, prepareMatch(attacker, defender, effA, effD, venue, rules), attacker, defender, drama);
+    },
+  }, { id: 'rugby-union' });
+}
+
+/**
+ * The rules of season `id` ending in `year`: its day's points and replacements (`rulesOf`) at its Tests' scoring level
+ * (UNION_SCORING's `scoring`, solved so its nations score as its Tests did); a season the table does not list plays
+ * today's level.
+ */
+export function rulesIn(id, year) {
+  const level = Object.hasOwn(UNION_SCORING, id) ? UNION_SCORING[id].scoring : null;
+  return Object.freeze({ ...RULES_TODAY, ...rulesOf(year), season: id || String(year), ...(level ?? {}) });
+}
+
+/** One sport object per season ('ru-1975@1975', its data set and year), under that season's rules (`rulesIn`). */
+const seasonRugbyUnion = rulesMemo(key => {
+  const at = key.lastIndexOf('@');
+  return rugbyUnionWith(rulesIn(key.slice(0, at), Number(key.slice(at + 1))));
+});
+
+/**
+ * Rugby union as a setup's or campaign's season played it (`settings`: `dataSet`, `dataYear`; matchSport): 1974/75
+ * with its four-point tries, injury replacements and its Tests' own scoring. The built-in season, which has no data set,
+ * plays today's rules exactly (`rugbyUnion` itself).
+ */
+export function rugbyUnionIn(settings) {
+  const year = rulesYear(settings);
+  return year == null ? rugbyUnion : seasonRugbyUnion(`${settings.dataSet}@${year}`);
+}
 
 /**
  * Squad-screen strength profile: the backs, halves and forwards the match model weighs → { backs, halves, forwards } on

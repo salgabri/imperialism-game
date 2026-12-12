@@ -258,7 +258,8 @@ export function referenceFor(count, lineup) {
   });
 }
 
-const LINEUP_PLACES = { PR: 4, HK: 2, LK: 3, FL: 3, N8: 1, SH: 2, FH: 2, CE: 3, WG: 2, FB: 1 };
+/** The matchday 23's places at each position (the plan's count), which a position's reference counts per side. */
+export const LINEUP_PLACES = Object.freeze({ PR: 4, HK: 2, LK: 3, FL: 3, N8: 1, SH: 2, FH: 2, CE: 3, WG: 2, FB: 1 });
 /** A club's squad: its matchday 23 and its best players left, up to this many. */
 export const ROSTER_SIZE = 30;
 const byRating = (a, b) => b.rating - a.rating || a.name.localeCompare(b.name);

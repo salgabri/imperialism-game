@@ -95,7 +95,8 @@
 // Rugby union ("Rugby"; `code: 'union'`) — the same tables from its own model's slices (src/sports/rugbyUnion.js): a try
 //   five points, seven converted at its own rate, a penalty goal and a drop goal three, its own score effects
 //   (sliceMeans), and level after eighty its sudden-death extra time, whose first score wins and whose last quarter ends
-//   with a drop goal (goldenRate, deciderOdds).
+//   with a drop goal (goldenRate, deciderOdds). An earlier season plays its own day's points (a try three to 1970/71, four
+//   to 1991/92), its Tests' penalty goals and drop goals (`points`, `kicks`) and its conversion rate (`conversion`).
 //
 // Rocket League — exact, from the model's own games (src/sports/rocketLeague.js): a series is best of seven, each game won
 //   with Elo's odds for the gap (gameOdds) and played in ten thirty-second slices at the rates that make it so (gameRates,
@@ -308,12 +309,16 @@ export function liveModelFor(sport, attacker, defender, effA, effD, drama, home 
     };
   }
   if (model.tieBreak === 'overtime' && positive(prepared.triesA) && positive(prepared.triesD) && prepared.code === 'union') {
-    // Rugby union (src/sports/rugbyUnion.js): its own points, kicks and sudden-death extra time, one season's.
+    // Rugby union (src/sports/rugbyUnion.js): its own points, kicks and sudden-death extra time; an earlier season's rules
+    // (its day's points, its Tests' kicks and conversions) carried on the prepared match. Today's add nothing.
     const variation = isNum(drama) ? clamp(num(drama), 0, 12) : DEFAULT_DRAMA;
+    const rules = prepared.rules && prepared.rules !== UNION_TODAY ? prepared.rules : null;
     return {
       kind: 'tries', code: 'union', triesA: num(prepared.triesA), triesD: num(prepared.triesD), golden: num(prepared.golden) || 0,
       formSd: UNION_SLICE_MODEL.FORM_AT_BALANCED * (variation / 6) ** 2, length: UNION_SLICE_MODEL.MINUTES,
       ot: UNION_SLICE_MODEL.GOLDEN, maxOt: UNION_SLICE_MODEL.MAX_GOLDEN,
+      ...(rules ? { points: [rules.tryPoints, rules.fieldGoalPoints], kicks: [rules.penalties, rules.fieldGoals, rules.openFieldGoals],
+        conversion: rules.conversions } : {}),
     };
   }
   if (model.tieBreak === 'overtime' && positive(prepared.triesA) && positive(prepared.triesD)) {
@@ -590,15 +595,18 @@ export function isLiveModel(model) {
   if (model.kind === 'tries') {
     // An earlier season's points and kicks come together; extra time only with them. A model without them plays today's.
     const era = ['points', 'kicks'].filter(key => model[key] !== undefined);
+    const union = model.code === 'union';
     return ['triesA', 'triesD', 'golden', 'formSd', 'length', 'ot'].every(finite) && model.triesA > 0 && model.triesD > 0
       && model.formSd >= 0 && model.length > 0 && model.ot > 0 && Number.isInteger(model.maxOt) && model.maxOt >= 1
       && (era.length === 0 || (era.length === 2 && Array.isArray(model.points) && model.points.length === 2
-        && model.points.every(value => Number.isInteger(value) && value >= 1 && value <= 4)
+        && model.points.every(value => Number.isInteger(value) && value >= 1 && value <= (union ? 5 : 4))
         && Array.isArray(model.kicks) && model.kicks.length === 3
         && model.kicks.every(value => typeof value === 'number' && Number.isFinite(value) && value >= 0) && model.kicks[1] <= 1))
       && (model.extra === undefined || (model.extra === true && era.length === 2))
-      // Rugby union's model is one season's: no era of its own.
-      && (model.code === undefined || (model.code === 'union' && era.length === 0 && model.extra === undefined));
+      // Rugby union's earlier seasons add their conversion rate to their points and kicks, and never play extra time in full.
+      && (model.code === undefined ? model.conversion === undefined : (union && model.extra === undefined
+        && (era.length === 0 ? model.conversion === undefined
+          : typeof model.conversion === 'number' && Number.isFinite(model.conversion) && model.conversion >= 0 && model.conversion <= 1)));
   }
   if (model.kind === 'series') {
     return ['gap', 'formSd', 'length', 'ot'].every(finite) && model.formSd >= 0 && model.length > 0 && model.ot > 0
@@ -1074,7 +1082,7 @@ function slicePoints({ tries, penalties, fieldGoals, open = 0 }, left, rules = R
   const points = new Array(SLICE_POINTS + 1).fill(0);
   const tryMasses = poissonMasses(tries * left, 8), penaltyMasses = poissonMasses(penalties * left, 6);
   const openMasses = open > 0 ? poissonMasses(open * left, 4) : [1];
-  const convert = code.conversion, field = clamp01(fieldGoals * left), kick = rules.fieldGoalPoints;
+  const convert = rules.conversions ?? code.conversion, field = clamp01(fieldGoals * left), kick = rules.fieldGoalPoints;
   for (let k = 0; k < tryMasses.length; k++) {
     if (!tryMasses[k]) continue;
     // k tries, c of them converted: Binomial(k, convert).
@@ -1113,11 +1121,16 @@ function goldenChance(node, halves, left) {
   return (1 - none) * node.goldenA / total + none * node.decider;
 }
 
-/** A rugby league model's rules: an earlier season's points and kicks (`points`, `kicks`, `extra`), else today's. */
+/**
+ * A rugby model's rules: an earlier season's points and kicks (`points`, `kicks`, `extra`; rugby union's its conversion
+ * rate too, `conversion`), else today's, its code's.
+ */
 function rugbyRules(model) {
-  if (!model.points) return rugbyCode(model).today;
+  const { today } = rugbyCode(model);
+  if (!model.points) return today;
   const [tryPoints, fieldGoalPoints] = model.points, [penalties, fieldGoals, openFieldGoals] = model.kicks;
-  return { ...RUGBY_TODAY, tryPoints, fieldGoalPoints, penalties, fieldGoals, openFieldGoals, golden: !model.extra };
+  return { ...today, tryPoints, fieldGoalPoints, penalties, fieldGoals, openFieldGoals, golden: !model.extra,
+    ...(model.conversion !== undefined ? { conversions: model.conversion } : {}) };
 }
 
 /**
