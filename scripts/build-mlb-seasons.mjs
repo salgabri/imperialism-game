@@ -13,7 +13,7 @@
 // scripts/data/mlb-seasons.json names; each season names the era map its clubs play on, which npm run build:mlb-map
 // builds from the same manifest. Every rating is The Show's, unchanged.
 //
-// Each season from 1960 to 2017 is its committed snapshot (scripts/data/mlb-war-seasons/<year>.json, npm run
+// Each season from 1901 to 2017 is its committed snapshot (scripts/data/mlb-war-seasons/<year>.json, npm run
 // import:mlb-war): every player's score, mapped rank for rank within his role onto MLB The Show 18 to 24's overalls
 // (scripts/data/mlb-war-reference.json, scripts/lib/mlb-war.mjs), then teamed by the same rules, its clubs those of the
 // franchise eras of scripts/data/mlb-war-seasons.json and its nations by the Baseball Databank's birth country. Each club
@@ -30,7 +30,7 @@ import path from 'node:path';
 import { buildClub, hashStr, HOME_NATIONS } from '../src/data/teams.js';
 import { CLUBS } from '../src/data/clubs.baseball.js';
 import { contentHash, serializeFootballSet } from '../src/data/footballSetBuild.js';
-import { fieldedNations } from '../src/engine/footballSets.js';
+import { fieldedNations, setHasNations } from '../src/engine/footballSets.js';
 import { baseball, baseballOfSeason, baseballStrength, seasonPremium } from '../src/sports/baseball.js';
 import {
   checkTeams, clubsOf, colourFor, editionOf, mapOf, nationOfBirthplace, nationsOf, nearestBirthplace, playerOf, rosterOf, seasonIdOf, teamsOf,
@@ -152,8 +152,9 @@ function buildWarSeason(snapshot, year, manifest, franchises, reference, interle
   const ratings = rateByRank(rows, reference.reference, teams.length, reference.teamSeasons);
   const players = rows.map(row => ({ id: row.id, name: row.name, alias: row.alias, team: row.club, pos: row.positions[0], positions: row.positions,
     rating: ratings.get(row.id), score: row.score, nation: nationOfBirthCountry(row.born, manifest.nations), born: row.born }));
-  // A club of the 1960s to 1980s that used fewer than thirteen pitchers all season keeps every one it used.
-  const teamUp = () => ({ clubs: clubsOf(players, teams, { order: byRatingThenScore, fewerPitchers: true }), nations: nationsOf(players, byRatingThenScore) });
+  // A club that used fewer than thirteen pitchers all season (the 1960s to 1980s) or thirteen hitters (the 1900s) keeps
+  // every one it used.
+  const teamUp = () => ({ clubs: clubsOf(players, teams, { order: byRatingThenScore, fewerPlayers: true }), nations: nationsOf(players, byRatingThenScore) });
   // Each club moves toward its real record (docs/design/computed-ratings.md, step 5): in the strength the match model
   // plays, by the win share a point of it is worth in the engine under the season's own rules, measured on the clubs as
   // their ratings make them.
@@ -213,19 +214,29 @@ function buildWarSeason(snapshot, year, manifest, franchises, reference, interle
     retrieved: manifest.seasonSource.retrieved,
     rawScale: 'WAR',
   };
+  const id = warSeasonIdOf(year);
+  const nationTeams = Object.fromEntries(nations.map(n => [n.id, [n.str, n.squad.length, n.squad.map(tupleOf)]]));
+  const clubTeams = clubs.map(c => ({ id: c.id, name: c.name, code: c.code, league: 'MLB', country: '840', col: c.col, str: c.str, squad: c.squad.map(tupleOf) }));
+  // As in every baseball season, the home nations play as the United Kingdom.
+  const territory = { merged: Object.fromEntries(HOME_NATIONS.map(home => [home, '826'])), inactive: [] };
+  // Which nations field a team, by the game's own rule (fieldedNations): those whose own players hold half the lineup.
+  const fielded = fieldedNations({ ...baseball, rosters: nationTeams, clubs: clubTeams, territory });
+  // A season where fewer than three nations field a real side has clubs only (src/engine/footballSets.js clubsOnly):
+  // most before 1959. The loader's id test must agree with the season.
+  const hasNations = setHasNations(id);
+  if (hasNations !== (fielded.length >= 3)) {
+    throw new Error(`${year}: ${fielded.length} nations field a real side, yet the loader's clubsOnly test ${hasNations ? 'gives it nations' : 'makes it clubs only'}`);
+  }
   const doc = {
-    format: 1, kind: 'show', id: warSeasonIdOf(year), version: '', year, season: String(year), label: warLabelOf(year), local: false,
+    format: 1, kind: 'show', id, version: '', year, season: String(year), label: warLabelOf(year), local: false,
     source,
     map: warMapOf(manifest, year),
-    nations: Object.fromEntries(nations.map(n => [n.id, [n.str, n.squad.length, n.squad.map(tupleOf)]])),
-    clubs: clubs.map(c => ({ id: c.id, name: c.name, code: c.code, league: 'MLB', country: '840', col: c.col, str: c.str, squad: c.squad.map(tupleOf) })),
-    // As in every baseball season, the home nations play as the United Kingdom.
-    territory: { merged: Object.fromEntries(HOME_NATIONS.map(id => [id, '826'])), inactive: [] },
-    coverage: { players: rows.length, clubs: clubs.length, nations: nations.length },
+    nations: hasNations ? nationTeams : {},
+    clubs: clubTeams,
+    territory,
+    coverage: { players: rows.length, clubs: clubs.length, nations: hasNations ? nations.length : 0 },
   };
   doc.version = `${doc.id}-${contentHash(doc)}`;
-  // Which nations field a team, by the game's own rule (fieldedNations): those whose own players hold half the lineup.
-  const fielded = fieldedNations({ ...baseball, rosters: doc.nations, clubs: doc.clubs, territory: doc.territory });
   const databankOf = id => snapshot.teams[teams.find(t => t.id === id).war];
   const record = code => snapshot.teams[code].w / (snapshot.teams[code].w + snapshot.teams[code].l);
   const strength = new Map(clubs.map(c => [c.id, c.str]));
@@ -364,10 +375,11 @@ ${indent(databank.licenceText)}
 
 ${indent(databank.retrosheetText)}
 
-Ballpark names of the day, the locations of the ballparks of the 1960s and 1970s on the maps of those
-  seasons (public/domestic/mlb<year>.json), and the birthplace of each player whose birth country the Databank
-  gets wrong (${correctedPlaces}):
-  ${wikipedia.name} (CC BY-SA 4.0), only facts taken from each article's infobox; each article's revision is
+Ballpark names of the day, the locations of the ballparks of 1901 to 1979 on the maps of those seasons
+  (public/domestic/mlb<year>.json), and the birthplace of each player whose birth country the Databank gets
+  wrong (${correctedPlaces}):
+  ${wikipedia.name} (CC BY-SA 4.0), only facts taken from each article (its infobox, and where a ballpark was
+  rebuilt on an earlier one's site, or took a name in a given year, its text); each article's revision is
   pinned in scripts/data/mlb-war-seasons.json.
 
 The American League's record against the National League in the interleague games of 1997 to 2017, which
@@ -440,7 +452,7 @@ async function main() {
     warResults.push(buildWarSeason(JSON.parse(await readFile(file, 'utf8')), year, warManifest, franchises, reference, interleagueRecords));
   }
   for (const { doc, text, audit } of warResults) {
-    console.log(`${doc.id} on ${doc.map}: ${doc.clubs.length} clubs (record r ${audit.strengthVsRecord}), ${audit.fielded.length} of ${audit.nations.length} nations field a team, `
+    console.log(`${doc.id} on ${doc.map}: ${doc.clubs.length} clubs (record r ${audit.strengthVsRecord}), ${audit.fielded.length} of ${audit.nations.length} nations field a team${Object.keys(doc.nations).length ? '' : ' (clubs only)'}, `
       + `${Math.round(Buffer.byteLength(text) / 1024)} KB; strongest ${audit.clubs.slice(0, 3).join(', ')}; best ${audit.best.slice(0, 3).join(', ')}`);
   }
   const all = [...results, ...warResults];

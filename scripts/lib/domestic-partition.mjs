@@ -3385,6 +3385,9 @@ export const gapLimitKm = units => Math.max(3, grainKm(units) / 2);
  * Format 1 may pass `allowed(club, unit)`: land a club may take while any club allowed
  * there can reach it (growSections; `unit` is the unit itself, crowd-cut pieces included),
  * and `spare`: no club takes another's last way out to land nearer that club (growSections).
+ * Format 1 may also pass `ownHomes`: every unit holding two or more grounds is cut so each club's piece holds its own
+ * (splitUnits' ownHomes), however near `maxGapKm` would leave them (the MLB maps of before 1960, Huntington Avenue Grounds
+ * and the South End Grounds 0.2 km apart in Suffolk County).
  * Format 1 may also pass `fair: { minKm2 }`: every club one section, but with the land rules of format 2 where they keep
  * a club from being shut in (growth caps, fans, the boxed-in retry), each club needing `minKm2`, and no unit halved for
  * its size, so regions the caller keeps whole stay whole. `fan: 'units'` keeps the fans to the units' borders
@@ -3399,7 +3402,7 @@ export const gapLimitKm = units => Math.max(3, grainKm(units) / 2);
  * clubs of one city are fanned too, and balanceSections shares each fan's land out (shareFan), crosses a city's straits
  * and rescues a club left shut in.
  */
-export function partitionCountry(rawUnits, rawHomes, { maxGapKm, reach, places = [], extraPlaces = places, sections = rawHomes.length, joinKm = 0, allowed = null, spare = false, fair = null, fan: fanMode = 'cut', balance = null, log = () => {} } = {}) {
+export function partitionCountry(rawUnits, rawHomes, { maxGapKm, reach, places = [], extraPlaces = places, sections = rawHomes.length, joinKm = 0, allowed = null, spare = false, fair = null, fan: fanMode = 'cut', balance = null, ownHomes = false, log = () => {} } = {}) {
   const n = rawHomes.length;
   // Grouped maps (country and Europe maps) link land across narrow water (joinWater); club maps keep shared borders.
   const topologyOf = list => {
@@ -3518,7 +3521,7 @@ export function partitionCountry(rawUnits, rawHomes, { maxGapKm, reach, places =
       if (fans.length) note(`  fanned ${fans.map(f => f.members.reduce((sum, t) => sum + teams[t].members.length, 0)).join(' + ')} clubs around ${fans.length} cities`);
     }
     const fanOf = Array.from({ length: T }, (_, t) => fans.map((f, i) => (f.members.includes(t) ? i : -1)).filter(i => i >= 0));
-    ({ units, splits } = splitUnits(units, teamHome, sections, { maxGapKm: limit, minKm2, log: note, ownHomes: grouped, sliverKm: Math.max(SLIVER_WIDTH_KM, contactKmOf(units) / 2), ...(grouped && !fair && !balance ? { maxUnitKm2: sourceAreaKm2 / sections } : {}) }));
+    ({ units, splits } = splitUnits(units, teamHome, sections, { maxGapKm: limit, minKm2, log: note, ownHomes: grouped || ownHomes, sliverKm: Math.max(SLIVER_WIDTH_KM, contactKmOf(units) / 2), ...(grouped && !fair && !balance ? { maxUnitKm2: sourceAreaKm2 / sections } : {}) }));
     ({ topo, adjacency: unitAdjacency } = topologyOf(units));
     const grownUnits = units;
     if (balance) {

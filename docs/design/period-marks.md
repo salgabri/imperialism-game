@@ -978,6 +978,25 @@ club-seasons) still wear their crest of today, or a monogram, in seasons no rese
 them were researched for other seasons: Brentford's seasons of 1993/94-2015/16 show its crest of
 2017, Portsmouth's of the 1990s today's.
 
+### Baseball before 1960
+
+The MLB seasons of 1901-59 (2026-12-11, [baseball.md](baseball.md#seasons-before-1960)) brought
+37 club ids, most without a crest of their own. Two research passes, one per league, read them by
+the round-3 rules, and the registry gained 68 period crests: 492 of the 944 club-seasons wear the
+crest of their day, 37 today's, 324 the nearest picture and 91 a monogram. The Boston Braves'
+Native American heads of 1912-52, the Milwaukee Braves' of 1953-59 and Cleveland's warbonnet patch
+and Chief Wahoo of 1928-59 keep their monogram, as "Keep monograms" (15 November 2026) has it, so
+`CARICATURES` in `scripts/club-crests.test.mjs` now runs from 1912, 1953 and 1928 for those
+clubs. The Boston Beaneaters, Doves, Rustlers and Bees have no pictured emblem and their
+franchise's nearest pictures are those heads, so they are `NO_PICTURE`. Cleveland's clubs of
+1901-27, which wore only a C or the city's name, wear the block C of 2019. Thirteen of the pictures
+were saved on white paper and are cut out of it ([Cutouts](#cutouts)): the plain letters (the Orioles'
+O of 1901, the Pirates' Ps of 1915, 1923 and 1933, the Cardinals' StL of 1901) with their counters
+(`clear` `enclosed`), the Pirates' PBC of 1908 and blackletter P of 1922 keeping the white drawn
+inside their letters. Seven pictures found
+only in the Wayback Machine (the Pirates', Red Sox', Cardinals', Phillies' and Blue Jays') wait
+for a fetch.
+
 ## Checks
 
 `scripts/club-crests.test.mjs`, on the census (`scripts/lib/crest-census.mjs`): every club

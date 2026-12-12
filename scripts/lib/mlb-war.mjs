@@ -1,4 +1,4 @@
-// The seasons no game rated, 1960 to 2017, computed from the players' WAR (docs/design/baseball.md, "Seasons before
+// The seasons no game rated, 1901 to 2017, computed from the players' WAR (docs/design/baseball.md, "Seasons before
 // 2018: computed from WAR"). npm run import:mlb-war (scripts/import-mlb-war.mjs) turns the pinned sources into one
 // committed snapshot a season (scripts/data/mlb-war-seasons/<year>.json) and the reference of MLB The Show 18 to 24's
 // overalls (scripts/data/mlb-war-reference.json); npm run build:mlb-seasons rates each season's players by these rules
@@ -114,13 +114,14 @@ export function nationOfBirthCountry(country, nations) {
 }
 
 /** A player's name as the seasons show it: the Databank's first name and surname, then the WAR file's generational suffix. */
-export const displayNameOf = ({ first, last, suffix }) => `${first} ${last}${suffix ? ` ${suffix}` : ''}`;
+export const displayNameOf = ({ first, last, suffix }) => `${first ? `${first} ` : ''}${last}${suffix ? ` ${suffix}` : ''}`;
 
 /**
  * Names that tell apart players who share one (`group`: `{ id, first, last, suffix, given, born }`, `given` the Databank's
  * given names, `born` the birth year): the middle initial of each one's given names ("Bob L. Miller") when every one
- * has a second given name and their initials differ, else the birth year ("Pedro Martinez (1971)") when those differ;
- * nothing when neither tells them apart. → Map id → alias.
+ * has a second given name and their initials differ, else the birth year ("Pedro Martinez (1971)") when those differ,
+ * else the first given name ("Dixie Howell (Millard)", the two of the 1949 Reds, both born in 1920) when those differ;
+ * nothing when none tells them apart. → Map id → alias.
  */
 export function aliasesOf(group) {
   const initials = group.map(p => p.given.split(/\s+/).filter(Boolean)[1]?.[0] ?? null);
@@ -129,6 +130,8 @@ export function aliasesOf(group) {
   }
   const years = group.map(p => p.born);
   if (years.every(Boolean) && new Set(years).size === group.length) return new Map(group.map(p => [p.id, `${displayNameOf(p)} (${p.born})`]));
+  const givens = group.map(p => p.given.split(/\s+/).filter(Boolean)[0] ?? null);
+  if (givens.every(Boolean) && new Set(givens).size === group.length) return new Map(group.map((p, i) => [p.id, `${displayNameOf(p)} (${givens[i]})`]));
   return new Map();
 }
 

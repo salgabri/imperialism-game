@@ -169,7 +169,7 @@ npm run build:college-scoring # the FBS's scoring season by season, 2004–2025,
 npm run build:nfl-scoring # the NFL's and AFL's scoring season by season, 1960–2024, from Pro Football Archives' pages (--fetch saves missing pages politely; --check compares byte for byte)
 npm run sync:mlb-the-show # snapshot MLB The Show's Live cards from its public API into scripts/data/mlb-the-show-26.json (network, cached)
 npm run build-mlb        # rebuild the MLB clubs and the baseball nations from that snapshot (--check compares byte for byte)
-npm run import:mlb-war   # rebuild the 1960–2017 baseball snapshots from the pinned WAR and Baseball Databank files in data-src/mlb-war/ (--check compares byte for byte)
+npm run import:mlb-war   # rebuild the 1901–2017 baseball snapshots from the pinned WAR and Baseball Databank files in data-src/mlb-war/ (--check compares byte for byte)
 npm run sync:mlb-league-runs # each club's runs and shutouts from MLB's Stats API for the seasons after the Databank's (network; writes scripts/data/mlb-league-runs.json)
 npm run sync:mlb-interleague # the AL's and NL's interleague records of 1997–2017 from the pinned Wikipedia article in data-src/mlb-interleague/ (--fetch reads it once; --check compares byte for byte)
 npm run build:mlb-map    # rebuild MLB's maps of the USA and Canada, today's and the 43 of earlier seasons (about 12 minutes; --check compares byte for byte)
@@ -475,8 +475,9 @@ manager of the theatre's favourite, with decisions from the first match.
    schools whose players their sources name), the schools on the map of their
    day, and baseball's its
    built-in 2026 (MLB The Show 26), then its [earlier seasons](#baseball-seasons)
-   2025 back to 2018 (MLB The Show of each), then 2017 back to 1960 (computed from
-   WAR), with nations or with clubs on the map of their day. Women's football lists its
+   2025 back to 2018 (MLB The Show of each), then 2017 back to 1901 (computed from
+   WAR), with nations or with clubs on the map of their day (clubs only before 1959, 1944
+   and 1945 aside). Women's football lists its
    built-in 2026/27, then its [earlier seasons](#womens-football-seasons) 2025/26
    back to 2015/16 (EA ratings of each; national teams only before 2022/23), then the
    World Cups and Olympic tournaments of 2014/15 back to 1991/92 (computed from each
@@ -2542,10 +2543,13 @@ only when chosen.
   Baseball Bureau's Baseball Databank's (`e9f247e` of November 2023, the latest commit
   its forks hold, read from the fork `infonuum/baseballdatabank`, as the Bureau's own
   repository is gone), with one birthplace corrected from Wikipedia (Elmer Valo's).
-  The clubs of their day (the Milwaukee Braves, the Senators, the Expos…) play on 37
-  era maps, `mlb1960` to `mlb2017`
-  ([design notes](docs/design/baseball.md#seasons-before-2018-computed-from-war)).
-  Nothing before 1960.
+  The clubs of their day (the Boston Beaneaters, the Philadelphia Athletics, the St. Louis
+  Browns, the Milwaukee Braves, the Senators, the Expos…) play on 67 era maps, `mlb1901`
+  to `mlb2017` ([design notes](docs/design/baseball.md#seasons-before-2018-computed-from-war),
+  [before 1960](docs/design/baseball.md#seasons-before-1960)). The American and National
+  Leagues only: nothing before 1901, no Federal League and no Negro Leagues, which nothing
+  sets on one scale with them. Before 1959 too few nations field a side, so those seasons
+  have clubs only (1944 and 1945 aside).
 - **Licence of the computed seasons:** JEFFBAGWELL is MIT; the Baseball Databank is
   CC BY-SA 3.0 (share-alike), so the season files and their snapshots are shared
   under it. `public/baseball/ATTRIBUTION.txt` credits both, repeats the MIT notice,
@@ -2570,7 +2574,7 @@ only when chosen.
   ```bash
   npm run import:mlb-showzone   # 2018–2020's snapshots, from the pinned ShowZone cache in data-src/showzone/ (--check)
   npm run sync:mlb-birthplaces  # MLB 18's missing birthplaces from MLB's Stats API, pinned in scripts/data/mlb-birthplaces.json
-  npm run import:mlb-war      # 1960–2017's snapshots, from the pinned WAR and Baseball Databank files in data-src/mlb-war/ (--check)
+  npm run import:mlb-war      # 1901–2017's snapshots, from the pinned WAR and Baseball Databank files in data-src/mlb-war/ (--check)
   npm run build:mlb-seasons   # the season files, src/data/baseballSeasons.js, each season's pitching premium and the audits (--check compares byte for byte)
   node scripts/sync-mlb-league-runs.mjs  # each club's games, runs, shutouts and outs from MLB's Stats API (network) into scripts/data/mlb-league-runs.json
   npm run build:mlb-map       # today's map and the era maps from scripts/data/mlb-seasons.json and mlb-war-seasons.json
@@ -3763,7 +3767,7 @@ src/
   data/clubs.baseball.js      GENERATED MLB lineups and active rosters (npm run build-mlb)
   data/baseballSeasons.js     GENERATED listing of the earlier baseball seasons (npm run build:mlb-seasons)
   data/baseballSeasonPremiums.js  GENERATED each earlier baseball season's pitching premium (npm run build:mlb-seasons)
-  data/mlbLeagueAverages.js   MLB's games, runs, outs and shutouts of each season since 1960, which its seasons play to
+  data/mlbLeagueAverages.js   MLB's games, runs, outs and shutouts of each season since 1901, which its seasons play to
   data/rosters.baseball.js    GENERATED baseball nations by birthplace (npm run build-mlb)
   data/sourceTable.js  compact player rows of the generated football files: one
                        JSON line per nation or club, metadata keys and shared

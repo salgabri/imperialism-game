@@ -112,8 +112,11 @@ const SET_KINDS = Object.freeze({
   // tournament of 1976 and the EuroBasket of 1975.
   fiba: { prefix: 'fiba-', id: /^fiba-\d{4}$/, sport: 'basketball', nationsOnly: /^fiba-/ },
   // `mlb-the-show-<nn>`: an MLB The Show edition, its nations by birthplace and the MLB's clubs. `mlb-war-<year>`: a
-  // season no game rated, computed from the players' WAR (source.computed, source.conversion), the same shape.
-  show: { prefix: 'mlb-', id: /^mlb-(?:the-show-\d{2}|war-\d{4})$/, sport: 'baseball', mapped: true, calendar: true },
+  // season no game rated, computed from the players' WAR (source.computed, source.conversion), the same shape. Before
+  // 1959 fewer than three nations field a real side (the United States; Cuba or Canada in some seasons) but in 1944 and
+  // 1945 (the United States, Cuba and Canada), so those seasons have clubs only (`clubsOnly`).
+  show: { prefix: 'mlb-', id: /^mlb-(?:the-show-\d{2}|war-\d{4})$/, sport: 'baseball', mapped: true, calendar: true,
+    clubsOnly: /^mlb-war-19(?:[0-3]\d|4[0-36-9]|5[0-8])$/ },
   // `madden-<season>`: a Madden NFL edition, by the NFL season it rates (Madden NFL 06 rates 2005), the NFL's clubs only.
   // An edition that kept its players' attributes but no overall has its overalls converted (source.overall 'converted',
   // source.conversion).

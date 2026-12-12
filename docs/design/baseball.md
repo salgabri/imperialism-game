@@ -192,8 +192,9 @@ none of them and reads as it always did.
 - **Setup.** A fourth sport card, "Nations · 30 MLB clubs". Clubs have one theatre,
   **MLB · USA and Canada**; nations the usual theatres (North and Central America,
   where the baseball nations are, or the world). The Season list holds the built-in
-  2026, then MLB The Show's 2025 to 2018 and the computed 2017 to 1960 (below); a
-  season's clubs take the map of their day.
+  2026, then MLB The Show's 2025 to 2018 and the computed 2017 to 1901 (below); a
+  season's clubs take the map of their day. Nations' list skips the seasons before 1959 that
+  have clubs only ([Seasons before 1960](#seasons-before-1960)).
 - **Squad.** A diamond: the catcher at home plate, the infield and the starter on the
   mound, the outfield inside the fence, the designated hitter on deck and the bullpen
   beyond the right-field line. Groups read Catcher, Infield, Outfield, Designated
@@ -238,7 +239,7 @@ and the 2025 edition's last). 2021 to 2025 are read from each edition's own API 
 ShowZone's copies of the same cards (below). No game's ratings of every player can be
 read before that: ShowZone keeps no edition before MLB The Show 18, the Wayback Machine
 holds two pages of the MLB 19 API, and no other dataset of every player's ratings for
-those years turned up. The seasons from 1960 to 2017 are therefore computed from the
+those years turned up. The seasons from 1901 to 2017 are therefore computed from the
 players' WAR, by a documented rule and labelled as computed ([below](#seasons-before-2018-computed-from-war)).
 A fan project that computes Show-like ratings from real statistics back to 1897 is
 not used. The 2020 season was 60 games; here it is a season like any other.
@@ -294,7 +295,7 @@ not used. The 2020 season was 60 games; here it is a season like any other.
   SunTrust Park (to 2019), Marlins Park and Miller Park (to 2020), Safeco Field and
   AT&T Park (2018), Guaranteed Rate Field and Minute Maid Park (to 2024). A club of
   another era has its own id (`mlb-cleveland-indians`, `mlb-oakland-athletics`), as
-  the NBA's moved franchises do, so it has no crest.
+  the NBA's moved franchises do, and crests of its own day (`scripts/data/crest-eras.json`).
 - **Era maps.** `npm run build:mlb-map` also draws `mlb2018`, `mlb2019`, `mlb2020`,
   `mlb2021`, `mlb2022` (2022–24) and `mlb2025` from the manifest; each lists the
   seasons it serves, and a season's clubs play only there. A map serves the seasons
@@ -326,7 +327,8 @@ not used. The 2020 season was 60 games; here it is a season like any other.
 Status: built 2026-11-09; its names, birthplaces, records and ballparks re-sourced from
 the Baseball Databank on 2026-11-10; each club moved toward its real record on
 2026-11-17 (below, "Each club's move toward its record"), and from 1997 with both leagues
-on one scale on 2026-11-21 ("One scale for both leagues"). Fifty-eight more seasons, 1960
+on one scale on 2026-11-21 ("One scale for both leagues"); taken back to 1901 on 2026-12-11
+([Seasons before 1960](#seasons-before-1960)). Fifty-eight more seasons, 1960
 to 2017 (`mlb-war-<year>`, listed "Computed from WAR, end of <year>"), whose ratings no
 game published. Each player's rating is computed from his WAR and put on MLB The Show's
 scale, rank for rank within his role; then every player of a club moves by the same
@@ -358,11 +360,11 @@ ignored `data-src/mlb-war/`:
   checked against that commit's tree (GitHub's API) and its SHA-256 pinned.
   raw.githubusercontent.com and api.github.com serve no robots.txt; github.com's own pages
   were not requested. Retrieved 10 November 2026, one request every 1.5 s, User-Agent
-  `imperialism-game-data/1.0`. Every one of the 10,401 players of 1960 to 2017 is found,
+  `imperialism-game-data/1.0`. Every one of the 17,155 players of 1901 to 2017 (10,401 of them from 1960) is found,
   each filed once. The research pass's copy of the Lahman 2025 files, from sabr.box.com,
   was replaced because box.com's robots.txt disallows the download path it came through.
 - **English Wikipedia** (CC BY-SA 4.0; facts only): the names of the day and the
-  coordinates of the ballparks of 1960 to 1979, from 39 articles' infoboxes, and Elmer
+  coordinates of the ballparks of 1901 to 1979, from 58 articles' infoboxes, and Elmer
   Valo's birthplace, the one birth country the Databank gets wrong (below); each
   article's revision and SHA-256 is pinned. en.wikipedia.org's
   robots.txt allows /wiki/ pages to every agent; one request every 1.5 s, 2026-11-09.
@@ -386,14 +388,14 @@ asks of derived data.
 **Building.** `npm run import:mlb-war` (`scripts/import-mlb-war.mjs`) checks every pin
 (each file's SHA-256 and, for the WAR file and the Databank, its git blob in the pinned
 commit), never fetches, and writes one snapshot a season,
-`scripts/data/mlb-war-seasons/<year>.json` (6.7 MB in all, 58,902 player-seasons): every
+`scripts/data/mlb-war-seasons/<year>.json` (10.2 MB in all, 88,835 player-seasons): every
 player who played in the season with his club, role, positions, score, the inputs it was
 computed from and his birth country, and each club's name, record and main ballpark. It
 also writes
 `scripts/data/mlb-war-reference.json` (below). `npm run build:mlb-seasons` rates and teams
 each season from its snapshot and moves each club toward its record
-(`public/baseball/mlb-war-<year>.json`, 17–33 KB, 1.6 MB in all), with the listing,
-`docs/design/baseball-war-seasons-audit.json` and the attribution; it takes about 17
+(`public/baseball/mlb-war-<year>.json`, 13–34 KB, 2.6 MB in all), with the listing,
+`docs/design/baseball-war-seasons-audit.json` and the attribution; it takes about 34
 seconds, most of them the moves' search over lineups. `npm run build:mlb-map` draws the era
 maps. All three take `--check` and rebuild byte for byte offline: the importer from its
 cache, the seasons from committed files alone (the engine's per-point measure is seeded by
@@ -413,7 +415,8 @@ the season), the maps from the boundary cache (`data-src/boundaries/`).
   (the most over three seasons breaking ties), else the one he played most over the
   three, else the designated hitter. He also fields every other position he played at
   least 3 games at over the three seasons (against the Show's lists: precision 0.92,
-  recall 0.59). Every club of the 58 seasons fields all nine places naturally.
+  recall 0.59). Every club of the 117 seasons fields all nine places naturally but the 1902
+  White Sox ([Seasons before 1960](#seasons-before-1960)).
 - Scores, over the season (weight 5) and the two before it (3 and 2), regressed toward a
   level below replacement so that playing time counts:
   - hitters: 600 × (5W + 3W₋₁ + 2W₋₂ − 9) / (5PA + 3PA₋₁ + 2PA₋₂ + 600), 600 plate
@@ -683,7 +686,7 @@ Slovakia (Wikipedia, citing his SABR biography), and the manifest's `birthCountr
 gives him Slovakia: the one correction, which the importer applies only while the
 Databank still reads "Czech Republic". Hong Kong's Austin Brice is China's, as MLB The
 Show files him (the game has no Hong Kong). The game has no Singapore, so Robin Jennings
-plays for his club only; every other player of the 58 seasons has a nation. Each nation
+plays for his club only; every other player of 1960 to 2017 has a nation. Each nation
 keeps its lineup and up to a club's depth; 4 to 10 nations a season field a team by the
 game's rule (their own players hold half the lineup): in 1960 the United States, Cuba,
 Puerto Rico and the Dominican Republic; Canada, Panama, Venezuela and Mexico in some
@@ -694,7 +697,7 @@ needs four of its nations' real sides, is offered in every season but 1985–87 
 (Venezuela, the fourth, is South America's), and those seasons' nations play the world.
 
 **Clubs of their day.** `scripts/data/mlb-war-seasons.json` `eras` names each franchise's
-clubs of 1960 to 2017 by today's franchise: its Baseball-Reference code (`war`, the code
+clubs of 1901 to 2017 by today's franchise: its Baseball-Reference code (`war`, the code
 the WAR file and the Databank use), its own id, name, code and territory where they are not
 today's, its ballpark of the day and its point (`home`), and the Databank's key of that
 ballpark (`park`, Retrosheet's park code). The build checks every season against the
@@ -707,7 +710,7 @@ one name the Databank gives otherwise is the Angels' of 2016–17, Los Angeles A
 2016 (the 1980–2020 eras research), which the Databank still calls "of Anaheim"
 (`databankName`).
 
-- Clubs of another name have their own ids and no crest: the Milwaukee Braves (1960–65),
+- Clubs of another name have their own ids and crests of their day: the Milwaukee Braves (1960–65),
   Kansas City Athletics (1960–67), Washington Senators of 1901 (1960, today's Twins) and of
   1961 (1961–71, today's Rangers), Houston Colt .45's (1962–64), California Angels
   (1965–96), Anaheim Angels (1997–2004), Los Angeles Angels of Anaheim (2005–15), Seattle
@@ -716,7 +719,7 @@ one name the Databank gives otherwise is the Angels' of 2016–17, Los Angeles A
   Show seasons. The Los Angeles Angels of 1961–64 have today's name, id and crest. Codes are
   Baseball-Reference's for clubs of another day (MLN, KCA, WSH and WSA, CAL, ANA, SEP, MON,
   FLA, TBD).
-- Clubs number 16 in 1960, 18 in 1961, 20 from 1962, 24 from 1969, 26 from 1977, 28 from
+- Clubs number 16 from 1901 to 1960, 18 in 1961, 20 from 1962, 24 from 1969, 26 from 1977, 28 from
   1993 and 30 from 1998.
 - Ballparks are named as they were: Briggs Stadium (1960), White Sox Park (1962–75),
   Busch Stadium (Sportsman's Park, to 1965), Connie Mack Stadium, District of Columbia
@@ -736,8 +739,8 @@ one name the Databank gives otherwise is the Angels' of 2016–17, Los Angeles A
   from its own previous home (`base`): the Angels from Wrigley Field, Los Angeles, the
   Yankees from Yankee Stadium. The map names the ballpark they played at.
 
-**Era maps.** `npm run build:mlb-map` draws 37 maps for the 58 seasons (`maps` in the
-manifest), each listing the seasons it serves, built as the other MLB maps are: mlb1960,
+**Era maps.** `npm run build:mlb-map` draws 37 maps for the 58 seasons of 1960 to 2017 (`maps` in
+the manifest; 30 more for 1901–59, [Seasons before 1960](#seasons-before-1960)), each listing the seasons it serves, built as the other MLB maps are: mlb1960,
 mlb1961, mlb1962 (1962–63), mlb1964, mlb1965, mlb1966 (1966–67), mlb1968, mlb1969 to
 mlb1973, mlb1974 (1974–75), mlb1976, mlb1977 (1977–81), mlb1982 (1982–88), mlb1989
 (1989–90), mlb1991 to mlb1994, mlb1995 (1995–96), mlb1997 to mlb2000, mlb2001 (2001–02),
@@ -756,9 +759,9 @@ importer's rebuild (when the caches are on the computer); every snapshot score f
 inputs; the reference's 9,674 cards and its calibration (mean error at most 4.5, clubs r
 at least 0.88; records to 2022); ratings that keep each role's order; the listing, after
 MLB The Show's, each season on its map; every season decoding, computed, its clubs its
-map's, each fielding all nine places and keeping 26 players or every pitcher it used; the
-spot checks above and the record correlation (at least 0.92 on average and 0.85 in every
-season; from 1997 against the records on both leagues' scale); each club's move (one whole
+map's, each fielding all nine places and keeping 26 players or every pitcher, or hitter, it
+used; the spot checks above and the record correlation (at least 0.95 on average, 0.88 in
+every season but 1958 and 0.75 in that; from 1997 against the records on both leagues' scale); each club's move (one whole
 number a player and one more for the lineup's best few, nobody passing a teammate, its
 constants in the conversion) and the target's formula on a made-up season of two leagues;
 the joint scale on made-up leagues (each club's strength, its league's edge, a .500 club of
@@ -766,15 +769,16 @@ the stronger league above one of the weaker, a record that does not add up refus
 interleague records rebuilt byte for byte from the pinned page (when it is on the computer),
 their pin the manifest's, their nets the Databank's, and the American League's lead after
 the move √r × Δ ÷ m from 1997 and nought before; the standings played by the real leagues
-(within 0.003 of the real spreads on average, r above 0.95); the nations of 1960, the Databank's birth
+(within 0.003 of the real spreads on average, r above 0.95); the nations of 1944, 1945, 1959 and 1960, the Databank's birth
 countries, Elmer Valo's correction and Rod Carew's Panama; the namesakes; the clubs of
-their day; the rename rule (37 maps, ballparks named in place,
+their day; the rename rule (67 maps, ballparks named in place,
 2017 with 2018's places); every club growing inside its own land, Los Angeles in 1961, the
 Polo Grounds and the tenants; the loader's refusals; and the running App launching a 1961
-clubs campaign on `mlb1961` and resuming it. `scripts/club-maps.test.mjs` holds the 37
+clubs campaign on `mlb1961` and resuming it. `scripts/club-maps.test.mjs` holds the 67
 maps to the state rule, as every other.
 
-**Decisions** (2026-11-09). The user's: seasons back to 1960 and no further. Claude's, as
+**Decisions** (2026-11-09). The user's: seasons back to 1960 and no further (taken back to
+1901 on the user's request of 2026-12-11: [Seasons before 1960](#seasons-before-1960)). Claude's, as
 coordinator, under the user's request to cover every missing season, approved by the user with
 the release of 2026-11-10: JEFFBAGWELL WAR with the Lahman database for names and birthplaces, by this
 rule and mapping (a Lahman-only metric, nearly as good overall but 5–12 points lower for
@@ -820,6 +824,204 @@ nor undone (the move centres it away). The coordinating session's, for the user,
 2026-11-21: before 1997 the leagues stay level, the players who changed league having missed
 the interleague games of 1997–2003, the seasons that can check them, by 2.3 points.
 
+## Seasons before 1960
+
+Status: built 2026-12-11, on the user's request to "complete the history of baseball clubs
+and national teams as much as possible, while not adding pointless small teams". Fifty-nine
+more computed seasons, 1901 to 1959 (`mlb-war-1901` to `mlb-war-1959`), built by the rule,
+sources and move of 1960–2017 ([above](#seasons-before-2018-computed-from-war)): 117
+computed seasons in all. 1901 is the WAR file's first season and the American League's
+first as a major league. The seasons of 1960–2017 rebuild byte for byte: none of the rules
+below changes them.
+
+**What is in, and what is left out.** The American and National Leagues' clubs, sixteen a
+season, every one of them a franchise of today under its name of the day. Left out:
+
+- **The Federal League** of 1914–15 (eight clubs, all gone after its second season) and the
+  **Negro Leagues** of 1920–48, which the WAR file holds because Baseball-Reference counts
+  them as major leagues. Their clubs played no games against the American and National
+  Leagues' that count, so nothing puts them on one scale with these; the Databank, which
+  gives these seasons' names, birthplaces, records and ballparks, has the Federal League's
+  clubs but none of the Negro Leagues'. A player's season, and the three seasons his score
+  reads, are his American and National League games only.
+- **The nineteenth century**: the WAR file starts in 1901, and the leagues before it (the
+  National Association, the American Association, the Union and Players' Leagues, the
+  National League's twelve-club years) were mostly clubs of a few seasons, the small clubs
+  the request leaves out.
+
+**Rules the early game needed** (in the manifest's `method` and `scripts/import-mlb-war.mjs`):
+
+- **Two-way players.** A player of at least `maxPa` plate appearances who played more games
+  at the fielding positions than he pitched in, and was worth more at the plate than on the
+  mound, is a hitter however many innings he pitched: Babe Ruth's 1918 and 1919, a left
+  fielder who still pitched.
+- **The bullpen.** Before relief pitching was a role of its own, most clubs had fewer
+  relievers than the lineup's bullpen of three (`method.bullpen`). Such a club takes its
+  pitchers with the smallest share of starts, over the season and the one before, as
+  relievers until it has three, always keeping one starter; the early aces who relieved
+  between starts go to the bullpen (the 1906 Cubs' Ed Reulbach and Mordecai Brown).
+- **Short rosters.** 446 of the 944 club-seasons before 1960 used fewer than thirteen
+  pitchers, and 16 of 1901–05 fewer than thirteen hitters, the pitchers batting: such a
+  club keeps every one of that kind beside thirteen of the other (squads of 15 to 26). A
+  club short of hitters may play one out of position: only the 1902 White Sox, whose nine
+  hitters were three catchers and six others, do.
+- **Names.** Namesakes in one squad with no middle initial between them are told apart by
+  their first given names: the two Dixie Howells of the 1949 Reds, both born in 1920,
+  "Dixie Howell" and "Dixie Howell (Millard)". Leo Harrison (one game for the 1901
+  Senators) has no Baseball-Reference id in the Databank and is found under the Databank's
+  own; he and the Hillebrand of the 1902 Orphans, whose first name no source gives, have
+  no birthplace and play for their clubs only.
+
+**How they read** (strongest clubs with their records, best hitters and pitchers, and club
+strength against win share before and after the move):
+
+| season | strongest clubs (record) | best players | club strength vs win%, before → after |
+|---|---|---|---|
+| 1906 | Cubs 89.0 (116–36), Giants 82.8 (96–56), White Sox 82.7 (93–58) | Wagner 99, Chance 98, Reulbach 95 | 0.839 → 0.986 |
+| 1911 | Athletics 84.3 (101–50), Giants 82.5 (99–54), Cubs 82.2 | Cobb 98, Collins 96, Mathewson 94 | 0.925 → 0.978 |
+| 1920 | Indians 82.4 (98–56), White Sox 82.3 (96–58), Yankees 81.8 | Ruth 97, Speaker 93, Coveleski 91 | 0.808 → 0.958 |
+| 1927 | Yankees 86.2 (110–44), Giants 83.2 (92–62), Pirates 81.7 (94–60) | Ruth 99, Hornsby 97, Gehrig 96 | 0.929 → 0.974 |
+| 1941 | Yankees 83.8 (101–53), Cardinals 83.3 (97–56), Dodgers 83.1 (100–54) | DiMaggio 97, Williams 95, Mize 95 | 0.867 → 0.973 |
+| 1954 | Indians 85.5 (111–43), Yankees 85.0 (103–51), Giants 82.5 (97–57) | Mays 96, Rosen 94, Garcia 93 | 0.893 → 0.985 |
+
+Over the 59 seasons club strength follows the records at r 0.97 after the move (0.84
+before). 1958, the closest season of the 117 (the records' reliability 0.37), is the one
+exception: the strength the match model plays follows its records at 0.999, but the lineups'
+mean, which the game shows, at 0.76. The moves are larger than after 1960, as the records
+spread wider (−7 to +5 points a player; nine in ten within three).
+
+**Nations: clubs only before 1959.** By the same birthplace rule, nearly every season before
+1959 fields one real side, the United States: Canada also fields one in 1910–12, 1941–42 and
+1946, Cuba in 1918 and 1951–58, and three nations field one only in 1944 and 1945 (the
+United States, Cuba and Canada) and 1959 (with Cuba and Puerto Rico). A nations campaign
+with fewer than three real sides is no contest, so, as the NHL's seasons before 1977/78,
+those seasons have clubs only: the `show` kind's `clubsOnly` test in
+`src/engine/footballSets.js`, which the season build checks against each season's own
+count of real sides (it stops on a season the two disagree about). Their files hold no
+nations (`coverage.nations` 0); the audit still names who would have fielded one. 1944, 1945
+and 1959 keep their nations, which play the world: North and Central America needs four.
+New birth countries for 1901–59: Ireland (every Irish-born player from today's Republic, or
+from a county the Databank does not give), Norway, Sweden, Switzerland, Austria, Denmark, the
+Czech Republic, Finland, Latvia, China, Ukraine (the Databank's "Ukriane", the players born
+in Odesa) and Greece (Al Campanis, born on Kos, then Italy's).
+
+**Clubs of their day.** The manifest's `eras` take every franchise back to 1901, each club
+under the name and ballpark of its day (the Databank's names and home ballparks, checked
+season by season as from 1960):
+
+- Ids of their own: the Philadelphia Athletics (1901–54); the Boston Beaneaters, Doves,
+  Rustlers, Braves and Bees (1901–52) and the Milwaukee Braves from 1953; the Milwaukee
+  Brewers of 1901 (`mlb-milwaukee-brewers-1901`) and the St. Louis Browns (1902–53); the
+  Baltimore Orioles of 1901–02 (`mlb-baltimore-orioles-1901`) and the New York Highlanders
+  (1903–12); the Boston Americans (1901–07); the Chicago Orphans (1901–02); the Cincinnati
+  Redlegs (1954–59); the Cleveland Blues (1901), Bronchos (1902), Naps (1903–14) and
+  Indians; the Brooklyn Superbas (1901–10 and 1913), Dodgers (1911–12, 1932–57) and Robins
+  (1914–31); the New York Giants (1901–57); the Philadelphia Blue Jays (the Phillies of
+  1943–44). Today's ids for the rest: the Red Sox from 1908, the Cubs from 1903, the White
+  Sox, Reds, Tigers, Pirates, Cardinals and Phillies, the Yankees from 1913, the Orioles
+  from 1954, the Dodgers and Giants from 1958.
+- **Two clubs in one city**, as in 1961–65: Boston (Americans, Red Sox; Beaneaters, Doves,
+  Rustlers, Braves, Bees) to 1952, Philadelphia (Athletics; Phillies, Blue Jays) to 1954 and
+  St. Louis (Cardinals; Browns) in 1902–53 name their two clubs; in New York the Giants'
+  part is "Manhattan", "Manhattan (Giants)" beside "Manhattan (Highlanders)" and "Manhattan
+  (Yankees)" in 1903–22, and the Dodgers' "Brooklyn"; Chicago's Cubs hold "West Side" until
+  1915, when they left West Side Park.
+- **Tenants** grow from their own previous ballpark (`base`), as the Angels of 1962–65 and
+  the Yankees of 1974–75: the Yankees of 1913–22 at the Giants' Polo Grounds (Brush Stadium
+  to 1919) from Hilltop Park, the Braves of 1915 at Fenway Park from the South End Grounds,
+  the Cardinals of 1920–53 at the Browns' Sportsman's Park from Robison Field, the Phillies
+  of 1938–54 at the Athletics' Shibe Park from the Baker Bowl.
+- **Ballparks of their day**, their names and points from 19 more pinned Wikipedia articles
+  (58 ballpark articles in all, revision and SHA-256 each): the Huntington Avenue Grounds,
+  South End Grounds, Braves Field, Washington Park, Ebbets Field, Hilltop Park, Columbia
+  Park, Baker Bowl, Exposition Park, the Palace of the Fans, League Park in Cincinnati, West
+  Side Park, South Side Park, Robison Field, League Park in Cleveland, American League Park,
+  Oriole Park, Lloyd Street Grounds and Seals Stadium. A ballpark rebuilt on its
+  predecessor's site shares its point (Cincinnati's three parks on Crosley Field's,
+  Bennett Park on Tiger Stadium's, the Polo Grounds of 1901–11 on the later one's, the
+  Senators' American League Park of 1904–10 on Griffith Stadium's, Sportsman's Park of
+  1902–08 on the one rebuilt in 1909, Cleveland's League Park of 1901–09 on the one rebuilt in
+  1910), and a renamed one keeps its map, named as
+  its first season knew it: Brush Stadium (1911–19), White Sox Park (1910–12), Weeghman Park
+  and Cubs Park, Redland Field (1912–33), Dunn Field (1921–27), Navin Field (1912–37),
+  National Park (1911–22), National League Park for Braves Field (1936–41), League Park,
+  Robison Field and Cardinal Field for the Cardinals' one ballpark, Baker Bowl from 1923
+  (National League Park before), Connie Mack and Busch Stadium from 1953. Cleveland moves
+  between League Park and Cleveland Stadium as the Databank's home games say (1933, 1934–39,
+  1940, 1941, 1942 on).
+
+**Era maps.** 30 more maps, so 67 for the 117 seasons: mlb1901, mlb1902, mlb1903, mlb1904
+(1904–06), mlb1907 to mlb1915, mlb1916 (1916–19), mlb1920 (1920–22), mlb1923 (1923–31),
+mlb1932, mlb1933, mlb1934 (1934–35), mlb1936 (1936–37), mlb1938 (1938–39), mlb1940 to
+mlb1942, mlb1943 (1943–44), mlb1945 (1945–52), mlb1953, mlb1954, mlb1955 (1955–57) and
+mlb1958 (1958–59). The eras of 1901–59 that equal 1960's first era (the Yankees from 1923,
+the Pirates from 1909, the White Sox from 1913, and so on) are one era with it, so the maps
+of 1960 on rebuild byte for byte but for the attribution text they carry.
+
+**Each club holds its own ballpark.** Boston, Philadelphia and St. Louis kept their two
+clubs in one county (Suffolk, Philadelphia, the city of St. Louis), and New York's Giants
+and Highlanders, then Yankees, shared New York County until 1922; the MLB maps cut a shared
+county only for a club whose start would lie more than 5 km from its ballpark, so the first
+build left the Athletics' Columbia Park and Shibe Park 7 km inside the Phillies' land, the
+Cardinals' Robison Field 4.8 km inside the Browns', and the Boston and New York clubs 0.7
+to 2.6 km inside each other's. The maps of before 1960 now cut every county holding two
+ballparks so each club's piece holds its own (`partitionCountry`'s `ownHomes`, the
+country maps' rule for grounds), and the club-map builder keeps the borders about a
+ballpark that simplifying would move across it (`GUARD_KM` and wider, as the country
+maps' builder does: the Beaneaters, Doves and Rustlers, the Athletics to 1908, the Giants to
+1922, the Yankees and Braves from 1923) and stops on a club whose land still misses its
+ballpark by more than `scripts/home-ground.test.mjs` allows. The maps of 1960 on, whose
+clubs held their ballparks already, rebuild byte for byte: the saves that name them keep
+them.
+
+**Crests of their day.** Two research passes (the American and the National League, 2026-12-11)
+read every club's crests of 1901-59 from Wikipedia and Commons, by the round-3 rules
+([period-marks.md](period-marks.md)), and `scripts/data/crest-eras.json` gained 68 period
+crests of 37 ids (`node scripts/sync-crest-eras.mjs` draws them). Of the 944 club-seasons,
+492 wear the crest of their day (the Athletics' blackletter A and their elephants, the Browns'
+monograms and horseman, the Senators' block Ws, the Highlanders' NY letters, the Cubs' bear cubs,
+the Giants' cap insignia), 37 today's (the White Sox from 1949, the Yankees' top hat from 1947,
+and the White Sox' first eleven years, which no source dates), and 324 the nearest picture,
+by the rule of [No club without a crest](period-marks.md#no-club-without-a-crest): the
+club's own crest worn just after, else just before, else the franchise's (the Orphans of
+1901-02 wear the Cubs' crest of 1903, the Robins the Dodgers' cap B of 1934, the Blue Jays the
+Phillies' crest of 1950). Cleveland's clubs before 1928, which wore only a C or the city's
+name, wear the club's block C of 2019. 91 keep their monogram: by the user's "Keep monograms"
+(15 November 2026) the Native American heads (Cleveland's warbonnet patch of 1928-38, Chief
+Wahoo from 1947 and the years between, now from 1928 to 2018; the Boston Braves' heads of
+1912-52; the Milwaukee Braves' warrior and laughing brave from 1953), and, as clubs no source
+pictures (`NO_PICTURE`), the Boston Beaneaters, Doves, Rustlers and Bees, whose franchise's
+nearest pictures are those heads. Seven pictures the research found only in the Wayback
+Machine's copies of old Wikipedia pages (the Pirates' of 1936-47 and 1948-59, the Red Sox' of
+1931-32 and 1950-59, the Cardinals' of 1951-55, the Phillies' of 1946-49 and the Blue Jays')
+could not be downloaded: the Wayback Machine answered every request that evening with HTTP 429.
+Those seasons wear the nearest picture until the files are fetched.
+
+**Checks.** `scripts/baseball-war-seasons.test.mjs` covers the 117 seasons as it did the 58:
+the snapshots and their two leagues; the stars of their day (Wagner and Cobb, Ruth's 1927,
+Walter Johnson, DiMaggio and Williams in 1941) and the seasons' strongest clubs (the 1906
+Cubs, the 1927 Yankees, the 1954 Indians, the 1959 White Sox); the record correlation (0.95
+on average, 0.88 in every season but 1958); the moves before and after 1960; the clubs-only
+seasons, their empty nations and the three that keep them; the players without a
+birthplace; the Dixie Howells; the early clubs and their names; the Season choice (Nations
+back to 1959, then 1945 and 1944; Clubs back to 1901) and a challenge link to 1901.
+`scripts/baseball-eras.test.mjs` holds the league totals from 1901 and every season's runs
+and shutouts; `scripts/home-ground.test.mjs` and the map checks above every club's land holding its
+ballpark; `scripts/club-crests.test.mjs` every club-season of 1901-59 to a crest the game ships,
+but the caricatures and the four `NO_PICTURE` names.
+
+**Decisions** (2026-12-11, the builder's, under the user's request above): back to 1901 and
+no further, the American and National Leagues only (no Federal League, no Negro Leagues,
+nothing of the nineteenth century), the small or short-lived clubs the request leaves out,
+and the Negro Leagues because nothing sets them on one scale with these leagues (a gap, not
+a judgement of their players: [Known limits](#known-limits)); clubs only where fewer than
+three nations field a real side, by the NHL's rule; the two-way, bullpen and short-roster
+rules, which change nothing from 1960; the tenants' bases; one era for 1901–59's eras equal
+to 1960's first; each club's ballpark in its own land on the maps before 1960, the maps of 1960
+on unchanged; the Boston and Milwaukee Braves' Native American heads kept as monograms by the
+user's rule for caricatures, Cleveland's block C before 1928, the Yankees' NY of 1913 until 1946,
+and four Boston names without a picture. Not yet confirmed by the user.
+
 ## Rules by era
 
 Status: built 2026-11-10. Every earlier season plays its own day's baseball: its
@@ -832,7 +1034,7 @@ score-only draw, the full game, the odds and the live chart all read them.
 
 | Seasons | Extra innings in MLB's regular season | In the game | Designated hitter in MLB |
 | --- | --- | --- | --- |
-| 1960–1972 | as the ninth | as the ninth; twelve, then the decisive run | none |
+| 1901–1972 | as the ninth | as the ninth; twelve, then the decisive run | none |
 | 1973–2019 | as the ninth | as the ninth; twelve, then the decisive run | the American League (interleague games from 1997: the home club's league) |
 | 2020 | a runner on second | the runner; six, then the decisive run | both leagues |
 | 2021 | a runner on second | the runner; six, then the decisive run | the American League |
@@ -842,7 +1044,7 @@ Never in the postseason: the runner is the regular season's rule, which every
 campaign match plays. The game fields a designated hitter in every season (below).
 
 **The run level.** `src/data/mlbLeagueAverages.js` holds each regular season's games,
-runs, outs and shutouts, summed over its clubs. 1960 to 2022 are the Baseball
+runs, outs and shutouts, summed over its clubs. 1901 to 2022 are the Baseball
 Databank's Teams.csv (G, R, IPouts and SHO of every American and National League club,
 the commit the WAR seasons pin); `npm run import:mlb-war` sums them again and stops on
 any figure the module gives otherwise. 2023 to 2026 are MLB's own Stats API
@@ -875,14 +1077,20 @@ pitchers differently each year, and the computed seasons inherit 2018–24's bal
 the 2.3 premium that makes the built-in clubs' average matchup an even edge would give
 2025's hitters 1.4 rating points too much. Each season takes its own,
 `seasonPremium` of its clubs (their defence's mean rating above their batting's):
-0.93 for MLB The Show 25, 1.53 for 19, 2.68 for 22, 1.89 to 2.86 for the computed
-seasons (1.72 to 2.71 before each club's move toward its record of 2026-11-17, which
+0.93 for MLB The Show 25, 1.53 for 19, 2.68 for 22, 1.59 (1942) to 3.04 (1952) for the
+computed seasons, 1.89 to 2.86 from 1960 (1.72 to 2.71 before each club's move toward its record of 2026-11-17, which
 gives its extra point to the lineup's best first, often the ace; 1.86 to 2.88 until both
 leagues came onto one scale on 2026-11-21). `npm run build:mlb-seasons` writes them to `src/data/baseballSeasonPremiums.js`
 (and `--check` holds them), and a season's nations play its clubs' premium.
 
 | Season | Runs a game | Runs a nine innings | Shut out | A half-inning scores | Runs a scoring one | Premium | The game: runs, shut out |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1901 | 4.99 | 5.10 | 5.6% | 29.0% | 1.91 | 2.83 | 5.00, 4.9% |
+| 1908 | 3.39 | 3.40 | 11.9% | 21.5% | 1.73 | 2.68 | 3.44, 11.6% |
+| 1920 | 4.36 | 4.35 | 7.6% | 26.1% | 1.84 | 2.12 | 4.40, 6.9% |
+| 1930 | 5.55 | 5.64 | 3.8% | 31.5% | 1.96 | 2.31 | 5.52, 3.8% |
+| 1943 | 3.92 | 3.90 | 8.4% | 24.0% | 1.79 | 2.18 | 3.94, 8.1% |
+| 1950 | 4.85 | 4.92 | 5.8% | 28.4% | 1.89 | 2.35 | 4.87, 5.5% |
 | 1960 | 4.31 | 4.32 | 6.4% | 25.9% | 1.84 | 2.10 | 4.35, 7.0% |
 | 1963 | 3.95 | 3.95 | 8.5% | 24.2% | 1.80 | 2.41 | 3.96, 8.3% |
 | 1968 | 3.42 | 3.42 | 10.4% | 21.6% | 1.73 | 2.57 | 3.45, 10.8% |
@@ -905,9 +1113,10 @@ rules (the computed seasons' rows drawn again after their clubs' move, 2026-11-1
 premiums of 1997–2017 recomputed when their leagues came onto one scale, 2026-11-21, which
 moves their game by at most 0.05 runs and 0.4 points of shutouts, within the draw's own
 noise). Over
-all 67 seasons the game's runs a game sit within 0.9% of the league's (0.2% over on
-average) and its shutouts 0.4 points above the league's on average (at most 1.4 points,
-1982). 2020 and 2021 scheduled seven-inning doubleheaders
+all 126 seasons the game's runs a game sit within 2.0% of the league's (1906; 0.35% over on
+average) and its shutouts 0.17 points above the league's on average (at most 1.5 points,
+1906); over the 67 from 1960, within 0.9% (0.2% over on average) and 0.4 points above (at most
+1.4 points, 1982). 2020 and 2021 scheduled seven-inning doubleheaders
 ([Wikipedia](https://en.wikipedia.org/w/index.php?oldid=1370243501), read 2026-11-10),
 which the game does not play, so their runs a game sit 2–4% under their runs a nine
 innings; the game plays their games at their runs a game.
@@ -937,12 +1146,12 @@ rule properly would take:
   lineup from one plan a sport (`LINEUP_PLANS.baseball`, with its DH) and is called with
   the team alone from about fifteen places: the strength shown and fought with
   (`teamEff`), conquest gains, tactics, odds, the squad screen, the match's lineups, the
-  ledger. A pitcher batting ninth needs a plan per team (1960–72) or per match (from
+  ledger. A pitcher batting ninth needs a plan per team (1901–72) or per match (from
   1973, by the home club's league) threaded through all of them, and the strength each
   works out must be the match's, or `prepareMatch`'s tactics offset (the strength given
   less the lineup's own rating) cancels the difference.
 - **Each club's league by season.** The season files call every club's league "MLB".
-  The WAR snapshots hold each club's AL or NL from the Databank (1960–2017); 2018–25
+  The WAR snapshots hold each club's AL or NL from the Databank (1901–2017); 2018–25
   would need MLB's Stats API. Only the Brewers (to the National League in 1998) and the
   Astros (to the American League in 2013) changed league in 1960–2026.
 - **A batting rating for pitchers.** No source rates them as hitters, and the game's own
@@ -955,7 +1164,7 @@ rule properly would take:
   and perhaps which nations field a team (half the places, `fieldsRealSide`), and a
   saved campaign's teams would change strength when resumed.
 
-Doing 1960–72 alone, where no league is needed, would leave the National League's clubs
+Doing 1901–72 alone, where no league is needed, would leave the National League's clubs
 a designated hitter for 47 seasons. The run level is right either way: each season
 scores at its league's real rate, the pitchers' batting included.
 
@@ -967,10 +1176,10 @@ the split of three quarters in how often an inning scores; twelve extra innings 
 birthplaces already use it; the designated hitter left as it is.
 
 **Checks.** `scripts/baseball-eras.test.mjs` (in `npm run test:baseball`): the league
-totals from 1960, the API's sums against the module and the Databank; the built-in
+totals from 1901, the API's sums against the module and the Databank; the built-in
 season's rules untouched and each earlier season's its own, one object a season, which
 differs from today's only in its model; the extra innings by season; each premium its
-clubs' own and every season's average matchup an even edge; every one of the 67
+clubs' own and every season's average matchup an even edge; every one of the 126
 seasons within 3.5% of its league's runs a game (within 1% on average) and 2.2 points
 of its shutouts; 2019's extra-inning games ending in the tenth as 2019's did, 2020's as
 2020's; a game of 1968 to the twenty-first inning; and the live chart at the fixture
@@ -982,20 +1191,21 @@ rules and resumes with them.
 
 ## Known limits
 
-- MLB The Show's nine seasons, 2018 to 2026: ShowZone keeps nothing older, so 1960 to
+- MLB The Show's nine seasons, 2018 to 2026: ShowZone keeps nothing older, so 1901 to
   2017 are computed (below). 2018 to 2020 are a fan
   site's copy of Sony's cards, checked against Sony's own pages but not Sony's API,
   read from a data host whose site disallows /api in its robots.txt; MLB The Show 18's
   players field their primary position only, and its birthplaces come from the next
   editions and MLB's records.
-- 1960 to 2017 are computed, not a game's ratings: about 4.4 points a player from what
+- 1901 to 2017 are computed, not a game's ratings: about 4.4 points a player from what
   the Show would say (relievers 5.3), the very top compressed (3.8 points under MLB The
   Show 17's launch top fives), and every era given the 2018–24 spread per club by design.
-  Swingmen and firemen of the 1960s are sorted into starters and relievers by a modern
-  rule. A player's club is his last stint's: a deadline acquisition counts for the club
+  Swingmen and firemen of the 1960s, and the early aces who relieved between starts, are
+  sorted into starters and relievers by a modern rule (the 1906 Cubs' Ed Reulbach and
+  Mordecai Brown relieve). A player's club is his last stint's: a deadline acquisition counts for the club
   that acquired him, a released player stays with the club that released him. Every
   season is played with a designated hitter and rosters of up to 26, which those seasons
-  did not have ([Rules by era](#rules-by-era) says what the designated hitter would
+  did not have (the dead-ball era's clubs carried as few as eleven hitters) ([Rules by era](#rules-by-era) says what the designated hitter would
   take); each scores at its league's runs a game all the same. The WAR averages
   Baseball-Reference's and FanGraphs', whose terms could not be read.
 - Before 1997 the two leagues stand level, each club placed by its record inside its own
@@ -1005,7 +1215,11 @@ rules and resumes with them.
   2.3 points ahead in 1960–76 ([One scale for both leagues](#seasons-before-2018-computed-from-war)).
   From 1997 each season's interleague record sets the gap, its own games only, so a season
   whose games ran against the trend (2003's, the National League ahead by 1.5) carries it.
-- Names and birthplaces of 1960 to 2017 are the Baseball Databank's of November 2023, a
+- No Negro Leagues, no Federal League and nothing before 1901: only the American and
+  National Leagues' clubs, which nothing sets on one scale with the Negro Leagues'
+  ([Seasons before 1960](#seasons-before-1960)). The seasons before 1959 have clubs only
+  (1944 and 1945 aside): too few nations field a real side.
+- Names and birthplaces of 1901 to 2017 are the Baseball Databank's of November 2023, a
   resource its own README calls legacy, its legacy parts unmaintained: names without
   diacritics, and whatever it has not corrected since. Its seasons end with 2022, so the
   calibration checks no records of 2023 or 2024.

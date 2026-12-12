@@ -48553,6 +48553,37 @@
    "background": "#ffffff",
    "clear": "enclosed"
   },
+  "mlb-baltimore-orioles-1901.1901": {
+   "club": "Baltimore Orioles",
+   "years": "1901–1901",
+   "kind": "commons",
+   "title": "File:NYYLogos Baltimore.png",
+   "page": "https://commons.wikimedia.org/wiki/File:NYYLogos_Baltimore.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/5/55/NYYLogos_Baltimore.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "891b4a674b9b161dc4203aa2226b15b39ede80afd501cc8368898ab7f612328b",
+   "cache": "data-src/crest-eras/files/mlb/mlb-baltimore-orioles-1901/1901-NYYLogos_Baltimore.png",
+   "evidence": "en.wikipedia \"Baltimore Orioles (1901–1902)\": \"Baltimore Orioles logo 1900-1901\"; infobox logo of \"1901 Baltimore Orioles season\"; en \"New York Yankees\" as archived 2007: \"Original Baltimore Orioles logo\"",
+   "verified": "plain orange letter O on a white square",
+   "league": "mlb",
+   "background": "#ffffff",
+   "clear": "enclosed"
+  },
+  "mlb-baltimore-orioles-1901.1902": {
+   "club": "Baltimore Orioles",
+   "years": "1902–1902",
+   "kind": "commons",
+   "title": "File:ALE-NYY-Logo-Old02.png",
+   "page": "https://commons.wikimedia.org/wiki/File:ALE-NYY-Logo-Old02.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/2/26/ALE-NYY-Logo-Old02.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "79ed505cbe7fb2a3b5d2276e9720adb0d92e38e6f660ce6c49a22b369f3fe18a",
+   "cache": "data-src/crest-eras/files/mlb/mlb-baltimore-orioles-1901/1902-ALE-NYY-Logo-Old02.png",
+   "evidence": "en.wikipedia \"Baltimore Orioles (1901–1902)\": \"Baltimore Orioles logo 1902\"; infobox logo of \"1902 Baltimore Orioles season\"; en \"New York Yankees\" as archived 2007 (table: \"Team logo 1902\")",
+   "verified": "navy block B on a white square",
+   "league": "mlb",
+   "background": "#ffffff"
+  },
   "mlb-baltimore-orioles.1998": {
    "club": "Baltimore Orioles",
    "years": "1998–2008",
@@ -48583,6 +48614,34 @@
    "verified": "black/orange oriole bird above red-orange script \"Orioles\" (round 2)",
    "league": "mlb"
   },
+  "mlb-boston-americans.1901": {
+   "club": "Boston Americans",
+   "years": "1901–1907",
+   "kind": "commons",
+   "title": "File:Boston Americans logo.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Boston_Americans_logo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Boston_Americans_logo.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "c48cd5e1c65a1193f38abd7e0cfedad7abaed59065673f2e7f4beb8047110ddb",
+   "cache": "data-src/crest-eras/files/mlb/mlb-boston-americans/1901-Boston_Americans_logo.png",
+   "evidence": "en.wikipedia \"Logos and uniforms of the Boston Red Sox\": \"Boston Americans logo used from 1901 to 1907\"; \"Boston Red Sox\": \"The Americans logo, 1901–1907\"; Commons: \"from 1901 to 1907\"; infobox logo of the 1902 and 1904-1907 season articles. (en \"Boston Red Sox\" as archived 2008-06 says \"Team logo 1901, 1903-1907\": 1902's jerseys bore B and A, but no other 1902 logo is named, so 1902 stays with it)",
+   "verified": "blue blackletter B and A",
+   "league": "mlb"
+  },
+  "mlb-boston-red-sox.1908": {
+   "club": "Boston Red Sox",
+   "years": "1908–1908",
+   "kind": "commons",
+   "title": "File:BostonRedSox1908logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:BostonRedSox1908logo.svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/5/50/BostonRedSox1908logo.svg",
+   "licence": "public domain, as the file page states",
+   "sha256": "4089551e53254f69dd88a8238a278310c62e540a840c42c33455174a16296f81",
+   "cache": "data-src/crest-eras/files/mlb/mlb-boston-red-sox/1908-BostonRedSox1908logo.svg",
+   "evidence": "en.wikipedia \"Logos and uniforms of the Boston Red Sox\": \"Boston Red Sox logo used in 1908\"; \"Boston Red Sox\": \"The Red Sox logo worn on uniforms in 1908\"; the 1908 red-stocking jersey \"was only used for the 1908 season\"; en \"Boston Red Sox\" as archived 2008-06-01 (\"Team logo 1908\")",
+   "verified": "red stocking with BOSTON in white",
+   "league": "mlb"
+  },
   "mlb-boston-red-sox.1960": {
    "club": "Boston Red Sox",
    "years": "1960–1978",
@@ -48611,6 +48670,48 @@
    "cache": "data-src/crest-eras/files/mlb/mlb-boston-red-sox/1976-Boston_Red_Sox.png",
    "evidence": "round 1 dated this roundel 1976-2008 with the 1976 start from the coordinator's figures, not a source; en.wikipedia \"Boston Red Sox\" as archived 2008-05-28 (\"Team logo 1979-pres.\", ALE-BOS-Logo.png, the same roundel), 2010-05-30 and 2012-06-01 (\"1979–2008 logo\") start it in 1979, so 1976-1978 move to the 1960-1978 logo. Infobox logo of the 2006-06-23 capture (round 1); 2009 redesign per article text.",
    "verified": "red ring roundel reading BOSTON / RED SOX around two hanging red socks and a stitched ball (round 1; the 2008 table's ALE-BOS-Logo.png thumbnail is the same roundel, sheet bos2.png)",
+   "league": "mlb"
+  },
+  "mlb-brooklyn-dodgers.1934": {
+   "club": "Brooklyn Dodgers",
+   "years": "1934–1936",
+   "kind": "commons",
+   "title": "File:Brooklyn Dodgers Cap Logo (1934 to 1936, 1938 to 1955).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Brooklyn_Dodgers_Cap_Logo_(1934_to_1936,_1938_to_1955).svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Brooklyn_Dodgers_Cap_Logo_%281934_to_1936%2C_1938_to_1955%29.svg",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "573dcbf7bc43e3f3296befb59c2b32d6af6c0bf9aaebb95cd5991155b022755e",
+   "cache": "data-src/crest-eras/files/mlb/mlb-brooklyn-dodgers/1934-Brooklyn_Dodgers_Cap_Logo_(1934_to_1936,_1938_to_1955).svg",
+   "evidence": "en.wikipedia \"Brooklyn Dodgers\" infobox \"Cap insignia\": this Commons file, titled and described \"Brooklyn Dodgers Cap Logo (1934 to 1936, 1938 to 1955)\" (Date 1934); no primary logo is pictured or dated for these years (the primary logo pictured starts in 1945)",
+   "verified": "white serif B on a royal-blue square",
+   "league": "mlb"
+  },
+  "mlb-brooklyn-dodgers.1945": {
+   "club": "Brooklyn Dodgers",
+   "years": "1945–1957",
+   "kind": "commons",
+   "title": "File:Brooklyn Dodgers Primary Logo (1945 to 1957).png",
+   "page": "https://commons.wikimedia.org/wiki/File:Brooklyn_Dodgers_Primary_Logo_(1945_to_1957).png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Brooklyn_Dodgers_Primary_Logo_%281945_to_1957%29.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "b1ab6aae734cd36138b4b1b46bcae56facda91cdf09aa795fc59a903cd5a0d73",
+   "cache": "data-src/crest-eras/files/mlb/mlb-brooklyn-dodgers/1945-Brooklyn_Dodgers_Primary_Logo_(1945_to_1957).png",
+   "evidence": "en.wikipedia \"Brooklyn Dodgers\" infobox logo; Commons \"Brooklyn Dodgers Primary Logo (1945 to 1957)\", Date 1945, \"The logo dates back to 1945\". Sources disagree: en \"Los Angeles Dodgers\" as archived 2007 captions its BrooklynDodgersLogo.png \"Brooklyn Dodgers 1952-1957 logo\"; the club article is followed",
+   "verified": "blue \"Dodgers\" script with a red baseball flying up from the r, red speed lines below; the same design as the Los Angeles Dodgers' crest of today in a thinner, lighter drawing",
+   "league": "mlb"
+  },
+  "mlb-brooklyn-superbas.1910": {
+   "club": "Brooklyn Superbas",
+   "years": "1910–1913",
+   "kind": "commons",
+   "title": "File:Brooklyn Dodgers 1910-1913 logo.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Brooklyn_Dodgers_1910-1913_logo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Brooklyn_Dodgers_1910-1913_logo.png",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "905836d94241b9e4db683b550bc3179bdcb639dc5e6c160496f07f547f2611ce",
+   "cache": "data-src/crest-eras/files/mlb/mlb-brooklyn-superbas/1910-Brooklyn_Dodgers_1910-1913_logo.png",
+   "evidence": "en.wikipedia \"Brooklyn Dodgers\" caption \"Brooklyn Dodgers logo 1910 to 1913\" (also in \"History of the Brooklyn Dodgers\"); the Commons description says \"logo 1912, according to sportslogos.net\" (file transferred from en, uploaded 2007)",
+   "verified": "blue Old English B inside a thin blue diamond outline",
    "league": "mlb"
   },
   "mlb-california-angels.1966": {
@@ -48686,6 +48787,175 @@
    "verified": "the same red CA with silver halo and navy trim, standing alone without the disc; transparent background",
    "league": "mlb"
   },
+  "mlb-chicago-cubs.1903": {
+   "club": "Chicago Cubs",
+   "years": "1903–1905",
+   "kind": "commons",
+   "title": "File:Chicago Cubs logo 1903 to 1905.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Chicago_Cubs_logo_1903_to_1905.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Chicago_Cubs_logo_1903_to_1905.png",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "bef651d6ac0de6d90a04afe5aefb36a9b4eb277e7e7437e8e1f02ef5df44cbc9",
+   "cache": "data-src/crest-eras/files/mlb/mlb-chicago-cubs/1903-Chicago_Cubs_logo_1903_to_1905.png",
+   "evidence": "en.wikipedia \"History of the Chicago Cubs\" logo gallery: this file captioned \"1903–05\"; Commons description 'The logo for the Chicago Cubs baseball team from 1903 to 1905'",
+   "verified": "navy Old English (blackletter) capital C, 499x717 original",
+   "league": "mlb"
+  },
+  "mlb-chicago-cubs.1906": {
+   "club": "Chicago Cubs",
+   "years": "1906–1906",
+   "kind": "commons",
+   "title": "File:Chicago Cubs logo 1906.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Chicago_Cubs_logo_1906.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Chicago_Cubs_logo_1906.png",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "7034aab7af40a1af5e89330412c5a2aa9bd268e000f06e6731e8b9cef1e32a1f",
+   "cache": "data-src/crest-eras/files/mlb/mlb-chicago-cubs/1906-Chicago_Cubs_logo_1906.png",
+   "evidence": "en.wikipedia \"History of the Chicago Cubs\" gallery caption \"1906\"; Commons 'The logo for the Chicago Cubs baseball team from 1906'",
+   "verified": "plain heavy dark-grey block C",
+   "league": "mlb"
+  },
+  "mlb-chicago-cubs.1907": {
+   "club": "Chicago Cubs",
+   "years": "1907–1907",
+   "kind": "commons",
+   "title": "File:Chicago Cubs logo 1907.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Chicago_Cubs_logo_1907.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/3/31/Chicago_Cubs_logo_1907.png",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "302804c1a10c0ab00caa2f731e70c39b6a826ce4a9534c3c9b0d5bf465fc1fee",
+   "cache": "data-src/crest-eras/files/mlb/mlb-chicago-cubs/1907-Chicago_Cubs_logo_1907.png",
+   "evidence": "en.wikipedia \"History of the Chicago Cubs\" gallery caption \"1907\"; Commons 'The logo for the Chicago Cubs baseball team from 1907'",
+   "verified": "dark C with flared spurs at the tips and middle (wishbone-like C), no lettering",
+   "league": "mlb"
+  },
+  "mlb-chicago-cubs.1909": {
+   "club": "Chicago Cubs",
+   "years": "1909–1910",
+   "kind": "commons",
+   "title": "File:Chicago Cubs alternate logo 1909 to 1910.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Chicago_Cubs_alternate_logo_1909_to_1910.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Chicago_Cubs_alternate_logo_1909_to_1910.png",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "0611a7f507735d0b8bb101fcd5bd621910b629af0c03d82789fc683ccf82041e",
+   "cache": "data-src/crest-eras/files/mlb/mlb-chicago-cubs/1909-Chicago_Cubs_alternate_logo_1909_to_1910.png",
+   "evidence": "en.wikipedia \"History of the Chicago Cubs\" logo gallery shows this file as its \"1909–1910\" entry (between \"1907\" and \"1919–1926\"); the Commons description calls it 'The alternate logo for the Chicago Cubs from 1909 to 1910'",
+   "verified": "navy C with UBS inside (the C-UBS form of the later roundel), no ring",
+   "league": "mlb"
+  },
+  "mlb-chicago-cubs.1914": {
+   "club": "Chicago Cubs",
+   "years": "1914–1914",
+   "kind": "commons",
+   "title": "File:1914cublogo.png",
+   "page": "https://commons.wikimedia.org/wiki/File:1914cublogo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/5/52/1914cublogo.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "13d61f1497a2d0e357de3116118d150874a92dd80b48b340a250302b236fe4ee",
+   "cache": "data-src/crest-eras/files/mlb/mlb-chicago-cubs/1914-1914cublogo.png",
+   "evidence": "Commons description \"graphic made of 1914 logo\" (transferred from en.wikipedia), in Commons categories \"Chicago Cubs logos\" and \"1914 Chicago Cubs season\"; not in the en History gallery",
+   "verified": "navy C with a brown standing bear cub inside",
+   "league": "mlb"
+  },
+  "mlb-chicago-cubs.1917": {
+   "club": "Chicago Cubs",
+   "years": "1917–1917",
+   "kind": "commons",
+   "title": "File:Chicago Cubs logo 1917.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Chicago_Cubs_logo_1917.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/6/63/Chicago_Cubs_logo_1917.png",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "cc6a9bd6c3cfa6d2fea3cd65bb6b5bde16b5536f140ba4dabe7d9607e4abb53f",
+   "cache": "data-src/crest-eras/files/mlb/mlb-chicago-cubs/1917-Chicago_Cubs_logo_1917.png",
+   "evidence": "Commons description \"The logo for the Chicago Cubs baseball team from 1917\" (category \"1917 Chicago Cubs season\"); not in the en History gallery",
+   "verified": "blue block lettering CHICAGO arched over CUBS (a lettering logo, no emblem)",
+   "league": "mlb"
+  },
+  "mlb-chicago-cubs.1918": {
+   "club": "Chicago Cubs",
+   "years": "1918–1918",
+   "kind": "commons",
+   "title": "File:Chicago Cubs logo 1918.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Chicago_Cubs_logo_1918.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/1/15/Chicago_Cubs_logo_1918.png",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "e7de370022dd103df3f7c32c8e5d19f4e566ad61c10f596141d36d7ff0ac0fce",
+   "cache": "data-src/crest-eras/files/mlb/mlb-chicago-cubs/1918-Chicago_Cubs_logo_1918.png",
+   "evidence": "Commons description \"The logo for the Chicago Cubs baseball team from 1918\" (category \"1918 Chicago Cubs season\")",
+   "verified": "blue UBS inside a squared C outline in blue and tan",
+   "league": "mlb"
+  },
+  "mlb-chicago-cubs.1919": {
+   "club": "Chicago Cubs",
+   "years": "1919–1926",
+   "kind": "commons",
+   "title": "File:Chicago Cubs logo 1919 to 1926.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Chicago_Cubs_logo_1919_to_1926.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/3/32/Chicago_Cubs_logo_1919_to_1926.png",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "6c49ea632d2d2e4a91103be8086f933c97edb39ea42cda2c6e78788b68fb6805",
+   "cache": "data-src/crest-eras/files/mlb/mlb-chicago-cubs/1919-Chicago_Cubs_logo_1919_to_1926.png",
+   "evidence": "en.wikipedia \"History of the Chicago Cubs\" gallery caption \"1919–1926\"; Commons \"The logo for the Chicago Cubs baseball team from 1919 to 1926\"",
+   "verified": "red wishbone-shaped C with navy outline around blue UBS",
+   "league": "mlb"
+  },
+  "mlb-chicago-cubs.1927": {
+   "club": "Chicago Cubs",
+   "years": "1927–1936",
+   "kind": "commons",
+   "title": "File:1920 cub logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:1920_cub_logo.svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/0/08/1920_cub_logo.svg",
+   "licence": "public domain, as the file page states",
+   "sha256": "fef29b73505abd4664c8c081d4e1ea482022966e49159d4ae33eb893c5e0829b",
+   "cache": "data-src/crest-eras/files/mlb/mlb-chicago-cubs/1927-1920_cub_logo.svg",
+   "evidence": "en.wikipedia \"Chicago Cubs\" caption \"Club logo (1927–1936)\" and \"History of the Chicago Cubs\" gallery \"1927–1936\"; the Commons description: \"Cubs logo circa 1927-1936\" (file name says 1920)",
+   "verified": "red wishbone C with a navy standing bear cub inside",
+   "league": "mlb"
+  },
+  "mlb-chicago-cubs.1937": {
+   "club": "Chicago Cubs",
+   "years": "1937–1940",
+   "kind": "commons",
+   "title": "File:Chicago Cubs logo 1937 to 1940.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Chicago_Cubs_logo_1937_to_1940.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Chicago_Cubs_logo_1937_to_1940.png",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "78f2858d6d9e46ceb0f8830932f8f1e524f36478ecde553ec2976daf61eb7c16",
+   "cache": "data-src/crest-eras/files/mlb/mlb-chicago-cubs/1937-Chicago_Cubs_logo_1937_to_1940.png",
+   "evidence": "en.wikipedia \"History of the Chicago Cubs\" gallery caption \"1937–1940\"; Commons \"The logo for the Chicago Cubs baseball team from 1937 to 1940\"",
+   "verified": "large red C with blue edge around blue UBS, no ring",
+   "league": "mlb"
+  },
+  "mlb-chicago-cubs.1941": {
+   "club": "Chicago Cubs",
+   "years": "1941–1945",
+   "kind": "commons",
+   "title": "File:9048 chicago cubs-primary-1941.png",
+   "page": "https://commons.wikimedia.org/wiki/File:9048_chicago_cubs-primary-1941.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/a/a4/9048_chicago_cubs-primary-1941.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "f35ba194400e0739ba21dc90594057ea31361bf73148dccee6a74b17a1c528e4",
+   "cache": "data-src/crest-eras/files/mlb/mlb-chicago-cubs/1941-9048_chicago_cubs-primary-1941.png",
+   "evidence": "en.wikipedia \"Chicago Cubs\" (the club article) pictures this file captioned \"Cubs logo (1941–1945)\"; Commons description \"The logo for the Chicago Cubs baseball team from 1941 to 1945\". Sources disagree: en \"History of the Chicago Cubs\" gallery and Commons date the red C-UBS (next era) \"1941–1956\"; the club article is followed for 1941-1945",
+   "verified": "brown growling bear-cub head with white muzzle and bared teeth on a white square",
+   "league": "mlb",
+   "background": "#ffffff"
+  },
+  "mlb-chicago-cubs.1946": {
+   "club": "Chicago Cubs",
+   "years": "1946–1956",
+   "kind": "commons",
+   "title": "File:Chicago Cubs logo 1941 to 1956.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Chicago_Cubs_logo_1941_to_1956.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Chicago_Cubs_logo_1941_to_1956.png",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "f6375d16c584eb412cbfe709a4f926a3d95eb45c887d99d713c726b1051b37ef",
+   "cache": "data-src/crest-eras/files/mlb/mlb-chicago-cubs/1946-Chicago_Cubs_logo_1941_to_1956.png",
+   "evidence": "en.wikipedia \"History of the Chicago Cubs\" gallery caption \"1941–1956\" and Commons \"The logo for the Chicago Cubs baseball team from 1941 to 1956\"; starts in 1946 because the club article dates the bear head to 1941–1945 (see the previous era); the 1957–1978 logo follows",
+   "verified": "red C around red UBS inside a blue partial ring (C-UBS with a blue outer arc), no white roundel",
+   "league": "mlb"
+  },
   "mlb-chicago-cubs.1960": {
    "club": "Chicago Cubs",
    "years": "1960–1978",
@@ -48698,6 +48968,35 @@
    "cache": "data-src/crest-eras/files/mlb/mlb-chicago-cubs/1960-Chicago_Cubs_logo_1957_to_1978.png",
    "evidence": "Commons file name \"Chicago Cubs logo 1957 to 1978\"; today's round blue roundel (Chicago_Cubs_logo.svg) is the next logo",
    "verified": "red C with white CUBS inside, thin navy ring on white; not the blue roundel",
+   "league": "mlb"
+  },
+  "mlb-chicago-white-sox.1912": {
+   "club": "Chicago White Sox",
+   "years": "1912–1917",
+   "kind": "commons",
+   "title": "File:Im cws logo 1912.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Im_cws_logo_1912.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/6/66/Im_cws_logo_1912.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "40d84531e840e4dfe3315617bc5902e504292b8a7c5cb4d84a8b40c476fd002e",
+   "cache": "data-src/crest-eras/files/mlb/mlb-chicago-white-sox/1912-Im_cws_logo_1912.png",
+   "evidence": "en.wikipedia \"Chicago White Sox\": File:Im cws logo 1912.png captioned \"The 1912–1917, 1919–1929, 1931, and 1936–1938 Chicago White Sox logo\"; \"In 1912, the White Sox debuted a large \\\"S\\\" in a Roman-style font, with a small \\\"O\\\" inside the top loop of the \\\"S\\\" and a small \\\"X\\\" inside the bottom loop\"",
+   "verified": "navy S with a small O and X in its loops, on a white square (the file's own background)",
+   "league": "mlb",
+   "background": "#ffffff"
+  },
+  "mlb-chicago-white-sox.1932": {
+   "club": "Chicago White Sox",
+   "years": "1932–1935",
+   "kind": "wikipedia",
+   "title": "Fichier:Chicago White Sox 1.png",
+   "page": "https://fr.wikipedia.org/wiki/Fichier:Chicago_White_Sox_1.png",
+   "download": "https://upload.wikimedia.org/wikipedia/fr/6/62/Chicago_White_Sox_1.png",
+   "licence": "non-free logo, as the file page states (fr.wikipedia's non-free content)",
+   "sha256": "374aa7565b7be949cd86596685ac2c4f65b3c333c818bbfdf44200d683474d7d",
+   "cache": "data-src/crest-eras/files/mlb/mlb-chicago-white-sox/1932-Chicago_White_Sox_1.png",
+   "evidence": "fr.wikipedia \"White Sox de Chicago\": Fichier:Chicago White Sox 1.png captioned \"Logo de 1932 à 1935\" (consistent with en's S-logo years, which leave out 1932-1935)",
+   "verified": "red S-O-X stacked down a yellow bat with a baseball in the O, on white",
    "league": "mlb"
   },
   "mlb-chicago-white-sox.1969": {
@@ -48743,6 +49042,34 @@
    "league": "mlb",
    "background": "#ffffff",
    "clear": "enclosed"
+  },
+  "mlb-cincinnati-reds.1915": {
+   "club": "Cincinnati Reds",
+   "years": "1915–1919",
+   "kind": "commons",
+   "title": "File:Cincinnati Reds logo (1915 - 1919).png",
+   "page": "https://commons.wikimedia.org/wiki/File:Cincinnati_Reds_logo_(1915_-_1919).png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/d/db/Cincinnati_Reds_logo_%281915_-_1919%29.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "f808cad41e3e682895e09bb7894f647ef71188cb255932a0adcbaeae2b892894",
+   "cache": "data-src/crest-eras/files/mlb/mlb-cincinnati-reds/1915-Cincinnati_Reds_logo_(1915_-_1919).png",
+   "evidence": "en.wikipedia \"Cincinnati Reds\" Logo section caption \"Logo (1915–1919)\"; \"Logos and uniforms of the Cincinnati Reds\" caption \"Reds logo 1915-1919\" (today and as archived 2008); Commons caption \"Cincinnati Reds logo (1915–1919)\"",
+   "verified": "hand-drawn red wishbone C enclosing red REDS lettering on white, no outline colour, 569x363 original",
+   "league": "mlb"
+  },
+  "mlb-cincinnati-reds.1939": {
+   "club": "Cincinnati Reds",
+   "years": "1939–1939",
+   "kind": "commons",
+   "title": "File:Cincinnati reds logo 1939.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Cincinnati_reds_logo_1939.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Cincinnati_reds_logo_1939.png",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "3420178b5405cf5666bee004efe7dc6a01a55b2a9a967ce42ff513ab59171f57",
+   "cache": "data-src/crest-eras/files/mlb/mlb-cincinnati-reds/1939-Cincinnati_reds_logo_1939.png",
+   "evidence": "Commons file \"Logo of the Reds\", Date 1939 (only source dating it; it fits the navy trim the logos article dates from 1935 to 1955)",
+   "verified": "red wishbone C with a navy outline around red REDS lettering on white, 443x259 original",
+   "league": "mlb"
   },
   "mlb-cincinnati-reds.1967": {
    "club": "Cincinnati Reds",
@@ -48801,6 +49128,35 @@
    "evidence": "en.wikipedia \"Cleveland Guardians\" caption: block C \"used ... as the team's primary logo from 2019 through 2021\"; Chief Wahoo removed from the uniforms for 2019 (MLB, 29 Jan 2018)",
    "verified": "red block C with white outline",
    "league": "mlb"
+  },
+  "mlb-detroit-tigers.1901": {
+   "club": "Detroit Tigers",
+   "years": "1901–1902",
+   "kind": "commons",
+   "title": "File:5068 detroit tigers-cap-1901.png",
+   "page": "https://commons.wikimedia.org/wiki/File:5068_detroit_tigers-cap-1901.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/4/4c/5068_detroit_tigers-cap-1901.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "f44144bc912046d6d9768913ef24bdc436659dcd5b24970be65b375ce0e32b66",
+   "cache": "data-src/crest-eras/files/mlb/mlb-detroit-tigers/1901-5068_detroit_tigers-cap-1901.png",
+   "evidence": "en.wikipedia \"Detroit Tigers\": File:5068 detroit tigers-cap-1901.png captioned \"Logo (1901 to 1902)\"; Commons: \"Logo of the Detroit Tigers from 1901 to 1902\"",
+   "verified": "red tiger walking left, on a black rectangle (the file's own background)",
+   "league": "mlb"
+  },
+  "mlb-detroit-tigers.1934": {
+   "club": "Detroit Tigers",
+   "years": "1934–1956",
+   "kind": "commons",
+   "title": "File:Logo of the Detroit Tigers (1934–1956).webp",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Detroit_Tigers_(1934–1956).webp",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Logo_of_the_Detroit_Tigers_%281934%E2%80%931956%29.webp",
+   "licence": "public domain, as the file page states",
+   "sha256": "0284054479f79ae8682ad326ebe8aed966730a4382b92245407dab3a9052a7ac",
+   "cache": "data-src/crest-eras/files/mlb/mlb-detroit-tigers/1934-Logo_of_the_Detroit_Tigers_(1934–1956).webp",
+   "evidence": "Commons Category:Detroit Tigers logos: \"Logo of the Detroit Tigers (1934–1956)\" (description; date \"before 31 December 1956\"; category 1934 works); en \"Detroit Tigers\" as archived 2008: the Old English D was the \"Jersey logo 1934-1959\" (a jersey mark, not this primary)",
+   "verified": "yellow snarling tiger head on a black oval, white corners (a different drawing from the 1957 key's orange tiger head)",
+   "league": "mlb",
+   "background": "#ffffff"
   },
   "mlb-detroit-tigers.1960": {
    "club": "Detroit Tigers",
@@ -49053,6 +49409,20 @@
    "background": "#ffffff",
    "clear": "271,537"
   },
+  "mlb-milwaukee-brewers-1901.1901": {
+   "club": "Milwaukee Brewers",
+   "years": "1901–1901",
+   "kind": "commons",
+   "title": "File:Milwaukee Brewers Primary Logo (1901).png",
+   "page": "https://commons.wikimedia.org/wiki/File:Milwaukee_Brewers_Primary_Logo_(1901).png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/8/83/Milwaukee_Brewers_Primary_Logo_%281901%29.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "a3a0857b971311e6545e8aa5ebc6709b769d5515277da5c11c442498af59a2c3",
+   "cache": "data-src/crest-eras/files/mlb/mlb-milwaukee-brewers-1901/1901-Milwaukee_Brewers_Primary_Logo_(1901).png",
+   "evidence": "en.wikipedia \"Milwaukee Brewers (1901)\": infobox Logo (cap insignia File:BrewersCap1901.gif beside it); Commons: \"Milwaukee Brewers Jersey Logo (1901)\", date 1901; the club played only 1901",
+   "verified": "navy arched MILWAUKEE lettering (a wordmark; the file page calls it the jersey logo, its title and the club article's infobox the primary logo)",
+   "league": "mlb"
+  },
   "mlb-milwaukee-brewers.1970": {
    "club": "Milwaukee Brewers",
    "years": "1970–1977",
@@ -49202,6 +49572,174 @@
    "verified": "red and blue roundel reading MONTRÉAL / EXPOS around the red-white-blue M monogram on a stitched baseball",
    "league": "mlb"
   },
+  "mlb-new-york-giants.1904": {
+   "club": "New York Giants",
+   "years": "1904–1907",
+   "kind": "commons",
+   "title": "File:New york giants 1904-1907.png",
+   "page": "https://commons.wikimedia.org/wiki/File:New_york_giants_1904-1907.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/d/d6/New_york_giants_1904-1907.png",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "7bf65d2f5b1c0b1ea0d88c783e5b994323066d0ea76ca90c936648d8565ec365",
+   "cache": "data-src/crest-eras/files/mlb/mlb-new-york-giants/1904-New_york_giants_1904-1907.png",
+   "evidence": "en.wikipedia \"New York Giants (baseball)\" caption \"Primary logo, 1904–1907.\"; Commons \"New York Giants Logo 1904-1907\"",
+   "verified": "separate navy block letters N and Y, 250x102 original",
+   "league": "mlb"
+  },
+  "mlb-new-york-giants.1913": {
+   "club": "New York Giants",
+   "years": "1913–1914",
+   "kind": "commons",
+   "title": "File:New York Giants MLB Primary Logo (1913 to 1914, 1916).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:New_York_Giants_MLB_Primary_Logo_(1913_to_1914,_1916).svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/a/a4/New_York_Giants_MLB_Primary_Logo_%281913_to_1914%2C_1916%29.svg",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "26783d3ee923d4b5cd6416d408e9a015b18656f7118f1efa1667de03e950b2f7",
+   "cache": "data-src/crest-eras/files/mlb/mlb-new-york-giants/1913-New_York_Giants_MLB_Primary_Logo_(1913_to_1914,_1916).svg",
+   "evidence": "en.wikipedia \"New York Giants (baseball)\" caption \"Primary logo, 1913–1914, 1916\" (Commons file name the same)",
+   "verified": "purple interlocking serif NY",
+   "league": "mlb"
+  },
+  "mlb-new-york-giants.1917": {
+   "club": "New York Giants",
+   "years": "1917–1922",
+   "kind": "commons",
+   "title": "File:New York Giants MLB Cap Logo (1917 to 1922, 1928 to 1929).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:New_York_Giants_MLB_Cap_Logo_(1917_to_1922,_1928_to_1929).svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/9/90/New_York_Giants_MLB_Cap_Logo_%281917_to_1922%2C_1928_to_1929%29.svg",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "5563998064466fabb2e0eaf67224e8993631193cac0f832131fbe3924d206b41",
+   "cache": "data-src/crest-eras/files/mlb/mlb-new-york-giants/1917-New_York_Giants_MLB_Cap_Logo_(1917_to_1922,_1928_to_1929).svg",
+   "evidence": "en.wikipedia \"New York Giants (baseball)\" (also \"History of the New York Giants (NL)\") pictures this file captioned \"Cap logo, 1917–1922, 1928–1929\"; the article: \"From 1908 through 1948, the Giants used the same interlocking NY shape using various colors schemes\"",
+   "verified": "navy interlocking serif NY",
+   "league": "mlb"
+  },
+  "mlb-new-york-giants.1923": {
+   "club": "New York Giants",
+   "years": "1923–1927",
+   "kind": "commons",
+   "title": "File:New York Giants MLB Cap Logo (1923 to 1927, 1930 to 1932).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:New_York_Giants_MLB_Cap_Logo_(1923_to_1927,_1930_to_1932).svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/2/2f/New_York_Giants_MLB_Cap_Logo_%281923_to_1927%2C_1930_to_1932%29.svg",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "627785b510bce56c93047b4a7dae899122c2976741ae10cdd08b0623d18f7740",
+   "cache": "data-src/crest-eras/files/mlb/mlb-new-york-giants/1923-New_York_Giants_MLB_Cap_Logo_(1923_to_1927,_1930_to_1932).svg",
+   "evidence": "en.wikipedia \"New York Giants (baseball)\" (also \"History of the New York Giants (NL)\") pictures this file captioned \"Cap logo, 1923–1927, 1930–1932\"; the article: \"From 1908 through 1948, the Giants used the same interlocking NY shape using various colors schemes\"",
+   "verified": "crimson-red interlocking serif NY",
+   "league": "mlb"
+  },
+  "mlb-new-york-giants.1933": {
+   "club": "New York Giants",
+   "years": "1933–1935",
+   "kind": "commons",
+   "title": "File:New York Giants MLB Cap Logo (1933 to 1935, 1947 to 1948).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:New_York_Giants_MLB_Cap_Logo_(1933_to_1935,_1947_to_1948).svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/c/ca/New_York_Giants_MLB_Cap_Logo_%281933_to_1935%2C_1947_to_1948%29.svg",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "271975b5511af2eec649b43634bb77c994506ed4c19fafed721adf53adb36400",
+   "cache": "data-src/crest-eras/files/mlb/mlb-new-york-giants/1933-New_York_Giants_MLB_Cap_Logo_(1933_to_1935,_1947_to_1948).svg",
+   "evidence": "en.wikipedia \"New York Giants (baseball)\" (also \"History of the New York Giants (NL)\") pictures this file captioned \"Cap logo, 1933–1935, 1947–1948\"; the article: \"From 1908 through 1948, the Giants used the same interlocking NY shape using various colors schemes\"",
+   "verified": "orange interlocking serif NY on a black square",
+   "league": "mlb"
+  },
+  "mlb-new-york-giants.1936": {
+   "club": "New York Giants",
+   "years": "1936–1939",
+   "kind": "commons",
+   "title": "File:New York Giants MLB Cap Logo (1936 to 1939).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:New_York_Giants_MLB_Cap_Logo_(1936_to_1939).svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/7/70/New_York_Giants_MLB_Cap_Logo_%281936_to_1939%29.svg",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "991e6844bc0b2517010b74759b5b68aa1bc735a1c064470297e6cd2b3cbd5184",
+   "cache": "data-src/crest-eras/files/mlb/mlb-new-york-giants/1936-New_York_Giants_MLB_Cap_Logo_(1936_to_1939).svg",
+   "evidence": "en.wikipedia \"New York Giants (baseball)\" (also \"History of the New York Giants (NL)\") pictures this file captioned \"Cap logo, 1936–1939\"; the article: \"From 1908 through 1948, the Giants used the same interlocking NY shape using various colors schemes\"",
+   "verified": "white interlocking serif NY on a royal-blue square",
+   "league": "mlb"
+  },
+  "mlb-new-york-giants.1940": {
+   "club": "New York Giants",
+   "years": "1940–1946",
+   "kind": "commons",
+   "title": "File:New York Giants MLB Cap Logo (1940 to 1946).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:New_York_Giants_MLB_Cap_Logo_(1940_to_1946).svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/e/ec/New_York_Giants_MLB_Cap_Logo_%281940_to_1946%29.svg",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "d706bd6c666efec65056f70ba4727ac004d405a4a71799e8032fc05c06a80be2",
+   "cache": "data-src/crest-eras/files/mlb/mlb-new-york-giants/1940-New_York_Giants_MLB_Cap_Logo_(1940_to_1946).svg",
+   "evidence": "en.wikipedia \"New York Giants (baseball)\" (also \"History of the New York Giants (NL)\") pictures this file captioned \"Cap logo, 1940–1946\"; the article: \"From 1908 through 1948, the Giants used the same interlocking NY shape using various colors schemes\"",
+   "verified": "white interlocking serif NY outlined in red on a royal-blue square",
+   "league": "mlb"
+  },
+  "mlb-new-york-highlanders.1903": {
+   "club": "New York Highlanders",
+   "years": "1903–1903",
+   "kind": "commons",
+   "title": "File:New York Highlanders logo 1903.png",
+   "page": "https://commons.wikimedia.org/wiki/File:New_York_Highlanders_logo_1903.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/8/8d/New_York_Highlanders_logo_1903.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "489876c0c6384e6be01d0a8ece2cbea781ccd4d2d07804905dcb189d4dd982c1",
+   "cache": "data-src/crest-eras/files/mlb/mlb-new-york-highlanders/1903-New_York_Highlanders_logo_1903.png",
+   "evidence": "Commons File:New York Highlanders logo 1903.png (Category:New York Yankees logos, date 1903); the infobox logo of en.wikipedia \"1903 New York Highlanders season\"; en \"Logos and uniforms of the New York Yankees\": \"Throughout much of their tenure as the Highlanders, the logo was variations of a stylized N and Y, which lay separately on either side of the jersey's breast\"",
+   "verified": "black serif N and Y set apart with spurred ends",
+   "league": "mlb"
+  },
+  "mlb-new-york-highlanders.1904": {
+   "club": "New York Highlanders",
+   "years": "1904–1904",
+   "kind": "commons",
+   "title": "File:New York Highlanders logo 1904.png",
+   "page": "https://commons.wikimedia.org/wiki/File:New_York_Highlanders_logo_1904.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/e/e7/New_York_Highlanders_logo_1904.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "e4351791a353f9a35b1aef2ffbe7423efc426ac117efc41d1b0ef481aa10dee0",
+   "cache": "data-src/crest-eras/files/mlb/mlb-new-york-highlanders/1904-New_York_Highlanders_logo_1904.png",
+   "evidence": "en.wikipedia \"Logos and uniforms of the New York Yankees\" gallery: \"Early \\\"NY\\\" logo of the New York Highlanders, 1904\"; infobox logo of \"1904 New York Highlanders season\"",
+   "verified": "royal-blue serif N and Y set apart with spurred ends (the 1903 letters in blue)",
+   "league": "mlb"
+  },
+  "mlb-new-york-highlanders.1905": {
+   "club": "New York Highlanders",
+   "years": "1905–1905",
+   "kind": "commons",
+   "title": "File:ALE-NYY-Logo-Old04.png",
+   "page": "https://commons.wikimedia.org/wiki/File:ALE-NYY-Logo-Old04.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/d/db/ALE-NYY-Logo-Old04.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "55ab0e9f59ee633474f03c0a5b678eac407fc0f29e301bd077503df607b9a8c7",
+   "cache": "data-src/crest-eras/files/mlb/mlb-new-york-highlanders/1905-ALE-NYY-Logo-Old04.png",
+   "evidence": "en.wikipedia \"Logos and uniforms of the New York Yankees\": \"In 1905, the two overlapped for one season\"; gallery: \"Overlapping version of the \\\"NY\\\" logo, 1905\"; infobox logo of \"1905 New York Highlanders season\"; en \"New York Yankees\" as archived 2007 and 2008 (\"Team logo 1905\" / \"Jersey logo 1905\")",
+   "verified": "navy N and Y overlapping into one monogram",
+   "league": "mlb"
+  },
+  "mlb-new-york-highlanders.1908": {
+   "club": "New York Highlanders",
+   "years": "1908–1908",
+   "kind": "commons",
+   "title": "File:ALE-NYY-Logo-Old03.png",
+   "page": "https://commons.wikimedia.org/wiki/File:ALE-NYY-Logo-Old03.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/c/cd/ALE-NYY-Logo-Old03.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "4c12c34c5798fac13867fa742de3e8c691f53a75294ba63544adaa858a50b1eb",
+   "cache": "data-src/crest-eras/files/mlb/mlb-new-york-highlanders/1908-ALE-NYY-Logo-Old03.png",
+   "evidence": "en.wikipedia \"Logos and uniforms of the New York Yankees\" gallery: \"Another \\\"NY\\\" logo variation, 1908\". (en \"New York Yankees\" as archived 2007 and 2008 captioned this file \"Team logo 1903-1904\" / \"Jersey logo 1903-1904\"; the club's live logos article is followed)",
+   "verified": "small navy N and Y set far apart, rough-edged letters",
+   "league": "mlb"
+  },
+  "mlb-new-york-yankees.1913": {
+   "club": "New York Yankees",
+   "years": "1913–1935",
+   "kind": "commons",
+   "title": "File:Yankees logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Yankees_logo.svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/4/45/Yankees_logo.svg",
+   "licence": "public domain, as the file page states",
+   "sha256": "6f8cf96ac808bebcaf3dcf282a6c1ae940ee3aba1c3d440438ca998f2d0f6619",
+   "cache": "data-src/crest-eras/files/mlb/mlb-new-york-yankees/1913-Yankees_logo.svg",
+   "evidence": "Commons File:Yankees logo.svg: \"New York Yankees logo, 1913 - 1935\" (date 1913; redrawn from File:Yankees logo.gif, after SportsLogos.net); en \"New York Yankees\" as archived 2007 (Team logos table: \"Team logo 1913-1935\"); en \"Logos and uniforms of the New York Yankees\": the interlocking NY of 1909 \"would be the team logo long after the team became known as the Yankees\" (renamed 1913)",
+   "verified": "navy interlocking NY",
+   "league": "mlb"
+  },
   "mlb-oakland-athletics.1968": {
    "club": "Oakland Athletics",
    "years": "1968–1970",
@@ -49258,6 +49796,91 @@
    "cache": "data-src/crest-eras/files/mlb/mlb-oakland-athletics/1993-Oakland_A's_logo.svg.png",
    "evidence": "en.wikipedia \"History of the Athletics\" caption \"Final Oakland A's logo (1993–2024)\"; Commons description \"Primary logo of the MLB team Oakland Athletics\", date 1993; he.wikipedia gallery \"1993–2024\"",
    "verified": "green roundel with yellow outline ring, gold A's (round 2)",
+   "league": "mlb"
+  },
+  "mlb-philadelphia-athletics.1902": {
+   "club": "Philadelphia Athletics",
+   "years": "1902–1921",
+   "kind": "commons",
+   "title": "File:Philadelphia Athletics Primary Logo (1902 to 1921).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Philadelphia_Athletics_Primary_Logo_(1902_to_1921).svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Philadelphia_Athletics_Primary_Logo_%281902_to_1921%29.svg",
+   "licence": "public domain, as the file page states",
+   "sha256": "bdab812351af5ed7009f446a37655c76f53a2c5afc3d7b8a16e08a8a7d21f29b",
+   "cache": "data-src/crest-eras/files/mlb/mlb-philadelphia-athletics/1902-Philadelphia_Athletics_Primary_Logo_(1902_to_1921).svg",
+   "evidence": "en.wikipedia \"Philadelphia Athletics\": \"Philadelphia Athletics primary logo 1902–1921\"; it is the infobox logo of the 1903-1921 season articles (1902's and 1911's show photos). Commons notes SportsLogos (1902-1919) and MLBStatic (1903-1921) differ; he.wikipedia's gallery says 1902–1919 and starts its next logo in 1921; the club's en article is followed",
+   "verified": "navy blackletter A",
+   "league": "mlb"
+  },
+  "mlb-philadelphia-athletics.1922": {
+   "club": "Philadelphia Athletics",
+   "years": "1922–1923",
+   "kind": "wikipedia",
+   "title": "קובץ:Philadelphia athletics logo primary 1921-1923.png",
+   "page": "https://he.wikipedia.org/wiki/קובץ:Philadelphia_athletics_logo_primary_1921-1923.png",
+   "download": "https://upload.wikimedia.org/wikipedia/he/9/97/Philadelphia_athletics_logo_primary_1921-1923.png",
+   "licence": "non-free logo, as the file page states (he.wikipedia's non-free content)",
+   "sha256": "89cb2fc010df10096585e585c4b6faf3484d04066e3c0fce2dc022bef252e6c2",
+   "cache": "data-src/crest-eras/files/mlb/mlb-philadelphia-athletics/1922-Philadelphia_athletics_logo_primary_1921-1923.png",
+   "evidence": "he.wikipedia \"אתלטיקס\" gallery: \"סמל הקבוצה בין השנים 1921–1923\" (the team's logo 1921-1923); 1921 stays with the en article's 1902-1921 logo",
+   "verified": "navy elephant rearing on its hind legs, facing left",
+   "league": "mlb"
+  },
+  "mlb-philadelphia-athletics.1924": {
+   "club": "Philadelphia Athletics",
+   "years": "1924–1927",
+   "kind": "wikipedia",
+   "title": "קובץ:Philadelphia athletics logo primary 1924-1927.png",
+   "page": "https://he.wikipedia.org/wiki/קובץ:Philadelphia_athletics_logo_primary_1924-1927.png",
+   "download": "https://upload.wikimedia.org/wikipedia/he/d/d4/Philadelphia_athletics_logo_primary_1924-1927.png",
+   "licence": "non-free logo, as the file page states (he.wikipedia's non-free content)",
+   "sha256": "b841deb4d19545e7de79982b224cc31b0946a6b7f5b7066b52b13cd5b065eb4e",
+   "cache": "data-src/crest-eras/files/mlb/mlb-philadelphia-athletics/1924-Philadelphia_athletics_logo_primary_1924-1927.png",
+   "evidence": "he.wikipedia \"אתלטיקס\" gallery: \"סמל הקבוצה בין השנים 1924–1927\"",
+   "verified": "white elephant outlined in navy, rearing, facing left",
+   "league": "mlb"
+  },
+  "mlb-philadelphia-athletics.1928": {
+   "club": "Philadelphia Athletics",
+   "years": "1928–1929",
+   "kind": "commons",
+   "title": "File:Philadelphia Athletics logo 1928 to 1929.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Philadelphia_Athletics_logo_1928_to_1929.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Philadelphia_Athletics_logo_1928_to_1929.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "bf6838e11696ece26d444a4afb841f5e6bced60a26d1df76f16d0a8efdfe604c",
+   "cache": "data-src/crest-eras/files/mlb/mlb-philadelphia-athletics/1928-Philadelphia_Athletics_logo_1928_to_1929.png",
+   "evidence": "he.wikipedia \"אתלטיקס\" gallery: \"סמל הקבוצה בין השנים 1928–1929\"; Commons: \"The logo for the Philadelphia Athletics baseball team from 1928 to 1929\"",
+   "verified": "royal-blue blackletter A with a white inner line (a different A from 1902-1921)",
+   "league": "mlb"
+  },
+  "mlb-philadelphia-athletics.1930": {
+   "club": "Philadelphia Athletics",
+   "years": "1930–1938",
+   "kind": "wikipedia",
+   "title": "קובץ:Philadelphia athletics-primary-1930-1938.png",
+   "page": "https://he.wikipedia.org/wiki/קובץ:Philadelphia_athletics-primary-1930-1938.png",
+   "download": "https://upload.wikimedia.org/wikipedia/he/2/22/Philadelphia_athletics-primary-1930-1938.png",
+   "licence": "non-free logo, as the file page states (he.wikipedia's non-free content)",
+   "sha256": "961a36f44da82f277718ade569d25fac93dc3cff27d46d8a38cb0132c6c91e19",
+   "cache": "data-src/crest-eras/files/mlb/mlb-philadelphia-athletics/1930-Philadelphia_athletics-primary-1930-1938.png",
+   "evidence": "he.wikipedia \"אתלטיקס\" gallery: \"סמל הקבוצה בין השנים 1930–1938\"",
+   "verified": "white elephant outlined in blue, walking left, on a white square background",
+   "league": "mlb",
+   "background": "#ffffff"
+  },
+  "mlb-philadelphia-athletics.1939": {
+   "club": "Philadelphia Athletics",
+   "years": "1939–1953",
+   "kind": "wikipedia",
+   "title": "File:Philadelphia Athletics Team Logo (1939 to 1953).png",
+   "page": "https://en.wikipedia.org/wiki/File:Philadelphia_Athletics_Team_Logo_(1939_to_1953).png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/0/02/Philadelphia_Athletics_Team_Logo_%281939_to_1953%29.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "5b8c93d99a8fa73d53bd9cdadcd0a77387c4063225d221d0271a79df56903440",
+   "cache": "data-src/crest-eras/files/mlb/mlb-philadelphia-athletics/1939-Philadelphia_Athletics_Team_Logo_(1939_to_1953).png",
+   "evidence": "en.wikipedia \"Philadelphia Athletics\" infobox logo; its file page: \"This was the primary logo of the Philadelphia Athletics from 1939 to 1953\"; he.wikipedia gallery \"1939–1953\"",
+   "verified": "white elephant rearing with a ball in its trunk, red A's blanket (the en non-free file; he.wikipedia's 1939-1953 jpg shows the same drawing)",
    "league": "mlb"
   },
   "mlb-philadelphia-phillies.1960": {
@@ -49336,6 +49959,126 @@
    "verified": "blue baseball-diamond shape with red and white borders, a white Liberty Bell and the red Phillies script with blue stars across it",
    "league": "mlb",
    "background": "#ffffff"
+  },
+  "mlb-pittsburgh-pirates.1901": {
+   "club": "Pittsburgh Pirates",
+   "years": "1901–1906",
+   "kind": "commons",
+   "title": "File:Pirates 1900.gif",
+   "page": "https://commons.wikimedia.org/wiki/File:Pirates_1900.gif",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/7/70/Pirates_1900.gif",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "af90cf0fd93d2eea95688c3d19b813309f8b4ea86d66fb54ba3838f03f506079",
+   "cache": "data-src/crest-eras/files/mlb/mlb-pittsburgh-pirates/1901-Pirates_1900.gif",
+   "evidence": "en.wikipedia \"Pittsburgh Pirates\" (Logos and uniforms gallery, today and as archived 2009-06 and 2014-07) caption \"1900–1906\"; Commons \"Logo of the Pittsburgh Pirates in 1900-1906\"",
+   "verified": "blue block P, original 57x100",
+   "league": "mlb"
+  },
+  "mlb-pittsburgh-pirates.1907": {
+   "club": "Pittsburgh Pirates",
+   "years": "1907–1907",
+   "kind": "commons",
+   "title": "File:1907 Pittsburgh Pirates Primary Logo.png",
+   "page": "https://commons.wikimedia.org/wiki/File:1907_Pittsburgh_Pirates_Primary_Logo.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/e/ec/1907_Pittsburgh_Pirates_Primary_Logo.png",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "d3eada5fdc1c9e4b74c2c7d1bfd0c467447bb9db0e3d06e633c0cc3b8d85745b",
+   "cache": "data-src/crest-eras/files/mlb/mlb-pittsburgh-pirates/1907-1907_Pittsburgh_Pirates_Primary_Logo.png",
+   "evidence": "en.wikipedia \"Pittsburgh Pirates\" (Logos and uniforms gallery, today and as archived 2009-06 and 2014-07) pictures Pirates_07.gif captioned \"1907\"; this Commons file \"1907 Pittsburgh Pirates Primary Logo\" (466x626) is the same red serif P, larger than the gallery file (Commons Category:Pittsburgh Pirates logos)",
+   "verified": "red serif P with ball terminals; same design as the gallery's Pirates_07.gif on the contact sheet",
+   "league": "mlb"
+  },
+  "mlb-pittsburgh-pirates.1908": {
+   "club": "Pittsburgh Pirates",
+   "years": "1908–1909",
+   "kind": "commons",
+   "title": "File:Pirates 1908.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Pirates_1908.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Pirates_1908.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "043af696f26dff0cbc7e52414c48b648a197df9806507b33d35ad8599c2dcb9b",
+   "cache": "data-src/crest-eras/files/mlb/mlb-pittsburgh-pirates/1908-Pirates_1908.png",
+   "evidence": "en.wikipedia \"Pittsburgh Pirates\" (Logos and uniforms gallery, today and as archived 2009-06 and 2014-07) caption \"1908–1909\"",
+   "verified": "navy P and C interlocked with a red B (PBC monogram), original 58x100",
+   "league": "mlb",
+   "background": "#ffffff"
+  },
+  "mlb-pittsburgh-pirates.1915": {
+   "club": "Pittsburgh Pirates",
+   "years": "1915–1919",
+   "kind": "commons",
+   "title": "File:Pirates15.gif",
+   "page": "https://commons.wikimedia.org/wiki/File:Pirates15.gif",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Pirates15.gif",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "b1edbd19b367fb141b0d155e679bb439ebef4524b54823f7f6d998234eafba7b",
+   "cache": "data-src/crest-eras/files/mlb/mlb-pittsburgh-pirates/1915-Pirates15.gif",
+   "evidence": "en.wikipedia \"Pittsburgh Pirates\" (Logos and uniforms gallery, today and as archived 2009-06 and 2014-07) caption \"1915–1919\"",
+   "verified": "red block P with small serifs, original 67x100",
+   "league": "mlb",
+   "background": "#ffffff",
+   "clear": "enclosed"
+  },
+  "mlb-pittsburgh-pirates.1921": {
+   "club": "Pittsburgh Pirates",
+   "years": "1921–1921",
+   "kind": "commons",
+   "title": "File:Pirates 21.gif",
+   "page": "https://commons.wikimedia.org/wiki/File:Pirates_21.gif",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/b/be/Pirates_21.gif",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "69bca3054c4fb7026b11a5265ad22bb66f0ceef1c1588dfc37fa7afd4bf042e4",
+   "cache": "data-src/crest-eras/files/mlb/mlb-pittsburgh-pirates/1921-Pirates_21.gif",
+   "evidence": "en.wikipedia \"Pittsburgh Pirates\" (Logos and uniforms gallery, today and as archived 2009-06 and 2014-07) caption \"1921, 1932\"",
+   "verified": "violet-blue block P, original 73x100",
+   "league": "mlb"
+  },
+  "mlb-pittsburgh-pirates.1922": {
+   "club": "Pittsburgh Pirates",
+   "years": "1922–1922",
+   "kind": "commons",
+   "title": "File:Pirates 22.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Pirates_22.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/1/15/Pirates_22.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "a5b78a64c3a98d18747a1613dfaed3fffb801b00f0c3c4ef183416f0d29745ba",
+   "cache": "data-src/crest-eras/files/mlb/mlb-pittsburgh-pirates/1922-Pirates_22.png",
+   "evidence": "en.wikipedia \"Pittsburgh Pirates\" (Logos and uniforms gallery, today and as archived 2009-06 and 2014-07) caption \"1922\"",
+   "verified": "navy Old English (blackletter) P, original 560x905",
+   "league": "mlb",
+   "background": "#ffffff"
+  },
+  "mlb-pittsburgh-pirates.1923": {
+   "club": "Pittsburgh Pirates",
+   "years": "1923–1931",
+   "kind": "commons",
+   "title": "File:Pirates 23.gif",
+   "page": "https://commons.wikimedia.org/wiki/File:Pirates_23.gif",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Pirates_23.gif",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "4db4b791b3a8e5d85f1525d2f69748ff52ffe3930d5f119ed0333ee31df4145a",
+   "cache": "data-src/crest-eras/files/mlb/mlb-pittsburgh-pirates/1923-Pirates_23.gif",
+   "evidence": "en.wikipedia \"Pittsburgh Pirates\" (Logos and uniforms gallery, today and as archived 2009-06 and 2014-07) caption \"1923–1931\"",
+   "verified": "blue serif P with ball terminals, original 75x97",
+   "league": "mlb",
+   "background": "#ffffff",
+   "clear": "enclosed"
+  },
+  "mlb-pittsburgh-pirates.1933": {
+   "club": "Pittsburgh Pirates",
+   "years": "1933–1935",
+   "kind": "commons",
+   "title": "File:Pirates 33.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Pirates_33.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Pirates_33.png",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "6f62748ddf9a2bd3d2a7b47f4f63dbdd4904f6c0509e983300d56faf2a507f12",
+   "cache": "data-src/crest-eras/files/mlb/mlb-pittsburgh-pirates/1933-Pirates_33.png",
+   "evidence": "en.wikipedia \"Pittsburgh Pirates\" (Logos and uniforms gallery, today and as archived 2009-06 and 2014-07) caption \"1933–1935\"",
+   "verified": "red rounded P with a blue outline, original 83x100",
+   "league": "mlb",
+   "background": "#ffffff",
+   "clear": "enclosed"
   },
   "mlb-pittsburgh-pirates.1960": {
    "club": "Pittsburgh Pirates",
@@ -49640,6 +50383,163 @@
    "verified": "navy-ringed ship wheel with \"pilots\" baseball and gold wings",
    "league": "mlb"
   },
+  "mlb-st-louis-browns.1902": {
+   "club": "St. Louis Browns",
+   "years": "1902–1905",
+   "kind": "commons",
+   "title": "File:St. Louis Browns logo 1902 to 1905.png",
+   "page": "https://commons.wikimedia.org/wiki/File:St._Louis_Browns_logo_1902_to_1905.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/3/3f/St._Louis_Browns_logo_1902_to_1905.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "ca95e9c686e1c7822e6ffe9df219455bc7971638f9ad669d4d2a5f0a8fa91dcd",
+   "cache": "data-src/crest-eras/files/mlb/mlb-st-louis-browns/1902-St._Louis_Browns_logo_1902_to_1905.png",
+   "evidence": "en.wikipedia \"St. Louis Browns\": File:St. Louis Browns logo 1902 to 1905.png captioned \"St.Louis Browns logo 1902 to 1905\"; Commons: \"The logo for the St. Louis Browns baseball team from 1902 to 1905\"",
+   "verified": "brown block letters ST.L",
+   "league": "mlb"
+  },
+  "mlb-st-louis-browns.1906": {
+   "club": "St. Louis Browns",
+   "years": "1906–1907",
+   "kind": "commons",
+   "title": "File:St. Louis Browns logo 1906 to 1907.png",
+   "page": "https://commons.wikimedia.org/wiki/File:St._Louis_Browns_logo_1906_to_1907.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/1/1e/St._Louis_Browns_logo_1906_to_1907.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "901c627c0d164c8587da4f0268e87bf301b09aa3cd9636694a7b5e3f360bb63b",
+   "cache": "data-src/crest-eras/files/mlb/mlb-st-louis-browns/1906-St._Louis_Browns_logo_1906_to_1907.png",
+   "evidence": "Commons Category:St. Louis Browns logos: \"The logo for the St. Louis Browns baseball team from 1906 to 1907\" (date 1906)",
+   "verified": "brown diamond with crossed-bat corners around a thin script SL monogram",
+   "league": "mlb"
+  },
+  "mlb-st-louis-browns.1909": {
+   "club": "St. Louis Browns",
+   "years": "1909–1910",
+   "kind": "commons",
+   "title": "File:St. Louis Browns alternate logo 1909 to 1910.png",
+   "page": "https://commons.wikimedia.org/wiki/File:St._Louis_Browns_alternate_logo_1909_to_1910.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/0/0c/St._Louis_Browns_alternate_logo_1909_to_1910.png",
+   "licence": "public domain, as the file page states",
+   "sha256": "6b6a1a00a656d457f9e0e9f2d28fc72f4fd3f76899c065f182a37ad001ce7ff0",
+   "cache": "data-src/crest-eras/files/mlb/mlb-st-louis-browns/1909-St._Louis_Browns_alternate_logo_1909_to_1910.png",
+   "evidence": "en.wikipedia \"St. Louis Browns\" captions it \"St. Louis Browns logo 1909 to 1910\"; Commons calls it \"The alternate logo for the St. Louis Browns baseball team from 1909 to 1910\". No primary of 1909-1910 is named anywhere, so the club article's \"logo\" is followed",
+   "verified": "brown diamond with crossed-bat corners around ST.L in serif letters",
+   "league": "mlb"
+  },
+  "mlb-st-louis-browns.1911": {
+   "club": "St. Louis Browns",
+   "years": "1911–1915",
+   "kind": "commons",
+   "title": "File:St. Louis Browns Primary Logo (1911 to 1914).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:St._Louis_Browns_Primary_Logo_(1911_to_1914).svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/5/52/St._Louis_Browns_Primary_Logo_%281911_to_1914%29.svg",
+   "licence": "public domain, as the file page states",
+   "sha256": "983caf8a4fa228cd0dbf6b718a65113dc2c304ef69cdcb97e8e188ce9d6b50a2",
+   "cache": "data-src/crest-eras/files/mlb/mlb-st-louis-browns/1911-St._Louis_Browns_Primary_Logo_(1911_to_1914).svg",
+   "evidence": "en.wikipedia \"St. Louis Browns\": \"St. Louis Browns primary logo, 1911–1914\"; Commons' PNG of the same SL monogram (File:St. Louis Browns logo 1911 to 1915.png) says 1911-1915, and the next primary starts in 1916, so 1915 stays with it",
+   "verified": "maroon interlocking SL monogram",
+   "league": "mlb"
+  },
+  "mlb-st-louis-browns.1916": {
+   "club": "St. Louis Browns",
+   "years": "1916–1935",
+   "kind": "commons",
+   "title": "File:St. Louis Browns Primary Logo (1916 to 1935).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:St._Louis_Browns_Primary_Logo_(1916_to_1935).svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/b/b9/St._Louis_Browns_Primary_Logo_%281916_to_1935%29.svg",
+   "licence": "public domain, as the file page states",
+   "sha256": "5d9cb42f13f222f3058c5875789c6908abf428f353be982e57f9449b69c22580",
+   "cache": "data-src/crest-eras/files/mlb/mlb-st-louis-browns/1916-St._Louis_Browns_Primary_Logo_(1916_to_1935).svg",
+   "evidence": "en.wikipedia \"St. Louis Browns\": \"St. Louis Browns primary logo, 1916–1935\"",
+   "verified": "maroon interlocking SL monogram, a heavier ornate drawing with a curled L",
+   "league": "mlb"
+  },
+  "mlb-st-louis-browns.1936": {
+   "club": "St. Louis Browns",
+   "years": "1936–1951",
+   "kind": "wikipedia",
+   "title": "File:StLouisBrowns.png",
+   "page": "https://en.wikipedia.org/wiki/File:StLouisBrowns.png",
+   "download": "https://upload.wikimedia.org/wikipedia/en/6/66/StLouisBrowns.png",
+   "licence": "non-free logo, as the file page states (en.wikipedia's non-free content)",
+   "sha256": "14a4df4c4cc3a124ded687e1e6421f700de45c7ad4684e48208bbbccb31c0746",
+   "cache": "data-src/crest-eras/files/mlb/mlb-st-louis-browns/1936-StLouisBrowns.png",
+   "evidence": "en.wikipedia \"History of the Baltimore Orioles\": File:StLouisBrowns.png captioned \"St. Louis Browns Logo, circa 1936–1951\" (also in en \"Baltimore Orioles\" as archived 2006-2010); fr.wikipedia \"Browns de Saint-Louis\": its copy (Fichier:Saint-Louis Browns baseball.png) \"Logo (1936-51)\", \"en usage de 1936 à 1951\"",
+   "verified": "orange-and-brown shield with a horseman holding up a cross and a striped BROWNS ball (fr.wikipedia's copy, Saint-Louis Browns baseball.png, is the same drawing)",
+   "league": "mlb",
+   "background": "#ffffff"
+  },
+  "mlb-st-louis-cardinals.1901": {
+   "club": "St. Louis Cardinals",
+   "years": "1901–1919",
+   "kind": "commons",
+   "title": "File:St. Louis Cardinals logo 1900 to 1919.png",
+   "page": "https://commons.wikimedia.org/wiki/File:St._Louis_Cardinals_logo_1900_to_1919.png",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/7/76/St._Louis_Cardinals_logo_1900_to_1919.png",
+   "licence": "public domain: below the threshold of originality, as the file page states (trademark rights may apply)",
+   "sha256": "2c7b3ef99012018919df72bb25de99c8e14e2b9361b84b8a18a9f2b3527b6393",
+   "cache": "data-src/crest-eras/files/mlb/mlb-st-louis-cardinals/1901-St._Louis_Cardinals_logo_1900_to_1919.png",
+   "evidence": "en.wikipedia \"St. Louis Cardinals\" (the club article, Logos and uniforms): \"The first logo associated with the Cardinals was an interlocking \"SL\" that appeared on the team's caps and or sleeves as early as 1899 or 1900\"; \"In 1920, the \"SL\" largely disappeared from the team's uniforms\". Commons file \"The logo of the St. Louis Cardinals baseball team from 1900 to 1919\"; en \"History of the St. Louis Cardinals\" as archived 2009-08 pictures St_Louis_Cardinals_1900-1919_logo.png, Commons \"Logo of the St. Louis Cardinals (1900–1919)\" is the same SL",
+   "verified": "red interlocking ornate S and L (SL monogram), 704x786",
+   "league": "mlb",
+   "background": "#ffffff",
+   "clear": "enclosed"
+  },
+  "mlb-st-louis-cardinals.1920": {
+   "club": "St. Louis Cardinals",
+   "years": "1920–1921",
+   "kind": "commons",
+   "title": "File:Logo of the St. Louis Cardinals (1920–1921).webp",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_of_the_St._Louis_Cardinals_(1920–1921).webp",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Logo_of_the_St._Louis_Cardinals_%281920%E2%80%931921%29.webp",
+   "licence": "public domain, as the file page states",
+   "sha256": "49c0b71f549b78a13a55cca42843a1d53452cd6d4ffe936d30996430442f1066",
+   "cache": "data-src/crest-eras/files/mlb/mlb-st-louis-cardinals/1920-Logo_of_the_St._Louis_Cardinals_(1920–1921).webp",
+   "evidence": "Commons file \"Logo of the St. Louis Cardinals (1920–1921)\" (uploaded to Commons in 2024 from logos.fandom.com (Logopedia), which dates it); en.wikipedia \"St. Louis Cardinals\" (the club article, Logos and uniforms): the SL \"largely disappeared\" in 1920 and the birds on the bat came in 1922",
+   "verified": "red arched ST.LOUIS lettering with a dark outline (wordmark only), 700x265",
+   "league": "mlb"
+  },
+  "mlb-st-louis-cardinals.1922": {
+   "club": "St. Louis Cardinals",
+   "years": "1922–1926",
+   "kind": "commons",
+   "title": "File:Logo of the St. Louis Cardinals (1922–1926).webp",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_of_the_St._Louis_Cardinals_(1922–1926).webp",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Logo_of_the_St._Louis_Cardinals_%281922%E2%80%931926%29.webp",
+   "licence": "public domain, as the file page states",
+   "sha256": "bb475e59b1f2d0103086bd45cac5f859f8ae0b2b91f048e56a653f797d6a9c67",
+   "cache": "data-src/crest-eras/files/mlb/mlb-st-louis-cardinals/1922-Logo_of_the_St._Louis_Cardinals_(1922–1926).webp",
+   "evidence": "en.wikipedia \"St. Louis Cardinals\" (the club article, Logos and uniforms): \"In 1922 ... two cardinal birds perched on a baseball bat over the name \"Cardinals\"\", the bat initially black with printed letters. Commons \"Logo of the St. Louis Cardinals (1922–1926)\" (uploaded to Commons in 2024 from logos.fandom.com (Logopedia), which dates it); fr.wikipedia Fichier:St._Louis_Cardinals_2.png (the same design) \"en usage de 1922 à 1926\"",
+   "verified": "two red cardinals perched on a black bat over red Cardinals lettering whose C hooks over the bat, 325x140",
+   "league": "mlb"
+  },
+  "mlb-st-louis-cardinals.1927": {
+   "club": "St. Louis Cardinals",
+   "years": "1927–1930",
+   "kind": "commons",
+   "title": "File:Logo of the St. Louis Cardinals (1927–1947).webp",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_of_the_St._Louis_Cardinals_(1927–1947).webp",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/4/49/Logo_of_the_St._Louis_Cardinals_%281927%E2%80%931947%29.webp",
+   "licence": "public domain, as the file page states",
+   "sha256": "c6a8a437c0cf295530df477a5d901da68de0329af0424db077c50b6baf99e2fb",
+   "cache": "data-src/crest-eras/files/mlb/mlb-st-louis-cardinals/1927-Logo_of_the_St._Louis_Cardinals_(1927–1947).webp",
+   "evidence": "Commons \"Logo of the St. Louis Cardinals (1927–1947)\" (uploaded to Commons in 2024 from logos.fandom.com (Logopedia), which dates it); en.wikipedia \"St. Louis Cardinals\" (the club article, Logos and uniforms): a \"St. Louis\" version appeared in 1930 and was primary in 1931 and 1932 \"before \"Cardinals\" returned\"",
+   "verified": "two red cardinals on a grey-white bat over red script Cardinals with the C hooked over the bat, 700x394",
+   "league": "mlb"
+  },
+  "mlb-st-louis-cardinals.1948": {
+   "club": "St. Louis Cardinals",
+   "years": "1948–1950",
+   "kind": "commons",
+   "title": "File:Logo of the St. Louis Cardinals (1948–1964).webp",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_of_the_St._Louis_Cardinals_(1948–1964).webp",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Logo_of_the_St._Louis_Cardinals_%281948%E2%80%931964%29.webp",
+   "licence": "public domain, as the file page states",
+   "sha256": "60e11c819d2003b3f57e6fb27dc928c33961ec1befce8bab38f1ae139b2ee170",
+   "cache": "data-src/crest-eras/files/mlb/mlb-st-louis-cardinals/1948-Logo_of_the_St._Louis_Cardinals_(1948–1964).webp",
+   "evidence": "Commons \"Logo of the St. Louis Cardinals (1948–1964)\" (uploaded to Commons in 2024 from logos.fandom.com (Logopedia), which dates it); ends in 1950 because en.wikipedia \"St. Louis Cardinals\" (the club article, Logos and uniforms) says \"In 1951, the \"birds on the bat\" logo was changed to feature a yellow baseball bat\"",
+   "verified": "two red cardinals on a white bat over red script Cardinals, the C hooked over the bat, 569x394",
+   "league": "mlb"
+  },
   "mlb-st-louis-cardinals.1960": {
    "club": "St. Louis Cardinals",
    "years": "1960–1966",
@@ -49816,6 +50716,76 @@
    "cache": "data-src/crest-eras/files/mlb/mlb-washington-nationals/2005-Washington_Nationals.svg",
    "evidence": "zh.wikipedia \"華盛頓國民\": its copy of this logo (File:Washington_Nationals.png, sourced to sportslogos' Washington_Nationals/2005/Primary_Logo) is captioned \"華盛頓國民於2005年至2010年間所使用的标志\" (the logo used 2005-2010); en.wikipedia \"Washington Nationals\" as archived 2005-12 to 2010-02 shows this wordmark-on-baseball logo in its infobox (Nationals_133x100.png, NLE-WAS-Logo.png, then this SVG), and from 2010-11-29 the roundel (Washington_Nationals_2011.png); en text: \"The Nationals unveiled a new uniform set starting in 2011. Gold was eliminated ... The sleeve patch was updated to feature the primary roundel logo\". Rounds 1-2 had called the gold-trimmed years a redraw of today's roundel.",
    "verified": "red WASHINGTON banner over red NATIONALS block letters with navy and gold trim, above a navy half-ring of white stars around a baseball; no curly W roundel. Same design as the 2006 and 2008 infobox files and zh.wikipedia's copy",
+   "league": "mlb"
+  },
+  "mlb-washington-senators-1901.1901": {
+   "club": "Washington Senators / Nationals",
+   "years": "1901–1904",
+   "kind": "commons",
+   "title": "File:Washington Senators Primary Logo (1901 to 1904).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Washington_Senators_Primary_Logo_(1901_to_1904).svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/0/00/Washington_Senators_Primary_Logo_%281901_to_1904%29.svg",
+   "licence": "public domain, as the file page states",
+   "sha256": "688e9266879552c201581669608317faa6425dd3456b8c3317b5629a4ae5f369",
+   "cache": "data-src/crest-eras/files/mlb/mlb-washington-senators-1901/1901-Washington_Senators_Primary_Logo_(1901_to_1904).svg",
+   "evidence": "Commons Category:Washington Senators (1901-1960) logos: \"Washington Senators Primary Logo (1901 to 1904)\" (description, date 1901); it is the infobox logo of en.wikipedia's \"1901\"-\"1904 Washington Senators season\" articles",
+   "verified": "plain navy block W, no outline",
+   "league": "mlb"
+  },
+  "mlb-washington-senators-1901.1905": {
+   "club": "Washington Senators / Nationals",
+   "years": "1905–1935",
+   "kind": "commons",
+   "title": "File:Washington Senators Primary Logo (1905 to 1935).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Washington_Senators_Primary_Logo_(1905_to_1935).svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Washington_Senators_Primary_Logo_%281905_to_1935%29.svg",
+   "licence": "public domain, as the file page states",
+   "sha256": "5000c4f7408b75bd6bb49b555b515988a63a9dd7e678443fd8576f389c1138ab",
+   "cache": "data-src/crest-eras/files/mlb/mlb-washington-senators-1901/1905-Washington_Senators_Primary_Logo_(1905_to_1935).svg",
+   "evidence": "Commons: \"Washington Senators Primary Logo (1905 to 1935)\" (description, date 1905); infobox logo of en.wikipedia's 1905-1935 Washington Senators season articles (1924's shows a photo)",
+   "verified": "plain navy block W, slightly narrower than the 1901 one (indistinguishable from it at chip size, but a separate file of its own years)",
+   "league": "mlb"
+  },
+  "mlb-washington-senators-1901.1936": {
+   "club": "Washington Senators / Nationals",
+   "years": "1936–1937",
+   "kind": "commons",
+   "title": "File:Washington Senators Primary Logo (1936 to 1937).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Washington_Senators_Primary_Logo_(1936_to_1937).svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/0/03/Washington_Senators_Primary_Logo_%281936_to_1937%29.svg",
+   "licence": "public domain, as the file page states",
+   "sha256": "8799557754fd30e6bbe2506e8706ce72f7998db72c82933c5de80126e22b9ebc",
+   "cache": "data-src/crest-eras/files/mlb/mlb-washington-senators-1901/1936-Washington_Senators_Primary_Logo_(1936_to_1937).svg",
+   "evidence": "Commons: \"Washington Senators Primary Logo (1936 to 1937)\"; infobox logo of the 1936 and 1937 season articles",
+   "verified": "navy block W with a thick red outline",
+   "league": "mlb"
+  },
+  "mlb-washington-senators-1901.1938": {
+   "club": "Washington Senators / Nationals",
+   "years": "1938–1947",
+   "kind": "commons",
+   "title": "File:Washington Senators Primary Logo (1938 to 1947).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Washington_Senators_Primary_Logo_(1938_to_1947).svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Washington_Senators_Primary_Logo_%281938_to_1947%29.svg",
+   "licence": "public domain, as the file page states",
+   "sha256": "97f952b5c56ca0848d1776cd6f8c36aff115956f1efcedc3d3eac5222e53056d",
+   "cache": "data-src/crest-eras/files/mlb/mlb-washington-senators-1901/1938-Washington_Senators_Primary_Logo_(1938_to_1947).svg",
+   "evidence": "Commons: \"Washington Senators Primary Logo (1938 to 1947)\"; infobox logo of the 1938-1947 season articles",
+   "verified": "plain navy block W, no outline",
+   "league": "mlb"
+  },
+  "mlb-washington-senators-1901.1948": {
+   "club": "Washington Senators / Nationals",
+   "years": "1948–1952",
+   "kind": "commons",
+   "title": "File:Washington Senators Primary Logo (1948 to 1952).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Washington_Senators_Primary_Logo_(1948_to_1952).svg",
+   "download": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Washington_Senators_Primary_Logo_%281948_to_1952%29.svg",
+   "licence": "public domain, as the file page states",
+   "sha256": "f76d1dfab86c52e6cfa1ca2e3344ba32fc7e9981e953f79b72b384ae8a0d5447",
+   "cache": "data-src/crest-eras/files/mlb/mlb-washington-senators-1901/1948-Washington_Senators_Primary_Logo_(1948_to_1952).svg",
+   "evidence": "Commons: \"Washington Senators Primary Logo (1948 to 1952)\"; infobox logo of the 1948-1952 season articles",
+   "verified": "navy block W with a red outline",
    "league": "mlb"
   },
   "mlb-washington-senators-1901.1960": {
@@ -90430,7 +91400,7 @@
   ],
   "mlb-baltimore-orioles": [
    [
-    1960,
+    1954,
     1965,
     "mlb-baltimore-orioles"
    ],
@@ -90450,9 +91420,40 @@
     "mlb-baltimore-orioles.2009"
    ]
   ],
+  "mlb-baltimore-orioles-1901": [
+   [
+    1901,
+    1901,
+    "mlb-baltimore-orioles-1901.1901"
+   ],
+   [
+    1902,
+    1902,
+    "mlb-baltimore-orioles-1901.1902"
+   ]
+  ],
+  "mlb-boston-americans": [
+   [
+    1901,
+    1907,
+    "mlb-boston-americans.1901"
+   ]
+  ],
+  "mlb-boston-braves": [
+   [
+    1912,
+    1952,
+    null
+   ]
+  ],
   "mlb-boston-red-sox": [
    [
-    1960,
+    1908,
+    1908,
+    "mlb-boston-red-sox.1908"
+   ],
+   [
+    1909,
     1978,
     "mlb-boston-red-sox.1960"
    ],
@@ -90460,6 +91461,37 @@
     1979,
     2008,
     "mlb-boston-red-sox.1979"
+   ]
+  ],
+  "mlb-brooklyn-dodgers": [
+   [
+    1911,
+    1912,
+    "mlb-brooklyn-superbas.1910"
+   ],
+   [
+    1913,
+    1944,
+    "mlb-brooklyn-dodgers.1934"
+   ],
+   [
+    1945,
+    1957,
+    "mlb-brooklyn-dodgers.1945"
+   ]
+  ],
+  "mlb-brooklyn-robins": [
+   [
+    1914,
+    1931,
+    "mlb-brooklyn-dodgers.1934"
+   ]
+  ],
+  "mlb-brooklyn-superbas": [
+   [
+    1901,
+    1913,
+    "mlb-brooklyn-superbas.1910"
    ]
   ],
   "mlb-california-angels": [
@@ -90496,12 +91528,94 @@
   ],
   "mlb-chicago-cubs": [
    [
-    1960,
+    1903,
+    1905,
+    "mlb-chicago-cubs.1903"
+   ],
+   [
+    1906,
+    1906,
+    "mlb-chicago-cubs.1906"
+   ],
+   [
+    1907,
+    1907,
+    "mlb-chicago-cubs.1907"
+   ],
+   [
+    1908,
+    1910,
+    "mlb-chicago-cubs.1909"
+   ],
+   [
+    1911,
+    1914,
+    "mlb-chicago-cubs.1914"
+   ],
+   [
+    1915,
+    1917,
+    "mlb-chicago-cubs.1917"
+   ],
+   [
+    1918,
+    1918,
+    "mlb-chicago-cubs.1918"
+   ],
+   [
+    1919,
+    1926,
+    "mlb-chicago-cubs.1919"
+   ],
+   [
+    1927,
+    1936,
+    "mlb-chicago-cubs.1927"
+   ],
+   [
+    1937,
+    1940,
+    "mlb-chicago-cubs.1937"
+   ],
+   [
+    1941,
+    1945,
+    "mlb-chicago-cubs.1941"
+   ],
+   [
+    1946,
+    1956,
+    "mlb-chicago-cubs.1946"
+   ],
+   [
+    1957,
     1978,
     "mlb-chicago-cubs.1960"
    ]
   ],
+  "mlb-chicago-orphans": [
+   [
+    1901,
+    1902,
+    "mlb-chicago-cubs.1903"
+   ]
+  ],
   "mlb-chicago-white-sox": [
+   [
+    1912,
+    1931,
+    "mlb-chicago-white-sox.1912"
+   ],
+   [
+    1932,
+    1935,
+    "mlb-chicago-white-sox.1932"
+   ],
+   [
+    1936,
+    1938,
+    "mlb-chicago-white-sox.1912"
+   ],
    [
     1969,
     1970,
@@ -90518,7 +91632,24 @@
     "mlb-chicago-white-sox.1976"
    ]
   ],
+  "mlb-cincinnati-redlegs": [
+   [
+    1954,
+    1959,
+    "mlb-cincinnati-reds"
+   ]
+  ],
   "mlb-cincinnati-reds": [
+   [
+    1901,
+    1919,
+    "mlb-cincinnati-reds.1915"
+   ],
+   [
+    1920,
+    1939,
+    "mlb-cincinnati-reds.1939"
+   ],
    [
     1967,
     1971,
@@ -90535,9 +91666,28 @@
     "mlb-cincinnati-reds.1993"
    ]
   ],
+  "mlb-cleveland-blues": [
+   [
+    1901,
+    1901,
+    "mlb-cleveland-indians.2019"
+   ]
+  ],
+  "mlb-cleveland-bronchos": [
+   [
+    1902,
+    1902,
+    "mlb-cleveland-indians.2019"
+   ]
+  ],
   "mlb-cleveland-indians": [
    [
-    1960,
+    1915,
+    1927,
+    "mlb-cleveland-indians.2019"
+   ],
+   [
+    1928,
     2018,
     null
    ],
@@ -90547,9 +91697,26 @@
     "mlb-cleveland-indians.2019"
    ]
   ],
+  "mlb-cleveland-naps": [
+   [
+    1903,
+    1914,
+    "mlb-cleveland-indians.2019"
+   ]
+  ],
   "mlb-detroit-tigers": [
    [
-    1960,
+    1901,
+    1902,
+    "mlb-detroit-tigers.1901"
+   ],
+   [
+    1903,
+    1956,
+    "mlb-detroit-tigers.1934"
+   ],
+   [
+    1957,
     1960,
     "mlb-detroit-tigers.1960"
    ],
@@ -90617,7 +91784,7 @@
   ],
   "mlb-kansas-city-athletics": [
    [
-    1960,
+    1955,
     1967,
     "mlb-kansas-city-athletics.1960"
    ]
@@ -90657,7 +91824,7 @@
   ],
   "mlb-milwaukee-braves": [
    [
-    1960,
+    1953,
     1965,
     null
    ]
@@ -90682,6 +91849,13 @@
     2000,
     2019,
     "mlb-milwaukee-brewers.2000"
+   ]
+  ],
+  "mlb-milwaukee-brewers-1901": [
+   [
+    1901,
+    1901,
+    "mlb-milwaukee-brewers-1901.1901"
    ]
   ],
   "mlb-minnesota-twins": [
@@ -90718,6 +91892,92 @@
     "mlb-montreal-expos.1992"
    ]
   ],
+  "mlb-new-york-giants": [
+   [
+    1901,
+    1907,
+    "mlb-new-york-giants.1904"
+   ],
+   [
+    1908,
+    1916,
+    "mlb-new-york-giants.1913"
+   ],
+   [
+    1917,
+    1922,
+    "mlb-new-york-giants.1917"
+   ],
+   [
+    1923,
+    1927,
+    "mlb-new-york-giants.1923"
+   ],
+   [
+    1928,
+    1929,
+    "mlb-new-york-giants.1917"
+   ],
+   [
+    1930,
+    1932,
+    "mlb-new-york-giants.1923"
+   ],
+   [
+    1933,
+    1935,
+    "mlb-new-york-giants.1933"
+   ],
+   [
+    1936,
+    1939,
+    "mlb-new-york-giants.1936"
+   ],
+   [
+    1940,
+    1946,
+    "mlb-new-york-giants.1940"
+   ],
+   [
+    1947,
+    1957,
+    "mlb-san-francisco-giants.1960"
+   ]
+  ],
+  "mlb-new-york-highlanders": [
+   [
+    1903,
+    1903,
+    "mlb-new-york-highlanders.1903"
+   ],
+   [
+    1904,
+    1904,
+    "mlb-new-york-highlanders.1904"
+   ],
+   [
+    1905,
+    1905,
+    "mlb-new-york-highlanders.1905"
+   ],
+   [
+    1906,
+    1908,
+    "mlb-new-york-highlanders.1908"
+   ],
+   [
+    1909,
+    1912,
+    "mlb-new-york-yankees.1913"
+   ]
+  ],
+  "mlb-new-york-yankees": [
+   [
+    1913,
+    1946,
+    "mlb-new-york-yankees.1913"
+   ]
+  ],
   "mlb-oakland-athletics": [
    [
     1968,
@@ -90740,9 +92000,48 @@
     "mlb-oakland-athletics.1993"
    ]
   ],
+  "mlb-philadelphia-athletics": [
+   [
+    1901,
+    1921,
+    "mlb-philadelphia-athletics.1902"
+   ],
+   [
+    1922,
+    1923,
+    "mlb-philadelphia-athletics.1922"
+   ],
+   [
+    1924,
+    1927,
+    "mlb-philadelphia-athletics.1924"
+   ],
+   [
+    1928,
+    1929,
+    "mlb-philadelphia-athletics.1928"
+   ],
+   [
+    1930,
+    1938,
+    "mlb-philadelphia-athletics.1930"
+   ],
+   [
+    1939,
+    1954,
+    "mlb-philadelphia-athletics.1939"
+   ]
+  ],
+  "mlb-philadelphia-blue-jays": [
+   [
+    1943,
+    1944,
+    "mlb-philadelphia-phillies.1960"
+   ]
+  ],
   "mlb-philadelphia-phillies": [
    [
-    1960,
+    1901,
     1969,
     "mlb-philadelphia-phillies.1960"
    ],
@@ -90774,7 +92073,52 @@
   ],
   "mlb-pittsburgh-pirates": [
    [
-    1960,
+    1901,
+    1906,
+    "mlb-pittsburgh-pirates.1901"
+   ],
+   [
+    1907,
+    1907,
+    "mlb-pittsburgh-pirates.1907"
+   ],
+   [
+    1908,
+    1909,
+    "mlb-pittsburgh-pirates.1908"
+   ],
+   [
+    1910,
+    1919,
+    "mlb-pittsburgh-pirates.1915"
+   ],
+   [
+    1920,
+    1921,
+    "mlb-pittsburgh-pirates.1921"
+   ],
+   [
+    1922,
+    1922,
+    "mlb-pittsburgh-pirates.1922"
+   ],
+   [
+    1923,
+    1931,
+    "mlb-pittsburgh-pirates.1923"
+   ],
+   [
+    1932,
+    1932,
+    "mlb-pittsburgh-pirates.1921"
+   ],
+   [
+    1933,
+    1935,
+    "mlb-pittsburgh-pirates.1933"
+   ],
+   [
+    1936,
     1967,
     "mlb-pittsburgh-pirates.1960"
    ],
@@ -90843,7 +92187,7 @@
   ],
   "mlb-san-francisco-giants": [
    [
-    1960,
+    1958,
     1976,
     "mlb-san-francisco-giants.1960"
    ],
@@ -90887,9 +92231,66 @@
     "mlb-seattle-pilots.1969"
    ]
   ],
+  "mlb-st-louis-browns": [
+   [
+    1902,
+    1905,
+    "mlb-st-louis-browns.1902"
+   ],
+   [
+    1906,
+    1907,
+    "mlb-st-louis-browns.1906"
+   ],
+   [
+    1908,
+    1910,
+    "mlb-st-louis-browns.1909"
+   ],
+   [
+    1911,
+    1915,
+    "mlb-st-louis-browns.1911"
+   ],
+   [
+    1916,
+    1935,
+    "mlb-st-louis-browns.1916"
+   ],
+   [
+    1936,
+    1953,
+    "mlb-st-louis-browns.1936"
+   ]
+  ],
   "mlb-st-louis-cardinals": [
    [
-    1960,
+    1901,
+    1919,
+    "mlb-st-louis-cardinals.1901"
+   ],
+   [
+    1920,
+    1921,
+    "mlb-st-louis-cardinals.1920"
+   ],
+   [
+    1922,
+    1926,
+    "mlb-st-louis-cardinals.1922"
+   ],
+   [
+    1927,
+    1947,
+    "mlb-st-louis-cardinals.1927"
+   ],
+   [
+    1948,
+    1950,
+    "mlb-st-louis-cardinals.1948"
+   ],
+   [
+    1951,
     1966,
     "mlb-st-louis-cardinals.1960"
    ],
@@ -90966,7 +92367,32 @@
   ],
   "mlb-washington-senators-1901": [
    [
-    1960,
+    1901,
+    1904,
+    "mlb-washington-senators-1901.1901"
+   ],
+   [
+    1905,
+    1935,
+    "mlb-washington-senators-1901.1905"
+   ],
+   [
+    1936,
+    1937,
+    "mlb-washington-senators-1901.1936"
+   ],
+   [
+    1938,
+    1947,
+    "mlb-washington-senators-1901.1938"
+   ],
+   [
+    1948,
+    1952,
+    "mlb-washington-senators-1901.1948"
+   ],
+   [
+    1953,
     1960,
     "mlb-washington-senators-1901.1960"
    ]

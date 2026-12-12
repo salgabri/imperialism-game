@@ -1,4 +1,4 @@
-// Import the baseball seasons no game rated, 1960 to 2017, from the players' WAR (docs/design/baseball.md, "Seasons
+// Import the baseball seasons no game rated, 1901 to 2017, from the players' WAR (docs/design/baseball.md, "Seasons
 // before 2018: computed from WAR").
 //
 //   npm run import:mlb-war             writes scripts/data/mlb-war-seasons/<year>.json and scripts/data/mlb-war-reference.json
@@ -83,15 +83,23 @@ async function pinned(source, file) {
 const number = value => (value === '' || value === 'NA' || value == null ? 0 : Number(value));
 
 /**
- * Each season's league totals from 1960, summed from the Databank's Teams.csv (G, R, IPouts and SHO of every American and
+ * The two leagues the seasons are built from. The WAR file also holds the Federal League of 1914–15 and the Negro
+ * Leagues of 1920–48, which Baseball-Reference counts as major leagues: they are left out, stints and all (a player's
+ * season and the window his score reads are his American and National League games only), as nothing links their
+ * clubs to these on one scale (docs/design/baseball.md, "Seasons before 1960").
+ */
+const MAJOR_LEAGUES = new Set(['AL', 'NL']);
+
+/**
+ * Each season's league totals from the manifest's first season (1901), summed from the Databank's Teams.csv (G, R, IPouts and SHO of every American and
  * National League club), must be src/data/mlbLeagueAverages.js's: its figures for the Databank's seasons are these sums.
  * → the seasons checked.
  */
-function checkLeagueTotals(teams) {
+function checkLeagueTotals(teams, from) {
   const sums = new Map();
   for (const team of teams) {
     const year = Number(team.yearID);
-    if (year < 1960 || (team.lgID !== 'AL' && team.lgID !== 'NL')) continue;
+    if (year < from || !MAJOR_LEAGUES.has(team.lgID)) continue;
     const sum = sums.get(year) ?? { games: 0, runs: 0, outs: 0, shutouts: 0 };
     sum.games += Number(team.G);
     sum.runs += Number(team.R);
@@ -120,6 +128,9 @@ function peopleByBbref(rows) {
     if (!filed.has(person.bbrefID)) filed.set(person.bbrefID, []);
     filed.get(person.bbrefID).push(person);
   }
+  // A few players of the 1900s have no Baseball-Reference id in the Databank (Leo Harrison, one game in 1901): their
+  // Databank id is the one Baseball-Reference gives them, unless another person is filed under it.
+  for (const person of rows) if (!person.bbrefID && person.playerID && !filed.has(person.playerID)) filed.set(person.playerID, [person]);
   const people = new Map();
   for (const [id, list] of filed) {
     const found = list.length === 1 ? list : [p => Boolean(p.debut), p => p.playerID === id]
@@ -141,6 +152,7 @@ const GAMES = { C: 'gms_C', '1B': 'gms_1B', '2B': 'gms_2B', '3B': 'gms_3B', SS: 
 function playerSeasons(rows) {
   const seasons = new Map();
   for (const r of rows) {
+    if (!MAJOR_LEAGUES.has(r.lg_ID)) continue;
     const key = `${r.key_bbref}|${r.year_ID}`;
     let s = seasons.get(key);
     if (!s) {
@@ -168,21 +180,35 @@ function playerSeasons(rows) {
   return seasons;
 }
 
-/** Whether a player-season is a pitcher's (manifest `method.pitcher`). */
-const pitches = (s, rule) => s.ip * rule.inningsPerPa > s.pa || (s.gp > 0 && s.gp >= s.gbat * rule.gamesShare && s.pa < rule.maxPa);
+/**
+ * Whether a player-season is a pitcher's (manifest `method.pitcher`): his innings outweigh his plate appearances, or he
+ * pitched in nearly as many games as he batted in with few plate appearances; but never a player of `maxPa` plate
+ * appearances or more who played more games at the fielding positions than he pitched in and was worth more at the plate
+ * than on the mound (Babe Ruth's 1918 and 1919, a left fielder who still pitched).
+ */
+const fieldGames = s => FIELD_POSITIONS.reduce((sum, pos) => sum + s.games[pos], 0);
+const pitches = (s, rule) => (s.ip * rule.inningsPerPa > s.pa || (s.gp > 0 && s.gp >= s.gbat * rule.gamesShare && s.pa < rule.maxPa))
+  && !(s.pa >= rule.maxPa && fieldGames(s) > s.gp && s.bwar > s.pwar);
+
+/** A pitcher's share of his games he started, over the season and the one before (`back`), or null without games. */
+function startShareOf(s, back) {
+  let gs = s.gs, gp = s.gp;
+  if (back) { gs += back.gs; gp += back.gp; }
+  return gp ? gs / gp : null;
+}
 
 /**
  * A player-season's role and positions, and its score's inputs (rounded as the snapshot keeps them) and score:
- * `{ role, positions, war, use, li, score }`.
+ * `{ role, positions, war, use, li, score }`. `relieves` makes a pitcher a reliever whatever his share of starts (a
+ * club short of relievers, seasonPool).
  */
-function rateInputs(s, get, method) {
+function rateInputs(s, get, method, { relieves = false } = {}) {
   const back = [1, 2].map(k => get(s.id, s.year - k));
   const seasons = [s, ...back].slice(0, method.seasonsBack);
   let role, positions;
   if (pitches(s, method.pitcher)) {
-    let gs = s.gs, gp = s.gp;
-    if (back[0]) { gs += back[0].gs; gp += back[0].gp; }
-    role = gp && gs / gp >= method.starterShare ? 'SP' : 'RP';
+    const share = startShareOf(s, back[0]);
+    role = !relieves && share != null && share >= method.starterShare ? 'SP' : 'RP';
     positions = [role];
   } else {
     role = 'H';
@@ -197,10 +223,32 @@ function rateInputs(s, get, method) {
   return { role, positions, war, use, li, score: warScoreOf({ role, war, use, li }, method) };
 }
 
-/** Every player who played in `year` (one with no plate appearance, inning or game is no player), rated inputs. */
+/**
+ * Every player who played in `year` (one with no plate appearance, inning or game is no player), rated inputs. A club
+ * with fewer relievers than its lineup's bullpen (`method.bullpen`), as most clubs of the 1900s and 1910s were, before
+ * relief pitching was a role of its own, takes its pitchers with the smallest share of starts over the season and the
+ * one before (fewest starts, then most games, then id, breaking ties) as relievers until it has as many, always
+ * keeping one starter.
+ */
 function seasonPool(seasons, year, get, method) {
-  return [...seasons.values()].filter(s => s.year === year && (s.pa || s.ip || s.gbat || s.gp))
+  const pool = [...seasons.values()].filter(s => s.year === year && (s.pa || s.ip || s.gbat || s.gp))
     .map(s => ({ ...s, ...rateInputs(s, get, method) }));
+  const clubs = new Map();
+  for (const p of pool) {
+    if (p.role === 'H') continue;
+    if (!clubs.has(p.club)) clubs.set(p.club, []);
+    clubs.get(p.club).push(p);
+  }
+  for (const pitchers of clubs.values()) {
+    const starters = pitchers.filter(p => p.role === 'SP');
+    const short = Math.min(method.bullpen - pitchers.filter(p => p.role === 'RP').length, starters.length - 1);
+    if (short <= 0) continue;
+    const shareOf = p => startShareOf(p, get(p.id, year - 1));
+    const relievers = starters
+      .sort((a, b) => shareOf(a) - shareOf(b) || a.gs - b.gs || b.gp - a.gp || (a.id < b.id ? -1 : 1)).slice(0, short);
+    for (const p of relievers) Object.assign(p, rateInputs(seasons.get(`${p.id}|${year}`), get, method, { relieves: true }));
+  }
+  return pool;
 }
 
 // ---------- calibration ----------
@@ -410,6 +458,12 @@ function blendBacktest(calibration) {
 
 const SUFFIX = / (Jr\.|Sr\.|II|III|IV)$/;
 
+/** The first name the WAR file writes before `last` in `name` ("Leo Harrison" → "Leo"), or '' where it writes none. */
+function firstNameOf(name, last) {
+  const bare = name.replace(SUFFIX, '');
+  return last && bare.endsWith(` ${last}`) ? bare.slice(0, -last.length - 1).trim() : '';
+}
+
 function snapshotText(doc) {
   const { players, teams, ...head } = doc;
   const lines = Object.entries(head).map(([key, value]) => `  ${JSON.stringify(key)}: ${JSON.stringify(value)}`);
@@ -443,7 +497,7 @@ async function main() {
   for (const key of ['licenceText', 'retrosheetText']) if (!readme.includes(databank[key])) throw new Error(`sources.databank.${key} is not in the Databank's README.md`);
   const people = peopleByBbref(csvObjects(await pinned(databank, 'People.csv')));
   const databankTeams = csvObjects(await pinned(databank, 'Teams.csv'));
-  const totalled = checkLeagueTotals(databankTeams);
+  const totalled = checkLeagueTotals(databankTeams, from);
   console.log(`League totals: ${totalled[0]} to ${totalled.at(-1)} are src/data/mlbLeagueAverages.js's`);
   // HomeGames names its columns year.key, team.key, park.key, games, ... (Retrosheet's game logs, by club and ballpark).
   const homeGames = csvObjects(await pinned(databank, 'HomeGames.csv'))
@@ -516,8 +570,9 @@ async function main() {
     const players = pool.map(p => {
       const person = people.get(p.id);
       const suffix = p.name.match(SUFFIX)?.[1] ?? null;
-      // The Databank spells initials "A. J."; the seasons write "A.J.", as MLB The Show does.
-      const first = person.nameFirst.replace(/\b([A-Z])\. (?=[A-Z]\.)/g, '$1.');
+      // The Databank spells initials "A. J."; the seasons write "A.J.", as MLB The Show does. A player it gives no first
+      // name (a few of the 1900s, known by surname only) takes the WAR file's, else the surname stands alone.
+      const first = (person.nameFirst || firstNameOf(p.name, person.nameLast)).replace(/\b([A-Z])\. (?=[A-Z]\.)/g, '$1.');
       return { ...p, first, last: person.nameLast, suffix, given: person.nameGiven, born: person.birthYear, country: birthCountryOf(p.id, person),
         display: displayNameOf({ first, last: person.nameLast, suffix }) };
     });
@@ -530,7 +585,7 @@ async function main() {
     const alias = new Map();
     for (const group of byDisplay.values()) if (group.length > 1) for (const [id, name] of aliasesOf(group)) alias.set(id, name);
     const teams = {};
-    for (const t of databankTeams.filter(t => Number(t.yearID) === year && (t.lgID === 'AL' || t.lgID === 'NL'))
+    for (const t of databankTeams.filter(t => Number(t.yearID) === year && MAJOR_LEAGUES.has(t.lgID))
       .sort((a, b) => (a.teamIDBR < b.teamIDBR ? -1 : 1))) {
       const games = homeGames.filter(h => h.year === t.yearID && h.team === t.teamID).sort((a, b) => b.games - a.games);
       if (!games.length) throw new Error(`${year}: the Databank has no home games of ${t.teamIDBR}`);

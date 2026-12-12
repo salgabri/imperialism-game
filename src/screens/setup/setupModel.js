@@ -459,10 +459,10 @@ export const SEASON_NOTES = Object.freeze({
     + 'each player\'s starts and season, and so are the AFL\'s 1960s, on maps of their own. Clubs only: the franchises of '
     + 'that season, on the map of their day.',
   baseball: 'MLB The Show ratings of each season, at its last roster update (2026: 2 October; 2018–2020 as the fan site '
-    + 'ShowZone keeps them). 1960–2017 are computed: each player\'s WAR (Baseball-Reference\'s and FanGraphs\', averaged) '
-    + 'put on The Show\'s scale. Nations field the players born there, where they hold at least half the lineup; clubs play on '
-    + 'the map of their day, the Athletics in '
-    + 'Oakland until 2024.',
+    + 'ShowZone keeps them). 1901–2017 are computed: each player\'s WAR (Baseball-Reference\'s and FanGraphs\', averaged) '
+    + 'put on The Show\'s scale, the American and National Leagues\' clubs of each season. Nations field the players born '
+    + 'there, where they hold at least half the lineup: before 1959 too few could, so those seasons have clubs only (1944 and '
+    + '1945 aside). Clubs play on the map of their day, the Athletics in Oakland until 2024.',
   'womens-tennis': 'Elo ratings of the WTA\'s women: Tennis Abstract\'s own as of 2 November 2026 and at the end of 2016–2025; '
     + 'before 2016 computed from Jeff Sackmann\'s match results by its method (1963–1979 rough; before 1968 the majors and the '
     + 'Federation Cup only, as Wikipedia records them). Each nation names its five '

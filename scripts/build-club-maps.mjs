@@ -64,7 +64,7 @@ import { leagueOf as nrlLeagueOf, seasonIdOf as nrlSeasonIdOf, teamsOf as nrlTea
 import { cfbSeasonIdOf, cfbTeamsOf } from './lib/cfb-maps.mjs';
 import {
   arcPoints, bboxOf, dissolve, dropOverseas, EARTH_KM, facingKm, facingSections, interiorPoint, joinRealms, kmBetween, kmToPolys,
-  nodeRings, partitionCountry, pointInPolys, polysAreaKm2, polysOf, prepareUnits, quantize, sectionTopology, simplifyTopology, splitOnLand,
+  GROUND_SLACK_KM, groundProblem, nodeRings, partitionCountry, pointInPolys, polysAreaKm2, polysOf, prepareUnits, quantize, SAME_GROUND_KM, sectionTopology, SHARED_SLACK_KM, simplifyTopology, splitOnLand,
   unitTopology,
 } from './lib/domestic-partition.mjs';
 
@@ -130,9 +130,11 @@ const LEAGUES = {
   mlb: { id: 'mlb', sport: 'baseball', league: 'MLB', name: 'USA and Canada', countries: [USA, CAN], joins: {}, entry: { venue: 'ballpark' },
     maxGapKm: 5, venues: 'Ballpark locations: scripts/data/mlb-teams.json.',
     eraVenues: 'Ballpark locations: scripts/data/mlb-teams.json, and scripts/data/mlb-seasons.json for clubs that have moved, been renamed or played elsewhere since.',
-    // The seasons computed from WAR, 1960 to 2017. The Angels of 1962–1965, at Dodger Stadium, and the Yankees of
-    // 1974–1975, at Shea Stadium, grow from their own previous ballparks.
-    warVenues: 'Ballpark locations: scripts/data/mlb-war-seasons.json, every club of each season at the ballpark it played most of its home games in (the Baseball Databank\'s HomeGames: Chadwick Baseball Bureau, CC BY-SA 3.0, based on the game logs and park codes published by Retrosheet, which are available free of charge from and are copyrighted by Retrosheet, www.retrosheet.org), named as the map\'s first season knew it (a ballpark renamed in place keeps the map); the names of the day and the coordinates of the ballparks of the 1960s and 1970s from English Wikipedia (CC BY-SA 4.0). Clubs that played in another club\'s ballpark grow from their own previous one: the Angels of 1962–1965 (Dodger Stadium) from Wrigley Field, Los Angeles, and the Yankees of 1974–1975 (Shea Stadium) from Yankee Stadium.' },
+    // The seasons computed from WAR, 1901 to 2017. The Yankees of 1913–1922, at the Polo Grounds, the Braves of 1915,
+    // at Fenway Park, the Cardinals of 1920–1953, at Sportsman's Park, the Phillies of 1938–1954, at Shibe Park, the
+    // Angels of 1962–1965, at Dodger Stadium, and the Yankees of 1974–1975, at Shea Stadium, grow from their own
+    // previous ballparks.
+    warVenues: 'Ballpark locations: scripts/data/mlb-war-seasons.json, every club of each season at the ballpark it played most of its home games in (the Baseball Databank\'s HomeGames: Chadwick Baseball Bureau, CC BY-SA 3.0, based on the game logs and park codes published by Retrosheet, which are available free of charge from and are copyrighted by Retrosheet, www.retrosheet.org), named as the map\'s first season knew it (a ballpark renamed in place, or rebuilt where it stood, keeps the map); the names of the day and the coordinates of the ballparks of 1901 to 1979 from English Wikipedia (CC BY-SA 4.0). Clubs that played in another club\'s ballpark grow from their own previous one: the Yankees of 1913–1922 (the Polo Grounds) from Hilltop Park, the Braves of 1915 (Fenway Park) from the South End Grounds, the Cardinals of 1920–1953 (Sportsman\'s Park) from Robison Field, the Phillies of 1938–1954 (Shibe Park) from Baker Bowl, the Angels of 1962–1965 (Dodger Stadium) from Wrigley Field, Los Angeles, and the Yankees of 1974–1975 (Shea Stadium) from Yankee Stadium.' },
   nhl: { id: 'nhl', sport: 'hockey', league: 'NHL', name: 'USA and Canada', countries: [USA, CAN], joins: {}, entry: {},
     venues: 'Arena locations: scripts/data/nhl-teams.json.',
     eraVenues: 'Arena locations: scripts/data/nhl-seasons.json, every club of each season in the arena it played in.' },
@@ -188,6 +190,10 @@ const JOIN_KM = 5;
 const BORDER_KM = 3;
 const MAX_BYTES = 250000;
 const POINT_TARGET = 14000;
+// A ground a simplified border crosses keeps the vertices this near it (km), 2.5 times as far each round after, for up
+// to GUARD_ROUNDS rounds (build), as on the country maps (scripts/lib/domestic-build.mjs).
+const GUARD_KM = 2.5;
+const GUARD_ROUNDS = 5;
 
 const fixed = (v, digits = 1) => Number(v.toFixed(digits));
 const round = (v, step = 0.1) => Math.round(v / step) * step;
@@ -444,7 +450,7 @@ async function aflSpecs() {
 /**
  * MLB's maps, `{ id, seasons, clubs: [{ id, name, city, arena, home }] }`: today's from the game's clubs and their
  * ballparks (`seasons` null), then one per earlier era: the MLB The Show seasons' (scripts/data/mlb-seasons.json) and
- * those computed from WAR (scripts/data/mlb-war-seasons.json, 1960 to 2017, `venues` their attribution's words).
+ * those computed from WAR (scripts/data/mlb-war-seasons.json, 1901 to 2017, `venues` their attribution's words).
  */
 async function mlbSpecs() {
   const ballparks = JSON.parse(await readFile(ballparksFile, 'utf8')).teams;
@@ -469,8 +475,11 @@ async function mlbSpecs() {
   });
   specs.push(...eraSpecs(manifest.maps, year => mlbTeamsOf(ballparks, manifest, year).sort((a, b) => rank.get(a.show) - rank.get(b.show)), mlbSeasonIdOf));
   const franchiseRank = new Map(clubs.map((c, i) => [c.id, i]));
+  // Before 1960 Boston, Philadelphia, St. Louis, New York and Chicago each kept two clubs, most of them in one county: a
+  // county holding two ballparks is cut so each club's piece holds its own (partitionCountry's ownHomes). The maps of
+  // 1960 on keep their land as it was built, for the campaigns saved on them.
   specs.push(...eraSpecs(warManifest.maps, year => teamsOfWar(ballparks, warManifest, year).sort((a, b) => franchiseRank.get(a.franchise) - franchiseRank.get(b.franchise)),
-    warSeasonIdOf, LEAGUES.mlb.warVenues));
+    warSeasonIdOf, LEAGUES.mlb.warVenues).map(spec => (spec.seasons.every(id => Number(id.slice(-4)) < 1960) ? { ...spec, ownHomes: true } : spec)));
   return specs;
 }
 
@@ -750,7 +759,7 @@ async function build({ source, log, spec, league }) {
   // A franchise takes only its own state, and the states the league joins to it.
   const allowed = (club, unit) => unit.region === regionOf[club] || joinedTo(unit.region).includes(regionOf[club]);
   const { shift, units, topo: unitTopo, homes, homeOf, located, dropped, splits, sourceUnits, sourceAreaKm2, owner } = partitionCountry(
-    rawUnits, rawHomes, { sections: n, joinKm: JOIN_KM, allowed, spare: true, log, ...(league.maxGapKm ? { maxGapKm: league.maxGapKm } : {}) });
+    rawUnits, rawHomes, { sections: n, joinKm: JOIN_KM, allowed, spare: true, log, ...(league.maxGapKm ? { maxGapKm: league.maxGapKm } : {}), ...(spec.ownHomes ? { ownHomes: true } : {}) });
   if (shift) throw new Error('The map crosses the antimeridian');
   const unlocated = clubs.filter((_, i) => !homeOf[i] || located[i].status === 'discarded').map(c => c.name);
   if (unlocated.length) throw new Error(`Arenas off the map: ${unlocated.join(', ')}`);
@@ -816,33 +825,55 @@ async function build({ source, log, spec, league }) {
   const rows = clubs.map((c, i) => ({ id: c.id, ...(seasons ? { name: c.name } : {}), col: '', section: ids[i], home: c.home, arena: c.arena }));
 
   let target = POINT_TARGET;
-  let doc, text, qtopo;
-  for (;;) {
-    qtopo = quantize(simplifyTopology(filtered.topo, target), 1e5);
-    delete qtopo.bbox;
-    const all = qtopo.objects.sections.geometries;
-    qtopo.objects = {
-      sections: { type: 'GeometryCollection', geometries: all.slice(0, n) },
-      empty: { type: 'GeometryCollection', geometries: all.slice(n).map(({ properties, ...g }) => ({ ...g, properties: { name: properties.name } })) },
-    };
-    const geoms = qtopo.objects.sections.geometries;
-    const sectionPolys = geoms.map(g => geomPolys(qtopo, g));
-    const box = bboxOf(sectionPolys.flat());
-    const padX = (box[2] - box[0]) * 0.02, padY = (box[3] - box[1]) * 0.02;
-    meta.focus = [Math.floor((box[0] - padX) * 10) / 10, Math.floor((box[1] - padY) * 10) / 10,
-      Math.ceil((box[2] + padX) * 10) / 10, Math.ceil((box[3] + padY) * 10) / 10].map(v => fixed(v));
-    // Neighbouring franchises differ in colour, across the border and across water too.
-    const across = facingSections(sectionPolys, facingKm(meta.focus));
-    const clubAdj = clubs.map(() => new Set());
-    neighbors(geoms).forEach((list, p) => { for (const j of [...list, ...across[p]]) if (j !== p) clubAdj[p].add(j); });
-    const colours = colourSections(clubAdj.map(s => [...s].sort((a, b) => a - b)));
-    rows.forEach((row, i) => { row.col = colours[i]; });
-    doc = { ...meta, topology: qtopo, clubs: rows };
-    doc.version = `${mapId}-${contentHash(doc)}`;
-    text = serialize(doc);
-    if (Buffer.byteLength(text) <= MAX_BYTES || target < 4000) break;
-    target = Math.floor(target * 0.85);
+  let doc, text, qtopo, astray;
+  // Every club's land holds its ballpark, arena or ground, to a quarter of a pixel at the opening fit (or within
+  // SHARED_SLACK_KM of a ground two clubs share), as scripts/home-ground.test.mjs checks. Where simplifying moves a border
+  // across one (the Athletics' Columbia Park beside the Phillies' land in 1901), the vertices about it stay too, GUARD_KM
+  // and then wider, and the map is simplified again; a map whose grounds all hold is simplified once, as before.
+  const guarded = new Map();
+  for (let round = 0; ; round++) {
+    const rings = [...guarded].map(([i, km]) => [rawHomes[i], km]);
+    const guard = rings.length ? p => rings.some(([h, km]) => Math.abs(p[1] - h[1]) * 111.2 <= km && kmBetween(p, h) <= km) : null;
+    for (;;) {
+      qtopo = quantize(simplifyTopology(filtered.topo, target, guard), 1e5);
+      delete qtopo.bbox;
+      const all = qtopo.objects.sections.geometries;
+      qtopo.objects = {
+        sections: { type: 'GeometryCollection', geometries: all.slice(0, n) },
+        empty: { type: 'GeometryCollection', geometries: all.slice(n).map(({ properties, ...g }) => ({ ...g, properties: { name: properties.name } })) },
+      };
+      const geoms = qtopo.objects.sections.geometries;
+      const sectionPolys = geoms.map(g => geomPolys(qtopo, g));
+      const box = bboxOf(sectionPolys.flat());
+      const padX = (box[2] - box[0]) * 0.02, padY = (box[3] - box[1]) * 0.02;
+      meta.focus = [Math.floor((box[0] - padX) * 10) / 10, Math.floor((box[1] - padY) * 10) / 10,
+        Math.ceil((box[2] + padX) * 10) / 10, Math.ceil((box[3] + padY) * 10) / 10].map(v => fixed(v));
+      // Neighbouring franchises differ in colour, across the border and across water too.
+      const across = facingSections(sectionPolys, facingKm(meta.focus));
+      const clubAdj = clubs.map(() => new Set());
+      neighbors(geoms).forEach((list, p) => { for (const j of [...list, ...across[p]]) if (j !== p) clubAdj[p].add(j); });
+      const colours = colourSections(clubAdj.map(s => [...s].sort((a, b) => a - b)));
+      rows.forEach((row, i) => { row.col = colours[i]; });
+      doc = { ...meta, topology: qtopo, clubs: rows };
+      doc.version = `${mapId}-${contentHash(doc)}`;
+      text = serialize(doc);
+      if (Buffer.byteLength(text) <= MAX_BYTES || target < 4000) break;
+      target = Math.floor(target * 0.85);
+    }
+    const [west, south, east, north] = meta.focus;
+    const quarterPixel = Math.max(kmBetween([west, (south + north) / 2], [east, (south + north) / 2]) / 960,
+      kmBetween([west, south], [west, north]) / 540) / 4;
+    const lands = qtopo.objects.sections.geometries.map(g => { const polys = geomPolys(qtopo, g); return { polys, box: bboxOf(polys) }; });
+    astray = clubs.map((c, i) => {
+      const sharing = rawHomes.some((h, j) => j !== i && kmBetween(h, rawHomes[i]) <= SAME_GROUND_KM);
+      const problem = groundProblem(rawHomes[i], i, lands, Math.max(sharing ? SHARED_SLACK_KM : GROUND_SLACK_KM, quarterPixel));
+      return problem && { i, text: `${c.name} ${fixed(problem.km, 2)} km out, by ${clubs[problem.holder].name}'s land` };
+    }).filter(Boolean);
+    if (!astray.length || round === GUARD_ROUNDS) break;
+    for (const { i } of astray) guarded.set(i, (guarded.get(i) ?? GUARD_KM / 2.5) * 2.5);
   }
+  if (astray.length) throw new Error(`${mapId}: grounds outside their club's land: ${astray.map(a => a.text).join('; ')}`);
+  if (guarded.size) log(`  kept the borders about ${[...guarded].map(([i, km]) => `${clubs[i].name} (${fixed(km, 2)} km)`).join(', ')}`);
 
   // Verify with the game's own loader.
   const decoded = decodeDomestic(JSON.parse(text), mapId);

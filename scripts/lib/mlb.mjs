@@ -154,20 +154,26 @@ export const tupleOf = p => [p.name, p.positions.join('/'), p.rating];
 /**
  * The clubs of one edition, strongest first: each team `{ show, id, name, code, col }` fields its lineup and active
  * roster from the cards The Show files under its code. Throws when a team cannot field every position naturally, or
- * keeps fewer than the 26 of an active roster, unless `fewerPitchers` allows a club that used fewer than its roster's
- * thirteen pitchers all season to keep every one it used (the seasons computed from WAR). `order` ranks a pool before
+ * keeps fewer than the 26 of an active roster, unless `fewerPlayers` allows a club that used fewer than its roster's
+ * thirteen pitchers, or its thirteen hitters, all season to keep every one it used of that kind (the seasons computed
+ * from WAR: the clubs of the 1900s often used eleven or twelve hitters, the pitchers batting), and one short of hitters
+ * to play one out of position. `order` ranks a pool before
  * the lineup is picked (by rating, then name, unless a season gives its own).
  */
-export function clubsOf(players, teams, { order = byRating, fewerPitchers = false } = {}) {
+export function clubsOf(players, teams, { order = byRating, fewerPlayers = false } = {}) {
   return teams.map(team => {
     const pool = players.filter(player => player.team === team.show).sort(order);
     const { squad, lineup } = rosterOf(pool);
-    if (lineup.slots.some(slot => slot.outOfPosition || !slot.player)) {
+    // A club that used fewer than thirteen hitters may have no natural fielder for a position (the 1902 White Sox's nine,
+    // three of them catchers): one of them plays it out of position, as the club's pitchers and catchers did.
+    const fewHitters = fewerPlayers && pool.filter(player => !pitches(player)).length < ROSTER_SIZE / 2;
+    if (lineup.slots.some(slot => !slot.player || (slot.outOfPosition && !fewHitters))) {
       throw new Error(`${team.name} cannot field every position: ${lineup.slots.filter(slot => slot.outOfPosition || !slot.player).map(slot => slot.position).join(', ')}`);
     }
-    // Short of pitchers only: every one the club has is kept, beside its thirteen hitters.
-    const shortOfPitchers = pool.filter(pitches).every(player => squad.includes(player)) && squad.filter(player => !pitches(player)).length === 13;
-    if (squad.length !== ROSTER_SIZE && !(fewerPitchers && squad.length < ROSTER_SIZE && shortOfPitchers)) {
+    // Short of pitchers or hitters: every one of that kind the club has is kept, beside thirteen of the other (or all it has).
+    const kept = test => pool.filter(test).every(player => squad.includes(player)) || squad.filter(test).length === ROSTER_SIZE / 2;
+    const short = kept(pitches) && kept(player => !pitches(player));
+    if (squad.length !== ROSTER_SIZE && !(fewerPlayers && squad.length < ROSTER_SIZE && short)) {
       throw new Error(`${team.name} keeps ${squad.length} players, not an active roster of ${ROSTER_SIZE}`);
     }
     return { id: team.id, name: team.name, code: team.code, col: team.col, str: lineup.rating, squad };

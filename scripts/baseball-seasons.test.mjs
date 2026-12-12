@@ -32,7 +32,7 @@ const AUDIT = JSON.parse(read('docs/design/baseball-seasons-audit.json'));
 const snapshotOf = year => JSON.parse(read(`scripts/data/mlb-the-show-${editionOf(year)}.json`));
 const seasonFile = id => JSON.parse(read(`public/baseball/${id}.json`));
 const mapFile = id => JSON.parse(read(`public/domestic/${id}.json`));
-// MLB The Show's seasons and their era maps (the seasons computed from WAR, 1960 to 2017, are
+// MLB The Show's seasons and their era maps (the seasons computed from WAR, 1901 to 2017, are
 // scripts/baseball-war-seasons.test.mjs's).
 const SHOW_SEASONS = BUILT_IN_BASEBALL_SEASONS.filter(set => /^mlb-the-show-/.test(set.id));
 const ERA_MAPS = CLUB_MAPS.filter(entry => entry.sport === 'baseball' && entry.seasons?.some(id => /^mlb-the-show-/.test(id)));
@@ -45,7 +45,7 @@ const ballpark = (mapId, clubId) => mapFile(mapId).clubs.find(club => club.id ==
 
 test('every season rebuilds byte for byte from its committed snapshot', () => {
   assert.match(execFileSync(process.execPath, ['scripts/build-mlb-seasons.mjs', '--check'], { cwd: root, encoding: 'utf8' }),
-    /Verified the 66 baseball seasons \(8 from MLB The Show, 58 computed from WAR\)/);
+    /Verified the 125 baseball seasons \(8 from MLB The Show, 117 computed from WAR\)/);
   for (const year of MANIFEST.seasons) {
     const snapshot = snapshotOf(year);
     assert.equal(snapshot.players.length, snapshot.source.cards);
@@ -317,11 +317,12 @@ test('baseball\'s Season choice lists its own seasons; a season keeps Nations, a
   await withApp(async ({ app, time }) => {
     app.pickSetup('sport', 'baseball');
     const model = modelOf(app);
-    // Every season by its year alone, one computed from WAR too.
+    // Every season with nations by its year alone, one computed from WAR too: back to 1959, then 1944 and 1945 (the
+    // seasons before 1959 have clubs only, scripts/baseball-war-seasons.test.mjs).
     assert.deepEqual(model.season.options.map(option => option.name), ['2026', '2025', '2024', '2023', '2022', '2021', '2020', '2019', '2018',
-      ...Array.from({ length: 58 }, (_, i) => `${2017 - i}`)]);
+      ...Array.from({ length: 59 }, (_, i) => `${2017 - i}`), '1945', '1944']);
     assert.deepEqual(model.season.options.map(option => option.label),
-      ['2026 · built in', ...BUILT_IN_BASEBALL_SEASONS.map(set => `${set.season} · ${set.label}`)]);
+      ['2026 · built in', ...BUILT_IN_BASEBALL_SEASONS.filter(set => setHasNations(set.id)).map(set => `${set.season} · ${set.label}`)]);
     assert.match(model.season.note, /MLB The Show ratings of each season/);
 
     app.pickSetup('dataSet', 'mlb-the-show-23');

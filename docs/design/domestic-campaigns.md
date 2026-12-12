@@ -1813,8 +1813,8 @@ Sox's, Yankee Stadium the Yankees', Citi Field the Mets' and Ottawa the Blue Jay
 seeded duel campaigns reach a champion; the App launches on the map. The smoke runs
 an MLB duel and an MLB resume.
 
-**Era maps, 1960–2017** (2026-11-09; [baseball.md](baseball.md#seasons-before-2018-computed-from-war)):
-37 more maps, `mlb1960` to `mlb2017`, for the seasons computed from WAR, built from the
+**Era maps, 1901–2017** (2026-11-09, back to 1901 on 2026-12-11; [baseball.md](baseball.md#seasons-before-2018-computed-from-war)):
+67 more maps, `mlb1901` to `mlb2017`, for the seasons computed from WAR, built from the
 franchise eras of `scripts/data/mlb-war-seasons.json` by the same partition. Each club
 holds its ballpark's state or province, the ballpark being the one it played most of its
 home games in (the Baseball Databank's HomeGames, from Retrosheet's game logs; each map's
@@ -1830,6 +1830,14 @@ County is cut between the Dodgers and the Angels in 1961–65, the Polo Grounds 
 of New York State is "Manhattan" in 1962–63, beside the Yankees' Bronx, and before the
 Expos of 1969 Canada's provinces are all empty. `scripts/club-maps.test.mjs` holds every
 one to the rule; 2017 has its own map (2018's clubs and places), so mlb2018 is unchanged.
+Before 1960 Boston, Philadelphia, St. Louis, New York and Chicago each kept two clubs, most
+of them in one county, which those maps cut so each club's piece holds its own ballpark
+(`partitionCountry`'s `ownHomes`, as the country maps' grounds); the maps of 1960 on keep
+their land as built. Every club map's builder now keeps the borders about a ground that
+simplifying would move across (`GUARD_KM`, as the country maps do) and stops on a club
+whose land misses its ground by more than `scripts/home-ground.test.mjs` allows; the maps
+that held their grounds already rebuild byte for byte
+([baseball.md](baseball.md#seasons-before-1960)).
 
 ## The NHL map
 

@@ -1,8 +1,10 @@
-// The baseball seasons no game rated, 1960 to 2017, computed from the players' WAR (docs/design/baseball.md, "Seasons
-// before 2018: computed from WAR"): their snapshots and calibration, the ratings rank for rank on MLB The Show's scale,
-// the clubs and nations of each season, the franchise eras and their maps (a ballpark renamed in place keeps its map;
-// the Angels of 1962-65 and the Yankees of 1974-75, tenants of another club's ballpark, grow from their own), each club's
-// move toward its real record, the loader and the App, which plays a 1961 season with its clubs on the map of 1961.
+// The baseball seasons no game rated, 1901 to 2017, computed from the players' WAR (docs/design/baseball.md, "Seasons
+// before 2018: computed from WAR" and "Seasons before 1960"): their snapshots and calibration, the ratings rank for rank
+// on MLB The Show's scale, the clubs and nations of each season (clubs only where fewer than three nations field a side,
+// most seasons before 1959), the franchise eras and their maps (a ballpark renamed in place, or rebuilt where it stood,
+// keeps its map; a tenant of another club's ballpark, from the Yankees of 1913-22 to those of 1974-75, grows from its
+// own), each club's move toward its real record, the loader and the App, which plays a 1961 season with its clubs on the
+// map of 1961.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -34,7 +36,7 @@ const INTERLEAGUE = JSON.parse(read('scripts/data/mlb-interleague.json'));
 const REFERENCE = JSON.parse(read('scripts/data/mlb-war-reference.json'));
 const FRANCHISES = JSON.parse(read('scripts/data/mlb-teams.json')).teams;
 const AUDIT = JSON.parse(read('docs/design/baseball-war-seasons-audit.json'));
-const YEARS = Array.from({ length: 58 }, (_, i) => 1960 + i);
+const YEARS = Array.from({ length: 117 }, (_, i) => 1901 + i);
 const snapshotOf = year => JSON.parse(read(`scripts/data/mlb-war-seasons/${year}.json`));
 const seasonFile = year => JSON.parse(read(`public/baseball/${warSeasonIdOf(year)}.json`));
 const mapFile = id => JSON.parse(read(`public/domestic/${id}.json`));
@@ -68,7 +70,7 @@ const resultsOf = year => {
 const cached = [MANIFEST.sources.war.cache, MANIFEST.sources.databank.cache].every(dir => existsSync(new URL(`../${dir}`, import.meta.url)));
 test('the snapshots and the reference rebuild byte for byte from the pinned WAR and Baseball Databank files', { skip: !cached && 'the WAR and Databank caches (data-src/mlb-war/) are not on this computer' }, () => {
   assert.match(execFileSync(process.execPath, ['scripts/import-mlb-war.mjs', '--check'], { cwd: root, encoding: 'utf8' }),
-    /Verified the 58 snapshots and the reference byte for byte/);
+    /Verified the 117 snapshots and the reference byte for byte/);
 });
 
 test('every snapshot holds its season\'s players, each score its inputs\' by the manifest\'s rule', () => {
@@ -82,8 +84,12 @@ test('every snapshot holds its season\'s players, each score its inputs\' by the
       assert.ok(snapshot.teams[row.club], `${year} ${row.name} plays for a club of the season`);
     }
   }
-  // 16 clubs in 1960, 18 in 1961, 20 from 1962, 24 from 1969, 26 from 1977, 28 from 1993 and 30 from 1998.
-  assert.deepEqual([1960, 1961, 1962, 1969, 1977, 1993, 1998, 2017].map(year => snapshotOf(year).clubs), [16, 18, 20, 24, 26, 28, 30, 30]);
+  // 16 clubs from 1901 to 1960 (the American and National Leagues', no other), 18 in 1961, 20 from 1962, 24 from 1969, 26
+  // from 1977, 28 from 1993 and 30 from 1998.
+  assert.deepEqual([1901, 1930, 1960, 1961, 1962, 1969, 1977, 1993, 1998, 2017].map(year => snapshotOf(year).clubs), [16, 16, 16, 18, 20, 24, 26, 28, 30, 30]);
+  assert.deepEqual([...new Set(YEARS.flatMap(year => Object.values(snapshotOf(year).teams).map(team => team.league)))].sort(), ['AL', 'NL']);
+  const ruth = rows(1927).find(row => row.id === 'ruthba01');
+  assert.deepEqual([ruth.name, ruth.club, ruth.role, ruth.born], ['Babe Ruth', 'NYY', 'H', 'USA']);
   const mantle = rows(1961).find(row => row.id === 'mantlmi01');
   assert.deepEqual([mantle.name, mantle.club, mantle.role, mantle.positions, mantle.born], ['Mickey Mantle', 'NYY', 'H', 'CF', 'USA']);
 });
@@ -107,7 +113,7 @@ test('the reference is MLB The Show 18 to 24\'s 9,674 matched cards, and leaving
 });
 
 test('ratings keep each role\'s order: nobody passes anybody, and equal scores rate alike', () => {
-  for (const year of [1960, 1975, 1994, 2017]) {
+  for (const year of [1905, 1927, 1960, 1975, 1994, 2017]) {
     const list = rows(year);
     const ratings = rateByRank(list, REFERENCE.reference, snapshotOf(year).clubs, REFERENCE.teamSeasons);
     for (const role of ['H', 'SP', 'RP']) {
@@ -125,7 +131,7 @@ test('ratings keep each role\'s order: nobody passes anybody, and equal scores r
 
 // ---------- the seasons ----------
 
-test('the computed seasons are listed after MLB The Show\'s, newest first, from 2017 back to 1960, each on its era\'s map', () => {
+test('the computed seasons are listed after MLB The Show\'s, newest first, from 2017 back to 1901, each on its era\'s map', () => {
   assert.deepEqual(WAR_SEASONS.map(set => set.year), [...YEARS].reverse());
   assert.deepEqual(BUILT_IN_BASEBALL_SEASONS.slice(0, 8).map(set => set.id.startsWith('mlb-the-show-')), Array(8).fill(true));
   for (const listed of WAR_SEASONS) {
@@ -137,9 +143,14 @@ test('the computed seasons are listed after MLB The Show\'s, newest first, from 
   assert.equal(setKindOf('mlb-war-1961'), 'show');
   assert.deepEqual([setSportOf('mlb-war-1961'), setHasNations('mlb-war-1961'), setHasClubs('mlb-war-1961'), setIsMapped('mlb-war-1961'), seasonLabelOf('mlb-war-1961', 1961)],
     ['baseball', true, true, true, '1961']);
+  // Before 1959 the United States and at most one other nation field a real side, but in 1944 and 1945 (with Cuba and
+  // Canada): those seasons have clubs only, as the loader's id test says (the season build checks the two agree).
+  assert.deepEqual(YEARS.filter(year => year < 1960 && setHasNations(warSeasonIdOf(year))), [1944, 1945, 1959]);
+  assert.deepEqual([setHasNations('mlb-war-1927'), setHasClubs('mlb-war-1927'), setIsMapped('mlb-war-1927')], [false, true, true]);
 });
 
 test('every computed season loads, says it is computed and fits its era\'s map: its clubs, each fielding its lineup naturally', () => {
+  const outOfPosition = [];
   for (const listed of WAR_SEASONS) {
     const doc = seasonFile(listed.year);
     const set = decodeFootballSet(doc, listed.id);
@@ -159,35 +170,55 @@ test('every computed season loads, says it is computed and fits its era\'s map: 
         return { name, pos, positions: [pos, ...others], rating };
       });
       const lineup = selectLineup({ sport: 'baseball', squad });
-      assert.ok(lineup.slots.every(slot => slot.player && !slot.outOfPosition), `${listed.year} ${club.name} fields every position`);
+      assert.ok(lineup.slots.every(slot => slot.player), `${listed.year} ${club.name} fields every position`);
+      if (lineup.slots.some(slot => slot.outOfPosition)) outOfPosition.push(`${listed.year} ${club.name}`);
       assert.equal(lineup.rating, club.str);
-      // An active roster of 26; a club that used fewer than thirteen pitchers all season keeps every one beside 13 hitters.
+      // An active roster of 26; a club that used fewer than thirteen pitchers, or hitters, all season keeps every one of
+      // them beside thirteen of the other (or all it used).
       const pitchers = squad.filter(p => p.pos === 'SP' || p.pos === 'RP').length;
-      const used = rows(listed.year).filter(row => row.club === team.war && row.role !== 'H').length;
-      if (squad.length !== 26) assert.deepEqual([squad.length - pitchers, pitchers], [13, used], `${listed.year} ${club.name}`);
+      const usedOf = test => rows(listed.year).filter(row => row.club === team.war && test(row.role)).length;
+      const [hitters, used] = [usedOf(role => role === 'H'), usedOf(role => role !== 'H')];
+      if (squad.length !== 26) assert.deepEqual([squad.length - pitchers, pitchers], [Math.min(13, hitters), Math.min(13, used)], `${listed.year} ${club.name}`);
+      else assert.ok(hitters >= 13 && used >= 13, `${listed.year} ${club.name}`);
       assert.ok(squad.every(p => Number.isInteger(p.rating) && p.rating >= 1 && p.rating <= 99));
     }
     assert.deepEqual(doc.territory, { merged: { SCO: '826', WAL: '826', NIR: '826' }, inactive: [] });
   }
+  // Each club fields its lineup naturally, but the 1902 White Sox, whose nine hitters of the season were three catchers
+  // and six others: one plays out of position, as the club's catchers and pitchers did.
+  assert.deepEqual(outOfPosition, ['1902 Chicago White Sox']);
+  // Clubs short of hitters are those of 1901 to 1905 (eleven or twelve, the pitchers batting); a staff of fewer than
+  // thirteen pitchers all season lasts until 1994.
+  const shortOf = test => WAR_SEASONS.flatMap(listed => seasonFile(listed.year).clubs
+    .filter(club => club.squad.filter(([, positions]) => test(/^(?:SP|RP)\b/.test(positions))).length < 13).map(() => listed.year));
+  const [hitters, staffs] = [shortOf(pitcher => !pitcher), shortOf(pitcher => pitcher)];
+  assert.deepEqual([hitters.length, Math.min(...hitters), Math.max(...hitters)], [16, 1901, 1905]);
+  assert.deepEqual([Math.min(...staffs), Math.max(...staffs)], [1901, 1994]);
 });
 
-test('the computed seasons look like their years: Mantle and Mays in 1961, the Orioles of 1969, the Big Red Machine', () => {
+test('the computed seasons look like their years: Wagner and Cobb, the 1927 Yankees, Mantle and Mays in 1961, the Big Red Machine', () => {
   const rating = (year, name) => seasonFile(year).clubs.flatMap(club => club.squad).find(([player]) => player === name)?.[2];
+  assert.ok(rating(1908, 'Honus Wagner') >= 97 && rating(1911, 'Ty Cobb') >= 97 && rating(1927, 'Babe Ruth') >= 97);
+  assert.ok(rating(1913, 'Walter Johnson') >= 90 && rating(1941, 'Ted Williams') >= 93 && rating(1941, 'Joe DiMaggio') >= 93);
+  assert.deepEqual([1906, 1927, 1954, 1959].map(year => seasonFile(year).clubs[0].name), ['Chicago Cubs', 'New York Yankees', 'Cleveland Indians', 'Chicago White Sox']);
   assert.ok(rating(1961, 'Mickey Mantle') >= 93 && rating(1961, 'Willie Mays') >= 93);
   assert.equal(seasonFile(1961).clubs[0].name, 'New York Yankees');
   assert.equal(seasonFile(1969).clubs[0].name, 'Baltimore Orioles');
   assert.equal(seasonFile(1975).clubs[0].name, 'Cincinnati Reds');
   assert.equal(seasonFile(1998).clubs[0].name, 'New York Yankees');
-  // Club strength follows the real records: r 0.94 on average over the 58 seasons once each club has moved toward its
-  // record (0.82 from the players alone), 0.89 at the least (2014); from 1997 the records with both leagues on one scale
-  // (jointShareOf), which the raw records of 2006 and 2008, the years the American League won most of its interleague
-  // games, follow at 0.80 and 0.81.
+  // Club strength follows the real records: r 0.96 on average over the 117 seasons once each club has moved toward its
+  // record (0.97 before 1960), 0.89 at the least but in 1958, the closest season of the 117 (the records' reliability
+  // 0.37), whose lineups follow them at 0.76 though the strength the match model plays follows them at 0.999; from 1997
+  // the records with both leagues on one scale (jointShareOf), which the raw records of 2006 and 2008, the years the
+  // American League won most of its interleague games, follow at 0.80 and 0.81.
   const rs = YEARS.map(year => {
     const clubs = teamsOfWar(FRANCHISES, MANIFEST, year);
     const doc = seasonFile(year);
     return pearson(clubs.map(t => doc.clubs.find(c => c.id === t.id).str), resultsOf(year));
   });
-  assert.ok(rs.reduce((s, r) => s + r, 0) / rs.length >= 0.92 && Math.min(...rs) >= 0.85, `r ${rs}`);
+  assert.ok(rs.reduce((s, r) => s + r, 0) / rs.length >= 0.95, `r ${rs}`);
+  assert.deepEqual(YEARS.filter((year, i) => rs[i] < 0.88), [1958]);
+  assert.ok(Math.min(...rs) >= 0.75, `r ${rs}`);
   assert.deepEqual(AUDIT.seasons.map(season => season.id), [...YEARS].reverse().map(warSeasonIdOf));
 });
 
@@ -227,10 +258,14 @@ test('each club moves toward its record: every player by one whole number, the l
       `${year}: the conversion states the move's constants`);
     assert.ok(audit.results.perPoint > 0.022 && audit.results.perPoint < 0.027, `${year}: m ${audit.results.perPoint}`);
   }
-  // Moves of −5 to +4 points a player, most within two.
-  const shifts = AUDIT.seasons.flatMap(season => season.moves.map(move => /; ([+−±])(\d+) each/.exec(move)).map(([, sign, n]) => (sign === '−' ? -1 : 1) * Number(n)));
-  assert.equal(shifts.length, 1522);
-  assert.ok(Math.min(...shifts) >= -5 && Math.max(...shifts) <= 4 && shifts.filter(s => Math.abs(s) <= 2).length > 0.9 * shifts.length);
+  // Moves of −5 to +4 points a player from 1960, nine in ten within two; before 1960, when the records spread wider (the
+  // 116–36 Cubs of 1906, the 36–117 Athletics of 1916), −7 to +5, nine in ten within three.
+  const shiftsOf = test => AUDIT.seasons.filter(season => test(Number(season.id.slice(-4))))
+    .flatMap(season => season.moves.map(move => /; ([+−±])(\d+) each/.exec(move)).map(([, sign, n]) => (sign === '−' ? -1 : 1) * Number(n)));
+  const [late, early] = [shiftsOf(year => year >= 1960), shiftsOf(year => year < 1960)];
+  assert.deepEqual([late.length, early.length], [1522, 944]);
+  assert.ok(Math.min(...late) >= -5 && Math.max(...late) <= 4 && late.filter(s => Math.abs(s) <= 2).length > 0.9 * late.length);
+  assert.ok(Math.min(...early) >= -7 && Math.max(...early) <= 5 && early.filter(s => Math.abs(s) <= 3).length > 0.9 * early.length);
 });
 
 test('a club\'s target is μ + √r × (W% − ½) × (n − 1)/n ÷ m, and the extra point goes to the lineup before the bench', () => {
@@ -324,10 +359,11 @@ test('from 1997 the interleague records put the leagues on one scale: the Databa
     assert.equal(nets.NL + nets.AL, 0, `${year}`);
   }
   // After the move the AL's clubs average √r × Δ ÷ m above the NL's in the strength the match model plays (Δ its edge
-  // in the season's interleague games), and the leagues stand level before 1997, when nothing linked them.
+  // in the season's interleague games), and the leagues stand level before 1997, when nothing linked them, to the whole
+  // points a club's players move by: their means of eight clubs each, until 1960, carry more of that (1948: −0.06).
   for (const season of AUDIT.seasons) {
     const year = Number(season.id.slice(-4)), lead = season.leagues.lead.after;
-    if (year < 1997) { assert.ok(Math.abs(lead) <= 0.05, `${year}: ${lead}`); continue; }
+    if (year < 1997) { assert.ok(Math.abs(lead) <= (year <= 1960 ? 0.07 : 0.05), `${year}: ${lead}`); continue; }
     const record = INTERLEAGUE.seasons[year];
     const edge = record[0] / (record[0] + record[1]) - 0.5;
     assert.equal(season.leagues.interleague.record, record.join('–'));
@@ -381,20 +417,31 @@ test('played as their leagues played, the moved seasons\' standings spread as th
   assert.ok(pearson(sims, reals) > 0.95, `r ${pearson(sims, reals)}`);
 });
 
-test('nations by birthplace: four in 1960, the Databank\'s countries placed, one corrected, nobody without a birthplace', () => {
+test('nations by birthplace: four in 1960, three in 1944, 1945 and 1959, none before; the Databank\'s countries placed, one corrected', () => {
   const fielded = year => {
     const set = decodeFootballSet(seasonFile(year), warSeasonIdOf(year));
     return fieldedNations(seasonSport(set));
   };
   assert.deepEqual(fielded(1960).slice().sort(), ['192', '214', '630', '840']);
-  for (const year of YEARS) {
+  assert.deepEqual([1944, 1945, 1959].map(year => fielded(year).slice().sort()), [['124', '192', '840'], ['124', '192', '840'], ['192', '630', '840']]);
+  const withNations = YEARS.filter(year => setHasNations(warSeasonIdOf(year)));
+  for (const year of withNations) {
     const count = fielded(year).length;
-    assert.ok(count >= 4 && count <= 10, `${year}: ${count} nations field a team`);
+    assert.ok(count >= 3 && count <= 10, `${year}: ${count} nations field a team`);
   }
-  // North and Central America needs four of its nations' real sides: every season has them but 1985–87 and 1989–90,
-  // whose fourth is Venezuela, South America's. Those seasons' nations play the world.
+  // The seasons with clubs only hold no nations; the audit names who would have fielded a side (the United States, and
+  // Cuba or Canada in some seasons).
+  for (const year of YEARS.filter(year => !withNations.includes(year))) {
+    const doc = seasonFile(year);
+    assert.deepEqual([doc.nations, doc.coverage.nations], [{}, 0], `${year}`);
+    const audit = AUDIT.seasons.find(season => season.id === warSeasonIdOf(year));
+    assert.ok(audit.fielded.length < 3 && audit.fielded.includes('United States'), `${year}: ${audit.fielded}`);
+  }
+  // North and Central America needs four of its nations' real sides: every season with nations has them but 1944, 1945
+  // and 1959, which have three, and 1985–87 and 1989–90, whose fourth is Venezuela, South America's. Those seasons'
+  // nations play the world.
   const offersNca = year => nationTheatres(seasonSport(decodeFootballSet(seasonFile(year), warSeasonIdOf(year)))).some(scope => scope.id === 'CONCACAF');
-  assert.deepEqual(YEARS.filter(year => !offersNca(year)), [1985, 1986, 1987, 1989, 1990]);
+  assert.deepEqual(withNations.filter(year => !offersNca(year)), [1944, 1945, 1959, 1985, 1986, 1987, 1989, 1990]);
   // The Baseball Databank's birth countries: its own spellings (V.I., Curacao), today's countries for those of their day,
   // the home nations as the United Kingdom, and Hong Kong (Austin Brice) as China, as MLB The Show files him.
   const { nations } = MANIFEST;
@@ -403,7 +450,8 @@ test('nations by birthplace: four in 1960, the Databank\'s countries placed, one
   assert.equal(nationOfBirthCountry('', nations), null);
   assert.equal(nationOfBirthCountry('Singapore', nations), null);
   assert.throws(() => nationOfBirthCountry('Atlantis', nations), /No nation for the birth country/);
-  assert.throws(() => nationOfBirthCountry('Czech Republic', nations), /No nation for the birth country/);
+  // Ireland, Greece, Czech Republic, "Ukriane" (the Databank's spelling of Ukraine): birth countries of the players of 1901-1959.
+  assert.deepEqual(['Ireland', 'Greece', 'Czech Republic', 'Ukriane'].map(country => nationOfBirthCountry(country, nations)), ['372', '300', '203', '804']);
   // The one birth country the Databank gets wrong: Elmer Valo, born in Rybník, Levice District (Slovakia), whom it files
   // under the Czech Republic. The correction names its pinned Wikipedia article, and the snapshots hold it.
   assert.deepEqual(Object.keys(MANIFEST.birthCountries), ['valoel01']);
@@ -416,12 +464,14 @@ test('nations by birthplace: four in 1960, the Databank\'s countries placed, one
   assert.deepEqual([1967, 1985].map(year => rows(year).find(row => row.id === 'carewro01').born), ['Panama', 'Panama']);
   assert.ok(seasonFile(1977).nations['591'][2].some(([name]) => name === 'Rod Carew'));
   assert.ok(fielded(1978).includes('591'));
-  // Bob Johnson of the 1969 Mets (johnsbo03, born in Aurora, Illinois) is American. Every player of the 58 seasons has a
-  // birthplace, and only Robin Jennings, born in Singapore, has none of the game's nations.
+  // Bob Johnson of the 1969 Mets (johnsbo03, born in Aurora, Illinois) is American. Every player of the 117 seasons has a
+  // birthplace but two the Databank knows only by name (Leo Harrison of the 1901 Senators, the Hillebrand of the 1902
+  // Orphans), and only Robin Jennings, born in Singapore, has none of the game's nations.
   assert.equal(rows(1969).find(row => row.id === 'johnsbo03').born, 'USA');
   assert.ok(seasonFile(1969).clubs.find(club => club.code === 'NYM').squad.some(([name]) => name === 'Bob Johnson'));
-  assert.ok(YEARS.every(year => rows(year).every(row => row.born !== '')), 'every player has a birthplace');
-  assert.deepEqual([...new Set(AUDIT.seasons.flatMap(season => season.noNation))], ['Robin Jennings (jenniro01): born in Singapore, no nation of the game']);
+  assert.deepEqual(YEARS.flatMap(year => rows(year).filter(row => !row.born).map(row => `${year} ${row.id}`)), ['1901 harribe01', '1902 hilde01']);
+  assert.deepEqual([...new Set(AUDIT.seasons.flatMap(season => season.noNation))], ['Robin Jennings (jenniro01): born in Singapore, no nation of the game',
+    'Hillebrand (hilde01): no birthplace', 'Leo Harrison (harribe01): no birthplace']);
   // His namesake of the same seasons, Bob W. Johnson, is told apart by the middle initials the Databank's given names hold.
   assert.deepEqual(rows(1970).filter(row => row.name === 'Bob Johnson').map(row => row.alias).sort(), ['Bob D. Johnson', 'Bob W. Johnson']);
   // Victor Cole, born in Leningrad (the Databank's St. Petersburg, Russia), plays for Russia in 1992.
@@ -431,7 +481,9 @@ test('nations by birthplace: four in 1960, the Databank\'s countries placed, one
 test('namesakes who share a squad are told apart, the best keeping the name', () => {
   const renamed = AUDIT.seasons.flatMap(season => season.renamed.map(line => `${season.id}: ${line}`));
   assert.deepEqual(renamed, ['mlb-war-1995: Pedro Martinez (martipe03) → Pedro Martinez (1968)', 'mlb-war-1994: Pedro Martinez (martipe03) → Pedro Martinez (1968)',
-    'mlb-war-1993: Pedro Martinez (martipe03) → Pedro Martinez (1968)']);
+    'mlb-war-1993: Pedro Martinez (martipe03) → Pedro Martinez (1968)', 'mlb-war-1949: Dixie Howell (howeldi01) → Dixie Howell (Millard)']);
+  // The two Dixie Howells of the 1949 Reds, both born in 1920, are told apart by their first given names (Homer, Millard).
+  assert.deepEqual(clubOf(1949, 'CIN').squad.filter(([name]) => name.startsWith('Dixie Howell')).map(([name]) => name), ['Dixie Howell', 'Dixie Howell (Millard)']);
   const dominicans = seasonFile(1994).nations['214'][2].map(([name]) => name);
   assert.ok(dominicans.includes('Pedro Martinez') && dominicans.includes('Pedro Martinez (1968)'));
   // The Databank's names, with the WAR file's generational suffixes and initials written as MLB The Show writes them.
@@ -444,6 +496,23 @@ test('namesakes who share a squad are told apart, the best keeping the name', ()
 
 test('the clubs of their day: the Senators, the Milwaukee and Kansas City clubs, the Pilots, the Expos and the Angels\' names', () => {
   const ids = year => seasonFile(year).clubs.map(club => club.id).sort();
+  // 1901-02: the American League's first clubs, the Milwaukee Brewers (the St. Louis Browns from 1902) and the Baltimore
+  // Orioles (the New York Highlanders from 1903), beside the Boston Americans, the Cleveland Blues and the Orphans.
+  assert.ok(['mlb-milwaukee-brewers-1901', 'mlb-baltimore-orioles-1901', 'mlb-boston-americans', 'mlb-cleveland-blues', 'mlb-chicago-orphans', 'mlb-boston-beaneaters',
+    'mlb-brooklyn-superbas', 'mlb-new-york-giants', 'mlb-philadelphia-athletics'].every(id => ids(1901).includes(id)));
+  assert.ok(ids(1902).includes('mlb-st-louis-browns') && !ids(1902).includes('mlb-milwaukee-brewers-1901'));
+  assert.ok(ids(1903).includes('mlb-new-york-highlanders') && !ids(1903).includes('mlb-baltimore-orioles-1901'));
+  // Each name as the club bore it that season: Boston's National League club, Brooklyn's, Cleveland's, the Phillies'
+  // Blue Jays and the Redlegs.
+  const named = list => list.map(([year, code]) => clubOf(year, code).name);
+  assert.deepEqual(named([[1906, 'BSN'], [1907, 'BSN'], [1911, 'BSN'], [1912, 'BSN'], [1936, 'BSN'], [1941, 'BSN'], [1953, 'MLN']]),
+    ['Boston Beaneaters', 'Boston Doves', 'Boston Rustlers', 'Boston Braves', 'Boston Bees', 'Boston Braves', 'Milwaukee Braves']);
+  assert.deepEqual(named([[1910, 'BRO'], [1911, 'BRO'], [1913, 'BRO'], [1914, 'BRO'], [1932, 'BRO'], [1958, 'LAD']]),
+    ['Brooklyn Superbas', 'Brooklyn Dodgers', 'Brooklyn Superbas', 'Brooklyn Robins', 'Brooklyn Dodgers', 'Los Angeles Dodgers']);
+  assert.deepEqual(named([[1901, 'CLE'], [1902, 'CLE'], [1903, 'CLE'], [1915, 'CLE']]), ['Cleveland Blues', 'Cleveland Bronchos', 'Cleveland Naps', 'Cleveland Indians']);
+  assert.deepEqual(named([[1908, 'BOS'], [1912, 'NYY'], [1913, 'NYY'], [1943, 'PHI'], [1945, 'PHI'], [1954, 'CIN'], [1954, 'BAL'], [1955, 'KCA'], [1958, 'SFG']]),
+    ['Boston Red Sox', 'New York Highlanders', 'New York Yankees', 'Philadelphia Blue Jays', 'Philadelphia Phillies', 'Cincinnati Redlegs', 'Baltimore Orioles',
+      'Kansas City Athletics', 'San Francisco Giants']);
   assert.ok(['mlb-washington-senators-1901', 'mlb-milwaukee-braves', 'mlb-kansas-city-athletics'].every(id => ids(1960).includes(id)));
   assert.ok(['mlb-washington-senators-1961', 'mlb-los-angeles-angels', 'mlb-minnesota-twins'].every(id => ids(1961).includes(id)));
   assert.ok(['mlb-seattle-pilots', 'mlb-montreal-expos', 'mlb-kansas-city-royals', 'mlb-san-diego-padres'].every(id => ids(1969).includes(id)));
@@ -456,9 +525,9 @@ test('the clubs of their day: the Senators, the Milwaukee and Kansas City clubs,
   assert.equal(clubOf(2012, 'MIA').name, 'Miami Marlins');
 });
 
-test('a ballpark renamed in place keeps its map: 37 maps for 58 seasons, each named as its first season knew it', () => {
+test('a ballpark renamed in place, or rebuilt where it stood, keeps its map: 67 maps for 117 seasons, each named as its first season knew it', () => {
   const maps = CLUB_MAPS.filter(entry => entry.sport === 'baseball' && entry.seasons?.some(id => /^mlb-war-/.test(id)));
-  assert.equal(maps.length, 37);
+  assert.equal(maps.length, 67);
   assert.deepEqual(maps.map(entry => entry.id), MANIFEST.maps.map(map => map.id));
   for (const entry of maps) {
     const map = MANIFEST.maps.find(m => m.id === entry.id);
@@ -467,12 +536,24 @@ test('a ballpark renamed in place keeps its map: 37 maps for 58 seasons, each na
   }
   const of = id => MANIFEST.maps.find(map => map.id === id).seasons;
   assert.deepEqual([of('mlb1966'), of('mlb1977'), of('mlb1982'), of('mlb2012')], [[1966, 1967], [1977, 1978, 1979, 1980, 1981], [1982, 1983, 1984, 1985, 1986, 1987, 1988], [2012, 2013, 2014, 2015]]);
+  assert.deepEqual([of('mlb1904'), of('mlb1923'), of('mlb1945')], [[1904, 1905, 1906], [1923, 1924, 1925, 1926, 1927, 1928, 1929, 1930, 1931],
+    [1945, 1946, 1947, 1948, 1949, 1950, 1951, 1952]]);
   // Atlanta Stadium became Atlanta–Fulton County Stadium in 1976 and Busch Memorial Stadium Busch Stadium in 1982, in place.
   const arena = (mapId, clubId) => mapFile(mapId).clubs.find(club => club.id === clubId).arena;
   assert.deepEqual([arena('mlb1966', 'mlb-atlanta-braves'), arena('mlb1976', 'mlb-atlanta-braves')], ['Atlanta Stadium', 'Atlanta–Fulton County Stadium']);
   assert.deepEqual([arena('mlb1977', 'mlb-st-louis-cardinals'), arena('mlb1982', 'mlb-st-louis-cardinals')], ['Busch Memorial Stadium', 'Busch Stadium']);
   assert.deepEqual([arena('mlb1960', 'mlb-detroit-tigers'), arena('mlb1961', 'mlb-detroit-tigers'), arena('mlb1962', 'mlb-chicago-white-sox')],
     ['Briggs Stadium', 'Tiger Stadium', 'White Sox Park']);
+  // And before 1960: the Polo Grounds as Brush Stadium (1911-19), Cubs Park until Wrigley Field (1927, inside mlb1923's
+  // seasons), Baker Bowl from 1923, Braves Field as National League Park (1936-41), Busch Stadium from 1953.
+  assert.deepEqual([arena('mlb1913', 'mlb-new-york-giants'), arena('mlb1920', 'mlb-new-york-giants'), arena('mlb1923', 'mlb-chicago-cubs'), arena('mlb1938', 'mlb-chicago-cubs'),
+    arena('mlb1920', 'mlb-philadelphia-phillies'), arena('mlb1923', 'mlb-philadelphia-phillies'), arena('mlb1938', 'mlb-boston-bees'), arena('mlb1953', 'mlb-st-louis-browns')],
+  ['Brush Stadium', 'Polo Grounds', 'Cubs Park', 'Wrigley Field', 'National League Park', 'Baker Bowl', 'National League Park', 'Busch Stadium']);
+  // A ballpark rebuilt where it stood shares its point: Cincinnati's League Park (1901), Palace of the Fans (1902-11) and
+  // Redland Field, later Crosley Field; Bennett Park and Navin Field, later Tiger Stadium.
+  const point = (mapId, clubId) => mapFile(mapId).clubs.find(club => club.id === clubId).home;
+  assert.deepEqual([point('mlb1901', 'mlb-cincinnati-reds'), point('mlb1903', 'mlb-cincinnati-reds')], [point('mlb1960', 'mlb-cincinnati-reds'), point('mlb1960', 'mlb-cincinnati-reds')]);
+  assert.deepEqual(point('mlb1901', 'mlb-detroit-tigers'), point('mlb1961', 'mlb-detroit-tigers'));
   // 2017 has 2018's clubs in 2018's ballparks, on a map of its own.
   const places = id => mapFile(id).clubs.map(club => [club.id, club.home]).sort((a, b) => (a[0] < b[0] ? -1 : 1));
   assert.deepEqual(places('mlb2017'), places('mlb2018'));
@@ -485,8 +566,39 @@ test('every era map gives each club its ballpark\'s land, and shares a state bet
       const land = map.geo.countries.find(section => section.id === club.homeSection).polys;
       assert.ok(kmToPolys(club.homePoint, land) <= 2, `${id}: ${club.name} grows from inside its own territory`);
     }
-    assert.equal(sectionAt(map, [-87.6556, 41.9481]), home(map, 'mlb-chicago-cubs'), `${id}: Wrigley Field`);
+    // The Cubs at Wrigley Field from 1916 (Weeghman Park, then Cubs Park); on the West Side before.
+    if (MANIFEST.maps.find(m => m.id === id).seasons[0] >= 1916) assert.equal(sectionAt(map, [-87.6556, 41.9481]), home(map, 'mlb-chicago-cubs'), `${id}: Wrigley Field`);
   }
+  // 1901: two clubs in Boston, Philadelphia and Chicago, each named for its city's part; the Giants' Manhattan.
+  const first = decodeDomestic(mapFile('mlb1901'), 'mlb1901');
+  assert.deepEqual(['mlb-boston-americans', 'mlb-boston-beaneaters', 'mlb-philadelphia-athletics', 'mlb-philadelphia-phillies', 'mlb-chicago-orphans', 'mlb-chicago-white-sox',
+    'mlb-new-york-giants', 'mlb-brooklyn-superbas'].map(id => first.sectionNames[home(first, id)]),
+  ['Boston (Americans)', 'Boston (Beaneaters)', 'Philadelphia (Athletics)', 'Philadelphia (Phillies)', 'West Side', 'South Side', 'Manhattan', 'Brooklyn']);
+  // Two clubs of one county each hold their own ballpark (the maps before 1960 cut such a county at both): Columbia Park
+  // is the Athletics', not the Phillies'; the Polo Grounds the Giants' and Hilltop Park the Highlanders' turned Yankees';
+  // Robison Field the Cardinals', Sportsman's Park the Browns'; Yankee Stadium and Braves Field their clubs' from 1923.
+  for (const [id, club, point] of [['mlb1901', 'mlb-philadelphia-athletics', [-75.1828, 39.9811]], ['mlb1913', 'mlb-philadelphia-athletics', [-75.165, 39.9961]],
+    ['mlb1913', 'mlb-new-york-giants', [-73.9372, 40.8317]], ['mlb1913', 'mlb-new-york-yankees', [-73.9422, 40.8406]],
+    ['mlb1913', 'mlb-st-louis-cardinals', [-90.2222, 38.6628]], ['mlb1913', 'mlb-st-louis-browns', [-90.22, 38.658]], ['mlb1913', 'mlb-boston-red-sox', [-71.0975, 42.3464]],
+    ['mlb1923', 'mlb-new-york-yankees', [-73.9281, 40.8269]], ['mlb1923', 'mlb-new-york-giants', [-73.9372, 40.8317]], ['mlb1923', 'mlb-boston-braves', [-71.1192, 42.3533]]]) {
+    const map = decodeDomestic(mapFile(id), id);
+    assert.equal(sectionAt(map, point), home(map, club), `${id}: ${club} holds its ballpark`);
+  }
+  // 1913-22: the Yankees play at the Giants' Polo Grounds (Brush Stadium) but grow from Hilltop Park, Manhattan cut
+  // between them.
+  const polo = decodeDomestic(mapFile('mlb1913'), 'mlb1913');
+  const highlanders = mapFile('mlb1913').clubs.find(club => club.id === 'mlb-new-york-yankees');
+  assert.deepEqual([highlanders.arena, highlanders.home], ['Brush Stadium', [-73.9422, 40.8406]]);
+  assert.equal(sectionAt(polo, [-73.9372, 40.8317]), home(polo, 'mlb-new-york-giants'));
+  assert.deepEqual([polo.sectionNames[home(polo, 'mlb-new-york-giants')], polo.sectionNames[home(polo, 'mlb-new-york-yankees')]], ['Manhattan (Giants)', 'Manhattan (Yankees)']);
+  // 1920-53: the Cardinals at the Browns' Sportsman's Park grow from Robison Field; 1938-54 the Phillies at the
+  // Athletics' Shibe Park from Baker Bowl.
+  const stl = decodeDomestic(mapFile('mlb1920'), 'mlb1920');
+  const cardinals = mapFile('mlb1920').clubs.find(club => club.id === 'mlb-st-louis-cardinals');
+  assert.deepEqual([cardinals.arena, cardinals.home], ['Sportsman\'s Park', [-90.2222, 38.6628]]);
+  assert.deepEqual([stl.sectionNames[home(stl, 'mlb-st-louis-cardinals')], stl.sectionNames[home(stl, 'mlb-st-louis-browns')]], ['St. Louis (Cardinals)', 'St. Louis (Browns)']);
+  const phillies = mapFile('mlb1938').clubs.find(club => club.id === 'mlb-philadelphia-phillies');
+  assert.deepEqual([phillies.arena, phillies.home], ['Shibe Park', [-75.1558, 39.9931]]);
   // 1961: the Dodgers at the Coliseum and the Angels at Wrigley Field split Los Angeles County.
   const la = decodeDomestic(mapFile('mlb1961'), 'mlb1961');
   assert.equal(sectionAt(la, [-118.2878, 34.0142]), home(la, 'mlb-los-angeles-dodgers'));
@@ -560,14 +672,15 @@ async function withApp(fn) {
 }
 const modelOf = app => buildSetupModel(app.state.setup, { managerTeams: app.setupTeams(), domestic: app.domesticStatus(), season: app.seasonStatus() });
 
-test('the Season choice lists 1960 to 2017 after MLB The Show\'s seasons, and a 1961 clubs campaign plays on the map of 1961 and resumes', async () => {
+test('the Season choice lists 1901 to 2017 after MLB The Show\'s seasons, and a 1961 clubs campaign plays on the map of 1961 and resumes', async () => {
   await withApp(async ({ app, time, items }) => {
     app.pickSetup('sport', 'baseball');
-    const model = modelOf(app);
-    assert.deepEqual(model.season.options.slice(-3).map(option => option.label),
-      ['1962 · Computed from WAR, end of 1962', '1961 · Computed from WAR, end of 1961', '1960 · Computed from WAR, end of 1960']);
-    assert.match(model.season.note, /1960–2017 are computed/);
+    // Nations: the seasons with nations, back to 1959, then 1945 and 1944; clubs: every season, back to 1901.
+    const labels = () => modelOf(app).season.options.slice(-3).map(option => option.label);
+    assert.deepEqual(labels(), ['1959 · Computed from WAR, end of 1959', '1945 · Computed from WAR, end of 1945', '1944 · Computed from WAR, end of 1944']);
+    assert.match(modelOf(app).season.note, /1901–2017 are computed/);
     app.pickSetup('layer', 'clubs');
+    assert.deepEqual(labels(), ['1903 · Computed from WAR, end of 1903', '1902 · Computed from WAR, end of 1902', '1901 · Computed from WAR, end of 1901']);
     app.pickSetup('dataSet', 'mlb-war-1961');
     assert.equal(app.state.setup.clubScope, 'domestic:mlb1961');
     time.advance(200);
@@ -606,7 +719,7 @@ test('the Season choice lists 1960 to 2017 after MLB The Show\'s seasons, and a 
     assert.throws(() => parseCampaign(edited(s => { s.clubScope = 'domestic:mlb1962'; s.domesticVersion = map1962; })), /Campaign data set is invalid/);
     assert.throws(() => parseCampaign(edited(s => { s.dataSeason = '1962'; })), /Campaign data set is invalid/);
   });
-  // A challenge link reaches back to 1960, and no further.
-  assert.deepEqual(readChallenge('?sport=baseball&season=mlb-war-1960').ignored, []);
-  assert.deepEqual(readChallenge('?sport=baseball&season=mlb-war-1959').ignored, ['season']);
+  // A challenge link reaches back to 1901, and no further.
+  assert.deepEqual(readChallenge('?sport=baseball&season=mlb-war-1901').ignored, []);
+  assert.deepEqual(readChallenge('?sport=baseball&season=mlb-war-1900').ignored, ['season']);
 });

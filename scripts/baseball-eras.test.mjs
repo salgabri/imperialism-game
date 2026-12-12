@@ -32,11 +32,13 @@ const EVEN = [sideOf('a'), sideOf('d')];
 
 test('MLB\'s league totals: the Databank\'s sums to 2022, MLB\'s own after, and the two agree where both have a season', () => {
   const years = Object.keys(MLB_LEAGUE_TOTALS).map(Number);
-  assert.deepEqual(years, Array.from({ length: 2026 - 1960 + 1 }, (_, i) => 1960 + i), 'every season from 1960');
+  assert.deepEqual(years, Array.from({ length: 2026 - 1901 + 1 }, (_, i) => 1901 + i), 'every season from 1901');
   assert.equal(LATEST_MLB_SEASON, 2026, 'the built-in season\'s own, complete since September 2026');
   assert.deepEqual([1968, 1987, 2000, 2019, 2026].map(year => mlbRunsPerGame(year).toFixed(2)), ['3.42', '4.72', '5.14', '4.83', '4.48']);
   assert.deepEqual([1968, 2000, 2020].map(year => mlbRunsPerNine(year).toFixed(2)), ['3.42', '5.20', '4.85']);
-  assert.equal(mlbRunsPerGame(1959), null);
+  // The dead ball's low of 1908 and the live ball's high of 1930, from the Databank's sums.
+  assert.deepEqual([1908, 1930].map(year => mlbRunsPerGame(year).toFixed(2)), ['3.39', '5.55']);
+  assert.equal(mlbRunsPerGame(1900), null);
   // Seven-inning doubleheaders cut 2020's and 2021's runs a game below their runs a nine innings.
   assert.ok(mlbRunsPerGame(2020) / mlbRunsPerNine(2020) < 0.96 && mlbRunsPerGame(2021) / mlbRunsPerNine(2021) < 0.98);
   assert.ok(mlbRunsPerGame(2019) / mlbRunsPerNine(2019) > 0.99);
@@ -74,7 +76,7 @@ test('the built-in season plays today\'s rules; each earlier season its own, one
   assert.deepEqual(changed.sort(), ['prepareMatch', 'simulate', 'simulationVersion']);
   assert.deepEqual(Object.keys(sport1968), Object.keys(baseball));
   // Extra innings: the runner on second from 2020, the ninth's odds and twelve extra innings before.
-  for (const year of [1960, 1968, 1987, 2000, 2018, 2019]) {
+  for (const year of [1908, 1930, 1960, 1968, 1987, 2000, 2018, 2019]) {
     const rules = rulesOf(sportIn(year));
     assert.deepEqual([rules.runner, rules.maxExtra, rules.extra], [false, 12, rules.score], `${year}`);
     assert.equal(inningOdds(3, rules).extra, inningOdds(3, rules).score);

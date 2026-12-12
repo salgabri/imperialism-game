@@ -1,5 +1,5 @@
 {
-  "note": "The baseball seasons no game rated, 1960 to 2017, computed from the players' WAR (docs/design/baseball.md, \"Seasons before 2018: computed from WAR\"). npm run import:mlb-war (scripts/import-mlb-war.mjs) checks the pinned sources (`sources`, cached in the ignored data-src/mlb-war/) and writes one snapshot a season, scripts/data/mlb-war-seasons/<year>.json (every player with his score's inputs, his score and his birthplace), and scripts/data/mlb-war-reference.json (MLB The Show 18 to 24's overalls by role, which the scores are mapped onto, and the calibration). npm run build:mlb-seasons rates and teams each season (public/baseball/mlb-war-<year>.json); npm run build:mlb-map draws each era's map. `method` holds the rule's constants, `nations` each Baseball Databank birth country's nation, `birthCountries` the birth countries the Databank gets wrong (each with the pinned source that corrects it), `eras` each franchise's clubs of 1960 to 2017 (by today's franchise, scripts/data/mlb-teams.json: an era names its own id, name, code and territory (`city`) where they are not today's; `war` is the Baseball-Reference code the WAR file and the Databank use, `park` the Databank's key of the ballpark the club played most of its home games in (Retrosheet's park code), `base` the ballpark a tenant of another club's grows from (its point is then `home`), `databankName` the name the Databank gives a club whose name of the day is another), and `maps` the seasons each era map serves: a map serves consecutive seasons with the same clubs, ids, names, territories, bases and points, a ballpark renamed in place keeping its map. `seasonSource` is the source block of every season's file. `sources.interleague` pins English Wikipedia's \"Interleague play\", whose season-by-season records (scripts/data/mlb-interleague.json, node scripts/sync-mlb-interleague.mjs) put the two leagues on one scale from 1997.",
+  "note": "The baseball seasons no game rated, 1901 to 2017, computed from the players' WAR (docs/design/baseball.md, \"Seasons before 2018: computed from WAR\"). npm run import:mlb-war (scripts/import-mlb-war.mjs) checks the pinned sources (`sources`, cached in the ignored data-src/mlb-war/) and writes one snapshot a season, scripts/data/mlb-war-seasons/<year>.json (every player with his score's inputs, his score and his birthplace), and scripts/data/mlb-war-reference.json (MLB The Show 18 to 24's overalls by role, which the scores are mapped onto, and the calibration). npm run build:mlb-seasons rates and teams each season (public/baseball/mlb-war-<year>.json); npm run build:mlb-map draws each era's map. `method` holds the rule's constants, `nations` each Baseball Databank birth country's nation, `birthCountries` the birth countries the Databank gets wrong (each with the pinned source that corrects it), `eras` each franchise's clubs of 1901 to 2017 (by today's franchise, scripts/data/mlb-teams.json: an era names its own id, name, code and territory (`city`) where they are not today's; `war` is the Baseball-Reference code the WAR file and the Databank use, `park` the Databank's key of the ballpark the club played most of its home games in (Retrosheet's park code), `base` the ballpark a tenant of another club's grows from (its point is then `home`), `databankName` the name the Databank gives a club whose name of the day is another), and `maps` the seasons each era map serves: a map serves consecutive seasons with the same clubs, ids, names, territories, bases and points, a ballpark renamed in place keeping its map. `seasonSource` is the source block of every season's file. `sources.interleague` pins English Wikipedia's \"Interleague play\", whose season-by-season records (scripts/data/mlb-interleague.json, node scripts/sync-mlb-interleague.mjs) put the two leagues on one scale from 1997.",
   "sources": {
     "war": {
       "name": "JEFFBAGWELL historical WAR",
@@ -51,7 +51,7 @@
       "retrosheetText": "The tables `Parks.csv` and `HomeGames.csv` are based on the game logs\nand park code table published by Retrosheet.\nThis information is available free of charge from and is copyrighted\nby Retrosheet.  Interested parties may contact Retrosheet at \nhttp://www.retrosheet.org.",
       "robots": "raw.githubusercontent.com and api.github.com serve no robots.txt (HTTP 404 on 2026-11-10), so nothing is disallowed there; github.com's own pages were not requested. One request every 1.5 s, User-Agent imperialism-game-data/1.0.",
       "retrieved": "2026-11-10",
-      "used": "People (names, given names, birth year and birth country, by bbrefID), Teams (each club's Baseball-Reference code, name and won-lost record, 1960 to 2022) and HomeGames (the ballpark each club played most of its home games in).",
+      "used": "People (names, given names, birth year and birth country, by bbrefID), Teams (each club's Baseball-Reference code, name and won-lost record, 1901 to 2022) and HomeGames (the ballpark each club played most of its home games in).",
       "cache": "data-src/mlb-war/baseballdatabank-e9f247e",
       "sha256": {
         "People.csv": "3aa8e2e5457d0ef059f0b846587c05db83b650883d564d8ee5f68a2a5a4d12d1",
@@ -64,7 +64,7 @@
       "name": "English Wikipedia",
       "licence": "CC BY-SA 4.0 (facts only are taken: ballpark names of the day, their dates and coordinates)",
       "retrieved": "2026-11-09",
-      "used": "The names of the day and the coordinates of the ballparks of 1960 to 1979 (each article's infobox: former names with their years; its coordinates), and Elmer Valo's birthplace. Ballparks still in use in 1980 keep the coordinates the 1980 to 2020 eras were researched with (scripts/data/mlb-seasons.json, scripts/data/mlb-teams.json). en.wikipedia.org's robots.txt allows /wiki/ pages to every agent; one request every 1.5 s.",
+      "used": "The names of the day and the coordinates of the ballparks of 1901 to 1979 (each article's infobox: former names with their years; its coordinates; and for a ballpark rebuilt where an earlier one stood, which its article says: League Park and the Palace of the Fans in Cincinnati on Crosley Field's site, Bennett Park on Tiger Stadium's, the American League Park of 1904 to 1910 on Griffith Stadium's, the Polo Grounds of 1891 to 1910 on the later one's, the Sportsman's Park of 1902 to 1908 on the later one's, League Park in Cleveland rebuilt in 1910, the rebuilt ballpark keeps the point; the Oriole Park of 1901 and 1902 at the point its article gives for the site; Baker Bowl so named from 1923, when the Philadelphia Inquirer first called it that, National League Park before), and Elmer Valo's birthplace. Ballparks still in use in 1980 keep the coordinates the 1980 to 2020 eras were researched with (scripts/data/mlb-seasons.json, scripts/data/mlb-teams.json). en.wikipedia.org's robots.txt allows /wiki/ pages to every agent; one request every 1.5 s.",
       "cache": "data-src/mlb-war/wikipedia",
       "articles": {
         "Milwaukee_County_Stadium": { "revision": 1382672847, "sha256": "91e109fcbe06a7842937ee3ed5c9bea1d0bc7ca825d29dca140270a37fb2cdd9" },
@@ -106,7 +106,26 @@
         "Exhibition_Stadium": { "revision": 1382434231, "sha256": "91ca3bb2c7e0a989c2175b69926f9c2c9d1c86a6a9c2dce55da182a3c35bfce7" },
         "Olympic_Stadium_(Montreal)": { "revision": 1383945462, "sha256": "31739e506ea27534f0d2b4e97f8a9d50ab689b510fbf8325aa98b06880dcbe0a" },
         "Tiger_Stadium_(Detroit)": { "revision": 1382376928, "sha256": "8003ca913ef53a70800ade46a1d56e25233faadc1b1ae142c0b20faf40341d09" },
-        "Elmer_Valo": { "revision": 1369589365, "sha256": "b5301a69a2924173fbd62c4d868c5f3b31a62f7555d3e3e8603d2e9690176711" }
+        "Elmer_Valo": { "revision": 1369589365, "sha256": "b5301a69a2924173fbd62c4d868c5f3b31a62f7555d3e3e8603d2e9690176711" },
+        "Huntington_Avenue_Grounds": { "revision": 1372204570, "sha256": "c064d84ce7b8f6e91d03688af8b898a8d0a2cd63f8d331d04b295341e1bf7dbd" },
+        "South_End_Grounds": { "revision": 1372231528, "sha256": "1ea2802361ff647694c7ae6882312d2147864a2c30df53d0dd349fd98e89c9a4" },
+        "Braves_Field": { "revision": 1386472012, "sha256": "34e9547744bea169d596aa3463409e3e8e7abefa4cf68c763126ff75a1b2fe94" },
+        "Washington_Park_(baseball)": { "revision": 1376179055, "sha256": "7f7e3b33ec1adbb033272dc250615b5995b6f780878792e6bdcd6e4619c21ffa" },
+        "Ebbets_Field": { "revision": 1390383386, "sha256": "9e4112a6f43fbe4b6b32548029bd66368dfe3041cd59d588a833a041dba814cd" },
+        "Hilltop_Park": { "revision": 1384347897, "sha256": "ce529accfebc938e3e4fde823d09364e6b74e15e4e1cfd9961091ceaecd08a4e" },
+        "Columbia_Park": { "revision": 1386693593, "sha256": "c26d9f4aadaa05871d10075b63d98d4621a70d74c51dc88216326573227992e6" },
+        "Baker_Bowl": { "revision": 1386782844, "sha256": "1ebfbf807700f7f1f26c330e11d7183fe294797ed4a219b4f5e795cb539d7297" },
+        "Exposition_Park_(Pittsburgh)": { "revision": 1388596962, "sha256": "5f1f4419623f75065e0c5a6de5a75079d1f2a35a4887d5dd84abadaa043afc99" },
+        "Palace_of_the_Fans": { "revision": 1372204263, "sha256": "15c0738803f9d0ba8252a1610dd8284fb8aa11f93b782a6e8d6f41e1ff1e7709" },
+        "League_Park_(Cincinnati)": { "revision": 1372213262, "sha256": "5ec12fb3557ae4d34517312234dc309342001f3cb1cdc9565af079882e90ef94" },
+        "West_Side_Park": { "revision": 1378610336, "sha256": "bbb5a8124b9dcd351d08eb6ef659334e58b1a595e95b3e2e1109127e3daa175d" },
+        "South_Side_Park": { "revision": 1378606581, "sha256": "bade91ee9d91d551e5e06cd625267fb546ccb09b588107ca6ee290fec4d5381e" },
+        "Robison_Field": { "revision": 1389416561, "sha256": "fd463a31fc9ccf00fdeb9107cea5233a7975462d9db0af789a13a31ba15b4911" },
+        "League_Park": { "revision": 1373475496, "sha256": "91932b3add4780bf1a471ff43460b0c5ef5814055aa3de244088ffe0e2863d94" },
+        "American_League_Park": { "revision": 1372062791, "sha256": "206b7f1c9aba9ce06e32dacf66f2bc60667c47054850bc4fb84192de585a3048" },
+        "Oriole_Park": { "revision": 1372223424, "sha256": "19351c4b7159f7bcc11a3f049bf51da476d3baed85aa95fa737b8619867573be" },
+        "Lloyd_Street_Grounds": { "revision": 1372214417, "sha256": "d5d502e04f0a85a6f9bdd5b9f37070a7863f46d2fa9cec2163295b859b3426d3" },
+        "Seals_Stadium": { "revision": 1383320576, "sha256": "46ec5cedd2cd5d2930e0678efb829251f6c7873e73519199f8dfac91e9ebfcde" }
       }
     },
     "interleague": {
@@ -125,9 +144,9 @@
       "used": "Only as the scale the scores are mapped onto, and to calibrate the rule: no card of theirs is copied into these seasons."
     }
   },
-  "seasons": { "from": 1960, "to": 2017 },
+  "seasons": { "from": 1901, "to": 2017 },
   "method": {
-    "note": "Sums run over a player's stints of the season. A stint's WAR is the file's WAR per 162 team games times its club's scheduled games over 162 (the season's own WAR). A player is a pitcher when his innings times `pitcher.inningsPerPa` exceed his plate appearances, or when he pitched in at least `pitcher.gamesShare` as many games as he batted in with fewer than `pitcher.maxPa` plate appearances; a pitcher starts (SP) when his starts are at least `starterShare` of his games over the season and the one before, else he relieves (RP). A hitter's position is the fielding position he played most games at in the season (the most over the three seasons breaking ties, in the order C, 1B, 2B, 3B, SS, LF, CF, RF), else the one he played most over the three, else the designated hitter; he can also field each other position he played at least `secondaryGames` games at over the three seasons. His club is that of his last stint. Scores by role: per × (Σ weight·WAR + prior·rate) / (Σ weight·use + prior), use being plate appearances (H) or innings (SP, RP), over the season and the two before it (weights latest first), plus leverage × the season's average leverage index for a reliever. Ratings: rank for rank within the role onto `scripts/data/mlb-war-reference.json`.",
+    "note": "Sums run over a player's stints of the season. A stint's WAR is the file's WAR per 162 team games times its club's scheduled games over 162 (the season's own WAR). Only the American and National Leagues are read: the WAR file's Federal League (1914–15) and Negro Leagues (1920–48) are left out, stints and all. A player is a pitcher when his innings times `pitcher.inningsPerPa` exceed his plate appearances, or when he pitched in at least `pitcher.gamesShare` as many games as he batted in with fewer than `pitcher.maxPa` plate appearances, unless, with `pitcher.maxPa` plate appearances or more, he played more games at the fielding positions than he pitched in and his batting WAR is above his pitching WAR (Babe Ruth in 1918 and 1919); a pitcher starts (SP) when his starts are at least `starterShare` of his games over the season and the one before, else he relieves (RP). A club with fewer relievers than `bullpen`, the lineup's, takes its pitchers with the smallest share of starts (over the season and the one before; fewest starts, then most games, then id breaking ties) as relievers until it has as many, always keeping one starter: most clubs of the 1900s and 1910s, before relief pitching was a role of its own. A hitter's position is the fielding position he played most games at in the season (the most over the three seasons breaking ties, in the order C, 1B, 2B, 3B, SS, LF, CF, RF), else the one he played most over the three, else the designated hitter; he can also field each other position he played at least `secondaryGames` games at over the three seasons. His club is that of his last stint. Scores by role: per × (Σ weight·WAR + prior·rate) / (Σ weight·use + prior), use being plate appearances (H) or innings (SP, RP), over the season and the two before it (weights latest first), plus leverage × the season's average leverage index for a reliever. Ratings: rank for rank within the role onto `scripts/data/mlb-war-reference.json`.",
     "seasonsBack": 3,
     "pitcher": {
       "inningsPerPa": 4.3,
@@ -135,6 +154,7 @@
       "maxPa": 100
     },
     "starterShare": 0.4,
+    "bullpen": 3,
     "secondaryGames": 3,
     "roles": {
       "H": {
@@ -216,7 +236,19 @@
     "Slovakia": "703",
     "Viet Nam": "704",
     "Belize": "084",
-    "Singapore": null
+    "Singapore": null,
+    "Ireland": "372",
+    "Norway": "578",
+    "Sweden": "752",
+    "Switzerland": "756",
+    "Ukriane": "804",
+    "Austria": "040",
+    "Denmark": "208",
+    "Czech Republic": "203",
+    "China": "156",
+    "Finland": "246",
+    "Latvia": "428",
+    "Greece": "300"
   },
   "nationNotes": {
     "V.I.": "The Databank's V.I. is the US Virgin Islands. US territories (the Virgin Islands, Guam, American Samoa) play for the United States, as in the MLB The Show seasons.",
@@ -225,7 +257,10 @@
     "Panama": "Rod Carew (Gatun) and Mike Eden (Fort Clayton), born in the Panama Canal Zone, are Panama's, as the Databank files them.",
     "Hong Kong": "Austin Brice, born in Hong Kong: the game has no Hong Kong, so he plays for China, as MLB The Show files him.",
     "Viet Nam": "Danny Graves, born in Saigon.",
-    "Singapore": "The game has no Singapore: Robin Jennings plays for his club only."
+    "Singapore": "The game has no Singapore: Robin Jennings plays for his club only.",
+    "Ireland": "Every Irish-born player of 1901 on was born in what is now the Republic of Ireland (none in Antrim, Armagh, Down, Fermanagh, Londonderry or Tyrone), or in a county the Databank does not give: they play for Ireland (372), today's country of their birthplace, as Elmer Valo plays for Slovakia.",
+    "Ukriane": "The Databank's spelling of Ukraine: the players born in Odesa.",
+    "Greece": "Al Campanis, born on Kos, then Italy's, now Greece's."
   },
   "birthCountries": {
     "valoel01": { "name": "Elmer Valo", "databank": "Czech Republic", "country": "Slovakia", "birthplace": "Rybník, Levice District", "source": "wikipedia", "article": "Elmer_Valo",
@@ -237,7 +272,10 @@
       { "from": 2006, "to": 2017, "war": "ARI", "ballpark": "Chase Field", "home": [-112.0669, 33.4453], "park": "PHO01" }
     ],
     "mlb-athletics": [
-      { "from": 1960, "to": 1967, "war": "KCA", "id": "mlb-kansas-city-athletics", "name": "Kansas City Athletics", "code": "KCA", "city": "Kansas City", "ballpark": "Municipal Stadium", "home": [-94.558, 39.087], "park": "KAN05" },
+      { "from": 1901, "to": 1908, "war": "PHA", "id": "mlb-philadelphia-athletics", "name": "Philadelphia Athletics", "code": "PHA", "city": "Philadelphia (Athletics)", "ballpark": "Columbia Park", "home": [-75.1828, 39.9811], "park": "PHI10" },
+      { "from": 1909, "to": 1952, "war": "PHA", "id": "mlb-philadelphia-athletics", "name": "Philadelphia Athletics", "code": "PHA", "city": "Philadelphia (Athletics)", "ballpark": "Shibe Park", "home": [-75.165, 39.9961], "park": "PHI11" },
+      { "from": 1953, "to": 1954, "war": "PHA", "id": "mlb-philadelphia-athletics", "name": "Philadelphia Athletics", "code": "PHA", "city": "Philadelphia (Athletics)", "ballpark": "Connie Mack Stadium", "home": [-75.165, 39.9961], "park": "PHI11" },
+      { "from": 1955, "to": 1967, "war": "KCA", "id": "mlb-kansas-city-athletics", "name": "Kansas City Athletics", "code": "KCA", "city": "Kansas City", "ballpark": "Municipal Stadium", "home": [-94.558, 39.087], "park": "KAN05" },
       { "from": 1968, "to": 1998, "war": "OAK", "id": "mlb-oakland-athletics", "name": "Oakland Athletics", "code": "OAK", "city": "Oakland", "ballpark": "Oakland–Alameda County Coliseum", "home": [-122.2006, 37.7517], "park": "OAK01" },
       { "from": 1999, "to": 2003, "war": "OAK", "id": "mlb-oakland-athletics", "name": "Oakland Athletics", "code": "OAK", "city": "Oakland", "ballpark": "Network Associates Coliseum", "home": [-122.2006, 37.7517], "park": "OAK01" },
       { "from": 2004, "to": 2008, "war": "OAK", "id": "mlb-oakland-athletics", "name": "Oakland Athletics", "code": "OAK", "city": "Oakland", "ballpark": "McAfee Coliseum", "home": [-122.2006, 37.7517], "park": "OAK01" },
@@ -246,24 +284,46 @@
       { "from": 2016, "to": 2017, "war": "OAK", "id": "mlb-oakland-athletics", "name": "Oakland Athletics", "code": "OAK", "city": "Oakland", "ballpark": "Oakland–Alameda County Coliseum", "home": [-122.2006, 37.7517], "park": "OAK01" }
     ],
     "mlb-atlanta-braves": [
-      { "from": 1960, "to": 1965, "war": "MLN", "id": "mlb-milwaukee-braves", "name": "Milwaukee Braves", "code": "MLN", "city": "Milwaukee", "ballpark": "Milwaukee County Stadium", "home": [-87.9736, 43.0303], "park": "MIL05" },
+      { "from": 1901, "to": 1906, "war": "BSN", "id": "mlb-boston-beaneaters", "name": "Boston Beaneaters", "code": "BSN", "city": "Boston (Beaneaters)", "ballpark": "South End Grounds", "home": [-71.0869, 42.3375], "park": "BOS05" },
+      { "from": 1907, "to": 1910, "war": "BSN", "id": "mlb-boston-doves", "name": "Boston Doves", "code": "BSN", "city": "Boston (Doves)", "ballpark": "South End Grounds", "home": [-71.0869, 42.3375], "park": "BOS05" },
+      { "from": 1911, "to": 1911, "war": "BSN", "id": "mlb-boston-rustlers", "name": "Boston Rustlers", "code": "BSN", "city": "Boston (Rustlers)", "ballpark": "South End Grounds", "home": [-71.0869, 42.3375], "park": "BOS05" },
+      { "from": 1912, "to": 1914, "war": "BSN", "id": "mlb-boston-braves", "name": "Boston Braves", "code": "BSN", "city": "Boston (Braves)", "ballpark": "South End Grounds", "home": [-71.0869, 42.3375], "park": "BOS05" },
+      { "from": 1915, "to": 1915, "war": "BSN", "id": "mlb-boston-braves", "name": "Boston Braves", "code": "BSN", "city": "Boston (Braves)", "ballpark": "Fenway Park", "base": "South End Grounds", "home": [-71.0869, 42.3375], "park": "BOS07" },
+      { "from": 1916, "to": 1935, "war": "BSN", "id": "mlb-boston-braves", "name": "Boston Braves", "code": "BSN", "city": "Boston (Braves)", "ballpark": "Braves Field", "home": [-71.1192, 42.3533], "park": "BOS08" },
+      { "from": 1936, "to": 1940, "war": "BSN", "id": "mlb-boston-bees", "name": "Boston Bees", "code": "BSN", "city": "Boston (Bees)", "ballpark": "National League Park", "home": [-71.1192, 42.3533], "park": "BOS08" },
+      { "from": 1941, "to": 1941, "war": "BSN", "id": "mlb-boston-braves", "name": "Boston Braves", "code": "BSN", "city": "Boston (Braves)", "ballpark": "National League Park", "home": [-71.1192, 42.3533], "park": "BOS08" },
+      { "from": 1942, "to": 1952, "war": "BSN", "id": "mlb-boston-braves", "name": "Boston Braves", "code": "BSN", "city": "Boston (Braves)", "ballpark": "Braves Field", "home": [-71.1192, 42.3533], "park": "BOS08" },
+      { "from": 1953, "to": 1965, "war": "MLN", "id": "mlb-milwaukee-braves", "name": "Milwaukee Braves", "code": "MLN", "city": "Milwaukee", "ballpark": "Milwaukee County Stadium", "home": [-87.9736, 43.0303], "park": "MIL05" },
       { "from": 1966, "to": 1975, "war": "ATL", "ballpark": "Atlanta Stadium", "home": [-84.3894, 33.7394], "park": "ATL01" },
       { "from": 1976, "to": 1996, "war": "ATL", "ballpark": "Atlanta–Fulton County Stadium", "home": [-84.3894, 33.7394], "park": "ATL01" },
       { "from": 1997, "to": 2016, "war": "ATL", "ballpark": "Turner Field", "home": [-84.3894, 33.7353], "park": "ATL02" },
       { "from": 2017, "to": 2017, "war": "ATL", "ballpark": "SunTrust Park", "home": [-84.4683, 33.8912], "park": "ATL03" }
     ],
     "mlb-baltimore-orioles": [
-      { "from": 1960, "to": 1991, "war": "BAL", "ballpark": "Memorial Stadium", "home": [-76.6014, 39.3294], "park": "BAL11" },
+      { "from": 1901, "to": 1901, "war": "MLA", "id": "mlb-milwaukee-brewers-1901", "name": "Milwaukee Brewers", "code": "MLA", "city": "Milwaukee", "ballpark": "Lloyd Street Grounds", "home": [-87.9339, 43.0589], "park": "MIL04" },
+      { "from": 1902, "to": 1908, "war": "SLB", "id": "mlb-st-louis-browns", "name": "St. Louis Browns", "code": "SLB", "city": "St. Louis (Browns)", "ballpark": "Sportsman's Park", "home": [-90.22, 38.658], "park": "STL06" },
+      { "from": 1909, "to": 1952, "war": "SLB", "id": "mlb-st-louis-browns", "name": "St. Louis Browns", "code": "SLB", "city": "St. Louis (Browns)", "ballpark": "Sportsman's Park", "home": [-90.22, 38.658], "park": "STL07" },
+      { "from": 1953, "to": 1953, "war": "SLB", "id": "mlb-st-louis-browns", "name": "St. Louis Browns", "code": "SLB", "city": "St. Louis (Browns)", "ballpark": "Busch Stadium", "home": [-90.22, 38.658], "park": "STL07" },
+      { "from": 1954, "to": 1991, "war": "BAL", "ballpark": "Memorial Stadium", "home": [-76.6014, 39.3294], "park": "BAL11" },
       { "from": 1992, "to": 2017, "war": "BAL", "ballpark": "Oriole Park at Camden Yards", "home": [-76.6217, 39.2839], "park": "BAL12" }
     ],
     "mlb-boston-red-sox": [
-      { "from": 1960, "to": 2017, "war": "BOS", "ballpark": "Fenway Park", "home": [-71.0975, 42.3464], "park": "BOS07" }
+      { "from": 1901, "to": 1907, "war": "BOS", "id": "mlb-boston-americans", "name": "Boston Americans", "city": "Boston (Americans)", "ballpark": "Huntington Avenue Grounds", "home": [-71.0889, 42.3389], "park": "BOS06" },
+      { "from": 1908, "to": 1911, "war": "BOS", "city": "Boston (Red Sox)", "ballpark": "Huntington Avenue Grounds", "home": [-71.0889, 42.3389], "park": "BOS06" },
+      { "from": 1912, "to": 1952, "war": "BOS", "city": "Boston (Red Sox)", "ballpark": "Fenway Park", "home": [-71.0975, 42.3464], "park": "BOS07" },
+      { "from": 1953, "to": 2017, "war": "BOS", "ballpark": "Fenway Park", "home": [-71.0975, 42.3464], "park": "BOS07" }
     ],
     "mlb-chicago-cubs": [
-      { "from": 1960, "to": 2017, "war": "CHC", "ballpark": "Wrigley Field", "home": [-87.6556, 41.9481], "park": "CHI11" }
+      { "from": 1901, "to": 1902, "war": "CHC", "id": "mlb-chicago-orphans", "name": "Chicago Orphans", "city": "West Side", "ballpark": "West Side Park", "home": [-87.6725, 41.8703], "park": "CHI08" },
+      { "from": 1903, "to": 1915, "war": "CHC", "city": "West Side", "ballpark": "West Side Park", "home": [-87.6725, 41.8703], "park": "CHI08" },
+      { "from": 1916, "to": 1919, "war": "CHC", "ballpark": "Weeghman Park", "home": [-87.6556, 41.9481], "park": "CHI11" },
+      { "from": 1920, "to": 1926, "war": "CHC", "ballpark": "Cubs Park", "home": [-87.6556, 41.9481], "park": "CHI11" },
+      { "from": 1927, "to": 2017, "war": "CHC", "ballpark": "Wrigley Field", "home": [-87.6556, 41.9481], "park": "CHI11" }
     ],
     "mlb-chicago-white-sox": [
-      { "from": 1960, "to": 1961, "war": "CHW", "ballpark": "Comiskey Park", "home": [-87.6342, 41.8317], "park": "CHI10" },
+      { "from": 1901, "to": 1909, "war": "CHW", "ballpark": "South Side Park", "home": [-87.6328, 41.8244], "park": "CHI09" },
+      { "from": 1910, "to": 1912, "war": "CHW", "ballpark": "White Sox Park", "home": [-87.6342, 41.8317], "park": "CHI10" },
+      { "from": 1913, "to": 1961, "war": "CHW", "ballpark": "Comiskey Park", "home": [-87.6342, 41.8317], "park": "CHI10" },
       { "from": 1962, "to": 1975, "war": "CHW", "ballpark": "White Sox Park", "home": [-87.6342, 41.8317], "park": "CHI10" },
       { "from": 1976, "to": 1990, "war": "CHW", "ballpark": "Comiskey Park", "home": [-87.6342, 41.8317], "park": "CHI10" },
       { "from": 1991, "to": 2002, "war": "CHW", "ballpark": "Comiskey Park", "home": [-87.6339, 41.83], "park": "CHI12" },
@@ -271,13 +331,29 @@
       { "from": 2017, "to": 2017, "war": "CHW", "ballpark": "Guaranteed Rate Field", "home": [-87.6339, 41.83], "park": "CHI12" }
     ],
     "mlb-cincinnati-reds": [
+      { "from": 1901, "to": 1901, "war": "CIN", "ballpark": "League Park", "home": [-84.5353, 39.1167], "park": "CIN05" },
+      { "from": 1902, "to": 1911, "war": "CIN", "ballpark": "Palace of the Fans", "home": [-84.5353, 39.1167], "park": "CIN06" },
+      { "from": 1912, "to": 1933, "war": "CIN", "ballpark": "Redland Field", "home": [-84.5353, 39.1167], "park": "CIN07" },
+      { "from": 1934, "to": 1953, "war": "CIN", "ballpark": "Crosley Field", "home": [-84.5353, 39.1167], "park": "CIN07" },
+      { "from": 1954, "to": 1959, "war": "CIN", "id": "mlb-cincinnati-redlegs", "name": "Cincinnati Redlegs", "ballpark": "Crosley Field", "home": [-84.5353, 39.1167], "park": "CIN07" },
       { "from": 1960, "to": 1969, "war": "CIN", "ballpark": "Crosley Field", "home": [-84.5353, 39.1167], "park": "CIN07" },
       { "from": 1970, "to": 1996, "war": "CIN", "ballpark": "Riverfront Stadium", "home": [-84.5083, 39.0967], "park": "CIN08" },
       { "from": 1997, "to": 2002, "war": "CIN", "ballpark": "Cinergy Field", "home": [-84.5083, 39.0967], "park": "CIN08" },
       { "from": 2003, "to": 2017, "war": "CIN", "ballpark": "Great American Ball Park", "home": [-84.5069, 39.0972], "park": "CIN09" }
     ],
     "mlb-cleveland-guardians": [
-      { "from": 1960, "to": 1993, "war": "CLE", "id": "mlb-cleveland-indians", "name": "Cleveland Indians", "ballpark": "Cleveland Stadium", "home": [-81.6997, 41.5058], "park": "CLE07" },
+      { "from": 1901, "to": 1901, "war": "CLE", "id": "mlb-cleveland-blues", "name": "Cleveland Blues", "ballpark": "League Park", "home": [-81.6442, 41.5114], "park": "CLE05" },
+      { "from": 1902, "to": 1902, "war": "CLE", "id": "mlb-cleveland-bronchos", "name": "Cleveland Bronchos", "ballpark": "League Park", "home": [-81.6442, 41.5114], "park": "CLE05" },
+      { "from": 1903, "to": 1909, "war": "CLE", "id": "mlb-cleveland-naps", "name": "Cleveland Naps", "ballpark": "League Park", "home": [-81.6442, 41.5114], "park": "CLE05" },
+      { "from": 1910, "to": 1914, "war": "CLE", "id": "mlb-cleveland-naps", "name": "Cleveland Naps", "ballpark": "League Park", "home": [-81.6442, 41.5114], "park": "CLE06" },
+      { "from": 1915, "to": 1920, "war": "CLE", "id": "mlb-cleveland-indians", "name": "Cleveland Indians", "ballpark": "League Park", "home": [-81.6442, 41.5114], "park": "CLE06" },
+      { "from": 1921, "to": 1927, "war": "CLE", "id": "mlb-cleveland-indians", "name": "Cleveland Indians", "ballpark": "Dunn Field", "home": [-81.6442, 41.5114], "park": "CLE06" },
+      { "from": 1928, "to": 1932, "war": "CLE", "id": "mlb-cleveland-indians", "name": "Cleveland Indians", "ballpark": "League Park", "home": [-81.6442, 41.5114], "park": "CLE06" },
+      { "from": 1933, "to": 1933, "war": "CLE", "id": "mlb-cleveland-indians", "name": "Cleveland Indians", "ballpark": "Cleveland Stadium", "home": [-81.6997, 41.5058], "park": "CLE07" },
+      { "from": 1934, "to": 1939, "war": "CLE", "id": "mlb-cleveland-indians", "name": "Cleveland Indians", "ballpark": "League Park", "home": [-81.6442, 41.5114], "park": "CLE06" },
+      { "from": 1940, "to": 1940, "war": "CLE", "id": "mlb-cleveland-indians", "name": "Cleveland Indians", "ballpark": "Cleveland Stadium", "home": [-81.6997, 41.5058], "park": "CLE07" },
+      { "from": 1941, "to": 1941, "war": "CLE", "id": "mlb-cleveland-indians", "name": "Cleveland Indians", "ballpark": "League Park", "home": [-81.6442, 41.5114], "park": "CLE06" },
+      { "from": 1942, "to": 1993, "war": "CLE", "id": "mlb-cleveland-indians", "name": "Cleveland Indians", "ballpark": "Cleveland Stadium", "home": [-81.6997, 41.5058], "park": "CLE07" },
       { "from": 1994, "to": 2007, "war": "CLE", "id": "mlb-cleveland-indians", "name": "Cleveland Indians", "ballpark": "Jacobs Field", "home": [-81.6853, 41.4958], "park": "CLE08" },
       { "from": 2008, "to": 2017, "war": "CLE", "id": "mlb-cleveland-indians", "name": "Cleveland Indians", "ballpark": "Progressive Field", "home": [-81.6853, 41.4958], "park": "CLE08" }
     ],
@@ -286,7 +362,9 @@
       { "from": 1995, "to": 2017, "war": "COL", "ballpark": "Coors Field", "home": [-104.9942, 39.7561], "park": "DEN02" }
     ],
     "mlb-detroit-tigers": [
-      { "from": 1960, "to": 1960, "war": "DET", "ballpark": "Briggs Stadium", "home": [-83.0689, 42.3319], "park": "DET04" },
+      { "from": 1901, "to": 1911, "war": "DET", "ballpark": "Bennett Park", "home": [-83.0689, 42.3319], "park": "DET02" },
+      { "from": 1912, "to": 1937, "war": "DET", "ballpark": "Navin Field", "home": [-83.0689, 42.3319], "park": "DET04" },
+      { "from": 1938, "to": 1960, "war": "DET", "ballpark": "Briggs Stadium", "home": [-83.0689, 42.3319], "park": "DET04" },
       { "from": 1961, "to": 1999, "war": "DET", "ballpark": "Tiger Stadium", "home": [-83.0689, 42.3319], "park": "DET04" },
       { "from": 2000, "to": 2017, "war": "DET", "ballpark": "Comerica Park", "home": [-83.0486, 42.3392], "park": "DET05" }
     ],
@@ -313,7 +391,12 @@
       { "from": 2016, "to": 2017, "war": "LAA", "ballpark": "Angel Stadium", "home": [-117.8828, 33.8003], "park": "ANA01", "databankName": "Los Angeles Angels of Anaheim" }
     ],
     "mlb-los-angeles-dodgers": [
-      { "from": 1960, "to": 1960, "war": "LAD", "ballpark": "Los Angeles Memorial Coliseum", "home": [-118.2878, 34.0142], "park": "LOS01" },
+      { "from": 1901, "to": 1910, "war": "BRO", "id": "mlb-brooklyn-superbas", "name": "Brooklyn Superbas", "code": "BRO", "city": "Brooklyn", "ballpark": "Washington Park", "home": [-73.9861, 40.675], "park": "NYC12" },
+      { "from": 1911, "to": 1912, "war": "BRO", "id": "mlb-brooklyn-dodgers", "name": "Brooklyn Dodgers", "code": "BRO", "city": "Brooklyn", "ballpark": "Washington Park", "home": [-73.9861, 40.675], "park": "NYC12" },
+      { "from": 1913, "to": 1913, "war": "BRO", "id": "mlb-brooklyn-superbas", "name": "Brooklyn Superbas", "code": "BRO", "city": "Brooklyn", "ballpark": "Ebbets Field", "home": [-73.9581, 40.665], "park": "NYC15" },
+      { "from": 1914, "to": 1931, "war": "BRO", "id": "mlb-brooklyn-robins", "name": "Brooklyn Robins", "code": "BRO", "city": "Brooklyn", "ballpark": "Ebbets Field", "home": [-73.9581, 40.665], "park": "NYC15" },
+      { "from": 1932, "to": 1957, "war": "BRO", "id": "mlb-brooklyn-dodgers", "name": "Brooklyn Dodgers", "code": "BRO", "city": "Brooklyn", "ballpark": "Ebbets Field", "home": [-73.9581, 40.665], "park": "NYC15" },
+      { "from": 1958, "to": 1960, "war": "LAD", "ballpark": "Los Angeles Memorial Coliseum", "home": [-118.2878, 34.0142], "park": "LOS01" },
       { "from": 1961, "to": 1961, "war": "LAD", "city": "Los Angeles (Dodgers)", "ballpark": "Los Angeles Memorial Coliseum", "home": [-118.2878, 34.0142], "park": "LOS01" },
       { "from": 1962, "to": 1965, "war": "LAD", "city": "Los Angeles (Dodgers)", "ballpark": "Dodger Stadium", "home": [-118.24, 34.0736], "park": "LOS03" },
       { "from": 1966, "to": 2017, "war": "LAD", "ballpark": "Dodger Stadium", "home": [-118.24, 34.0736], "park": "LOS03" }
@@ -333,7 +416,10 @@
       { "from": 2001, "to": 2017, "war": "MIL", "ballpark": "Miller Park", "home": [-87.9711, 43.0283], "park": "MIL06" }
     ],
     "mlb-minnesota-twins": [
-      { "from": 1960, "to": 1960, "war": "WSH", "id": "mlb-washington-senators-1901", "name": "Washington Senators", "code": "WSH", "city": "Washington", "ballpark": "Griffith Stadium", "home": [-77.0203, 38.9175], "park": "WAS09" },
+      { "from": 1901, "to": 1903, "war": "WSH", "id": "mlb-washington-senators-1901", "name": "Washington Senators", "code": "WSH", "city": "Washington", "ballpark": "American League Park", "home": [-76.9867, 38.9017], "park": "WAS07" },
+      { "from": 1904, "to": 1910, "war": "WSH", "id": "mlb-washington-senators-1901", "name": "Washington Senators", "code": "WSH", "city": "Washington", "ballpark": "American League Park", "home": [-77.0203, 38.9175], "park": "WAS08" },
+      { "from": 1911, "to": 1922, "war": "WSH", "id": "mlb-washington-senators-1901", "name": "Washington Senators", "code": "WSH", "city": "Washington", "ballpark": "National Park", "home": [-77.0203, 38.9175], "park": "WAS09" },
+      { "from": 1923, "to": 1960, "war": "WSH", "id": "mlb-washington-senators-1901", "name": "Washington Senators", "code": "WSH", "city": "Washington", "ballpark": "Griffith Stadium", "home": [-77.0203, 38.9175], "park": "WAS09" },
       { "from": 1961, "to": 1981, "war": "MIN", "ballpark": "Metropolitan Stadium", "home": [-93.2419, 44.8544], "park": "MIN02" },
       { "from": 1982, "to": 2009, "war": "MIN", "ballpark": "Hubert H. Humphrey Metrodome", "home": [-93.2581, 44.9739], "park": "MIN03" },
       { "from": 2010, "to": 2017, "war": "MIN", "ballpark": "Target Field", "home": [-93.2783, 44.9817], "park": "MIN04" }
@@ -344,18 +430,29 @@
       { "from": 2009, "to": 2017, "war": "NYM", "ballpark": "Citi Field", "home": [-73.8458, 40.757], "park": "NYC20" }
     ],
     "mlb-new-york-yankees": [
-      { "from": 1960, "to": 1973, "war": "NYY", "ballpark": "Yankee Stadium", "home": [-73.9281, 40.8269], "park": "NYC16" },
+      { "from": 1901, "to": 1902, "war": "BLA", "id": "mlb-baltimore-orioles-1901", "name": "Baltimore Orioles", "code": "BLA", "city": "Baltimore", "ballpark": "Oriole Park", "home": [-76.6103, 39.3228], "park": "BAL09" },
+      { "from": 1903, "to": 1912, "war": "NYY", "id": "mlb-new-york-highlanders", "name": "New York Highlanders", "city": "Manhattan (Highlanders)", "ballpark": "Hilltop Park", "home": [-73.9422, 40.8406], "park": "NYC13" },
+      { "from": 1913, "to": 1919, "war": "NYY", "city": "Manhattan (Yankees)", "ballpark": "Brush Stadium", "base": "Hilltop Park", "home": [-73.9422, 40.8406], "park": "NYC14" },
+      { "from": 1920, "to": 1922, "war": "NYY", "city": "Manhattan (Yankees)", "ballpark": "Polo Grounds", "base": "Hilltop Park", "home": [-73.9422, 40.8406], "park": "NYC14" },
+      { "from": 1923, "to": 1973, "war": "NYY", "ballpark": "Yankee Stadium", "home": [-73.9281, 40.8269], "park": "NYC16" },
       { "from": 1974, "to": 1975, "war": "NYY", "ballpark": "Shea Stadium", "base": "Yankee Stadium", "home": [-73.9281, 40.8269], "park": "NYC17" },
       { "from": 1976, "to": 2008, "war": "NYY", "ballpark": "Yankee Stadium", "home": [-73.9281, 40.8269], "park": "NYC16" },
       { "from": 2009, "to": 2017, "war": "NYY", "ballpark": "Yankee Stadium", "home": [-73.9264, 40.8296], "park": "NYC21" }
     ],
     "mlb-philadelphia-phillies": [
-      { "from": 1960, "to": 1970, "war": "PHI", "ballpark": "Connie Mack Stadium", "home": [-75.165, 39.9961], "park": "PHI11" },
+      { "from": 1901, "to": 1922, "war": "PHI", "city": "Philadelphia (Phillies)", "ballpark": "National League Park", "home": [-75.1558, 39.9931], "park": "PHI09" },
+      { "from": 1923, "to": 1937, "war": "PHI", "city": "Philadelphia (Phillies)", "ballpark": "Baker Bowl", "home": [-75.1558, 39.9931], "park": "PHI09" },
+      { "from": 1938, "to": 1942, "war": "PHI", "city": "Philadelphia (Phillies)", "ballpark": "Shibe Park", "base": "Baker Bowl", "home": [-75.1558, 39.9931], "park": "PHI11" },
+      { "from": 1943, "to": 1944, "war": "PHI", "id": "mlb-philadelphia-blue-jays", "name": "Philadelphia Blue Jays", "city": "Philadelphia (Blue Jays)", "ballpark": "Shibe Park", "base": "Baker Bowl", "home": [-75.1558, 39.9931], "park": "PHI11" },
+      { "from": 1945, "to": 1952, "war": "PHI", "city": "Philadelphia (Phillies)", "ballpark": "Shibe Park", "base": "Baker Bowl", "home": [-75.1558, 39.9931], "park": "PHI11" },
+      { "from": 1953, "to": 1954, "war": "PHI", "city": "Philadelphia (Phillies)", "ballpark": "Connie Mack Stadium", "base": "Baker Bowl", "home": [-75.1558, 39.9931], "park": "PHI11" },
+      { "from": 1955, "to": 1970, "war": "PHI", "ballpark": "Connie Mack Stadium", "home": [-75.165, 39.9961], "park": "PHI11" },
       { "from": 1971, "to": 2003, "war": "PHI", "ballpark": "Veterans Stadium", "home": [-75.1711, 39.9067], "park": "PHI12" },
       { "from": 2004, "to": 2017, "war": "PHI", "ballpark": "Citizens Bank Park", "home": [-75.1667, 39.9058], "park": "PHI13" }
     ],
     "mlb-pittsburgh-pirates": [
-      { "from": 1960, "to": 1970, "war": "PIT", "ballpark": "Forbes Field", "home": [-79.9542, 40.4419], "park": "PIT06" },
+      { "from": 1901, "to": 1908, "war": "PIT", "ballpark": "Exposition Park", "home": [-80.0108, 40.4469], "park": "PIT05" },
+      { "from": 1909, "to": 1970, "war": "PIT", "ballpark": "Forbes Field", "home": [-79.9542, 40.4419], "park": "PIT06" },
       { "from": 1971, "to": 2000, "war": "PIT", "ballpark": "Three Rivers Stadium", "home": [-80.0128, 40.4467], "park": "PIT07" },
       { "from": 2001, "to": 2017, "war": "PIT", "ballpark": "PNC Park", "home": [-80.0058, 40.4469], "park": "PIT08" }
     ],
@@ -366,6 +463,12 @@
       { "from": 2004, "to": 2017, "war": "SDP", "ballpark": "Petco Park", "home": [-117.1569, 32.7073], "park": "SAN02" }
     ],
     "mlb-san-francisco-giants": [
+      { "from": 1901, "to": 1902, "war": "NYG", "id": "mlb-new-york-giants", "name": "New York Giants", "code": "NYG", "city": "Manhattan", "ballpark": "Polo Grounds", "home": [-73.9372, 40.8317], "park": "NYC10" },
+      { "from": 1903, "to": 1910, "war": "NYG", "id": "mlb-new-york-giants", "name": "New York Giants", "code": "NYG", "city": "Manhattan (Giants)", "ballpark": "Polo Grounds", "home": [-73.9372, 40.8317], "park": "NYC10" },
+      { "from": 1911, "to": 1919, "war": "NYG", "id": "mlb-new-york-giants", "name": "New York Giants", "code": "NYG", "city": "Manhattan (Giants)", "ballpark": "Brush Stadium", "home": [-73.9372, 40.8317], "park": "NYC14" },
+      { "from": 1920, "to": 1922, "war": "NYG", "id": "mlb-new-york-giants", "name": "New York Giants", "code": "NYG", "city": "Manhattan (Giants)", "ballpark": "Polo Grounds", "home": [-73.9372, 40.8317], "park": "NYC14" },
+      { "from": 1923, "to": 1957, "war": "NYG", "id": "mlb-new-york-giants", "name": "New York Giants", "code": "NYG", "city": "Manhattan", "ballpark": "Polo Grounds", "home": [-73.9372, 40.8317], "park": "NYC14" },
+      { "from": 1958, "to": 1959, "war": "SFG", "ballpark": "Seals Stadium", "home": [-122.4092, 37.7667], "park": "SFO01" },
       { "from": 1960, "to": 1995, "war": "SFG", "ballpark": "Candlestick Park", "home": [-122.3861, 37.7136], "park": "SFO02" },
       { "from": 1996, "to": 1999, "war": "SFG", "ballpark": "3Com Park", "home": [-122.3861, 37.7136], "park": "SFO02" },
       { "from": 2000, "to": 2003, "war": "SFG", "ballpark": "Pacific Bell Park", "home": [-122.3894, 37.7783], "park": "SFO03" },
@@ -377,7 +480,13 @@
       { "from": 1999, "to": 2017, "war": "SEA", "ballpark": "Safeco Field", "home": [-122.3325, 47.5914], "park": "SEA03" }
     ],
     "mlb-st-louis-cardinals": [
-      { "from": 1960, "to": 1965, "war": "STL", "ballpark": "Busch Stadium", "home": [-90.22, 38.658], "park": "STL07" },
+      { "from": 1901, "to": 1901, "war": "STL", "ballpark": "League Park", "home": [-90.2222, 38.6628], "park": "STL05" },
+      { "from": 1902, "to": 1911, "war": "STL", "city": "St. Louis (Cardinals)", "ballpark": "League Park", "home": [-90.2222, 38.6628], "park": "STL05" },
+      { "from": 1912, "to": 1916, "war": "STL", "city": "St. Louis (Cardinals)", "ballpark": "Robison Field", "home": [-90.2222, 38.6628], "park": "STL05" },
+      { "from": 1917, "to": 1919, "war": "STL", "city": "St. Louis (Cardinals)", "ballpark": "Cardinal Field", "home": [-90.2222, 38.6628], "park": "STL05" },
+      { "from": 1920, "to": 1952, "war": "STL", "city": "St. Louis (Cardinals)", "ballpark": "Sportsman's Park", "base": "Robison Field", "home": [-90.2222, 38.6628], "park": "STL07" },
+      { "from": 1953, "to": 1953, "war": "STL", "city": "St. Louis (Cardinals)", "ballpark": "Busch Stadium", "base": "Robison Field", "home": [-90.2222, 38.6628], "park": "STL07" },
+      { "from": 1954, "to": 1965, "war": "STL", "ballpark": "Busch Stadium", "home": [-90.22, 38.658], "park": "STL07" },
       { "from": 1966, "to": 1981, "war": "STL", "ballpark": "Busch Memorial Stadium", "home": [-90.1925, 38.6239], "park": "STL09" },
       { "from": 1982, "to": 2005, "war": "STL", "ballpark": "Busch Stadium", "home": [-90.1925, 38.6239], "park": "STL09" },
       { "from": 2006, "to": 2017, "war": "STL", "ballpark": "Busch Stadium", "home": [-90.1931, 38.6225], "park": "STL10" }
@@ -409,6 +518,36 @@
     ]
   },
   "maps": [
+    { "id": "mlb1901", "seasons": [1901] },
+    { "id": "mlb1902", "seasons": [1902] },
+    { "id": "mlb1903", "seasons": [1903] },
+    { "id": "mlb1904", "seasons": [1904, 1905, 1906] },
+    { "id": "mlb1907", "seasons": [1907] },
+    { "id": "mlb1908", "seasons": [1908] },
+    { "id": "mlb1909", "seasons": [1909] },
+    { "id": "mlb1910", "seasons": [1910] },
+    { "id": "mlb1911", "seasons": [1911] },
+    { "id": "mlb1912", "seasons": [1912] },
+    { "id": "mlb1913", "seasons": [1913] },
+    { "id": "mlb1914", "seasons": [1914] },
+    { "id": "mlb1915", "seasons": [1915] },
+    { "id": "mlb1916", "seasons": [1916, 1917, 1918, 1919] },
+    { "id": "mlb1920", "seasons": [1920, 1921, 1922] },
+    { "id": "mlb1923", "seasons": [1923, 1924, 1925, 1926, 1927, 1928, 1929, 1930, 1931] },
+    { "id": "mlb1932", "seasons": [1932] },
+    { "id": "mlb1933", "seasons": [1933] },
+    { "id": "mlb1934", "seasons": [1934, 1935] },
+    { "id": "mlb1936", "seasons": [1936, 1937] },
+    { "id": "mlb1938", "seasons": [1938, 1939] },
+    { "id": "mlb1940", "seasons": [1940] },
+    { "id": "mlb1941", "seasons": [1941] },
+    { "id": "mlb1942", "seasons": [1942] },
+    { "id": "mlb1943", "seasons": [1943, 1944] },
+    { "id": "mlb1945", "seasons": [1945, 1946, 1947, 1948, 1949, 1950, 1951, 1952] },
+    { "id": "mlb1953", "seasons": [1953] },
+    { "id": "mlb1954", "seasons": [1954] },
+    { "id": "mlb1955", "seasons": [1955, 1956, 1957] },
+    { "id": "mlb1958", "seasons": [1958, 1959] },
     { "id": "mlb1960", "seasons": [1960] },
     { "id": "mlb1961", "seasons": [1961] },
     { "id": "mlb1962", "seasons": [1962, 1963] },
